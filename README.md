@@ -1,0 +1,1 @@
+Files for Damogo's Store app.
