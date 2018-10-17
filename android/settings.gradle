@@ -1,0 +1,3 @@
+rootProject.name = 'DamoGo_Store'
+
+include ':app'
