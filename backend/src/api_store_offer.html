@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>API store off </title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            font-size: 1em;
+            /*height: 300vh;*/
+        }
+
+input {
+    height: 20px;
+    width: 200px;
+    border: 1px solid #000;
+    margin-top:10px;
+}
+label {
+    font-family: Georgia, "Times New Roman",Times,serif;
+    font-size:18px;
+    color:#333;
+    height: 20px;
+    width: 200px;
+    margin-top: 10px;
+    margin-left: 10px;
+    text-align: right;
+    margin-right: 15px;
+    float: left;
+}
+        input[type='button'] {
+            display: block;
+            background-color: lavender;
+            color: white;
+            height: 40px;
+            line-height: 40px;
+            width: 200px;
+        }
+        form{
+            display:flex;
+            flex-direction:row;
+            justify-content: center;
+            align-items: center;
+        }
+        #form1{
+            background-color: #fff;
+            height:600px;
+            width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+            margin-top: 0px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            padding: 0px;
+            text-align: center;
+        }
+
+
+    </style>
+</head>
+
+<body>
+<div class="header">
+    <h1>API Store Offer </h1>
+</div>
+<div id="form1">
+    <form name="formAdd">
+        <fieldset>
+         <div class="formgroup">
+        <label for="product_id">product_id</label>
+        <input type="text" id = "product_id" name="product_id">
+        </div>
+        <div class="formgroup">
+        <label for="store_user_id">store_user_id</label>
+        <input type="text" id ="store_user_id" name="store_user_id">
+        </div>
+        <div class="formgroup">
+            <label for="offer_quantity">offer_quantity</label>
+            <input type="text" id ="offer_quantity" name="offer_quantity">
+        </div>
+        <label for = "formAddBtn">
+            button to add
+        </label>
+        <input type="button" id="formAddBtn" value="insert">
+        </fieldset>
+    </form>
+</div>
+<div>
+    <form id="form2">
+        <label for="service">Service:</label>
+        <input id="service" name="service">
+        <input type="button" value="SEND IT" id="getProduct">
+    </form>
+</div>
+<div id="form_div3">
+    <form name="form3">
+        <label for="store_id3">get sum sold item</label>
+        <input id="store_id3" name="store_id3">
+        <input type="button" value="sum sold" id="getSoldItem">
+    </form>
+
+</div>
+    <div id="responseMessage"></div>
+
+    <script>
+        document.querySelector("#getProduct").addEventListener("click", function () {
+            var newService = document.querySelector("#service").value;
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var jsonObj = JSON.parse(xhr.responseText);
+                    console.log("BACK:", jsonObj);
+                }
+            }
+            xhr.open("POST", "api_store_offer.php");
+            var newObj = {};
+            newObj['route'] = 'get_offers';
+            newObj['param'] = {};
+            newObj['param']['store_id']=2;
+            newObj['param']['offer_date']='2018-10-16';
+            newObj['param']['show_sold']=0;
+            newObj['param']['show_pickup']=0;
+
+
+            xhr.send(JSON.stringify(newObj));
+        });
+        document.querySelector("#formAddBtn").addEventListener("click",function(){
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var jsonObj = JSON.parse(xhr.responseText);
+                    console.log("BACK:", jsonObj);
+                }
+            }
+            xhr.open("POST", "api_store_offer.php");
+            var newObj = {};
+            var forms = document.formAdd;
+            newObj['route'] = "create_offer";
+            newObj['param'] = {};
+            newObj['param']['store_user_id'] = forms.store_user_id.value;
+            newObj['param']['product_id'] = forms.product_id.value;
+            newObj['param']['offer_quantity'] = forms.offer_quantity.value;
+            console.log(newObj);
+            xhr.send(JSON.stringify(newObj));
+        });
+        document.querySelector("#getSoldItem").addEventListener("click",function(){
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function(){
+                if(xhr.readyState === 4 && xhr.status === 200){
+                   var jsonObj = JSON.parse(xhr.responseText);
+                   console.log("BACK:" , jsonObj);
+                   document.querySelector("#responseMessage").innerText = (jsonObj.result['total_sold']);
+                }
+            }
+            xhr.open("POST", "api_store_offer.php");
+            var newObj = {};
+            var forms = document.form3;
+            newObj['route'] = "get_sum_sold_item";
+            newObj['param'] ={};
+            newObj['param']['store_id'] = document.querySelector("#store_id3").value;
+            console.log(newObj);
+            xhr.send(JSON.stringify(newObj));
+        })
+
+    </script>
+</body>
+
+</html>

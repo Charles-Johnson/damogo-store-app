@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>API store profile</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            font-size: 1em;
+            /*height: 300vh;*/
+        }
+
+input {
+    height: 20px;
+    width: 200px;
+    border: 1px solid #000;
+    margin-top:10px;
+}
+label {
+    font-family: Georgia, "Times New Roman",Times,serif;
+    font-size:18px;
+    color:#333;
+    height: 20px;
+    width: 200px;
+    margin-top: 10px;
+    margin-left: 10px;
+    text-align: right;
+    margin-right: 15px;
+    float: left;
+}
+        input[type='button'] {
+            display: block;
+            background-color: lavender;
+            color: white;
+            height: 40px;
+            line-height: 40px;
+            width: 200px;
+        }
+        form{
+            display:flex;
+            flex-direction:row;
+            justify-content: center;
+            align-items: center;
+        }
+        #form1{
+            background-color: #fff;
+            height:600px;
+            width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+            margin-top: 0px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            padding: 0px;
+            text-align: center;
+        }
+
+
+    </style>
+</head>
+
+<body>
+<div class="header">
+    <h1>API Store Supply</h1>
+</div>
+<div>
+    <h2> Store Supply List</h2>
+</div>
+<div id="form1">
+
+    <form name="formAdd">
+        <fieldset>
+        <div class="formgroup">
+            <label for="owner_name">owner_name</label>
+            <input type="text" id = "owner_name" name="owner_name">
+        </div>
+        <label for = "formAddBtn">
+            button to add
+        </label>
+        <input type="button" id="formAddBtn" value="update">
+        </fieldset>
+    </form>
+</div>
+<div>
+    <input type="button" value ="">
+</div>
+    <div id="responseMessage"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function(event) {
+             var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var jsonObj = JSON.parse(xhr.responseText);
+                    console.log("BACK:", jsonObj);
+                    console.log(jsonObj['result']);
+                }
+            }
+            xhr.open("POST", "api_store_supply.php");
+            var newObj = {};
+            newObj['route'] = "get_supply_list";
+            newObj['param'] = {};
+            newObj['param']['store_id'] = 1;//store_id.value;
+            newObj['param']['display_date'] = "2010-10-10";//store_id.value;
+            console.log(newObj);
+            xhr.send(JSON.stringify(newObj));
+            //do work
+        });
+        document.querySelector("#formAddBtn").addEventListener("click",function(){
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var jsonObj = JSON.parse(xhr.responseText);
+                    console.log("BACK:", jsonObj);
+                }
+            }
+            xhr.open("POST", "api_store_supply.php");
+            var newObj = {};
+            var forms = document.formAdd;
+            newObj['route'] = "create_supply_reorder";
+            newObj['param'] = {};
+            newObj['param']['store_user_id'] = 2;
+            newObj['param']['store_id'] = 1;//forms.store_id.value;
+            newObj['param']['supply_orders']=[
+                {"store_id":"1","supply_product_id":"3", "quantity":"10"},
+                {"store_id":"1","supply_product_id":"4", "quantity":"10"},
+                {"store_id":"1","supply_product_id":"5", "quantity":"10"}
+
+            ];
+
+            console.log(newObj);
+            xhr.send(JSON.stringify(newObj));
+        });
+
+    </script>
+</body>
+
+</html>
