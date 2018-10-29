@@ -4,8 +4,15 @@ import {
     View,
     Text
 } from 'react-native'
+import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
-export default class Disclaimer extends React.Component {
+class Disclaimer extends React.Component {
+
+    static navigationOptions = {
+        drawerLabel:"Disclaimer",
+        title:"Disclaimer"
+    }
+
     render() {
         return(
             <View style={{ flex:1,paddingTop:100, alignItems: 'center', backgroundColor:'#34495e'}}>
@@ -14,3 +21,7 @@ export default class Disclaimer extends React.Component {
         )
     }
 }
+
+export const DisclaimerStackNav = createStackNavigator({
+    Disclaimer: Disclaimer,
+})

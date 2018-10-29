@@ -3,11 +3,13 @@ import {
     View,
     Text
 } from 'react-native'
+import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
-export default class SuppliesOrderHistory extends React.Component {
+class SuppliesOrderHistory extends React.Component {
 
     static navigationOptions = {
-        drawerLabel:"Supplies Order History"
+        drawerLabel:"Supplies Order History",
+        title:'Supplies Order History'
     }
 
     render() {
@@ -18,3 +20,7 @@ export default class SuppliesOrderHistory extends React.Component {
         )
     }
 }
+
+export const SuppliesOrderHistoryStackNav = createStackNavigator({
+    SuppliesOrderHistory: SuppliesOrderHistory,
+})

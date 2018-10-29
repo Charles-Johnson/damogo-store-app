@@ -1,39 +1,45 @@
 import React, { Component } from 'react';
-import {Platform, StyleSheet, Text, View, AsyncStorage} from 'react-native';
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator} from 'react-navigation'
+import {Platform, StyleSheet, Text, View, AsyncStorage, YellowBox, TouchableOpacity} from 'react-native';
+import {createDrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
 
 import SplashScreen from './SplashScreen';
 import HomeStoreUploads from './HomeStoreUploads';
 import StoreLogin from './Login';
-import FirstLaunch from './FirstLaunch';
+import FirstLaunch from './_Carousel';
 import Config from './services/config';
-import SettingsScreen from './SettingsScreen';
-import ReorderSupplies from './ReorderSupplies';
-import SuppliesOrderHistory from './SuppliesOrderHistory';
-import CustomerSupport from './CustomerSupport';
-import Faq from './Faq';
-import Disclaimer from './Disclaimer';
 import SignOut from './SignOut';
-import HowToUse from './HowToUse';
 import FoodIsGone from './FoodIsGone';
 import OfferPage from './OfferPage';
-import SoldNotifications from './SoldNotifications'
+import SoldNotifications from './SoldNotifications';
+import {SettingsScreenStackNav} from './SettingsScreen';
+import {ReorderSuppliesStackNav} from './ReorderSupplies';
+import {SuppliesOrderHistoryStackNav} from './SuppliesOrderHistory';
+import {CustomerSupportStackNav} from './CustomerSupport';
+import {HowToUseStackNav} from './HowToUse';
+import {FaqStackNav} from './Faq';
+import {DisclaimerStackNav} from './Disclaimer';
+
+YellowBox.ignoreWarnings([
+  "Warning: isMounted(...) is deprecated",
+  "Possible Unhandled Promise Rejection"
+]);
 
 
 export default class App extends Component {
-  constructor(){
-    super();
+  constructor(props){
+    super(props);
     this.state = {
       view:"SplashScreen",
-      firstLaunch:null
+      firstLaunch:null,
+      userStatus:""
     }
   }
 
   componentDidMount(){
 
       var updateStatus = Config.updateStorage("alreadyLaunched", true)
-      
+      var userStatusVar = Config.temproraryLogInCheck()
       this.setState({
         view:"SplashScreen"
       });
@@ -47,7 +53,12 @@ export default class App extends Component {
           firstLaunch:false
         });
       }
-    
+      
+        this.setState({
+          userStatus:userStatusVar
+        });
+      
+      
       //await
     setTimeout(()=>{
       if(true){
@@ -55,17 +66,19 @@ export default class App extends Component {
           view:"Home"
         })
       }
-    }, 1000);
+    }, 100);
     
     
   }
+
   render() {
 
     return (
       this.state.view === "SplashScreen" ? <SplashScreen/> 
         : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch/> 
-          : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer/> 
-            : <Error/>
+          : this.state.view === "Home" && this.state.firstLaunch == false && this.props.logInStatus === "Logged" ? <MainDrawer />
+            : this.state.view === "Home" && this.state.firstLaunch == false  ? <StoreLogin /> 
+              : <Error/>
       
     )
   }
@@ -92,67 +105,40 @@ const TabsScreen = createBottomTabNavigator({
   }
 });
 
-const MainDrawer = DrawerNavigator({
+const MainDrawer = createDrawerNavigator({
   ReorderSupplies: {
-    screen: ReorderSupplies
+    screen: ReorderSuppliesStackNav,
   },
   Settings: {
-    screen: SettingsScreen,
+    screen: SettingsScreenStackNav,
   },
   SuppliesOrderHistory: {
-    screen: SuppliesOrderHistory,
+    screen: SuppliesOrderHistoryStackNav,
   },
   CustomerSupport:{
-    screen: CustomerSupport,
+    screen: CustomerSupportStackNav,
   },
   HowToUse:{
-    screen: HowToUse,
+    screen: HowToUseStackNav,
   },
   Faq:{
-    screen: Faq
+    screen: FaqStackNav
   },
   Disclaimer:{
-    screen: Disclaimer
+    screen: DisclaimerStackNav
   },
   SignOut:{
     screen: SignOut,
   },
   Tab: {
-    screen: TabsScreen
+    screen: TabsScreen,
   }
 }, {
   initialRouteName: 'Tab',
   order:['Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut', 'Tab'],
+  drawerToggleRoute:'DrawerToggle',
   contentOptions: {
     activeTintColor: '#e91e63',
   }
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
-// const hamburgerIcon = ({ navigation }) => ({
-//   headerLeft:
-//       <TouchableOpacity
-//           onPress={() => navigation.navigate('DrawerToggle')}
-//           style={{
-//               height: '100%',
-//               width: 60,
-//               // marginLeft: 10,
-//               justifyContent: 'center',
-//               alignItems: 'center',
-//               // borderWidth: 1, borderColor: 'red',
-//           }}
-//       >
-//           <Text style={{ fontFamily: 'FontAwesome', fontSize: 25, }} ></Text>
-//       </TouchableOpacity>
-// });

@@ -3,11 +3,13 @@ import {
     View,
     Text
 } from 'react-native'
+import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
-export default class ReorderSupplies extends React.Component {
+class ReorderSupplies extends React.Component {
 
     static navigationOptions = {
-        drawerLabel:"Reorder Supplies"
+        drawerLabel:"Reorder Supplies",
+        title:"Reorder Supplies"
     }
 
     render() {
@@ -18,3 +20,7 @@ export default class ReorderSupplies extends React.Component {
         )
     }
 }
+
+export const ReorderSuppliesStackNav = createStackNavigator({
+    ReorderSupplies: ReorderSupplies,
+})

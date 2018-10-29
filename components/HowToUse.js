@@ -3,10 +3,12 @@ import {
     View,
     Text
 } from 'react-native'
+import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
 export default class HowToUse extends React.Component {
     static navigationOptions = {
-        drawerLabel:"How To Use"
+        drawerLabel:"How To Use",
+        title:"How To Use"
     }
 
 
@@ -18,3 +20,8 @@ export default class HowToUse extends React.Component {
         )
     }
 }
+
+
+export const HowToUseStackNav = createStackNavigator({
+    HowToUse: HowToUse,
+})

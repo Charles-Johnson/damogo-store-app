@@ -4,8 +4,14 @@ import {
     View,
     Text
 } from 'react-native'
+import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
-export default class Faq extends React.Component {
+class Faq extends React.Component {
+
+    static navigationOptions = {
+        drawerLabel:"FAQ",
+        title:"FAQ"
+    }
 
     render() {
         return(
@@ -15,3 +21,8 @@ export default class Faq extends React.Component {
         )
     }
 }
+
+
+export const FaqStackNav = createStackNavigator({
+    Faq: Faq,
+})

@@ -1,20 +1,49 @@
 import React from 'react';
-import {Platform, StyleSheet, Text, View, FlatList, Dimensions, Image, TouchableOpacity} from 'react-native';
+import {Platform, StyleSheet, Text, View, FlatList, Dimensions, Image, TouchableOpacity, Button} from 'react-native';
 import {DrawerNavigator} from 'react-navigation'
 import SettingsScreen from './SettingsScreen'
-import { Icon, Button, Container, Header, Content, Left } from "native-base"
 // import {hamburgerIcon} from './../App'
+import Header from './_Headerbar'
+import Config from './services/config';
+import TabNav from './_TabNav';
 const monthNames = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"
 ];
 
+
 export default class HomeStoreUploads extends React.Component {
+
+    
+
+    constructor(props){
+        super(props);
+        this.state={
+            dsa:"dsa"
+        }
+    }
+
+    // async componentDidMount(){
+    //     try {
+    //         const response = await fetch('somewhere');
+    //         const responseJson = await response.json();
+    //         this.setState({
+    //             isLoading: false,
+    //             dataSource: responseJson.offers,
+    //         }, function () {
+    //         });
+    //     }
+    //     catch (error) {
+    //         console.error(error);
+    //     }
+    //   }
+
     render(){
         return(
-            <View style={{ flex:1, alignItems: 'center', backgroundColor:'#34495e'}}>
-                <Text style={{fontSize:40, color:'white'}}>MY UPLOADS</Text>
+            <View style={{ flex:1, backgroundColor:'#34495e'}}>
+                <Header screen='MY UPLOADS' />
+                {/* <Button title="das" onPress={({navigation})=>navigation.navigate("DrawerOpen")}></Button> */}
                 <View style={{borderWidth:2, borderColor:'black', backgroundColor:'lightgrey', width:Dimensions.get('window').width-10, paddingVertical:5}}>
-                    <Text style={{marginLeft:10, fontWeight:'bold', color:'black'}}>Today, {monthNames[new Date().getMonth()+1] +' '+ new Date().getDate() +', '+ new Date().getFullYear()}</Text>
+                    <Text style={{marginLeft:10, fontWeight:'bold', color:'black'}}>Today, {monthNames[new Date().getMonth()] +' '+ new Date().getDate() +', '+ new Date().getFullYear()}</Text>
                 </View>
                 <View style={{width:Dimensions.get('window').width, flexDirection:'row'}}>
                     <Text 
@@ -26,26 +55,28 @@ export default class HomeStoreUploads extends React.Component {
                             }}>
                         Showing 
                     </Text>
-                    <Text 
-                        style={{
-                            borderWidth:2, 
-                            borderColor:'black', 
-                            backgroundColor:'cornflowerblue', 
-                            paddingHorizontal:4, 
-                            paddingVertical:3
-                            }}>
-                        Sold
-                    </Text>
-                    <Text 
-                        style={{
-                            borderWidth:2, 
-                            borderColor:'black', 
-                            backgroundColor:'cornflowerblue',
-                            paddingHorizontal:4, 
-                            paddingVertical:3
-                            }}>
-                        Unsold but not picked up
-                    </Text>
+                    <View style={{flexDirection:'row'}}>
+                        <Text
+                            style={{
+                                borderWidth:2, 
+                                borderColor:'black', 
+                                backgroundColor:'cornflowerblue', 
+                                paddingHorizontal:4, 
+                                paddingVertical:3
+                                }}>
+                            Sold
+                        </Text>
+                        <Text 
+                            style={{
+                                borderWidth:2, 
+                                borderColor:'black', 
+                                backgroundColor:'cornflowerblue',
+                                paddingHorizontal:4, 
+                                paddingVertical:3
+                                }}>
+                            Unsold but not picked up
+                        </Text>
+                    </View>
                 </View>
                 <FlatList
                     style={{width:Dimensions.get('window').width - 12}}
@@ -63,7 +94,7 @@ export default class HomeStoreUploads extends React.Component {
                                                         flexDirection:'row',
                                                         padding: 10,
                                                         height: 44, 
-                                                        marginLeft:5,
+                                                        marginLeft:2,
                                                         borderWidth:2, 
                                                         borderColor:'black', 
                                                         backgroundColor:'white'
@@ -78,6 +109,7 @@ export default class HomeStoreUploads extends React.Component {
                                                         {item.status}
                                                     </Text>
                                                 </View>}/>
+                {/* <TabNav/> */}
             </View>
         )
     }
