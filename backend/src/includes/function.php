@@ -1,0 +1,59 @@
+<?php
+/**
+ * Created by IntelliJ IDEA.
+ * User: charlie
+ * Date: 2018-10-23
+ * Time: 오후 12:59
+ */
+
+$DEBUG_LEVEL = 5;
+$LOGFILE_NAME = "./log/php_out.log";
+$SALT = "damogo";
+
+/**
+ * Logging to  $LOGFILE_NAME.
+ * Format of log string
+ * [IP ADDRESS][DATE][LOG_LEVEL][FILE_NAME][LINE_NUMBER]:content
+ * ex)
+ * [::1][2018-10-25 20:48:30][INFO][register.php][31]:test
+ * @param $in_debug_level 0-5 level of debug
+ * @param $content
+ */
+function logger($in_debug_level, $content){
+    global $LOGFILE_NAME, $DEBUG_LEVEL;
+    $in_debug_level = $in_debug_level>5 ? 5:$in_debug_level;
+    $in_debug_level = $in_debug_level<0 ? 0:$in_debug_level;
+    $log_levels=["FATAL","ERROR","WARN ","INFO ","DEBUG","ALL  "];
+
+    $backtrace = [];
+    $backtrace =  debug_backtrace(2);
+    // only matches with php extension of the file
+    $matches = [];
+    preg_match("([a-z0-9_]+?.php)",$backtrace[0]['file'],$matches);
+
+    $line_number = $backtrace[0]["line"];
+    $formatString = sprintf("[%s][%s][%s][%s][%d]:%s",$_SERVER['REMOTE_ADDR']
+        ,date('Y-m-d H:i:s',time()), $log_levels[$in_debug_level],$matches[0],$line_number,$content );
+    if( $in_debug_level <=  $DEBUG_LEVEL )
+        file_put_contents($LOGFILE_NAME, $formatString.PHP_EOL,FILE_APPEND|FILE_USE_INCLUDE_PATH);
+}
+
+function cleanse_req($request_string){
+    $clean_req_array = [];
+    $clean_req_array["status"] = "C"; //  C: clean state, D: dirty state
+    $clean_req_array["request"]=$request_string;
+    // $request_array;
+
+    return $clean_req_array;
+}
+
+/**
+ * Create a complete global unique id
+ * @return string
+ */
+function get_GUID(){
+    if (function_exists('com_create_guid') === true){
+        return trim(com_create_guid(), '{}');
+    }
+    return sprintf('%04X%04X-%04X-%04X-%04X-%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
+}

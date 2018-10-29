@@ -1,0 +1,70 @@
+    <?php
+    /**
+     * Created by IntelliJ IDEA.
+     * User: charlie
+     * Date: 2018-10-11
+     * Time: 오후 6:00
+     */
+    require ('./src/includes/function.php');
+    require('./src/apidb.php');
+    //session_start();
+
+    //echo('<p>hello</p>');
+
+    $input ="";
+    $inputStr = file_get_contents("php://input");  // Reading raw POST string input.
+    if ($inputStr !== "") $jsonObj = json_decode($inputStr);  // String to Object.
+    $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
+
+    //TODO : cleanse the query string for XSS,
+    $after_cleansing = (cleanse_req($inputStr)); // $after_cleansing['status'] is C then going forward , unless return error page
+    $request_obj = json_decode($after_cleansing["request"]) ;
+
+
+    // Logging input to external file.
+    //TODO: URI regular expression parsing into differnt page call such as all of uri ending with 'api_store' goes to api_store.php
+
+
+    // Route it up!
+    //if(!(isset($_SESSION['loggedin'])))
+    //{
+    //    require './view/api_store_registration.html';
+    //}else{
+
+    logger(3, $request_uri[0]);
+    switch ($request_uri[0]) {
+        case '/damogo-store/':
+            require './src/login.html';
+            break;
+        case '/damogo-store/register.html':
+            require './src/view/reigster.html';
+            breka;
+
+        case '/damogo-store/store_product.html':
+        case '/damogo-store/product.html':
+            require './src/view/store_product.html';
+            break;
+        // Product Template page
+        case '/damogo-store/product':
+        case '/damogo-store/template':
+            require './src/store_product.php';
+            break;
+        // Offer page
+        case '/damogo-store/offer':
+            require './src/store_offer.php';
+            break;
+        case 'damogo-store/offer.html':
+            require './src/view/store_offer.html';
+            break;
+
+        // Everything else
+        default:
+            header('HTTP/1.0 404 Not Found');
+            require './404.php';
+            break;
+    }
+
+
+
+    //} // if-else session logged in check
+    ?>
