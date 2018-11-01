@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Store Offer</title>
+</head>
+<body>
+<h1>Store Offer </h1>
+
+<input value ="get_offer" type="button" id="get_offer" name="get_offer">
+<input value ="create_offer" type="button" id="create_offer" name="create_offer">
+<input value ="get_sum_sold_item" type="button" id="get_sum_sold_item" name="get_sum_sold_item">
+
+<script>
+    document.querySelector("#get_offer").addEventListener("click",function()
+    {
+       let xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                let jsonObj = JSON.parse(xhr.responseText);
+                console.log("BACK:", jsonObj);
+            }
+            else{
+                console.log("status:["+xhr.status+"]");
+                console.log("readyState["+xhr.readyState+"]");
+                console.log("error");
+            }
+        };
+       xhr.open('POST', '/damogo_store/offer',true);
+       let reqObj = {};
+       reqObj['route'] ='get_offer';
+       reqObj['param'] = {};
+       reqObj['store_id'] = 1;
+       reqObj['store_user_id'] = 1;
+       reqObj['param']['offer_date'] = '2018-11-01';
+       reqObj['filters'] = ['S','P'];
+       console.log(reqObj.route);
+       xhr.send(JSON.stringify(reqObj));
+    });
+
+    document.querySelector("#create_offer").addEventListener("click",function()
+    {
+        let xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                let jsonObj = JSON.parse(xhr.responseText);
+                console.log("BACK:", jsonObj);
+            }
+            else{
+
+                console.log("status:["+xhr.status+"]");
+                console.log("readyState["+xhr.readyState+"]");
+                console.log("error");
+            }
+        };
+        xhr.open('POST', '/damogo_store/offer',true);
+        let reqObj = {};
+        reqObj['route'] = "create_offer";
+        reqObj['store_id'] = 1;
+        reqObj['store_user_id'] = 1;
+        reqObj['param'] = {};
+        reqObj['param']['product_id'] = 1;
+        reqObj['param']['offer_quantity'] = 300;
+        console.log(reqObj);
+        xhr.send(JSON.stringify(reqObj));
+    });
+
+    document.querySelector("#get_sum_sold_item").addEventListener("click",function()
+    {
+        let xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                let jsonObj = JSON.parse(xhr.responseText);
+                console.log("BACK:", jsonObj);
+            }
+            else{
+                console.log("status:["+xhr.status+"]");
+                console.log("readyState["+xhr.readyState+"]");
+                console.log("error");
+            }
+        };
+        xhr.open('POST', '/damogo_store/offer',true);
+        let reqObj = {};
+        reqObj['route'] = "get_sum_sold_item";
+        reqObj['param'] = {};
+        reqObj['store_id'] = 1;
+        reqObj['store_user_id'] = 1;
+        console.log(reqObj);
+        xhr.send(JSON.stringify(reqObj));
+    });
+
+
+</script>
+</body>
+</html>

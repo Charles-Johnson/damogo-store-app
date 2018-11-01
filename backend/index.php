@@ -19,6 +19,11 @@
     //TODO : cleanse the query string for XSS,
     $after_cleansing = (cleanse_req($inputStr)); // $after_cleansing['status'] is C then going forward , unless return error page
     $request_obj = json_decode($after_cleansing["request"]) ;
+    if(!empty($request_obj)){
+       $request_obj->param->store_id = !empty($request_obj->store_id)?$request_obj->store_id:$request_obj->param->store_id;
+       $request_obj->param->store_user_id = !empty($request_obj->store_user_id)?$request_obj->store_user_id:$request_obj->param->store_user_id;
+    }
+    logger(5,json_encode($request_obj));
 
 
     // Logging input to external file.
@@ -36,9 +41,6 @@
         case '/damogo_store/':
             require './src/login.html';
             break;
-        case '/damogo_store/register.html':
-            require './src/view/reigster.html';
-            breka;
 
         case '/damogo_store/store_product.html':
         case '/damogo_store/product.html':
@@ -53,8 +55,23 @@
         case '/damogo_store/offer':
             require './src/store_offer.php';
             break;
-        case 'damogo_store/offer.html':
+        case '/damogo_store/offer.html':
             require './src/view/store_offer.html';
+            break;
+            // profile page
+
+        case 'damogo_store/profile.html':
+            require './src/view/store_profile.html'; //
+            break;
+        case 'damogo_store/profile':
+            require './src/store_profile.php';
+            break;
+
+        case '/damogo_store/supply.html':
+            require './src/view/store_supply.html';
+            break;
+        case '/damogo_store/supply':
+            require './src/store_supply.php';
             break;
 
         // Everything else

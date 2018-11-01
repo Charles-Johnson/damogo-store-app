@@ -13,9 +13,9 @@ global $SALT, $dataConn, $inputStr;
 if(isset($request_obj->route)){
     $route = $request_obj->route;
     $params = isset($request_obj->param)?$request_obj->param:[];
-    $store_information = get_store_id_n_user_id($params->session_token);
-    $params["store_user_id"] = $store_information["store_user_id"];
-    $params["store_id"] = $store_information["store_id"];
+    $params->filters = isset($request_obj->filters)?$request_obj->filters:"";
+//    $params["store_user_id"] = $store_information["store_user_id"];
+//    $params["store_id"] = $store_information["store_id"];
 
     $result_response = new ResultResponse();
 
@@ -41,7 +41,8 @@ function get_offer($params, PDO $dataConn){
 
     $store_id = !empty($params->store_id)?$params->store_id:'';
     $offer_date = !empty($params->offer_date)?$params->offer_date:'';
-    $filters = !empty($params->filters)?$params->filters:''; // will contain {U: unsold, S: sold, P: picked}
+    $filters = !empty($params->filters)?$params->filters:[]; // will contain {U: unsold, S: sold, P: picked}
+    logger(5,"filters : ".json_encode($filters));
 
     //TODO:  validate inputs
     $result_response = new ResultResponse();
@@ -58,16 +59,17 @@ function get_offer($params, PDO $dataConn){
                 WHERE 1=1
                 AND sp.store_id = :store_id
                 AND DATE(SO.created_time) = :offer_date
-                AND ( 1=1 
                 ";
     $sql_show_option ="";
-    if(isset($filters)){
+    if(count($filters)>0){
+        $sql_show_option = $sql_show_option." AND ( 1<>1 ";
         $filters = array_map(function ($value){return strtoupper($value);},$filters ); // convert to Uppeercase in array string.
-        if(in_array("U", $filters)) $sql_show_option."OR offer_state isnull ";
-        if(in_array("P", $filters)) $sql_show_option."OR offer_state = 'P' ";
-        if(in_array("S", $filters)) $sql_show_option."OR offer_state ='S' ";
+        if(in_array("U", $filters) > 0) $sql_show_option=$sql_show_option."OR offer_state is null ";
+        if(in_array("P", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state = 'P' ";
+        if(in_array("S", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state ='S' ";
+        $sql_show_option = $sql_show_option.")";
     }
-    $sql = $sql.$sql_show_option.")";
+    $sql = $sql.$sql_show_option;
     //bind parameter
 
     $stmt = $dataConn->prepare($sql);
@@ -100,36 +102,36 @@ function create_offer($params, PDO $dataConn)
     // param setting
     $created_user = $params->store_user_id;
     $product_id = $params->product_id;
+    // offer_quantity should be at least one.
     $offer_quantity = $params->offer_quantity;
     // prepare and bin
     // Start transaction
     // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
+    $sql = '
+          INSERT INTO store_offer
+          (
+            `product_id`,
+            `created_user`,
+            `created_time`,
+            `active_status`
+            )
+            VALUES' ;
+    $values =[];
+    for($index=0;$index<$offer_quantity;$index++)
+    {
+       $sql = $sql."(?,?,NOW(),1)," ;
+       $values[] = $product_id;
+       $values[] = $created_user;
+    }
+    $sql = substr($sql,0,-1);
+logger(5,$sql);
     $dataConn->beginTransaction();
     try {
-        $sql = '
-                      INSERT INTO store_offer
-                      (
-                        `product_id`,
-                        `created_user`,
-                        `created_time`,
-                        `active_status`
-                        )
-                        VALUES (
-                        :product_id,
-                        :created_user,
-                        now(),
-                         1
-                        )';
 
         // Binding Params
         $stmt = $dataConn->prepare($sql);
-        $stmt->bindParam(':product_id', $product_id);
-        $stmt->bindParam(':created_user', $created_user);
+        $stmt->execute($values);
 
-        $rows = (int)(empty($offer_quantity) ? 0 : $offer_quantity);
-        for ($index = 0; $index < $rows; $index++) {
-            $stmt->execute();
-        }
         if ($stmt->rowCount() > 0) {
             $result_response->setSuccessful("sucessfull");
         }
@@ -163,11 +165,16 @@ function get_sum_sold_item($params, PDO $dataConn){
                     on SO.product_id = sp.product_id
                     WHERE 1=1
                     AND store_id = :store_id 
-                    AND offer_state='S' /*sold but not pickedup */
+                    AND (offer_state='S' OR offer_state='P') 
                     AND DATE(SO.created_time) = CURDATE()";
+    logger(5,"sql:\n".$sql);
+    logger(5,"store_id".$store_id);
     $stmt = $dataConn->prepare($sql);
     $stmt->bindParam(":store_id",$store_id);
+
+    $stmt->execute();
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    logger(5,"row:".json_encode($row));
     $response_result->setSuccessful();
     $response_result->setData($row);
     echo(json_encode($response_result));
