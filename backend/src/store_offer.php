@@ -5,7 +5,7 @@
  * Date: 2018-10-28
  * Time: 오후 9:44
  */
-logger(3,"Entered");
+logger(3,"store_offer.php");
 require_once('ResultResponse.php');
 
 global $SALT, $dataConn, $inputStr;
@@ -13,6 +13,10 @@ global $SALT, $dataConn, $inputStr;
 if(isset($request_obj->route)){
     $route = $request_obj->route;
     $params = isset($request_obj->param)?$request_obj->param:[];
+    $store_information = get_store_id_n_user_id($params->session_token);
+    $params["store_user_id"] = $store_information["store_user_id"];
+    $params["store_id"] = $store_information["store_id"];
+
     $result_response = new ResultResponse();
 
     switch($route){
@@ -22,8 +26,8 @@ if(isset($request_obj->route)){
         case 'create_offer':
             create_offer($params,$dataConn);
             break;
-        case 'update_offer':
-            update_offer($params,$dataConn);
+        case 'get_sum_sold_item':
+            get_sum_sold_item($params,$dataConn);
             break;
         default :
             echo(json_encode($result_response));
@@ -33,15 +37,14 @@ if(isset($request_obj->route)){
 
 function get_offer($params, PDO $dataConn){
 
+    logger(3,"get_offer");
+
     $store_id = !empty($params->store_id)?$params->store_id:'';
     $offer_date = !empty($params->offer_date)?$params->offer_date:'';
     $filters = !empty($params->filters)?$params->filters:''; // will contain {U: unsold, S: sold, P: picked}
 
-    // validate inputs
-    $is_vlaid_input = true;
-
-
-    $result_reponse = new ResultResponse();
+    //TODO:  validate inputs
+    $result_response = new ResultResponse();
 
     $sql = "SELECT SP.PRODUCT_ID AS product_id,
                       SP.STORE_ID as store_id,
@@ -82,15 +85,90 @@ function get_offer($params, PDO $dataConn){
         $rowData['offer_state']=$row['offer_state'];
         $newResults['result'][] = $rowData;
     }
-    $result_reponse->setSuccessful("Successful");
-    $result_reponse->setData($newResults);
-    echo(json_encode($result_reponse));
+    $result_response->setSuccessful("Successful");
+    $result_response->setData($newResults);
+    echo(json_encode($result_response));
 }
 
-function create_offer($paras, $dataConn){
+function create_offer($params, PDO $dataConn)
+{
 
+    logger(3,"create_offer");
+
+    $result_response = new ResultResponse();
+
+    // param setting
+    $created_user = $params->store_user_id;
+    $product_id = $params->product_id;
+    $offer_quantity = $params->offer_quantity;
+    // prepare and bin
+    // Start transaction
+    // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
+    $dataConn->beginTransaction();
+    try {
+        $sql = '
+                      INSERT INTO store_offer
+                      (
+                        `product_id`,
+                        `created_user`,
+                        `created_time`,
+                        `active_status`
+                        )
+                        VALUES (
+                        :product_id,
+                        :created_user,
+                        now(),
+                         1
+                        )';
+
+        // Binding Params
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(':product_id', $product_id);
+        $stmt->bindParam(':created_user', $created_user);
+
+        $rows = (int)(empty($offer_quantity) ? 0 : $offer_quantity);
+        for ($index = 0; $index < $rows; $index++) {
+            $stmt->execute();
+        }
+        if ($stmt->rowCount() > 0) {
+            $result_response->setSuccessful("sucessfull");
+        }
+        $dataConn->commit();
+        $stmt = null;
+
+    } catch (Exception $ex) {
+        $dataConn->rollBack();
+        $result_response->setError($ex->getMessage());
+    }
+    echo(json_encode($result_response));
 }
 
-function update_offer($params, $dataConn){
+/**
+ * Return the total sum of sold offer in the current date
+ * @param $params
+ * @param PDO $dataConn
+ */
+function get_sum_sold_item($params, PDO $dataConn){
+   // variable setting
+   //TODO : retrieving store_id , store_user_id from session_token
 
+   $store_id = $params->store_id;
+   $response_result = new ResultResponse();
+
+    // sql
+    $sql =
+                  "SELECT count(*) as total_sold
+                    from store_offer as SO
+                    left join store_product sp
+                    on SO.product_id = sp.product_id
+                    WHERE 1=1
+                    AND store_id = :store_id 
+                    AND offer_state='S' /*sold but not pickedup */
+                    AND DATE(SO.created_time) = CURDATE()";
+    $stmt = $dataConn->prepare($sql);
+    $stmt->bindParam(":store_id",$store_id);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $response_result->setSuccessful();
+    $response_result->setData($row);
+    echo(json_encode($response_result));
 }

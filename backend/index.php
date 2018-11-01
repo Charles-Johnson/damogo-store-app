@@ -33,27 +33,27 @@
 
     logger(3, $request_uri[0]);
     switch ($request_uri[0]) {
-        case '/damogo-store/':
+        case '/damogo_store/':
             require './src/login.html';
             break;
-        case '/damogo-store/register.html':
+        case '/damogo_store/register.html':
             require './src/view/reigster.html';
             breka;
 
-        case '/damogo-store/store_product.html':
-        case '/damogo-store/product.html':
+        case '/damogo_store/store_product.html':
+        case '/damogo_store/product.html':
             require './src/view/store_product.html';
             break;
         // Product Template page
-        case '/damogo-store/product':
-        case '/damogo-store/template':
+        case '/damogo_store/product':
+        case '/damogo_store/template':
             require './src/store_product.php';
             break;
         // Offer page
-        case '/damogo-store/offer':
+        case '/damogo_store/offer':
             require './src/store_offer.php';
             break;
-        case 'damogo-store/offer.html':
+        case 'damogo_store/offer.html':
             require './src/view/store_offer.html';
             break;
 

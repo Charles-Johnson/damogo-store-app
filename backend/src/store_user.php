@@ -80,7 +80,8 @@ function login_user($params, PDO $dataConn, $SALT){
    $password = $params->password;
    $result_response = [];
 
-   if(is_valid_password_login($login_user_id,$password)) {
+
+   if(!empty(get_store_user_infomration($login_user_id,$password))) {
        $_SESSION['logged_in'] = TRUE;
        $_SESSION['session_id'] = get_GUID();
        $ip_address = $_SERVER["REMOTE_ADDR"];
@@ -91,14 +92,16 @@ function login_user($params, PDO $dataConn, $SALT){
        $dataConn->beginTransaction();
        try {
            // session
-           $sql = "INSERT INTO store_session (hashed_id, ip_address, login_user_id,action_time,last_activity) 
-                          VALUES(:hashed_id, :ip_address, :login_user_id,:action_time, :last_activity)";
+           $sql = "INSERT INTO store_session (hashed_id, ip_address, login_user_id,action_time,last_activity,store_id,store_user_id) 
+                          VALUES(:hashed_id, :ip_address, :login_user_id,:action_time, :last_activity,:store_id, :store_user_id)";
            $stmt = $dataConn->prepare($sql);
            $stmt->bindParam(':hashed_id', $hashed_id);
            $stmt->bindParam(':ip_address', $ip_address);
            $stmt->bindParam(':login_user_id', $login_user_id);
            $stmt->bindParam(':action_time', $action_time);
            $stmt->bindParam(':last_activity', $last_activity);
+           $stmt->bindParam(':store_id', $store_id);
+           $stmt->bindParam(':store_user_id', $store_user_id);
 
            // execution
            $stmt->execute();
@@ -125,15 +128,15 @@ function login_user($params, PDO $dataConn, $SALT){
     echo(json_encode($result_response));
 }
 
-function is_valid_password_login($user_login_id, $password){
+function get_store_user_infomration($user_login_id, $password){
     global $dataConn, $SALT;
 
-    $sql = "SELECT store_user_id, login_user_id,login_attempt, password 
+    $sql = "SELECT store_user_id, store_id,login_user_id,login_attempt, password 
            FROM store_user
            WHERE `login_user_id` =:login_user_id AND password = :password 
            LIMIT 1;";
     $hashed_password = hash('sha256',$SALT.$password);
-    $is_valid= false;
+    $row = null;
     try {
         $stmt = $dataConn->prepare($sql);
         $stmt->bindParam(':login_user_id', $user_login_id);
@@ -141,11 +144,10 @@ function is_valid_password_login($user_login_id, $password){
         $stmt->execute();
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        $is_valid = isset($row['store_user_id']);
     }catch(Exception $ex){
         logger(1,$ex);
     }
-    return $is_valid;
+    return $row;
 
 }
 

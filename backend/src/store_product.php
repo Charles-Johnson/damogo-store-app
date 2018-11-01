@@ -14,6 +14,10 @@ if(isset($request_obj->route)){
     $route = $request_obj->route;
     $params = isset($request_obj->param)?$request_obj->param:[];
 
+    $store_information = get_store_id_n_user_id($parmas->session_token);
+    $params["store_user_id"] = $store_information["store_user_id"];
+    $params["store_id"] = $store_information["store_id"];
+
     switch($route){
         case 'get_product':
             get_product($params,$dataConn);

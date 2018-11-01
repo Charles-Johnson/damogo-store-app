@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS customer_credit ;
- create table customer_credit
+use damogo;
+create table  if not exists if not exists damogo.customer_credit
 (
 	customer_credit_id int auto_increment comment 'customer credit id'
 		primary key,
@@ -8,15 +8,15 @@ DROP TABLE IF EXISTS customer_credit ;
 	balance int null comment 'balance',
 	created_timestamp timestamp null comment 'created timestamep'
 )
-comment 'customer credit'
-;
-
+comment 'customer credit';
 create index FK_CUSTOMER_CREDIT_CUSTOMER_USER_customer_user_id
 	on customer_credit (customer_user_id)
 ;
 
-DROP TABLE IF EXISTS customer_favorite_store ;
- create table customer_favorite_store
+
+
+
+create table  if not exists customer_favorite_store
 (
 	customer_favorite_store_id int auto_increment comment 'customer store favorite id'
 		primary key,
@@ -35,8 +35,7 @@ create index FK_CUSTOMER_FAVORITE_STORE_store_id_STORE_store_id
 	on customer_favorite_store (store_id)
 ;
 
-DROP TABLE IF EXISTS customer_user ;
- create table customer_user
+create table  if not exists customer_user
 (
 	customer_user_id int auto_increment comment 'customer id'
 		primary key,
@@ -48,18 +47,17 @@ DROP TABLE IF EXISTS customer_user ;
 comment 'customer table'
 ;
 
-alter table customer_credit
+alter table  if not exists customer_credit
 	add constraint FK_CUSTOMER_CREDIT_CUSTOMER_USER_customer_user_id
 		foreign key (customer_user_id) references damogo.customer_user (customer_user_id)
 ;
 
-alter table customer_favorite_store
+alter table  if not exists customer_favorite_store
 	add constraint FK_CUSTOMER_FAVORITE_STORE_CUSTOMER_USER_customer_user_id
 		foreign key (customer_user_id) references damogo.customer_user (customer_user_id)
 ;
 
-DROP TABLE IF EXISTS order_detail ;
- create table order_detail
+create table  if not exists order_detail
 (
 	order_item_id int auto_increment
 		primary key,
@@ -83,8 +81,7 @@ create index FK_ORDER_DETAIL_STORE_OFFER_store_offer_id
 	on order_detail (store_offer_id)
 ;
 
-DROP TABLE IF EXISTS order_main ;
- create table order_main
+create table  if not exists order_main
 (
 	ORDER_MAIN_id int auto_increment comment 'order id'
 		primary key,
@@ -108,13 +105,12 @@ create index FK_ORDER_MAIN_customer_user_id_CUSTOMER_USER_customer_user_id
 	on order_main (customer_user_id)
 ;
 
-alter table order_detail
+alter table  if not exists order_detail
 	add constraint FK_ORDER_DETAIL_ORDER_MAIN_id_ORDER_MAIN_ORDER_MAIN_id
 		foreign key (ORDER_MAIN_id) references damogo.order_main (ORDER_MAIN_id)
 ;
 
-DROP TABLE IF EXISTS order_pickup ;
- create table order_pickup
+create table  if not exists order_pickup
 (
 	order_pickup_id int auto_increment
 		primary key,
@@ -131,8 +127,7 @@ create index FK_ORDER_PICKUP_ORDER_MAIN_id_ORDER_MAIN_ORDER_MAIN_id
 	on order_pickup (ORDER_MAIN_id)
 ;
 
-DROP TABLE IF EXISTS ref_order_item_status_code ;
- create table ref_order_item_status_code
+create table  if not exists ref_order_item_status_code
 (
 	order_item_status_code varchar(10) not null comment 'ORD 01: placed on order, ORD02: paid, ORD03 : pickeup, CAN01: canceled before payment, CNA02: CANcel after payment, PIK01: pickedup, PIK02:not pickedup,'
 		primary key,
@@ -140,13 +135,12 @@ DROP TABLE IF EXISTS ref_order_item_status_code ;
 )
 ;
 
-alter table order_detail
+alter table  if not exists order_detail
 	add constraint FK_ORDER_DETAIL_REF_ORDER_ITEM_STATUS_CODE_code
 		foreign key (order_item_status_code) references damogo.ref_order_item_status_code (order_item_status_code)
 ;
 
-DROP TABLE IF EXISTS ref_order_status_code ;
- create table ref_order_status_code
+create table  if not exists ref_order_status_code
 (
 	order_status_code varchar(10) not null comment 'ORD 01: placed on order, ORD02: paid, ORD03 : pickeup, CAN01: canceled before payment, CNA02: CANcel after payment, PIK01: pickedup, PIK02:not pickedup,'
 		primary key,
@@ -154,8 +148,7 @@ DROP TABLE IF EXISTS ref_order_status_code ;
 )
 ;
 
-DROP TABLE IF EXISTS store ;
- create table store
+create table  if not exists store
 (
 	store_id int auto_increment comment 'store_id'
 		primary key,
@@ -176,13 +169,12 @@ DROP TABLE IF EXISTS store ;
 comment 'Store'
 ;
 
-alter table customer_favorite_store
+alter table  if not exists customer_favorite_store
 	add constraint FK_CUSTOMER_FAVORITE_STORE_store_id_STORE_store_id
 		foreign key (store_id) references damogo.store (store_id)
 ;
 
-DROP TABLE IF EXISTS store_offer ;
- create table store_offer
+create table  if not exists store_offer
 (
 	offer_id int auto_increment comment 'offer id'
 		primary key,
@@ -199,13 +191,12 @@ create index FK_STORE_OFFER_product_id_STORE_PRODUCT_store_product_id
 	on store_offer (product_id)
 ;
 
-alter table order_detail
+alter table  if not exists order_detail
 	add constraint FK_ORDER_DETAIL_STORE_OFFER_store_offer_id
 		foreign key (store_offer_id) references damogo.store_offer (offer_id)
 ;
 
-DROP TABLE IF EXISTS store_product ;
- create table store_product
+create table  if not exists store_product
 (
 	product_id int auto_increment comment 'product_id'
 		primary key,
@@ -232,13 +223,12 @@ create index FK_STORE_PRODUCT_store_id_STORE_store_id
 	on store_product (store_id)
 ;
 
-alter table store_offer
+alter table  if not exists store_offer
 	add constraint FK_STORE_OFFER_product_id_STORE_PRODUCT_store_product_id
 		foreign key (product_id) references damogo.store_product (product_id)
 ;
 
-DROP TABLE IF EXISTS store_review ;
- create table store_review
+create table  if not exists store_review
 (
 	store_review_id int auto_increment comment 'review id'
 		primary key,
@@ -262,8 +252,21 @@ create index FK_STORE_REVIEW_store_id_STORE_store_id
 	on store_review (store_id)
 ;
 
-DROP TABLE IF EXISTS store_supply_order ;
- create table store_supply_order
+create table  if not exists store_session
+(
+	hashed_id char(64) not null,
+	ip_address varchar(45) not null,
+	user_id int not null,
+	login_type char not null comment 'C: customer , S: store manager',
+	action_time timestamp default CURRENT_TIMESTAMP not null,
+	request text null,
+	login_user_id varchar(100) null,
+	last_activity int null
+)
+comment 'keep the history of session information'
+;
+
+create table  if not exists store_supply_order
 (
 	supply_order_id int auto_increment comment 'supply product order id'
 		primary key,
@@ -281,8 +284,7 @@ create index FK_STORE_SUPPLY_ORDER_store_id_STORE_store_id
 	on store_supply_order (store_id)
 ;
 
-DROP TABLE IF EXISTS store_supply_product ;
- create table store_supply_product
+create table  if not exists store_supply_product
 (
 	supply_product_id int auto_increment comment 'supply item id'
 		primary key,
@@ -293,8 +295,7 @@ DROP TABLE IF EXISTS store_supply_product ;
 comment 'supply product'
 ;
 
-DROP TABLE IF EXISTS store_user ;
- create table store_user
+create table  if not exists store_user
 (
 	store_user_id int auto_increment comment 'user_id'
 		primary key,
@@ -304,8 +305,10 @@ DROP TABLE IF EXISTS store_user ;
 	level int null comment '0: inactive, 1: employee, 2: manager',
 	created_time timestamp null comment 'Time stamp Creation',
 	modified_time timestamp null comment 'update time stamp',
-	password varchar(64) null comment 'password',
-	nickname varchar(45) null comment 'nickname',
+	password char(64) null comment 'SHA256 encrypted password',
+	login_user_id varchar(45) null comment 'nickname',
+	email varchar(256) null,
+	login_attempt int default '0' null,
 	constraint FK_STORE_USER_STORE_store_id
 		foreign key (store_id) references damogo.store (store_id),
 	constraint FK_STORE_USER_store_id_STORE_store_id
@@ -318,3 +321,4 @@ create index FK_STORE_USER_STORE_store_id
 	on store_user (store_id)
 ;
 
+commit;

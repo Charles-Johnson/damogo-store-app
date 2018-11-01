@@ -57,3 +57,27 @@ function get_GUID(){
     }
     return sprintf('%04X%04X-%04X-%04X-%04X-%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
 }
+
+
+/**
+ * Retrieve a store_user_id and sotre_id which was stored in session table.
+ *
+ * @param $hashed_session_token
+ * @param PDO $dataConn
+ * @return mixed Array consisting {"store_user_id": integer, "store_id":integer}
+ */
+function get_store_id_n_user_id($hashed_session_token, PDO $dataConn){
+   $sql =  "SELECT ss.store_id as store_id, ss.store_user_id as store_user_id
+            FROM damogo.store_session ss
+            WHERE hashed_id = :hashed_id
+            LIMIT 1";
+
+   //bind
+    $stmt = $dataConn->prepare($sql);
+    $stmt->bindParam(":hashed_id", $hashed_session_token);
+    $stmt->execute();
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = null;
+    $sql = null;
+    return $row;
+}
