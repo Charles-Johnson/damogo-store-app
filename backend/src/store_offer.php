@@ -39,9 +39,9 @@ function get_offer($params, PDO $dataConn){
 
     logger(3,"get_offer");
 
-    $store_id = !empty($params->store_id)?$params->store_id:'';
-    $offer_date = !empty($params->offer_date)?$params->offer_date:'';
-    $filters = !empty($params->filters)?$params->filters:[]; // will contain {U: unsold, S: sold, P: picked}
+    $store_id = !isset($params->store_id)?$params->store_id:'';
+    $offer_date = !isset($params->offer_date)?$params->offer_date:'';
+    $filters = !isset($params->filters)?$params->filters:[]; // will contain {U: unsold, S: sold, P: picked}
     logger(5,"filters : ".json_encode($filters));
 
     //TODO:  validate inputs
@@ -71,24 +71,34 @@ function get_offer($params, PDO $dataConn){
     }
     $sql = $sql.$sql_show_option;
     //bind parameter
-
-    $stmt = $dataConn->prepare($sql);
-    $stmt->bindParam(':store_id',$store_id);
-    $stmt->bindParam(':offer_date',$offer_date);
-    $stmt->execute();
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    $newResults =[];
-    foreach ($rows as $row){
-        $rowData =[];
-        $rowData['product_id'] = $row['product_id'];
-        $rowData['store_id'] = $row['store_id'];
-        $rowData['product_name'] = $row['product_name'];
-        $rowData['offer_id'] = $row['offer_id'];
-        $rowData['offer_state']=$row['offer_state'];
-        $newResults['result'][] = $rowData;
+    try{
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(':store_id',$store_id);
+        $stmt->bindParam(':offer_date',$offer_date);
+        $stmt->execute();
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $newResults =[];
+        foreach ($rows as $row){
+            $rowData =[];
+            $rowData['product_id'] = $row['product_id'];
+            $rowData['store_id'] = $row['store_id'];
+            $rowData['product_name'] = $row['product_name'];
+            $rowData['offer_id'] = $row['offer_id'];
+            $rowData['offer_state']=$row['offer_state'];
+            $newResults['result'][] = $rowData;
+        }
+        if(is_array($rows) && count($rows) > 0){
+            $result_response->setSuccessful();
+            $result_response->setData($newResults);
+        }else{
+            $result_response->setSuccessful("No Result Returned");
     }
-    $result_response->setSuccessful("Successful");
-    $result_response->setData($newResults);
+
+    }catch(Exception $ex){
+        $result_response->setError("ERROR while retrieving data");
+        logger(1, $ex->getMessage());
+    }
+
     echo(json_encode($result_response));
 }
 
@@ -100,10 +110,9 @@ function create_offer($params, PDO $dataConn)
     $result_response = new ResultResponse();
 
     // param setting
-    $created_user = $params->store_user_id;
-    $product_id = $params->product_id;
-    // offer_quantity should be at least one.
-    $offer_quantity = $params->offer_quantity;
+    $created_user = isset($params->store_user_id)?$params->store_user_id:"";
+    $product_id = isset($params->product_id)?$params->product_id:"";
+    $offer_quantity = isset($params->offer_quantity)?$params->offer_quantity:"";
     // prepare and bin
     // Start transaction
     // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
@@ -115,7 +124,7 @@ function create_offer($params, PDO $dataConn)
             `created_time`,
             `active_status`
             )
-            VALUES' ;
+            VALUES ' ;
     $values =[];
     for($index=0;$index<$offer_quantity;$index++)
     {
@@ -124,7 +133,6 @@ function create_offer($params, PDO $dataConn)
        $values[] = $created_user;
     }
     $sql = substr($sql,0,-1);
-logger(5,$sql);
     $dataConn->beginTransaction();
     try {
 
@@ -133,14 +141,14 @@ logger(5,$sql);
         $stmt->execute($values);
 
         if ($stmt->rowCount() > 0) {
-            $result_response->setSuccessful("sucessfull");
+            $result_response->setSuccessful();
         }
         $dataConn->commit();
         $stmt = null;
 
     } catch (Exception $ex) {
         $dataConn->rollBack();
-        $result_response->setError($ex->getMessage());
+        $result_response->setError("Error in SQL ");
     }
     echo(json_encode($result_response));
 }
@@ -155,7 +163,7 @@ function get_sum_sold_item($params, PDO $dataConn){
    //TODO : retrieving store_id , store_user_id from session_token
 
    $store_id = $params->store_id;
-   $response_result = new ResultResponse();
+   $result_response = new ResultResponse();
 
     // sql
     $sql =
@@ -167,15 +175,20 @@ function get_sum_sold_item($params, PDO $dataConn){
                     AND store_id = :store_id 
                     AND (offer_state='S' OR offer_state='P') 
                     AND DATE(SO.created_time) = CURDATE()";
-    logger(5,"sql:\n".$sql);
-    logger(5,"store_id".$store_id);
-    $stmt = $dataConn->prepare($sql);
-    $stmt->bindParam(":store_id",$store_id);
 
-    $stmt->execute();
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    logger(5,"row:".json_encode($row));
-    $response_result->setSuccessful();
-    $response_result->setData($row);
-    echo(json_encode($response_result));
+    try{
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(":store_id",$store_id);
+
+        $stmt->execute();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        logger(5,"row:".json_encode($row));
+        $result_response->setSuccessful();
+        $result_response->setData($row);
+
+    }catch(Exception $ex){
+        $result_response->setError("ERROR while retrieving data");
+        logger(1, $ex->getMessage());
+    }
+    echo(json_encode($result_response));
 }

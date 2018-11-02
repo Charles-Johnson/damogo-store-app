@@ -42,7 +42,7 @@ function get_product($params, PDO $dataConn)
 {
     logger(3,"get_product:".json_encode($params));
    //Parameter setting
-    $store_id = $params->store_id;
+    $store_id = isset($params->store_id)?$params->store_id:"";
     $result_response = new ResultResponse();
 
     //query
@@ -55,12 +55,23 @@ function get_product($params, PDO $dataConn)
     // order by product_id
     //bind parameter
     logger(5,"store_id:".$store_id);
-    $stmt = $dataConn->prepare($sql);
-    $stmt->bindParam(':store_id', $store_id);
-    $rows = [];
-    $exectue_result = $stmt->execute();
-      $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-      $result_response->setSuccessfulSelect($rows);
+    try{
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(':store_id', $store_id);
+        $stmt->execute();
+
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if(is_array($rows)&& count($rows) >0 ){
+            $result_response->setSuccessfulSelect($rows);
+        }else{
+           $result_response->setMessage("No Available Data") ;
+        }
+
+    }catch(PDOException $ex){
+        $result_response->setError("ERROR while retrieving data");
+        logger(1, $ex->getMessage());
+    }
     echo(json_encode($result_response));
 }
 
@@ -70,16 +81,16 @@ function create_product($params,PDO $dataConn)
     logger(3,"create_product");
     $result_response = new ResultResponse();
 
-    $product_name = $params->product_name;
-    $store_user_id = $params->store_user_id;
-    $store_id = $params->store_id;
-    $product_unit = $params->product_unit;
-    $original_price = $params->original_price;
-    $sale_price = $params->sale_price;
-    $discount = $params->discount;
-    $pickup_start_time = $params->pickup_start_time;
-    $pickup_end_time = $params->pickup_end_time;
-    $product_type = $params->product_type;
+    $product_name = isset($params->product_name)?$params->product_name:"";
+    $store_user_id = isset($params->store_user_id)?$params->store_user_id:"";
+    $store_id = isset($params->store_id)?$params->store_id:"";
+    $product_unit = isset($params->product_unit)?$params->product_unit:"";
+    $original_price = isset($params->original_price)?$params->original_price:"";
+    $sale_price = isset($params->sale_price)?$params->sale_price:"";
+    $discount = isset($params->discount)?$params->discount:"";
+    $pickup_start_time = isset($params->pickup_start_time)?$params->pickup_start_time:"";
+    $pickup_end_time = isset($params->pickup_end_time)?$params->pickup_end_time:"";
+    $product_type = isset($params->product_type)?$params->product_type:"";
 
     // prepare and bin
     // Start transaction
@@ -133,7 +144,11 @@ function create_product($params,PDO $dataConn)
         $stmt->execute();
         $rowInserted = $stmt->rowCount();
         $dataConn->commit();
-        $result_response->setSuccessful();
+        if($rowInserted>0){
+            $result_response->setSuccessful();
+        }else{
+            $result_response->setSuccessful("No rows inserted");
+        }
 
     }catch(Exception $ex){
         $result_response->setError("while inserting,".$ex->getMessage());
@@ -150,33 +165,18 @@ function update_product($params,PDO $dataConn ){
      logger(3,"update_product");
     $result_response = new ResultResponse();
 
-    $product_name = $params->product_name;
-    $store_user_id = $params->store_user_id;
-    $store_id = $params->store_id;
-    $product_unit = $params->product_unit;
-    $original_price = $params->original_price;
-    $sale_price = $params->sale_price;
-    $discount = $params->discount;
-    $pickup_start_time = $params->pickup_start_time;
-    $pickup_end_time = $params->pickup_end_time;
-    //$product_type = $params->product_type;
-    $product_id = $params->product_id;
+    $product_name = isset($params->product_name)?$params->product_name:"";
+    $store_user_id = isset($params->store_user_id)?$params->store_user_id:"";
+    $store_id = isset($params->store_id)?$params->store_id:"";
+    $product_unit = isset($params->product_unit)?$params->product_unit:"";
+    $original_price = isset($params->original_price)?$params->original_price:"";
+    $sale_price = isset($params->sale_price)?$params->sale_price:"";
+    $discount = isset($params->discount)?$params->discount:"";
+    $pickup_start_time = isset($params->pickup_start_time)?$params->pickup_start_time:"";
+    $pickup_end_time = isset($params->pickup_end_time)?$params->pickup_end_time:"";
+    //$product_type = isset($params->product_type)?$params->product_type:"";
+    $product_id = isset($params->product_id)?$params->product_id:"";
 
-    // prepare and bin
-    // Start transaction
-    // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
-    /*
-     *
-                product_type = :product_type
-                  , product_name = :product_name
-                  , original_price = :original_price
-                  , sale_price = :sale_price
-                  , discount = :discount
-                  , unit = :unit
-                  , pickup_start_time = :pickup_start_time
-                  , pickup_end_time = :pickup_end_time
-                  , image_path = :image_path
-     */
     $dataConn->beginTransaction();
     try {
         $sql="";
@@ -193,9 +193,6 @@ function update_product($params,PDO $dataConn ){
                 where product_id = :product_id;";
         $stmt = $dataConn->prepare($sql);
 
-        logger(5,json_encode($params));
-        logger(5, "product_id : ".$product_id);
-     //   $stmt->bindParam(':product_type', $product_type);
         $stmt->bindParam(':product_name', $product_name, PDO::PARAM_STR);
         $stmt->bindParam(':original_price', $original_price, PDO::PARAM_INT);
         $stmt->bindParam(':sale_price', $sale_price, PDO::PARAM_INT);
@@ -207,18 +204,20 @@ function update_product($params,PDO $dataConn ){
         $stmt->bindParam(':product_id', $product_id, PDO::PARAM_INT);
 
         $stmt->execute();
-        $row_updated = $stmt->rowCount();
-        logger(5,"row updated : ".$row_updated);
-        logger(5, "stmt :\n ".$stmt->queryString);
         $dataConn->commit();
-        $result_response->setSuccessful("Successful");
+        $row_updated = $stmt->rowCount();
+        if($row_updated>0){
+            $result_response->setSuccessful("Successful");
+        }else{
+            $result_response->setSuccessful("No Rows Updated");
+        }
 
     }catch(Exception $ex){
        $dataConn->rollBack();
        $result_response->setError("DB ERROR");
        $result_response->setMessage("Unsuccessful Update".$ex->getMessage());
 
-        logger(5,$ex->getMessage());
+       logger(5,$ex->getMessage());
        logger(5,$ex->getTraceAsString());
     }
 

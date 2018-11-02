@@ -41,7 +41,7 @@ function logger($in_debug_level, $content){
 function cleanse_req($request_string){
     $clean_req_array = [];
     $clean_req_array["status"] = "C"; //  C: clean state, D: dirty state
-    $clean_req_array["request"]=$request_string;
+    $clean_req_array["request"] = $request_string;
     // $request_array;
 
     return $clean_req_array;
@@ -80,4 +80,11 @@ function get_store_id_n_user_id($hashed_session_token, PDO $dataConn){
     $stmt = null;
     $sql = null;
     return $row;
+}
+
+// validation
+function validate_date_format( $date, $format = 'Y-m-d')
+{
+    $temp_date = DateTime::createFromFormat($format,$date);
+    return $temp_date && $temp_date->format($format) === $date;
 }

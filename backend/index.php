@@ -19,22 +19,11 @@
     //TODO : cleanse the query string for XSS,
     $after_cleansing = (cleanse_req($inputStr)); // $after_cleansing['status'] is C then going forward , unless return error page
     $request_obj = json_decode($after_cleansing["request"]) ;
-    if(!empty($request_obj)){
-       $request_obj->param->store_id = !empty($request_obj->store_id)?$request_obj->store_id:$request_obj->param->store_id;
-       $request_obj->param->store_user_id = !empty($request_obj->store_user_id)?$request_obj->store_user_id:$request_obj->param->store_user_id;
-    }
+    $request_obj = assign_storeId_storeUserId($request_obj);
     logger(5,json_encode($request_obj));
-
 
     // Logging input to external file.
     //TODO: URI regular expression parsing into differnt page call such as all of uri ending with 'api_store' goes to api_store.php
-
-
-    // Route it up!
-    //if(!(isset($_SESSION['loggedin'])))
-    //{
-    //    require './view/api_store_registration.html';
-    //}else{
 
     logger(3, $request_uri[0]);
     switch ($request_uri[0]) {
@@ -59,11 +48,10 @@
             require './src/view/store_offer.html';
             break;
             // profile page
-
-        case 'damogo_store/profile.html':
+        case '/damogo_store/profile.html':
             require './src/view/store_profile.html'; //
             break;
-        case 'damogo_store/profile':
+        case '/damogo_store/profile':
             require './src/store_profile.php';
             break;
 
@@ -81,6 +69,25 @@
             break;
     }
 
+    function  assign_storeId_storeUserId ( $request_obj)
+    {
+        $input_var = $request_obj;
+
+        if(!empty($input_var)) {
+            if (!empty($input_var->store_id)) {
+                $input_var->param->store_id = $input_var->store_id;
+            } else {
+                $input_var->param->store_id = !empty($input_var->param->store_id) ? $input_var->param->store_id : "";
+            }
+
+            if (!empty($input_var->store_user_id)) {
+                $input_var->param->store_user_id = $input_var->store_user_id;
+            } else {
+                $input_var->param->store_user_id = !empty($input_var->param->store_user_id) ? $input_var->param->store_user_id : "";
+            }
+        }
+        return $input_var;
+    }
 
 
     //} // if-else session logged in check
