@@ -6,4 +6,8 @@
 
             RewriteEngine on
             RewriteRule ^.*$    index.php [L]
-4.
+
+# log
+1. php_out.log : will print out debuggin information which is set by logger function in function.php
+2. php_error.log : will print out PHP error message excluding E_ERROR, E_PARSE, E_CORE_ERROR, E_CORE_WARNING,
+ E_COMPILE_ERROR, E_COMPILE_WARNING, and most of E_STRICT raised in the file where set_error_handler() is called.

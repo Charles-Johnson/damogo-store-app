@@ -8,6 +8,7 @@
 
 $DEBUG_LEVEL = 5;
 $LOGFILE_NAME = "./log/php_out.log";
+$ERROR_LOG_FILE_NAME = "./log/php_eror.log";
 $SALT = "damogo";
 
 /**
@@ -88,3 +89,16 @@ function validate_date_format( $date, $format = 'Y-m-d')
     $temp_date = DateTime::createFromFormat($format,$date);
     return $temp_date && $temp_date->format($format) === $date;
 }
+
+function customErrorHandler( $errno, $errstr, $errfile, $errline)
+{
+    global $ERROR_LOG_FILE_NAME;
+    $defined_constants = get_defined_constants();
+    $formatString = sprintf("[%s][%s][%s][%s][%d]:%s",'PHP'
+        ,date('Y-m-d H:i:s',time()), array_search($errno, $defined_constants),$errfile,$errline,$errstr );
+    file_put_contents($ERROR_LOG_FILE_NAME, $formatString.PHP_EOL,FILE_APPEND|FILE_USE_INCLUDE_PATH);
+
+}
+
+
+

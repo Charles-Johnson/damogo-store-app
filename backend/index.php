@@ -8,15 +8,17 @@
     require ('./src/includes/function.php');
     require('./src/apidb.php');
     //session_start();
+    set_error_handler('customErrorHandler');
+    echo($foo);
 
-    //echo('<p>hello</p>');
+   //echo('<p>hello</p>');
 
     $input ="";
     $inputStr = file_get_contents("php://input");  // Reading raw POST string input.
     if ($inputStr !== "") $jsonObj = json_decode($inputStr);  // String to Object.
     $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
-
     //TODO : cleanse the query string for XSS,
+    logger(5,$request_obj->user_id);
     $after_cleansing = (cleanse_req($inputStr)); // $after_cleansing['status'] is C then going forward , unless return error page
     $request_obj = json_decode($after_cleansing["request"]) ;
     $request_obj = assign_storeId_storeUserId($request_obj);
@@ -26,6 +28,7 @@
     //TODO: URI regular expression parsing into differnt page call such as all of uri ending with 'api_store' goes to api_store.php
 
     logger(3, $request_uri[0]);
+
     switch ($request_uri[0]) {
         case '/damogo_store/':
             require './src/login.html';

@@ -16,7 +16,7 @@ catch(PDOException $e){
     $returnObj->status = "ERROR";
     $returnObj->message = $error;
 
-    echo(json_encode($returnObj));
+    logger(3,json_encode($returnObj));
     exit();  // Not sure if smelly, but it does the business.
 }
 
