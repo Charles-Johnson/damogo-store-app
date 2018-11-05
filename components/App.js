@@ -32,14 +32,14 @@ export default class App extends Component {
     this.state = {
       view:"SplashScreen",
       firstLaunch:null,
-      userStatus:""
+      userStatus:false
     }
   }
 
   componentDidMount(){
 
       var updateStatus = Config.updateStorage("alreadyLaunched", true)
-      var userStatusVar = Config.temproraryLogInCheck()
+      var userStatusVar = Config.signedIn()
       this.setState({
         view:"SplashScreen"
       });
@@ -57,7 +57,9 @@ export default class App extends Component {
         this.setState({
           userStatus:userStatusVar
         });
-      
+      // console.log('status: ', this.state.userStatus);
+      // console.log('statusVar: ', userStatusVar);
+
       
       //await
     setTimeout(()=>{
@@ -76,8 +78,9 @@ export default class App extends Component {
     return (
       this.state.view === "SplashScreen" ? <SplashScreen/> 
         : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch/> 
-          : this.state.view === "Home" && this.state.firstLaunch == false && this.props.logInStatus === "Logged" ? <MainDrawer />
-            : this.state.view === "Home" && this.state.firstLaunch == false  ? <StoreLogin /> 
+          : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
+          // : this.state.view === "Home" && this.state.firstLaunch == false && this.state.userStatus == true ? <MainDrawer />
+            // : this.state.view === "Home" && this.state.firstLaunch == false  ? <StoreLogin /> 
               : <Error/>
       
     )

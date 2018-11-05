@@ -1,7 +1,8 @@
 import React from 'react';
 import {
     View,
-    Text
+    Text,
+    StyleSheet
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
@@ -14,7 +15,7 @@ export default class HowToUse extends React.Component {
 
     render() {
         return(
-            <View style={{ flex:1,paddingTop:100, alignItems: 'center', backgroundColor:'#34495e'}}>
+            <View style={styles.container}>
                 <Text style={{ color: 'white', fontSize:15}}>How To Use</Text>
             </View>
         )
@@ -24,4 +25,13 @@ export default class HowToUse extends React.Component {
 
 export const HowToUseStackNav = createStackNavigator({
     HowToUse: HowToUse,
+})
+
+const styles = StyleSheet.create({
+    container:{
+        flex:1,
+        paddingTop:100,
+        alignItems: 'center',
+        backgroundColor:'#34495e'
+    }
 })

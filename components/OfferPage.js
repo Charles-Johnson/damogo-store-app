@@ -50,9 +50,9 @@ export default class OfferPage extends React.Component {
 
     if(this.state.isLoading){
       return(
-        <View style={{ flex:1, alignItems: 'center', backgroundColor:'#34495e'}}>
+        <View style={styles.container}>
             <Header screen="PRODUCT SETUP"/>
-            <TouchableOpacity style={{flexDirection:'row',alignItems:'center', width:Dimensions.get('window').width-20, justifyContent:'space-around', backgroundColor:'grey', height:50, borderRadius:10}}>
+            <TouchableOpacity style={styles.addTemplateOpacity}>
                 <Text style={{}}>icon</Text>
                 <Text>Add New Template</Text>
             </TouchableOpacity>
@@ -63,26 +63,43 @@ export default class OfferPage extends React.Component {
     }
 
     return(
-        <View style={{ flex:1, alignItems: 'center', backgroundColor:'#34495e'}}>
+        <View style={styles.container}>
         <Header screen="PRODUCT SETUP"/>
-        <TouchableOpacity style={{flexDirection:'row',alignItems:'center', width:Dimensions.get('window').width-20, justifyContent:'space-around', backgroundColor:'grey', height:50, borderRadius:10}} onPress={() => {
-            this.setModalVisible(true);
-        }} >
-            <Text style={{}}>icon</Text>
-            <Text>Add New Template</Text>
+        <TouchableOpacity 
+            style={styles.addTemplateOpacity} 
+            onPress={() => {this.setModalVisible(true)}} >
+                <Text>icon</Text>
+                <Text>Add New Template</Text>
         </TouchableOpacity>
-        <Modal transparent={true} visible={this.state.modalVisible} onRequestClose={() => {this.setModalVisible(!this.state.modalVisible)}}>
-            <TouchableOpacity style={{flex: 1,flexDirection: 'column',justifyContent: 'center',alignItems: 'center', backgroundColor: '#00000080'}} onPress={()=>{this.setModalVisible(!this.state.modalVisible)}}>
-                <TouchableWithoutFeedback >
-                    <View style={{width: 300,height: 300, backgroundColor:'white', justifyContent:'center', alignItems:'center'}}>
-                        <TouchableOpacity onPress={()=>{Alert.alert('dsa')}} style={{width:'60%', height:50, borderWidth:2, borderColor:'black',marginBottom:15}}><Text>Add by porion</Text></TouchableOpacity>
-                        <TouchableOpacity onPress={()=>{Alert.alert('dsa')}} style={{width:'60%', height:50,borderWidth:2, borderColor:'black'}}><Text>Add by specific item</Text></TouchableOpacity>
-                    </View>
-                </TouchableWithoutFeedback>
+        <Modal 
+            transparent={true} 
+            visible={this.state.modalVisible} 
+            onRequestClose={() => {this.setModalVisible(!this.state.modalVisible)}}>
+            <TouchableOpacity 
+                style={styles.modalOpacity} 
+                onPress={()=>{this.setModalVisible(!this.state.modalVisible)}}>
+                    <TouchableWithoutFeedback >
+                        <View style={styles.modalView}>
+                            <TouchableOpacity 
+                                onPress={()=>{Alert.alert('dsa')}} 
+                                style={styles.modalButton}>
+                                    <Text>
+                                        Add by porion
+                                    </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity 
+                                onPress={()=>{Alert.alert('dsa')}} 
+                                style={styles.modalButton}>
+                                    <Text>
+                                        Add by specific item
+                                    </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </TouchableWithoutFeedback>
             </TouchableOpacity>
         </Modal>
         <FlatList
-            style={{width:Dimensions.get('window').width - 12}}
+            style={styles.flatList}
             data={[
                 {key: 'Kimbap', status:'Sold But Not picked up'},
                 {key: 'Sandwich', status:'Sold & Picked Up'},
@@ -93,22 +110,11 @@ export default class OfferPage extends React.Component {
                 {key: 'Hamburger', status:'unsold'},
                 {key: 'Pizza', status:'unsold'},
                 ]}
-                renderItem={({item}) => <View style={{
-                                                flexDirection:'row',
-                                                padding: 10,
-                                                height: 44, 
-                                                marginLeft:5,
-                                                borderWidth:2, 
-                                                borderColor:'black', 
-                                                backgroundColor:'white'
-                                                }}>
+                renderItem={({item}) => <View style={styles.flatListItem}>
                                             <Text>
                                                 {item.key}
                                             </Text>
-                                            <Text style={{
-                                                    marginLeft:100,
-                                                    fontSize:10
-                                                    }}>
+                                            <Text style={styles.flatListItemText}>
                                                 {item.status}
                                             </Text>
                                         </View>}/>
@@ -116,3 +122,57 @@ export default class OfferPage extends React.Component {
     );
   }
 }
+
+const styles = StyleSheet.create({
+    container:{
+        flex:1,
+        alignItems: 'center',
+        backgroundColor:'#34495e'
+    },
+    addTemplateOpacity:{
+        flexDirection:'row',
+        alignItems:'center',
+        width:Dimensions.get('window').width-20, 
+        justifyContent:'space-around',
+        backgroundColor:'grey',
+        height:50,
+        borderRadius:10
+    },
+    modalOpacity:{
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#00000080'
+    },
+    modalView:{
+        width: 300,
+        height: 300,
+        backgroundColor:'white',
+        justifyContent:'center',
+        alignItems:'center'
+    },
+    modalButton:{
+        width:'60%',
+        height:50,
+        borderWidth:2,
+        borderColor:'black',
+        marginBottom:15
+    },
+    flatList:{
+        width:Dimensions.get('window').width - 12
+    },
+    flatListItem:{
+        flexDirection:'row',
+        padding: 10,
+        height: 44, 
+        marginLeft:5,
+        borderWidth:2, 
+        borderColor:'black', 
+        backgroundColor:'white'
+    },
+    flatListItemText:{
+        marginLeft:100,
+        fontSize:10
+    }
+})

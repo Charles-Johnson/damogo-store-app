@@ -5,7 +5,8 @@ import {
     Text,
     TouchableOpacity,
     ActivityIndicator,
-    Button
+    Button,
+    StyleSheet
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
@@ -30,14 +31,26 @@ class SettingsScreen extends React.Component {
         return(
             <View>
                 {/* <Button title="das" onPress={()=>this.props.navigation.navigate('MainDrawer')}></Button> */}
-                <TouchableOpacity onPress={()=>this.props.navigation.navigate('Profile')} style={{height:40, justifyContent:'center', alignItems:'center', borderColor:'grey', borderWidth:1}}>
-                    <Text>Profile</Text>
+                <TouchableOpacity 
+                    onPress={()=>this.props.navigation.navigate('Profile')} 
+                    style={styles.mainButtons}>
+                        <Text>
+                            Profile
+                        </Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={()=>this.props.navigation.navigate('Notifications')} style={{height:40, justifyContent:'center', alignItems:'center', borderColor:'grey', borderWidth:1}}>
-                    <Text>NotificationSettings</Text>
+                <TouchableOpacity 
+                    onPress={()=>this.props.navigation.navigate('Notifications')}
+                    style={styles.mainButtons}>
+                        <Text>
+                            NotificationSettings
+                        </Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={()=>this.props.navigation.navigate('ChangePassword')} style={{height:40, justifyContent:'center', alignItems:'center', borderColor:'grey', borderWidth:1}}>
-                    <Text>PasswordSettiings</Text>
+                <TouchableOpacity
+                    onPress={()=>this.props.navigation.navigate('ChangePassword')}
+                    style={styles.mainButtons}>
+                        <Text>
+                            PasswordSettiings
+                        </Text>
                 </TouchableOpacity>
             </View>
         )
@@ -49,4 +62,14 @@ export const SettingsScreenStackNav = createStackNavigator({
     Profile: ProfileSettings,
     Notifications: NotificationSettings,
     ChangePassword: PasswordSettiings
+})
+
+const styles = StyleSheet.create({
+    mainButtons:{
+        height:40,
+        justifyContent:'center',
+        alignItems:'center',
+        borderColor:'grey',
+        borderWidth:1
+    }
 })

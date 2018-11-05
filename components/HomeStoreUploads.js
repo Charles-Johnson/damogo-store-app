@@ -18,13 +18,30 @@ export default class HomeStoreUploads extends React.Component {
     constructor(props){
         super(props);
         this.state={
-            dsa:"dsa"
+            // dsa:"dsa"
         }
     }
 
     // async componentDidMount(){
     //     try {
-    //         const response = await fetch('somewhere');
+    //         const response = await fetch('/damogo_store/offer', {
+    //             method:'POST',
+    //             headers:{
+    //                 Accept: 'application/json',
+    //                 'Content-Type': 'application/json',
+    //             },
+    //             body: JSON.stringify({
+    //                 route:'get_offers',
+    //                 // store_user_id:1,
+    //                 // store_id:1,
+    //                 session_token:'1wc1',
+    //                 params:{
+    //                     offer_date:20160101,
+    //                     filter:['U','S','P']
+    //                 }
+
+    //             })
+    //         });
     //         const responseJson = await response.json();
     //         this.setState({
     //             isLoading: false,
@@ -39,47 +56,32 @@ export default class HomeStoreUploads extends React.Component {
 
     render(){
         return(
-            <View style={{ flex:1, backgroundColor:'#34495e'}}>
+            <View style={styles.container}>
                 <Header screen='MY UPLOADS' />
-                {/* <Button title="das" onPress={({navigation})=>navigation.navigate("DrawerOpen")}></Button> */}
-                <View style={{borderWidth:2, borderColor:'black', backgroundColor:'lightgrey', width:Dimensions.get('window').width-10, paddingVertical:5}}>
-                    <Text style={{marginLeft:10, fontWeight:'bold', color:'black'}}>Today, {monthNames[new Date().getMonth()] +' '+ new Date().getDate() +', '+ new Date().getFullYear()}</Text>
+                <View 
+                    style={styles.dateTimeLine}>
+                        <Text style={styles.dateTimeLineText}>
+                            Today, {monthNames[new Date().getMonth()] +' '+ new Date().getDate() +', '+ new Date().getFullYear()}
+                        </Text>
                 </View>
-                <View style={{width:Dimensions.get('window').width, flexDirection:'row'}}>
+                <View style={styles.showingLine}>
                     <Text 
-                        style={{
-                            paddingHorizontal:4, 
-                            paddingVertical:3,
-                            marginLeft:5,
-                            color:'white'
-                            }}>
+                        style={styles.showingTitle}>
                         Showing 
                     </Text>
-                    <View style={{flexDirection:'row'}}>
+                    <View style={styles.flexRow}>
                         <Text
-                            style={{
-                                borderWidth:2, 
-                                borderColor:'black', 
-                                backgroundColor:'cornflowerblue', 
-                                paddingHorizontal:4, 
-                                paddingVertical:3
-                                }}>
+                            style={styles.showingFilters}>
                             Sold
                         </Text>
                         <Text 
-                            style={{
-                                borderWidth:2, 
-                                borderColor:'black', 
-                                backgroundColor:'cornflowerblue',
-                                paddingHorizontal:4, 
-                                paddingVertical:3
-                                }}>
+                            style={styles.showingFilters}>
                             Unsold but not picked up
                         </Text>
                     </View>
                 </View>
                 <FlatList
-                    style={{width:Dimensions.get('window').width - 12}}
+                    style={styles.flatList}
                     data={[
                         {key: 'Kimbap', status:'Sold But Not picked up'},
                         {key: 'Sandwich', status:'Sold & Picked Up'},
@@ -90,27 +92,74 @@ export default class HomeStoreUploads extends React.Component {
                         {key: 'Hamburger', status:'unsold'},
                         {key: 'Pizza', status:'unsold'},
                       ]}
-                        renderItem={({item}) => <View style={{
-                                                        flexDirection:'row',
-                                                        padding: 10,
-                                                        height: 44, 
-                                                        marginLeft:2,
-                                                        borderWidth:2, 
-                                                        borderColor:'black', 
-                                                        backgroundColor:'white'
-                                                        }}>
+                        renderItem={({item}) => <View style={styles.flatListItem}>
                                                     <Text>
                                                         {item.key}
                                                     </Text>
-                                                    <Text style={{
-                                                            marginLeft:100,
-                                                            fontSize:10
-                                                            }}>
+                                                    <Text style={styles.flatListItemText}>
                                                         {item.status}
                                                     </Text>
                                                 </View>}/>
                 {/* <TabNav/> */}
             </View>
+            
         )
     }
 }
+
+
+const styles = StyleSheet.create({
+    container:{
+        flex:1,
+        backgroundColor:'#34495e'
+    },
+    flexRow:{
+        flexDirection:'row'
+    },
+    dateTimeLine:{
+        borderWidth:2,
+        borderColor:'black',
+        backgroundColor:'lightgrey',
+        width:Dimensions.get('window').width-10,
+        paddingVertical:5
+    },
+    dateTimeLineText:{
+        marginLeft:10,
+        fontWeight:'bold',
+        color:'black'
+    },
+    showingLine:{
+        width:Dimensions.get('window').width,
+        flexDirection:'row'
+    },
+    showingTitle:{
+        paddingHorizontal:4, 
+        paddingVertical:3,
+        marginLeft:5,
+        color:'white'
+    },
+    showingFilters:{
+        borderWidth:2, 
+        borderColor:'black', 
+        backgroundColor:'cornflowerblue',
+        paddingHorizontal:4, 
+        paddingVertical:3
+    },
+    flatList:{
+        width:Dimensions.get('window').width - 12
+    },
+    flatListItem:{
+        flexDirection:'row',
+        padding: 10,
+        height: 44, 
+        marginLeft:2,
+        borderWidth:2, 
+        borderColor:'black', 
+        backgroundColor:'white'
+    },
+    flatListItemText:{
+        marginLeft:100,
+        fontSize:10
+    }
+
+})
