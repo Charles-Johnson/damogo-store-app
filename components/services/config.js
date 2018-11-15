@@ -15,6 +15,7 @@ export default {
     updateStorage: function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
         if (resetItemFlag == true){
             AsyncStorage.setItem(keyToUpdate, valueToUpdate);
+            return 'created'
         }
         else {
             AsyncStorage.getItem(keyToUpdate).then(value => {
@@ -46,14 +47,6 @@ export default {
     },
     
 
-
-    // checkStorage: function (keyToCheck, valueToCheck = null) {
-    //     AsyncStorage.getItem(keyToCheck).then(value => {
-    //         if (value === valueToCheck){
-
-    //         }
-    //     })
-    // },
     signIn: function(login_user_id, password){
         // try {
         //     const response = await fetch('/damogo_store/login', {

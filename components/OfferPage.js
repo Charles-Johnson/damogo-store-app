@@ -42,7 +42,7 @@ export default class OfferPage extends React.Component {
       
 //   }
 
-  setModalVisible(visible) {
+  setModalVisible = (visible) => {
     this.setState({modalVisible: visible});
   }
 

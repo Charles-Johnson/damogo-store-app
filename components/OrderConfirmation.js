@@ -63,7 +63,7 @@ export default class OrderConfirmation extends React.Component {
     }
 
     render(){
-        const loopRender = function(){ this.state.cbd.map((item)=>"<View><Text>"+item.value+' '+item.key+"</Text></View>)")}
+        const loopRender = this.state.cbd.map((item)=>{ return([item.value,item.key,"\n"].join(' '))})
 
         if (this.state.isLoading == true){
             return(
