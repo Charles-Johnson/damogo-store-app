@@ -1,40 +1,163 @@
-import {AsyncStorage} from 'react-native'
-export default {
-    // asyncKey: '@Seeq:',
-    // loginForAsync: '',
-    // passwordForAsync: '',
+import { AsyncStorage } from 'react-native'
 
-    images: {
+class Config {
+    // Root name to differentiate from other stuff stored in Async.
+    asyncKey = '@damogo-store:';
+    sessionToken = "";
+    storeName = "";
+    storeId = "";
+    LOG_LEVEL = 5;
+    STUB_DATA = true;
+    SHOW_ERROR_ALERTS = true;
+
+    // Used by the apiConn to point to the API server.
+    apiUrl = "http://damogoapi.wcoding.com:8088/";
+
+    // Used to translate item state codes into Strings
+    itemStates = {
+        U: "Unsold",
+        S: "Sold",
+        P: "Picked-up",
+    };
+
+    images = {
         generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
         generalFirstLaunch2: require('../../assets/images/Placeholder.png'),
         genaralFirstLaunch3: require('../../assets/images/Placeholder.png'),
 
-    },
+    };
 
-    updateStorage: function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
-        if (resetItemFlag == true){
+    // Most of the colors used in the UI.
+    // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
+    colors = {
+        mainBlue: "cornflowermainBlue",
+        backgroundWhite: "backgroundWhite",
+        darkBlue: "darkBlue",
+        grey: "grey",
+        listItemBackground: 'white',
+        listItemSeparator: 'grey',
+        generalBackground: 'cornflowerblue',
+        generalTextColor: 'white',
+        buttonBackground: 'cornflowerblue',
+        buttonTextColor: 'white',
+        dialogBackground: 'darkblue',
+        dialogTextColor: 'white',
+        adBackground: 'white',
+        splashBackground: 'white',
+        splashTextColor: 'grey',
+    };
+
+    // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
+    initializeConfig = async function () {
+        // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
+        this.log(3, "Config: initializeConfig.");
+        try {
+            // Using await, since it makes sense to block while loading this stuff.
+            const results = await AsyncStorage.multiGet(
+                [
+                    `${this.asyncKey}sessionToken`
+                    , `${this.asyncKey}storeName`
+                    , `${this.asyncKey}storeId`
+                    , `${this.asyncKey}LOGLEVEL`
+                ]
+            );
+
+            this.log(5, "Config: initializeConfig: results:", results);
+            this.sessionToken = results[0][1];
+            this.storeName = results[1][1];
+            this.storeId = results[2][1];
+            this.LOGLEVEL = results[3][1];
+
+            // If the first time running, or the sessionToken is blank, send the user back to the login screen.
+            // TODO: Also check the validity of the token and the expiration, against Google.
+            if (this.sessionToken === '') {
+                this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
+                const resetAction = NavigationActions.reset({
+                    index: 0,
+                    actions: [NavigationActions.navigate({ routeName: 'Login' })]
+                });
+                this.props.navigation.dispatch(resetAction);
+            }
+        } catch (e) {
+            this.log(1, "Config: initializeConfig: CATCH: e:", e);
+        }
+    }
+
+    updateStorage = function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
+        if (resetItemFlag == true) {
             AsyncStorage.setItem(keyToUpdate, valueToUpdate);
         }
         else {
             AsyncStorage.getItem(keyToUpdate).then(value => {
-                if(value === null){
-                     AsyncStorage.setItem(keyToUpdate, valueToUpdate);
-                     return 'created'
+                if (value === null) {
+                    AsyncStorage.setItem(keyToUpdate, valueToUpdate);
+                    return 'created'
                 }
-                else{
-                     return [keyToUpdate, value]
-                }})
+                else {
+                    return [keyToUpdate, value]
+                }
+            });
         }
-        
-    },
-    
-    checkStorage: function (keyToCheck, valueToCheck = null) {
+
+    };
+
+    checkStorage = function (keyToCheck, valueToCheck = null) {
         AsyncStorage.getItem(keyToCheck).then(value => {
-            if (value === valueToCheck){
+            if (value === valueToCheck) {
 
             }
         })
+    };
+
+    // Considating all logging here to allow for custom handling of logging.
+    // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
+    log = function (inLevel, ...inMessage) {
+        if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     }
+
+    // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
+    testData = {
+        get_offer: {
+            status: "OK",
+            result: [
+                {
+                    product_name: "Cheese Pizza",
+                    store_id: 0,
+                    offer_state: 'S',
+                    product_id: 1,
+                    offer_id: 1,
+                },
+                {
+                    product_name: "Pepperoni Pizza",
+                    store_id: 0,
+                    offer_state: 'S',
+                    product_id: 1,
+                    offer_id: 1,
+                },
+                {
+                    product_name: "Calzone",
+                    store_id: 0,
+                    offer_state: 'U',
+                    product_id: 1,
+                    offer_id: 1,
+                },
+                {
+                    product_name: "Cobb Salad",
+                    store_id: 0,
+                    offer_state: 'U',
+                    product_id: 1,
+                    offer_id: 1,
+                },
+                {
+                    product_name: "Bread Sticks",
+                    store_id: 0,
+                    offer_state: 'P',
+                    product_id: 1,
+                    offer_id: 1,
+                },
+            ]
+        }
+    };
 };
 
-
+export default new Config();
