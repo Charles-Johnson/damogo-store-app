@@ -67,7 +67,7 @@ class ApiConn {
         }
 
         if (Config.STUB_DATA)
-            return new Promise((resolve) => resolve(Config.testData.get_offer));
+            return new Promise((resolve, reject) => { resolve(Config.testData.get_offer); });
         else
             return this.fetchJson('/damogo-store/offer', 'POST', jsonObj);
     }

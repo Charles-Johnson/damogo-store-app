@@ -117,46 +117,43 @@ class Config {
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {
-        get_offer: {
-            status: "OK",
-            result: [
-                {
-                    product_name: "Cheese Pizza",
-                    store_id: 0,
-                    offer_state: 'S',
-                    product_id: 1,
-                    offer_id: 1,
-                },
-                {
-                    product_name: "Pepperoni Pizza",
-                    store_id: 0,
-                    offer_state: 'S',
-                    product_id: 1,
-                    offer_id: 1,
-                },
-                {
-                    product_name: "Calzone",
-                    store_id: 0,
-                    offer_state: 'U',
-                    product_id: 1,
-                    offer_id: 1,
-                },
-                {
-                    product_name: "Cobb Salad",
-                    store_id: 0,
-                    offer_state: 'U',
-                    product_id: 1,
-                    offer_id: 1,
-                },
-                {
-                    product_name: "Bread Sticks",
-                    store_id: 0,
-                    offer_state: 'P',
-                    product_id: 1,
-                    offer_id: 1,
-                },
-            ]
-        }
+        get_offer: [
+            {
+                product_name: "Cheese Pizza",
+                store_id: 0,
+                offer_state: 'S',
+                product_id: 1,
+                offer_id: 1,
+            },
+            {
+                product_name: "Pepperoni Pizza",
+                store_id: 0,
+                offer_state: 'S',
+                product_id: 1,
+                offer_id: 1,
+            },
+            {
+                product_name: "Calzone",
+                store_id: 0,
+                offer_state: 'U',
+                product_id: 1,
+                offer_id: 1,
+            },
+            {
+                product_name: "Cobb Salad",
+                store_id: 0,
+                offer_state: 'U',
+                product_id: 1,
+                offer_id: 1,
+            },
+            {
+                product_name: "Bread Sticks",
+                store_id: 0,
+                offer_state: 'P',
+                product_id: 1,
+                offer_id: 1,
+            },
+        ]
     };
 };
 
