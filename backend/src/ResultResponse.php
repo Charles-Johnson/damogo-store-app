@@ -43,9 +43,27 @@ class ResultResponse implements JsonSerializable
         $this->status="OK";
         $this->message= $message;
     }
+    public function setNoAvailable($message="No Available Data"){
+       $this->status="OK";
+       $this->message= $message;
+    }
     public function setError($message="Error"){
         $this->status="ERROR";
         $this->message=$message;
+    }
+    public function setPDOError($message="Error While Retrieving"){
+        $this->status ="ERR_02" ;
+        $this->message = $message;
+    }
+    public function setValidationError($message="Invalid Parameters Error"){
+       $this->status=  "ERR_01";
+       $this->message= $message;
+    }
+
+    public function clearAll(){
+        $this->status = "OK";
+        $this->message = "successful";
+        $this->data = null;
     }
 
     public function jsonSerialize()

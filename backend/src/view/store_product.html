@@ -6,10 +6,18 @@
 </head>
 <body>
 <h1>Store Product </h1>
-
-<input value ="get_product" type="button" id="get_product" name="get_product">
-<input value ="create_product" type="button" id="create_product" name="create_product">
-<input value ="update_product" type="button" id="update_product" name="update_product">
+<div class="input">
+    <input value ="get_product" type="button" id="get_product" name="get_product">
+    <input value ="get_product_correct" type="button" id="get_product_correct" name="get_product_correct">
+    <input value ="create_product" type="button" id="create_product" name="create_product">
+    <input value ="update_product" type="button" id="update_product" name="update_product">
+</div>
+<div class="file">
+   <form enctype="multipart/form-data">
+       <input type="file" name="fileToUpload" id="fileToUpload">
+      <input value="uploadfile" type="button" id="create_product_1">
+   </form>
+</div>
 
 </body>
 
@@ -29,12 +37,41 @@
                 console.log("error");
             }
         };
-       xhr.open('POST', '/damogo-store/product',true);
+       xhr.open('POST', '/damogo_store/product',true);
        let reqObj = {};
        let forms = document.registerForm;
        reqObj['route'] ='get_product';
-       reqObj['param'] = {};
-       reqObj['param']['store_id'] = 1;
+       reqObj['idToken'] ="vhqglsOEi6S0d3BrrFSzyaU97XO2";
+       reqObj['params'] = {};
+       reqObj['params']['store_id'] = 1;
+       reqObj['params']['page'] = 0;
+
+       console.log(reqObj.route);
+       xhr.send(JSON.stringify(reqObj));
+    });
+  document.querySelector("#get_product_correct").addEventListener("click",function()
+    {
+       let xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                let jsonObj = JSON.parse(xhr.responseText);
+                console.log("BACK:", jsonObj);
+            }
+            else{
+
+                console.log("status:["+xhr.status+"]");
+                console.log("readyState["+xhr.readyState+"]");
+                console.log("error");
+            }
+        };
+       xhr.open('POST', '/damogo_store/product',true);
+       let reqObj = {};
+       let forms = document.registerForm;
+       reqObj['route'] ='get_product';
+       reqObj['params'] = {};
+       reqObj['params']['store_id'] = 1;
+       reqObj['params']['page'] = 1;
+
        console.log(reqObj.route);
        xhr.send(JSON.stringify(reqObj));
     });
@@ -54,23 +91,65 @@
                 console.log("error");
             }
         };
-        xhr.open('POST', '/damogo-store/product',true);
+        xhr.open('POST', '/damogo_store/product',true);
         let reqObj = {};
         let forms = document.registerForm;
         reqObj['route'] = "create_product";
-        reqObj['param'] = {};
-        reqObj['param']['product_type'] = "P";
-        reqObj['param']['store_user_id'] = 1;
-        reqObj['param']['store_id'] = 1;
-        reqObj['param']['product_name'] = 'test1';
-        reqObj['param']['product_unit'] = 'unit1';
-        reqObj['param']['original_price'] = 100000 ;
-        reqObj['param']['sale_price'] = 10000;
-        reqObj['param']['discount'] = 100   ;
-        reqObj['param']['pickup_start_time'] ='2018-10-10 10:00:00';
-        reqObj['param']['pickup_end_time'] = '2018-10-10 11:00:00';
+        reqObj['params'] = {};
+        reqObj['params']['product_type'] = "P";
+        reqObj['params']['store_user_id'] = 1;
+        reqObj['params']['store_id'] = 1;
+        reqObj['params']['product_name'] = 'test1';
+        reqObj['params']['product_unit'] = 'unit1';
+        reqObj['params']['original_price'] = 100000 ;
+        reqObj['params']['sale_price'] = 10000;
+        reqObj['params']['discount'] = 100   ;
+        reqObj['params']['pickup_start_time'] ='2018-10-10 10:00:00';
+        reqObj['params']['pickup_end_time'] = '2018-10-10 11:00:00';
         console.log(reqObj);
         xhr.send(JSON.stringify(reqObj));
+    });
+  document.querySelector("#create_product_1").addEventListener("click",function()
+    {
+        var imageSelector = document.querySelector('#fileToUpload'),
+        file = imageSelector.files[0];
+        //if(!file) return alert("no file");
+
+        var formData = new FormData();
+
+
+        let xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                let jsonObj = JSON.parse(xhr.responseText);
+                console.log(jsonObj);
+            }
+            else{
+                /*
+                console.log("status:["+xhr.status+"]");
+                console.log("readyState["+xhr.readyState+"]");
+                console.log("error");
+                */
+            }
+        };
+        xhr.open('POST', '/damogo_store/product',true);
+        let reqObj = {};
+        formData.append("route","create_product");
+//        reqObj['route'] = "create_product";
+        reqObj = {};
+        reqObj['product_type'] = "P";
+        reqObj['store_user_id'] = 1;
+        reqObj['store_id'] = 1;
+        reqObj['product_name'] = 'test1';
+        reqObj['product_unit'] = 'unit1';
+        reqObj['original_price'] = 100000 ;
+        reqObj['sale_price'] = 10000;
+        reqObj['discount'] = 100   ;
+        reqObj['pickup_start_time'] ='2018-10-10 10:00:00';
+        reqObj['pickup_end_time'] = '2018-10-10 11:00:00';
+        formData.append("params",JSON.stringify(reqObj));
+        formData.append("image",file);
+        xhr.send(formData);
     });
 
     document.querySelector("#update_product").addEventListener("click",function()

@@ -12,16 +12,20 @@ global $SALT, $dataConn, $inputStr;
 
 if(isset($request_obj->route)){
     $route = $request_obj->route;
-    $params = isset($request_obj->param)?$request_obj->param:[];
-    $params->filters = isset($request_obj->filters)?$request_obj->filters:"";
+    $params = isset($request_obj->params)?$request_obj->params:[];
+    logger(5,"is params".json_encode($params));
+    logger(5,"is set filters:".isset($request_obj->filters));
+//    if(isset($request_obj->filters)) logger(5,"filters true");
+//    else logger(5,"filters not true");
+//    $params->filters = isset($request_obj->filters)?$request_obj->filters: [];
 //    $params["store_user_id"] = $store_information["store_user_id"];
 //    $params["store_id"] = $store_information["store_id"];
 
     $result_response = new ResultResponse();
 
     switch($route){
-        case 'get_offer':
-            get_offer($params,$dataConn);
+        case 'get_offers':
+            get_offers($params,$dataConn);
             break;
         case 'create_offer':
             create_offer($params,$dataConn);
@@ -29,36 +33,45 @@ if(isset($request_obj->route)){
         case 'get_sum_sold_item':
             get_sum_sold_item($params,$dataConn);
             break;
+        case 'cancel_today_offer':
+            break;
         default :
             echo(json_encode($result_response));
     }
 }
 
 
-function get_offer($params, PDO $dataConn){
+function get_offers($params, PDO $dataConn){
 
-    logger(3,"get_offer");
+    logger(3,"get_offers");
 
-    $store_id = !isset($params->store_id)?$params->store_id:'';
-    $offer_date = !isset($params->offer_date)?$params->offer_date:'';
-    $filters = !isset($params->filters)?$params->filters:[]; // will contain {U: unsold, S: sold, P: picked}
-    logger(5,"filters : ".json_encode($filters));
-
-    //TODO:  validate inputs
+    $store_id = isset($params->store_id)?$params->store_id:'';
+    $offer_date = isset($params->offer_date)?$params->offer_date:'';
+    $filters = isset($params->filters)?$params->filters:[]; // will contain {U: unsold, S: sold, P: picked}
+    $is_valid_param =  true;
+    $is_valid_param = $is_valid_param&& filter_var($store_id,FILTER_VALIDATE_INT);
+    $is_valid_param = $is_valid_param && validate_date_format($offer_date);
     $result_response = new ResultResponse();
 
-    $sql = "SELECT SP.PRODUCT_ID AS product_id,
-                      SP.STORE_ID as store_id,
-                      SP.PRODUCT_NAME as product_name,
-                      SP.PRODUCT_TYPE as product_type,
-                      SO.OFFER_ID as offer_id,
-                      SO.OFFER_STATE as offer_state
-                    FROM STORE_OFFER AS  SO
-                    RIGHT JOIN STORE_PRODUCT AS SP
-                ON SO.PRODUCT_ID= SP.PRODUCT_ID
-                WHERE 1=1
-                AND sp.store_id = :store_id
-                AND DATE(SO.created_time) = :offer_date
+    $sql = "
+WITH offer_sum AS (
+SELECT count(offer_id) AS num_offers , product_id, offer_state, created_date
+FROM store_offer
+GROUP BY product_id, offer_state,created_date
+)
+SELECT sp.store_id AS store_id,
+       sp.product_id AS product_id,
+       sp.product_name AS product_name,
+       case when so.offer_state IS NULL THEN 'U'
+            ELSE so.offer_state END AS offer_state,
+  so.created_date,
+  so.num_offers
+FROM store_product AS sp
+  INNER JOIN offer_sum AS so
+    ON so.product_id= sp.product_id
+WHERE 1=1
+  AND so.created_date = :offer_date
+  AND store_id = :store_id
                 ";
     $sql_show_option ="";
     if(count($filters)>0){
@@ -73,32 +86,20 @@ function get_offer($params, PDO $dataConn){
     //bind parameter
     try{
         $stmt = $dataConn->prepare($sql);
-        $stmt->bindParam(':store_id',$store_id);
+        $stmt->bindParam(':store_id',$store_id );
         $stmt->bindParam(':offer_date',$offer_date);
         $stmt->execute();
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $newResults =[];
-        foreach ($rows as $row){
-            $rowData =[];
-            $rowData['product_id'] = $row['product_id'];
-            $rowData['store_id'] = $row['store_id'];
-            $rowData['product_name'] = $row['product_name'];
-            $rowData['offer_id'] = $row['offer_id'];
-            $rowData['offer_state']=$row['offer_state'];
-            $newResults['result'][] = $rowData;
-        }
         if(is_array($rows) && count($rows) > 0){
             $result_response->setSuccessful();
-            $result_response->setData($newResults);
+            $result_response->setData($rows);
         }else{
             $result_response->setSuccessful("No Result Returned");
-    }
-
+        }
     }catch(Exception $ex){
         $result_response->setError("ERROR while retrieving data");
         logger(1, $ex->getMessage());
     }
-
     echo(json_encode($result_response));
 }
 
@@ -121,7 +122,7 @@ function create_offer($params, PDO $dataConn)
           (
             `product_id`,
             `created_user`,
-            `created_time`,
+            `created_date`,
             `active_status`
             )
             VALUES ' ;
@@ -161,7 +162,6 @@ function create_offer($params, PDO $dataConn)
 function get_sum_sold_item($params, PDO $dataConn){
    // variable setting
    //TODO : retrieving store_id , store_user_id from session_token
-
    $store_id = $params->store_id;
    $result_response = new ResultResponse();
 
@@ -174,7 +174,8 @@ function get_sum_sold_item($params, PDO $dataConn){
                     WHERE 1=1
                     AND store_id = :store_id 
                     AND (offer_state='S' OR offer_state='P') 
-                    AND DATE(SO.created_time) = CURDATE()";
+                    AND (SO.created_date) = CURDATE()";
+
 
     try{
         $stmt = $dataConn->prepare($sql);
@@ -188,6 +189,43 @@ function get_sum_sold_item($params, PDO $dataConn){
 
     }catch(Exception $ex){
         $result_response->setError("ERROR while retrieving data");
+        logger(1, $ex->getMessage());
+    }
+    echo(json_encode($result_response));
+}
+
+function cancel_offer($params, PDO $dataConn){
+
+    $store_id = $params->store_id;
+    $offer_date = $params->offer_date;
+
+    // TODO : validate param
+
+    $result_response = new ResultResponse();
+
+    // sql
+    $sql = "
+        update store_offer a
+          inner join store_product b
+            on a.product_id = b.product_id
+          set a.active_status =1
+        where b.store_id = :store_id
+        and a.created_date = :offer_date";
+    $dataConn->beginTransaction();
+    try{
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(":store_id",$store_id);
+        $stmt->bindParam(":offer_date",$offer_date);
+
+        $stmt->execute();
+
+        $dataConn->commit();
+
+        $result_response->setSuccessful();
+
+    }catch(Exception $ex){
+        $result_response->setError("ERROR while update data");
+        $dataConn->rollBack();
         logger(1, $ex->getMessage());
     }
     echo(json_encode($result_response));

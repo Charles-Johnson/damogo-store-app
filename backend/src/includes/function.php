@@ -8,9 +8,10 @@
 
 $DEBUG_LEVEL = 5;
 $LOGFILE_NAME = "./log/php_out.log";
-$ERROR_LOG_FILE_NAME = "./log/php_eror.log";
+$ERROR_LOG_FILE_NAME = "./log/php_error.log";
 $SALT = "damogo";
-
+$TOKEN_VALIDATION_FLAG = false;
+define("IMAGE_PATH","/damogo_store/public/images/");
 /**
  * Logging to  $LOGFILE_NAME.
  * Format of log string
@@ -82,6 +83,25 @@ function get_store_id_n_user_id($hashed_session_token, PDO $dataConn){
     $sql = null;
     return $row;
 }
+function get_store_id_n_user_id_with_uid($uid, PDO $dataConn){
+    logger(5,"get_store_id_n user with uid");
+    logger(5,"uid[".$uid."]");
+   $sql =  "SELECT ss.store_id as store_id, ss.store_user_id as store_user_id
+            FROM damogo.store_user ss
+            WHERE ss.fb_uid = :uid
+            LIMIT 1";
+
+   //bind
+    $stmt = $dataConn->prepare($sql);
+    $stmt->bindParam(":uid", $uid);
+    $stmt->execute();
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    logger(5,"row".json_encode($row));
+    $stmt = null;
+    $sql = null;
+    return $row;
+}
+
 
 // validation
 function validate_date_format( $date, $format = 'Y-m-d')
@@ -100,5 +120,102 @@ function customErrorHandler( $errno, $errstr, $errfile, $errline)
 
 }
 
+/**
+ * input of this file assumed to be $_FILE ['image']
+ * this will return file path and name for database.
+ * for default image file will be saved when no image file is uploaded
+ * When it is empty should return default value
+ * @param array  $file
+ */
+function get_file_path( $file, string $table_name, string $store_id)
+{
+    global $result_response;
+    $result_response->clearAll();
+    $file_path= "";
+    $destination = $_SERVER['DOCUMENT_ROOT'].IMAGE_PATH;
 
 
+    if(!isset($file)) {
+       logger(1,"file is missing");
+
+       // return
+       switch($table_name) {
+           case "store_product":
+               $file_path = "default/default_product.png";
+               break;
+           case "store":
+               $file_path ="default/default_store.png";
+               break;
+           default:
+               $file_path ="";
+       }
+       return $destination = $destination.$file_path;
+    }
+
+
+    if($file['error'] !== 0 ){
+        if($file['error'] ===1 ){
+            logger(1,"Max Upload Size Exceeded") ;
+            $result_response->setStatus("ERR_05");
+            $result_response->setMessage("Max Upload Size Exceeded");
+            echo(json_encode($result_response));
+            return;
+        }
+       logger(1,"Image Uploading Error") ;
+       $result_response->setStatus("ERR_05");
+       $result_response->setMessage("Image uploading Error");
+       echo(json_encode($result_response));
+       return;
+    }
+
+   if(!file_exists($file['tmp_name'])) {
+       logger(1,"File Not Uploaded on The Server") ;
+       $result_response->setStatus("ERR_05");
+       $result_response->setMessage("File Not Uploaded on The Server");
+       echo(json_encode($result_response));
+       return;
+   }
+
+   $max_file_size = 2 * 10e6 ;// max size in bytes
+    if($file['size'] > $max_file_size){
+        logger(1,"Max File Size Exceeded") ;
+        $result_response->setStatus("ERR_05");
+        $result_response->setMessage("Max File Size Exceeded");
+        echo(json_encode($result_response));
+        return;
+    }
+
+    $image_data = getimagesize($file['tmp_name']);
+    if(!$image_data){
+        logger(1,"Invalid Image") ;
+        $result_response->setStatus("ERR_05");
+        $result_response->setMessage("Invalid Image");
+        echo(json_encode($result_response));
+        return;
+    }
+
+    //validate mime type
+    $mimeType = $image_data['mime'];
+    $allowedMimeType = ['image/jpeg','image/jpg','image/png','image/gif'];
+    if(!in_array($mimeType,$allowedMimeType)){
+        logger(1,"Invalid mime type: ".$mimeType) ;
+        $result_response->setStatus("ERR_05");
+        $result_response->setMessage("Invalid mime type");
+        echo(json_encode($result_response));
+        return;
+    }
+
+    $file_extension = strtolower(pathinfo($file['name'],PATHINFO_EXTENSION));
+    $file_name =  's'.$store_id.'t'.round(microtime(true)).'.'.$file_extension;
+    $path = IMAGE_PATH.$file_name;
+    $destination = $_SERVER['DOCUMENT_ROOT'].$path;
+
+    if(!move_uploaded_file($file['tmp_name'],$destination)){
+        logger(1,"Error while moving the uploaded file") ;
+        $result_response->setStatus("ERR_05");
+        $result_response->setMessage('Error while moving the uploaded file');
+        echo(json_encode($result_response));
+        return;
+    }
+    return $path;
+}

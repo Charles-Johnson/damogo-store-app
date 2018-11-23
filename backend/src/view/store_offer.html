@@ -28,12 +28,10 @@
         };
        xhr.open('POST', '/damogo_store/offer',true);
        let reqObj = {};
-       reqObj['route'] ='get_offer';
-       reqObj['param'] = {};
-       reqObj['store_id'] = 1;
-       reqObj['store_user_id'] = 1;
-       reqObj['param']['offer_date'] = '2018-11-01';
-       reqObj['filters'] = ['S','P'];
+       reqObj['route'] ='get_offers';
+       reqObj['idToken'] = 'vhqglsOEi6S0d3BrrFSzyaU97XO2';
+       reqObj['params'] = {};
+       reqObj['params']['offer_date'] = '2018-11-03';
        console.log(reqObj.route);
        xhr.send(JSON.stringify(reqObj));
     });

@@ -150,4 +150,9 @@ function update_store_profile($params, PDO $dataConn)
     echo(json_encode($result_response));
 }
 
+function validateParams( $typeWithValue  ){
+   // { Name : , value : , type : }
+  // list of [ ]
+}
+
 ?>
