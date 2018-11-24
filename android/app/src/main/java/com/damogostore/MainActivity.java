@@ -1,4 +1,4 @@
-package com.DamoGo_Store;
+package com.damogostore;
 
 import com.facebook.react.ReactActivity;
 
@@ -10,6 +10,6 @@ public class MainActivity extends ReactActivity {
      */
     @Override
     protected String getMainComponentName() {
-        return "DamoGo_Store";
+        return "damogoStore";
     }
 }

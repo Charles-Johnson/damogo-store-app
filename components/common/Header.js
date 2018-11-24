@@ -1,0 +1,50 @@
+import React, { Component } from 'react';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+} from 'react-native';
+
+import Styles from './Styles';
+
+export default class Header extends Component {
+    render() {
+        return (
+            <View style={{
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: 60,
+                width: '100%',
+                backgroundColor: Styles.colors.backgroundWhite,
+                position: 'relative',
+                ...Styles.common.dropShadow,
+            }}>
+                <TouchableOpacity
+                    onPress={() => navigation.navigate('DrawerToggle')}
+                    style={{
+                        height: '100%',
+                        width: 60,
+                        // marginLeft: 10,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        position: 'absolute',
+                        left: 0,
+                        // borderWidth: 1, borderColor: 'red',
+                    }}
+                >
+                    <Text style={{
+                        fontFamily: 'FontAwesome',
+                        fontSize: 25,
+                        color: Styles.colors.textBlue,
+                    }} ></Text>
+                </TouchableOpacity>
+                <Text style={{
+                    fontFamily: Styles.fonts.mainFontRegular,
+                    color: Styles.colors.textBlue,
+                    fontSize: 25,
+                }}>{this.props.title}</Text>
+            </View>
+        )
+    }
+}

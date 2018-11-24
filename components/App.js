@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
-import {Platform, StyleSheet, Text, View, AsyncStorage} from 'react-native';
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator} from 'react-navigation'
+import { Platform, StyleSheet, Text, View, AsyncStorage } from 'react-native';
+import { DrawerNavigator, TabNavigator, createBottomTabNavigator } from 'react-navigation'
 
+import Config from './common/Config';
 
 import SplashScreen from './SplashScreen';
 import HomeStoreUploads from './HomeStoreUploads';
 import StoreLogin from './Login';
 import FirstLaunch from './FirstLaunch';
-import Config from './services/config';
 import SettingsScreen from './SettingsScreen';
 import ReorderSupplies from './ReorderSupplies';
 import SuppliesOrderHistory from './SuppliesOrderHistory';
@@ -22,51 +22,38 @@ import SoldNotifications from './SoldNotifications'
 
 
 export default class App extends Component {
-  constructor(){
+  constructor() {
     super();
     this.state = {
-      view:"SplashScreen",
-      firstLaunch:null
+      view: "SplashScreen",
+      firstLaunch: null
     }
   }
 
-  componentDidMount(){
+  componentDidMount() {
 
-      var updateStatus = Config.updateStorage("alreadyLaunched", true)
-      
-      this.setState({
-        view:"SplashScreen"
-      });
-      if (updateStatus === 'created'){
-        this.setState({
-          firstLaunch:true
-        });
-      }
-      else{
-        this.setState({
-          firstLaunch:false
-        });
-      }
-    
-      //await
-    setTimeout(()=>{
-      if(true){
-        this.setState({
-          view:"Home"
-        })
-      }
-    }, 1000);
-    
-    
+    // var updateStatus = Config.updateStorage("alreadyLaunched", true)
+
+    // if (updateStatus === 'created') {
+    //   this.setState({ firstLaunch: true, view: "SplashScreen" });
+    // }
+    // else {
+    //   this.setState({ firstLaunch: false, view: "SplashScreen" });
+    // }
+
+    //await
+    // setTimeout(() => {
+    //   this.setState({ view: "Home" });
+    // }, 1000);
   }
-  render() {
 
+  render() {
     return (
-      this.state.view === "SplashScreen" ? <SplashScreen/> 
-        : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch/> 
-          : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer/> 
-            : <Error/>
-      
+      // this.state.view === "SplashScreen" ? <SplashScreen />
+      // : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
+      // : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
+      // : <Error />
+      <HomeStoreUploads></HomeStoreUploads>
     )
   }
 }
@@ -85,12 +72,12 @@ const TabsScreen = createBottomTabNavigator({
     screen: SoldNotifications
   }
 }, {
-  initialRouteName: 'Home',
-  order:['FoodIsGone', 'Home', 'OfferPage', 'SoldNotifications'],
-  contentOptions: {
-    activeTintColor: '#e91e63',
-  }
-});
+    initialRouteName: 'Home',
+    order: ['FoodIsGone', 'Home', 'OfferPage', 'SoldNotifications'],
+    contentOptions: {
+      activeTintColor: '#e91e63',
+    }
+  });
 
 const MainDrawer = DrawerNavigator({
   ReorderSupplies: {
@@ -102,31 +89,31 @@ const MainDrawer = DrawerNavigator({
   SuppliesOrderHistory: {
     screen: SuppliesOrderHistory,
   },
-  CustomerSupport:{
+  CustomerSupport: {
     screen: CustomerSupport,
   },
-  HowToUse:{
+  HowToUse: {
     screen: HowToUse,
   },
-  Faq:{
+  Faq: {
     screen: Faq
   },
-  Disclaimer:{
+  Disclaimer: {
     screen: Disclaimer
   },
-  SignOut:{
+  SignOut: {
     screen: SignOut,
   },
   Tab: {
     screen: TabsScreen
   }
 }, {
-  initialRouteName: 'Tab',
-  order:['Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut', 'Tab'],
-  contentOptions: {
-    activeTintColor: '#e91e63',
-  }
-});
+    initialRouteName: 'Tab',
+    order: ['Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut', 'Tab'],
+    contentOptions: {
+      activeTintColor: '#e91e63',
+    }
+  });
 
 
 

@@ -29,9 +29,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2D02E47A1E0B4A5D006451C7"
-               BuildableName = "DamoGo_Store-tvOS.app"
-               BlueprintName = "DamoGo_Store-tvOS"
-               ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+               BuildableName = "damogoStore-tvOS.app"
+               BlueprintName = "damogoStore-tvOS"
+               ReferencedContainer = "container:damogoStore.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -43,9 +43,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2D02E48F1E0B4A5D006451C7"
-               BuildableName = "DamoGo_Store-tvOSTests.xctest"
-               BlueprintName = "DamoGo_Store-tvOSTests"
-               ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+               BuildableName = "damogoStore-tvOSTests.xctest"
+               BlueprintName = "damogoStore-tvOSTests"
+               ReferencedContainer = "container:damogoStore.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -61,9 +61,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2D02E48F1E0B4A5D006451C7"
-               BuildableName = "DamoGo_Store-tvOSTests.xctest"
-               BlueprintName = "DamoGo_Store-tvOSTests"
-               ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+               BuildableName = "damogoStore-tvOSTests.xctest"
+               BlueprintName = "damogoStore-tvOSTests"
+               ReferencedContainer = "container:damogoStore.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2D02E47A1E0B4A5D006451C7"
-            BuildableName = "DamoGo_Store-tvOS.app"
-            BlueprintName = "DamoGo_Store-tvOS"
-            ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+            BuildableName = "damogoStore-tvOS.app"
+            BlueprintName = "damogoStore-tvOS"
+            ReferencedContainer = "container:damogoStore.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <AdditionalOptions>
@@ -94,9 +94,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2D02E47A1E0B4A5D006451C7"
-            BuildableName = "DamoGo_Store-tvOS.app"
-            BlueprintName = "DamoGo_Store-tvOS"
-            ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+            BuildableName = "damogoStore-tvOS.app"
+            BlueprintName = "damogoStore-tvOS"
+            ReferencedContainer = "container:damogoStore.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <AdditionalOptions>
@@ -113,9 +113,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2D02E47A1E0B4A5D006451C7"
-            BuildableName = "DamoGo_Store-tvOS.app"
-            BlueprintName = "DamoGo_Store-tvOS"
-            ReferencedContainer = "container:DamoGo_Store.xcodeproj">
+            BuildableName = "damogoStore-tvOS.app"
+            BlueprintName = "damogoStore-tvOS"
+            ReferencedContainer = "container:damogoStore.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

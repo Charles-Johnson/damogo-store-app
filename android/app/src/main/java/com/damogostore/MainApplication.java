@@ -1,4 +1,4 @@
-package com.DamoGo_Store;
+package com.damogostore;
 
 import android.app.Application;
 

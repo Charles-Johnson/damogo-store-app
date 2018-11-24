@@ -27,26 +27,6 @@ class Config {
 
     };
 
-    // Most of the colors used in the UI.
-    // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
-    colors = {
-        mainBlue: "cornflowermainBlue",
-        backgroundWhite: "backgroundWhite",
-        darkBlue: "darkBlue",
-        grey: "grey",
-        listItemBackground: 'white',
-        listItemSeparator: 'grey',
-        generalBackground: 'cornflowerblue',
-        generalTextColor: 'white',
-        buttonBackground: 'cornflowerblue',
-        buttonTextColor: 'white',
-        dialogBackground: 'darkblue',
-        dialogTextColor: 'white',
-        adBackground: 'white',
-        splashBackground: 'white',
-        splashTextColor: 'grey',
-    };
-
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = async function () {
         // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
@@ -115,6 +95,7 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     }
 
+
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {
         get_offer: [
@@ -129,6 +110,13 @@ class Config {
                 product_name: "Pepperoni Pizza",
                 store_id: 0,
                 offer_state: 'S',
+                product_id: 1,
+                offer_id: 1,
+            },
+            {
+                product_name: "Mushroom Pizza",
+                store_id: 0,
+                offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
             },

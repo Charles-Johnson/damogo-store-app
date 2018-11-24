@@ -14,11 +14,11 @@
 #define TIMEOUT_SECONDS 600
 #define TEXT_TO_LOOK_FOR @"Welcome to React Native!"
 
-@interface DamoGo_StoreTests : XCTestCase
+@interface damogoStoreTests : XCTestCase
 
 @end
 
-@implementation DamoGo_StoreTests
+@implementation damogoStoreTests
 
 - (BOOL)findSubviewInView:(UIView *)view matching:(BOOL(^)(UIView *view))test
 {
