@@ -32,28 +32,28 @@ export default class App extends Component {
 
   componentDidMount() {
 
-    // var updateStatus = Config.updateStorage("alreadyLaunched", true)
+    var updateStatus = Config.updateStorage("alreadyLaunched", true)
 
-    // if (updateStatus === 'created') {
-    //   this.setState({ firstLaunch: true, view: "SplashScreen" });
-    // }
-    // else {
-    //   this.setState({ firstLaunch: false, view: "SplashScreen" });
-    // }
+    if (updateStatus === 'created') {
+      this.setState({ firstLaunch: true, view: "SplashScreen" });
+    }
+    else {
+      this.setState({ firstLaunch: false, view: "SplashScreen" });
+    }
 
-    //await
-    // setTimeout(() => {
-    //   this.setState({ view: "Home" });
-    // }, 1000);
+    // await
+    setTimeout(() => {
+      this.setState({ view: "Home" });
+    }, 1000);
   }
 
   render() {
     return (
-      // this.state.view === "SplashScreen" ? <SplashScreen />
-      // : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
-      // : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
-      // : <Error />
-      <HomeStoreUploads></HomeStoreUploads>
+      this.state.view === "SplashScreen" ? <SplashScreen />
+        : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
+          : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
+            : <Error />
+      // <HomeStoreUploads></HomeStoreUploads>
     )
   }
 }

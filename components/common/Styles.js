@@ -8,12 +8,32 @@ const fonts = {
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
 const colors = {
-    backgroundBlue: "cornflowerblue",
-    backgroundWhite: "white",
-    textBlue: "cornflowerblue",
-    textWhite: "white",
-    darkBlue: "darkblue",
-    separatorGrey: "rgb(230, 230, 230)",
+    // Color palette from designer.
+    lightBlue1: "rgb(123, 202, 239)",
+    lightBlue2: "rbg(68, 178, 232)",
+    medBlue1: "rgb(0, 147, 215)",
+    medBlue2: "rgb(0, 117, 191)",
+    darkBlue1: "rgb(0, 109, 182)",
+    darkBlue2: "rgb(3, 46, 71)",
+    greyBlue: "rgb(116, 139, 155)",
+    brightRed: "rgb(255, 52, 52)",
+    brightWhite1: "rgb(255, 255, 255)",
+    brightWhite2: "rgb(250, 250, 250)",
+    lightGrey: "rgb(232, 229, 229)",
+    midGrey1: "rgb(219, 214, 209)",
+    midGrey2: "rgb(196, 196, 196)",
+    darkGrey: "rgb(129, 125, 125)",
+
+    // Basic common colors.
+    backgroundBlue: "rgb(0, 147, 215)",
+    backgroundWhite: "rgb(250, 250, 250)",
+    textBlue: "rgb(0, 147,215)",
+    textWhite: "rgb(250, 250, 250)",
+    separatorGrey: "rgb(219, 214, 209)",
+    disabledGrey: "rgb(196, 196, 196)",
+    disabledGreyClose: "rgb(232, 229, 229)",
+    enabledBlue: "rgb(0, 117, 191)",
+    enabledBlueClose: "rgb(3, 46, 71)",
 }
 
 // Shared styles.
@@ -49,18 +69,29 @@ class Styles {
             width: '100%',
         },
         mainBody: {
-            marginVertical: 20,
+            marginBottom: 20,
             flex: 1,
             justifyContent: 'flex-start',
             alignItems: 'center',
             width: '100%',
         },
-        itemsListWrapper: {
+        headerSeparator: {
+            alignSelf: 'center',
+            width: '90%',
+            height: 1,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.separatorGrey,
+        },
+        outerListWrapper: {
+            width: '100%',
+            marginTop: 10,
+            // backgroundColor: 'pink',
+            // borderWidth: 1, borderColor: 'pink',
         },
         itemsListTitleWrapper: {
             justifyContent: 'center',
             alignItems: 'center',
-            marginTop: 20,
+            // marginTop: 20,
             height: 40,
             width: '100%',
             backgroundColor: colors.backgroundWhite,
@@ -72,26 +103,34 @@ class Styles {
             // backgroundColor: 'green',
         },
         itemsListWrapper: {
-            marginTop: 10,
+            // marginTop: 10,
+            // marginBottom: 10,
             paddingHorizontal: 10,
             width: '100%',
+            // borderWidth: 1, borderColor: 'red',
         },
         itemsList: {
-            paddingHorizontal: 10,
+            paddingHorizontal: 20,
             backgroundColor: colors.backgroundWhite,
-            borderRadius: 20,
+            borderRadius: 10,
+            overflow: 'hidden',
             width: '100%',
             // borderWidth: 1, borderColor: 'green',
             // borderWidth: 0, borderColor: 'transparent',
             // backgroundColor: 'red',
         },
         itemOuterView: {
-            paddingHorizontal: 20,
+            // paddingHorizontal: 20,
+            // flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+            position: "relative",
             height: 80,
             width: '100%',
             // backgroundColor: 'blue',
         },
         itemInnerView: {
+            paddingHorizontal: 20,
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -100,6 +139,12 @@ class Styles {
             borderBottomWidth: 1,
             borderBottomColor: colors.separatorGrey,
             // backgroundColor: 'red',
+        },
+        itemSideMargin: {
+            position: 'absolute',
+            left: 0,
+            width: 10,
+            height: '80%',
         },
         dropShadow: {
             // For Android.
@@ -111,6 +156,39 @@ class Styles {
             shadowColor: "grey",
             shadowOpacity: 0.5,
             shadowRadius: 10,
+        },
+        filterToggleWrapper: {
+            flexDirection: 'row',
+            justifyContent: 'space-around',
+            alignItems: 'center',
+            padding: 10,
+            width: '100%',
+        },
+        filterToggle: {
+            flexDirection: 'row',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            width: 100,
+            height: 30,
+            backgroundColor: colors.disabledGrey,
+            borderRadius: 20,
+        },
+        filterToggleClose: {
+            fontFamily: fonts.mainFontRegular,
+            fontSize: 12,
+            color: colors.disabledGreyClose,
+            marginHorizontal: 8,
+        },
+        filterToggleText: {
+            fontFamily: fonts.mainFontBold,
+            fontSize: 12,
+            color: colors.textWhite,
+        },
+        filterToggleEnabled: {
+            backgroundColor: colors.enabledBlue,
+        },
+        filterToggleEnabledClose: {
+            color: colors.enabledBlueClose,
         }
     }
 }

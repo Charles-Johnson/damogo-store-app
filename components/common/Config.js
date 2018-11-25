@@ -15,9 +15,9 @@ class Config {
 
     // Used to translate item state codes into Strings
     itemStates = {
-        U: "Unsold",
         S: "Sold",
-        P: "Picked-up",
+        U: "Unsold",
+        P: "Picked Up",
     };
 
     images = {
