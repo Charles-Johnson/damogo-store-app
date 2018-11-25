@@ -48,8 +48,8 @@ class ApiConn {
 
     // Used on the HomeStoreUploads component to get a list of offers.
     // The filtes params is an array containing any/all of the following:
-    // U: Unsold items
     // S: Sold items
+    // U: Unsold items
     // P: Picked-up items
     //
     // Returns a Promise.
@@ -66,10 +66,41 @@ class ApiConn {
             }
         }
 
-        if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.get_offer); });
-        else
-            return this.fetchJson('/damogo-store/offer', 'POST', jsonObj);
+        if (Config.STUB_DATA) {
+            Config.log(5, "ApiConn: getListOfUploads: STUB_DATA!");
+            this._newUploadsReceived(Config.testData.get_offer);
+        }
+        else {
+            this.fetchJson('/damogo-store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getListOfUploads: result:", result);
+                    this._newUploadsReceived(result);
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", JSON.stringify(error));
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                });
+        }
+    }
+
+    _newUploadsReceived = function (inUploads) {
+        Config.log(3, "ApiConn: newUploadsReceived: inUploads:", inUploads);
+
+        // First, empty out the existing lists.
+        Config.allSold = [];
+        Config.allUnsold = [];
+        Config.allPickedup = [];
+
+        // Then, fill in the various lists.
+        for (let i = 0; i < inUploads.length; i++) {
+            if (inUploads[i].offer_state === 'S') Config.allSold.push(inUploads[i]);
+            else if (inUploads[i].offer_state === 'U') Config.allUnsold.push(inUploads[i]);
+            else if (inUploads[i].offer_state === 'P') Config.allPickedup.push(inUploads[i]);
+            else Config.log(1, "ApiConn: newUploadsReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
+        }
+
+        Config.notifyListUpdatedListeners();  // Let everyone know there's new data!
     }
 }
 

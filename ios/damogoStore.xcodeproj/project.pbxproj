@@ -42,6 +42,10 @@
 		44EFDAC92A8E487BA5BEED10 /* Gibson-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B900074EBB644C1CA669A73C /* Gibson-BoldItalic.ttf */; };
 		5A614B41D4DF49B286DA2EBB /* Gibson-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 369D9B37CEB34C7ABBA2810C /* Gibson-Regular.ttf */; };
 		AB1D4BC3AA78439592DB4C3A /* Gibson-RegularItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E73BB3FA078A4673B7567830 /* Gibson-RegularItalic.ttf */; };
+		407129FB79B64AFAB5B16254 /* FontAwesome5-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = FE9EA9B25F034350ADB7FBD8 /* FontAwesome5-Regular.otf */; };
+		C252DA7A20EA42F8B5511DAD /* Font Awesome 5 Brands Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D9109D11790A4D43A5651935 /* Font Awesome 5 Brands Regular.otf */; };
+		F678DEE1EA9048B9BA7D46FA /* Font Awesome 5 Free Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A878454CA2534C2E8673B60A /* Font Awesome 5 Free Regular.otf */; };
+		B30EBEC204B94A009E4C2523 /* Font Awesome 5 Free Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = 894F1C689E8242E7AEDA7B6B /* Font Awesome 5 Free Solid.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -352,6 +356,10 @@
 		B900074EBB644C1CA669A73C /* Gibson-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Gibson-BoldItalic.ttf"; path = "../assets/fonts/Gibson-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		369D9B37CEB34C7ABBA2810C /* Gibson-Regular.ttf */ = {isa = PBXFileReference; name = "Gibson-Regular.ttf"; path = "../assets/fonts/Gibson-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		E73BB3FA078A4673B7567830 /* Gibson-RegularItalic.ttf */ = {isa = PBXFileReference; name = "Gibson-RegularItalic.ttf"; path = "../assets/fonts/Gibson-RegularItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		FE9EA9B25F034350ADB7FBD8 /* FontAwesome5-Regular.otf */ = {isa = PBXFileReference; name = "FontAwesome5-Regular.otf"; path = "../assets/fonts/FontAwesome5-Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D9109D11790A4D43A5651935 /* Font Awesome 5 Brands Regular.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Brands Regular.otf"; path = "../assets/fonts/Font Awesome 5 Brands Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A878454CA2534C2E8673B60A /* Font Awesome 5 Free Regular.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Free Regular.otf"; path = "../assets/fonts/Font Awesome 5 Free Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		894F1C689E8242E7AEDA7B6B /* Font Awesome 5 Free Solid.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Free Solid.otf"; path = "../assets/fonts/Font Awesome 5 Free Solid.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -622,6 +630,10 @@
 				B900074EBB644C1CA669A73C /* Gibson-BoldItalic.ttf */,
 				369D9B37CEB34C7ABBA2810C /* Gibson-Regular.ttf */,
 				E73BB3FA078A4673B7567830 /* Gibson-RegularItalic.ttf */,
+				FE9EA9B25F034350ADB7FBD8 /* FontAwesome5-Regular.otf */,
+				D9109D11790A4D43A5651935 /* Font Awesome 5 Brands Regular.otf */,
+				A878454CA2534C2E8673B60A /* Font Awesome 5 Free Regular.otf */,
+				894F1C689E8242E7AEDA7B6B /* Font Awesome 5 Free Solid.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -1078,6 +1090,10 @@
 				44EFDAC92A8E487BA5BEED10 /* Gibson-BoldItalic.ttf in Resources */,
 				5A614B41D4DF49B286DA2EBB /* Gibson-Regular.ttf in Resources */,
 				AB1D4BC3AA78439592DB4C3A /* Gibson-RegularItalic.ttf in Resources */,
+				407129FB79B64AFAB5B16254 /* FontAwesome5-Regular.otf in Resources */,
+				C252DA7A20EA42F8B5511DAD /* Font Awesome 5 Brands Regular.otf in Resources */,
+				F678DEE1EA9048B9BA7D46FA /* Font Awesome 5 Free Regular.otf in Resources */,
+				B30EBEC204B94A009E4C2523 /* Font Awesome 5 Free Solid.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

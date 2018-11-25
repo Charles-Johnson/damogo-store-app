@@ -20,6 +20,34 @@ class Config {
         P: "Picked Up",
     };
 
+    // Storage for all things coming in.
+    allSold = [];
+    allUnsold = [];
+    allPickedup = [];
+
+    // Components that want to know when new things come in. Should be populated with callbacks.
+    uploadsListUpdated = [];
+
+    // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
+    addListUpdatedListener = function (newListener) {
+        this.log(3, "Config: addListUpdatedListener: newListener:", newListener);
+        // Toggle the existence of a listener within the uploadsListUpdated array.
+        const idxListener = this.uploadsListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the uploadsListUpdated list.
+        this.log(5, "Config: addListUpdatedListener: idxListener:", idxListener);
+
+        if (idxListener !== -1) { this.uploadsListUpdated.splice(idxListener, 1); }  // If it exists, remove it.
+        else { this.uploadsListUpdated.push(newListener); }  // Else, add it.
+    };
+
+    // Convenience function to notify everyone on the uploadsListUpdated list.
+    notifyListUpdatedListeners = function () {
+        this.log(3, "Config: notifyListUpdatedListeners.");
+        for (let i = 0; i < this.uploadsListUpdated.length; i++) {
+            if (typeof this.uploadsListUpdated[i] === 'function') this.uploadsListUpdated[i]();
+        }
+    };
+
+
     images = {
         generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
         generalFirstLaunch2: require('../../assets/images/Placeholder.png'),

@@ -28,10 +28,6 @@ export default class HomeStoreUploads extends React.Component {
     constructor() {
         super();
 
-        this.allSold = [];
-        this.allUnsold = [];
-        this.allPickedup = [];
-
         this.state = {
             refreshToggle: true,  // For refreshing on landscape/portrait rotations.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
@@ -41,16 +37,22 @@ export default class HomeStoreUploads extends React.Component {
     }
 
 
-    componentWillMount() {
+    componentDidMount() {
         // Set the date header to today's date.
         // this.setState({ currentDate: new Date(), });
 
         // Get new list of items from the API Server.
-        this.refreshList();
+        // this.refreshList();
 
         // Event Listener for orientation changes, for the Scrollview crappiness.
         Dimensions.addEventListener('change', () => {
+            Config.log(5, "HomeStoreUploads: addEventListener: Dimension change handler.");
             this.setState({ refreshToggle: !this.state.refreshToggle, });
+        });
+
+        Config.addListUpdatedListener(() => {
+            Config.log(5, "HomeStoreUploads: addListUpdatedListener: handler: List updated.");
+            this.setState({ refreshing: false, });
         });
     }
 
@@ -62,30 +64,7 @@ export default class HomeStoreUploads extends React.Component {
         this.setState({ refreshing: true, });
 
         // Get new list of uploads from the API server!
-        ApiConn.getListOfUploads(this.state.currentDate, this.state.showingItems)
-            .then((result) => {
-                Config.log(5, "HomeStoreUploads: refreshList: getListOfUploads: result:", result);
-
-                // First, empty out the existing lists.
-                this.allSold = [];
-                this.allUnsold = [];
-                this.allPickedup = [];
-
-                // Then, fill in the various lists.
-                for (let i = 0; i < result.length; i++) {
-                    if (result[i].offer_state === 'S') this.allSold.push(result[i]);
-                    else if (result[i].offer_state === 'U') this.allUnsold.push(result[i]);
-                    else if (result[i].offer_state === 'P') this.allPickedup.push(result[i]);
-                    else Config.log(1, "HomeStoreUploads: refreshList: getListOfUploads: UNKNOWN RESULT ITEM:", result[i]);
-                }
-
-                this.setState({ refreshing: false, });  // Then we can reset the state.
-            })
-            .catch((error) => {
-                // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", JSON.stringify(error));
-                else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-            });
+        ApiConn.getListOfUploads(this.state.currentDate, this.state.showingItems);
     }
 
 
@@ -233,9 +212,9 @@ export default class HomeStoreUploads extends React.Component {
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
                     <View style={Styles.common.mainBody}>
-                        {(this.state.showingItems.indexOf('S') !== -1) ? this.renderList("S", this.allSold) : null}
-                        {(this.state.showingItems.indexOf('U') !== -1) ? this.renderList("U", this.allUnsold) : null}
-                        {(this.state.showingItems.indexOf('P') !== -1) ? this.renderList("P", this.allPickedup) : null}
+                        {(this.state.showingItems.indexOf('S') !== -1) ? this.renderList("S", Config.allSold) : null}
+                        {(this.state.showingItems.indexOf('U') !== -1) ? this.renderList("U", Config.allUnsold) : null}
+                        {(this.state.showingItems.indexOf('P') !== -1) ? this.renderList("P", Config.allPickedup) : null}
                         {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
                     </View>
                 </ScrollView>
@@ -257,7 +236,7 @@ const styles = {
         // backgroundColor: 'yellow',
     },
     dateText: {
-        fontFamily: fonts.mainFontRegular,
+        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 20,
         color: Styles.colors.textBlue,
         // height: 30,
