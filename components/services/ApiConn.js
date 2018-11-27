@@ -1,5 +1,9 @@
 import Config from '../common/Config';
 
+import {
+    Alert,
+} from 'react-native';
+
 class ApiConn {
 
     // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
@@ -24,6 +28,7 @@ class ApiConn {
                     if (response.status === 200) {
                         response.json()
                             .then((body) => {
+                                Config.log(5, "ApiService: fetchJson: fetch: response: body:", body);
                                 if (body !== null) {
                                     if (body.status === "OK") resolve(body.result);
                                     else reject("Data Error: Server has problems.");
@@ -56,10 +61,11 @@ class ApiConn {
     getListOfUploads = function (inDate, inFilters) {
         Config.log(3, "ApiConn: getListOfUploads: inDate:", inDate, "inFilters:", inFilters);
         const jsonObj = {
-            route: 'get_offer',
+            route: 'get_offers',
             store_user_id: 0,
             store_id: 0,
             session_token: Config.sessionToken,
+            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',
             params: {
                 offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
                 filter: inFilters,
@@ -71,7 +77,7 @@ class ApiConn {
             this._newUploadsReceived(Config.testData.get_offer);
         }
         else {
-            this.fetchJson('/damogo-store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfUploads: result:", result);
                     this._newUploadsReceived(result);
@@ -86,6 +92,9 @@ class ApiConn {
 
     _newUploadsReceived = function (inUploads) {
         Config.log(3, "ApiConn: newUploadsReceived: inUploads:", inUploads);
+
+        // Check that inUploads has a value.
+        if (typeof inUploads === 'undefined') inUploads = [];
 
         // First, empty out the existing lists.
         Config.allSold = [];

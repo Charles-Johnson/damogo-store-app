@@ -8,10 +8,11 @@ class Config {
     storeId = "";
     LOG_LEVEL = 5;
     STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
     // Used by the ApiConn to point to the API server.
-    apiUrl = "http://damogoapi.wcoding.com:8088/";
+    apiUrl = "http://damogoapi.wcoding.com:8880/";
 
     // Used to translate item state codes into Strings
     itemStates = {
@@ -218,6 +219,7 @@ class Config {
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 1,
             },
             {
                 product_name: "Pepperoni Pizza",
@@ -225,6 +227,7 @@ class Config {
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 2,
             },
             {
                 product_name: "Mushroom Pizza",
@@ -232,6 +235,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 3,
             },
             {
                 product_name: "Calzone",
@@ -239,6 +243,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 4,
             },
             {
                 product_name: "Cobb Salad",
@@ -246,6 +251,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 5,
             },
             {
                 product_name: "Bread Sticks",
@@ -253,6 +259,7 @@ class Config {
                 offer_state: 'P',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 6,
             },
         ],
         get_templates: [

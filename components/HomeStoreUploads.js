@@ -189,7 +189,7 @@ export default class HomeStoreUploads extends React.Component {
                         {thisItem.item.product_name}
                     </Text>
                     <Text style={styles.itemText}>
-                        {thisItem.item.offer_state}
+                        {thisItem.item.num_offers}
                     </Text>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
