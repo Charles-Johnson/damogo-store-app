@@ -40,8 +40,8 @@
        xhr.open('POST', '/damogo_store/product',true);
        let reqObj = {};
        let forms = document.registerForm;
-       reqObj['route'] ='get_product';
-       reqObj['idToken'] ="vhqglsOEi6S0d3BrrFSzyaU97XO2";
+       reqObj['route'] ='get_products';
+       reqObj['session_id'] =window.sessionStorage.getItem("session_id");
        reqObj['params'] = {};
        reqObj['params']['store_id'] = 1;
        reqObj['params']['page'] = 0;
@@ -95,6 +95,7 @@
         let reqObj = {};
         let forms = document.registerForm;
         reqObj['route'] = "create_product";
+        reqObj['idToken'] ="vhqglsOEi6S0d3BrrFSzyaU97XO2";
         reqObj['params'] = {};
         reqObj['params']['product_type'] = "P";
         reqObj['params']['store_user_id'] = 1;
@@ -111,6 +112,7 @@
     });
   document.querySelector("#create_product_1").addEventListener("click",function()
     {
+        console.log("create product 1");
         var imageSelector = document.querySelector('#fileToUpload'),
         file = imageSelector.files[0];
         //if(!file) return alert("no file");
@@ -135,6 +137,8 @@
         xhr.open('POST', '/damogo_store/product',true);
         let reqObj = {};
         formData.append("route","create_product");
+        formData.append("idToken","vhqglsOEi6S0d3BrrFSzyaU97XO2");
+        //reqObj['idToken'] ="vhqglsOEi6S0d3BrrFSzyaU97XO2";
 //        reqObj['route'] = "create_product";
         reqObj = {};
         reqObj['product_type'] = "P";

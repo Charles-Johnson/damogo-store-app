@@ -62,6 +62,7 @@ GROUP BY product_id, offer_state,created_date
 SELECT sp.store_id AS store_id,
        sp.product_id AS product_id,
        sp.product_name AS product_name,
+       sp.image_path,
        case when so.offer_state IS NULL THEN 'U'
             ELSE so.offer_state END AS offer_state,
   so.created_date,
@@ -89,12 +90,13 @@ WHERE 1=1
         $stmt->bindParam(':store_id',$store_id );
         $stmt->bindParam(':offer_date',$offer_date);
         $stmt->execute();
+        $rows = [];
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         if(is_array($rows) && count($rows) > 0){
             $result_response->setSuccessful();
             $result_response->setData($rows);
         }else{
-            $result_response->setSuccessful("No Result Returned");
+            $result_response->setNoAvailable();
         }
     }catch(Exception $ex){
         $result_response->setError("ERROR while retrieving data");
@@ -103,6 +105,11 @@ WHERE 1=1
     echo(json_encode($result_response));
 }
 
+/**
+ * Insert multiple offers into store_offer table
+ * @param $params
+ * @param PDO $dataConn
+ */
 function create_offer($params, PDO $dataConn)
 {
 

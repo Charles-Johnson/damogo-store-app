@@ -86,9 +86,27 @@ function get_store_id_n_user_id($hashed_session_token, PDO $dataConn){
 function get_store_id_n_user_id_with_uid($uid, PDO $dataConn){
     logger(5,"get_store_id_n user with uid");
     logger(5,"uid[".$uid."]");
+   $sql =  "SELECT ss.store_id as store_id, ss.store_user_id as store_user_id, ss.action_time, ss.last_activity
+            FROM damogo.store_session ss
+            WHERE ss.hashed_id= :uid
+            LIMIT 1";
+
+   //bind
+    $stmt = $dataConn->prepare($sql);
+    $stmt->bindParam(":uid", $uid);
+    $stmt->execute();
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    logger(5,"row".json_encode($row));
+    $stmt = null;
+    $sql = null;
+    return $row;
+}
+function get_store_id_n_user_id_with_uid_test($uid, PDO $dataConn){
+    logger(5,"get_store_id_n user with uid");
+    logger(5,"uid[".$uid."]");
    $sql =  "SELECT ss.store_id as store_id, ss.store_user_id as store_user_id
             FROM damogo.store_user ss
-            WHERE ss.fb_uid = :uid
+            WHERE ss.fb_uid= :uid
             LIMIT 1";
 
    //bind
@@ -126,13 +144,14 @@ function customErrorHandler( $errno, $errstr, $errfile, $errline)
  * for default image file will be saved when no image file is uploaded
  * When it is empty should return default value
  * @param array  $file
+ * @return file_path if it process correclty
  */
 function get_file_path( $file, string $table_name, string $store_id)
 {
     global $result_response;
     $result_response->clearAll();
     $file_path= "";
-    $destination = $_SERVER['DOCUMENT_ROOT'].IMAGE_PATH;
+    $destination = IMAGE_PATH;
 
 
     if(!isset($file)) {
@@ -141,10 +160,10 @@ function get_file_path( $file, string $table_name, string $store_id)
        // return
        switch($table_name) {
            case "store_product":
-               $file_path = "default/default_product.png";
+               $file_path = "product/default_product.jpg";
                break;
            case "store":
-               $file_path ="default/default_store.png";
+               $file_path ="store/default_store.jpg";
                break;
            default:
                $file_path ="";
@@ -152,46 +171,42 @@ function get_file_path( $file, string $table_name, string $store_id)
        return $destination = $destination.$file_path;
     }
 
-
+    // Maximum file size is set in php.ini
+    // default maximum file size is 2Mb
     if($file['error'] !== 0 ){
-        if($file['error'] ===1 ){
+        if($file['error'] === UPLOAD_ERR_INI_SIZE){
             logger(1,"Max Upload Size Exceeded") ;
             $result_response->setStatus("ERR_05");
             $result_response->setMessage("Max Upload Size Exceeded");
-            echo(json_encode($result_response));
-            return;
+            return $result_response;
         }
        logger(1,"Image Uploading Error") ;
        $result_response->setStatus("ERR_05");
        $result_response->setMessage("Image uploading Error");
-       echo(json_encode($result_response));
-       return;
+       return $result_response;
     }
 
    if(!file_exists($file['tmp_name'])) {
        logger(1,"File Not Uploaded on The Server") ;
        $result_response->setStatus("ERR_05");
        $result_response->setMessage("File Not Uploaded on The Server");
-       echo(json_encode($result_response));
-       return;
+       return $result_response;
    }
 
-   $max_file_size = 2 * 10e6 ;// max size in bytes
-    if($file['size'] > $max_file_size){
-        logger(1,"Max File Size Exceeded") ;
-        $result_response->setStatus("ERR_05");
-        $result_response->setMessage("Max File Size Exceeded");
-        echo(json_encode($result_response));
-        return;
-    }
+   $max_file_size = 2 * 10e7 ;// max size : 20Megabytes
+//    if($file['size'] > $max_file_size){
+//        logger(1,"Max File Size Exceeded") ;
+//        $result_response->setStatus("ERR_05");
+//        $result_response->setMessage("Max File Size Exceeded");
+//        return $result_response;
+//    }
 
     $image_data = getimagesize($file['tmp_name']);
     if(!$image_data){
         logger(1,"Invalid Image") ;
         $result_response->setStatus("ERR_05");
         $result_response->setMessage("Invalid Image");
-        echo(json_encode($result_response));
-        return;
+        return $result_response;
     }
 
     //validate mime type
@@ -201,8 +216,7 @@ function get_file_path( $file, string $table_name, string $store_id)
         logger(1,"Invalid mime type: ".$mimeType) ;
         $result_response->setStatus("ERR_05");
         $result_response->setMessage("Invalid mime type");
-        echo(json_encode($result_response));
-        return;
+        return $result_response;
     }
 
     $file_extension = strtolower(pathinfo($file['name'],PATHINFO_EXTENSION));
@@ -214,8 +228,41 @@ function get_file_path( $file, string $table_name, string $store_id)
         logger(1,"Error while moving the uploaded file") ;
         $result_response->setStatus("ERR_05");
         $result_response->setMessage('Error while moving the uploaded file');
-        echo(json_encode($result_response));
-        return;
+        return $result_response;
     }
     return $path;
 }
+
+function check_session($session_id,$device_id){
+    global $dataConn;
+    $result_response = new ResultResponse() ;
+
+    $hashed_id  = hash('sha256',$device_id.$session_id);
+    try{
+        $sql =
+            "SELECT hashed_id, store_id, store_user_id, device_id
+            FROM store_session
+            WHERE hashed_id = :hashed_id AND NOW() < store_session.expire_datetime
+            LIMIT 1";
+
+       $stmt = $dataConn->prepare($sql);
+       $stmt->bindParam(":hashed_id",$hashed_id);
+
+       $stmt->execute();
+       $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+       if($row){
+          $result_response->setSuccessful("CHECk SESSION SUCCESS") ;
+          $result_response->setData($row);
+       }else{
+           $result_response->setLoginError("SESSION TIMEOUT");
+
+       }
+    }catch(Exception $ex){
+        logger(1,$ex->getMessage());
+        $result_response->setPDOError();
+    }
+    return $result_response;
+}
+
+

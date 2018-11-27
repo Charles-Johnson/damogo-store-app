@@ -52,8 +52,9 @@ REF https://confluence.jetbrains.com/display/PhpStorm/Installing+and+Configuring
 4.2.2 confirm following files and folder ( composer.json , composer.lock, vendor/)
 
 
-
-
+5. id
+crycharlie/MkJDn9L8g8Pt
+smilingkis@gmail.com/qwe123
 
 
 

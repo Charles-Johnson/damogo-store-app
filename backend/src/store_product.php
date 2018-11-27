@@ -9,7 +9,7 @@ logger(3,"store_product");
 require_once('ResultResponse.php');
 
 global $SALT, $dataConn, $inputStr, $result_response;
-logger(5,"request obj".json_encode($request_obj));
+//logger(5,"request obj".json_encode($request_obj));
 if(isset($request_obj->route)){
     $route = $request_obj->route;
     if(isset($request_obj->params)){
@@ -24,8 +24,8 @@ if(isset($request_obj->route)){
     }
 
     switch($route){
-        case 'get_product':
-            get_product($params,$dataConn);
+        case 'get_products':
+            get_products($params,$dataConn);
             break;
         case 'create_product':
             create_product($params,$dataConn);
@@ -34,7 +34,7 @@ if(isset($request_obj->route)){
             update_product($params,$dataConn);
             break;
         default :
-            echo(json_encode($result_response));
+            echo(json_encode($result_response->setError("No Routes ")));
     }
 }else{
 
@@ -46,51 +46,44 @@ if(isset($request_obj->route)){
 }
 
 /**
- * Retrieve product template by store_id
+ * Return a list of product templates by store id
  * @param $params
  * @param PDO $dataConn
+ * @return product_id, product_type,
  */
-function get_product($params, PDO $dataConn)
+function get_products($params, PDO $dataConn)
 {
-    global $result_response;
-    $result_response->clearAll();
-    logger(3,"get_product: params:".json_encode($params));
+    logger(3, "get_products");
+    $result_response = new ResultResponse();
 
    //Parameter setting
     $store_id = isset($params->store_id)?$params->store_id:"";
-    $page = isset($params->page)?$params->page:"";
-    $per_page = 10;
-    $page_offset = ($page - 1 <0 ?0:$page-1)* $per_page;
+    $limit = $params->limit??10;
+    $page_offset = $params->offset??0;
 
-    // set response object
     //paramter validation
-    if(!filter_var($store_id,FILTER_VALIDATE_INT)){
-       $result_response->setValidationError();
-       echo(json_encode($result_response));
-       return;
-    }
-    // set paramter
 
-    //
-    $sql = "SELECT product_id,product_type,product_name, original_price, sale_price, discount, unit,
-                    pickup_start_time, pickup_end_time, image_path, active_status 
-              FROM store_product
+    $sql = "SELECT
+                product_id,
+                product_type,
+                product_name,
+                original_price,
+                sale_price,
+                discount,
+                unit,
+                pickup_start_time,
+                pickup_end_time,
+                image_path
+             FROM store_product
             WHERE store_id=:store_id
             LIMIT :per_page OFFSET :page_offset; 
             ";
 
     //bind parameter
-    logger(5,"store_id:".$store_id);
-    $result_response->clearAll();
     try{
         $stmt = $dataConn->prepare($sql);
-        if($stmt===false){
-            $result_response->setError("cannot convert sql ");
-            echo(json_encode($result_response));
-            return;
-        }
         $stmt->bindParam(':store_id', $store_id, PDO::PARAM_INT);
-        $stmt->bindParam(':per_page',$per_page,PDO::PARAM_INT );
+        $stmt->bindParam(':per_page',$limit,PDO::PARAM_INT );
         $stmt->bindParam(':page_offset',$page_offset,PDO::PARAM_INT);
         $stmt->execute();
 
@@ -102,20 +95,23 @@ function get_product($params, PDO $dataConn)
            $result_response->setNoAvailable();
         }
 
-    }catch(PDOException $ex){
+    }catch(Exception $ex){
         $result_response->setPDOError();
         logger(1, $ex->getMessage());
     }
     echo(json_encode($result_response));
 }
 
-
+/**
+ * Upload a product.
+ * @param $params
+ * @param PDO $dataConn
+ */
 function create_product($params,PDO $dataConn)
 {
     logger(3,"create_product");
     global $result_response;
     $result_response->clearAll();
-
 
     $store_id = isset($params->store_id)?$params->store_id:"";
     $store_user_id = isset($params->store_user_id)?$params->store_user_id:"";
@@ -131,12 +127,12 @@ function create_product($params,PDO $dataConn)
     $image = $_FILES['image'];
     $image_path = get_file_path($image,'store_product',$store_id);
 
-//    //validation
-   if(!validate_date_format($pickup_start_time,'Y-m-d H:i:s')||!validate_date_format($pickup_end_time,'Y-m-d H:i:s')){
-       $result_response->setValidationError();
-       echo(json_encode($result_response));
+   //
+    if(is_object($image_path)){
+       echo(json_encode($image_path)) ;
        return;
-   }
+    }
+   //validation
 
     // Start transaction
     // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
@@ -189,13 +185,14 @@ function create_product($params,PDO $dataConn)
         $stmt->bindParam(':created_user', $store_user_id, PDO::PARAM_INT);
         $stmt->execute();
         $rowInserted = $stmt->rowCount();
+
         $dataConn->commit();
+
         if($rowInserted>0){
             $result_response->setSuccessful();
         }else{
             $result_response->setSuccessful("No rows inserted");
         }
-
     }catch(Exception $ex){
         $result_response->setError("while inserting,".$ex->getMessage());
         logger(1,$ex->getMessage());

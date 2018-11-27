@@ -12,13 +12,13 @@ class ResultResponse implements JsonSerializable
 {
 
     private
-    $status ='OK', $message ='SUCCESSFUL', $data=null;
+    $status ='OK', $message ='SUCCESSFUL', $result=null;
 
-    public function __construct( $status = 'OK', $message ='successful',$data=null)
+    public function __construct( $status = 'OK', $message ='successful',$result=null)
     {
         $this->status =  $status;
         $this->message = $message;
-        $this->data = $data;
+        $this->result = $result;
     }
 
     public function setStatus($status)
@@ -29,23 +29,25 @@ class ResultResponse implements JsonSerializable
     {
         $this->message =  $message;
     }
-    public function setData($data)
+    public function setData($result)
     {
-        $this->data = $data;
+        $this->result = $result;
     }
-    public function setSuccessfulSelect($data){
+    public function setSuccessfulSelect($result){
 
         $this->status="OK";
         $this->message="sucessful";
-        $this->data = $data;
+        $this->result = $result;
     }
     public function setSuccessful($message="successful"){
         $this->status="OK";
         $this->message= $message;
     }
-    public function setNoAvailable($message="No Available Data"){
+    public function setNoAvailable($message="No  Data"){
        $this->status="OK";
        $this->message= $message;
+        $empty_array =[];
+        $this->setData($empty_array);
     }
     public function setError($message="Error"){
         $this->status="ERROR";
@@ -54,30 +56,52 @@ class ResultResponse implements JsonSerializable
     public function setPDOError($message="Error While Retrieving"){
         $this->status ="ERR_02" ;
         $this->message = $message;
+        $this->result = [];
     }
     public function setValidationError($message="Invalid Parameters Error"){
        $this->status=  "ERR_01";
        $this->message= $message;
+        $this->result = [];
+    }
+    public function setLoginError($message = "Login Error"){
+       $this->status = "ERR_03" ;
+       $this->message =$message;
+        $this->result = [];
+    }
+    public function setPDOWriteError($message="While writing data, Error occurred"){
+        $this->status = "ERR_04" ;
+        $this->message =$message;
+        $this->result = [];
+    }
+
+    public function isOKstatus()
+    {
+        return $this->status==="OK"?true:false;
+    }
+
+    public function getData(){
+        return $this->result;
     }
 
     public function clearAll(){
         $this->status = "OK";
         $this->message = "successful";
-        $this->data = null;
+        $this->result = null;
     }
 
     public function jsonSerialize()
     {
         // TODO: Implement jsonSerialize() method.
-        if(is_null($this->data)){
+        if(is_null($this->result)){
             return [ 'status'=>$this->status,
                        'message'=>$this->message
                     ];
         }else{
              return [ 'status'=>$this->status,
                        'message'=>$this->message,
-                        'data'=>$this->data
+                        'result'=>$this->result
                     ];
         }
     }
+
 }

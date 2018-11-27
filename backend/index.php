@@ -17,86 +17,85 @@
     $result_response = new ResultResponse();
 
    //echo('<p>hello</p>');
+// Login Id Validation
+    $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
+    $route = $request_uri[0];
+    $is_html = strpos($route,".html");
+
 
     $input ="";
     $inputStr = file_get_contents("php://input");  // Reading raw POST string input.
-
-    logger(5,">>>>>>>>>>>>>>>>>>>>>>>input string <<<<<<<<<<<<<<<<<<<<<<<<");
-    logger(5,$inputStr);
-    if ($inputStr !== "") $jsonObj = json_decode($inputStr);  // String to Object.
+    logger(5,">>>>>>>>>>>>>>>>>>>>>>>INDEX.php<<<<<<<<<<<<<<<<<<<<<<<<");
     $input_method = "";
-    $request_obj = stdClass::class;
-    logger(5, "JSON OBJECT");
-    logger(5, json_encode($jsonObj));
-    if(isset($jsonObj)){
-        $request_obj = $jsonObj ;
+    $request_obj = json_decode('{}');
+    logger(5, "inputStr:" . $inputStr);
+
+    // TESTING purpose code block , should be removed after production
+    // TODO : should be removed after testing
+if(!$is_html){
+    if(isset($inputStr)){
+        $request_obj = json_decode($inputStr);
         $input_method = "php input";
     }else{
         // case :  multipart
         //convert POST to object undder request_obj
-       $request_obj['route']  = $_POST['route']??'';
-       $request_obj['params'] = $_POST['params']??'';
-       $request_obj['params'] = json_decode($request_obj['params']);
-       $request_obj = json_decode(json_encode($request_obj));
+       $request_obj->route  = $_POST['route']??'';
+       $request_obj->idToken  = $_POST['idToken']??'';
+       $request_obj->params = json_decode($_POST['params']);
        $input_method = "multipart";
     }
 
-
-    // Login Id Validation
-    $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
-    $route = $request_uri[0];
-
     // $TOKEN_VALIDATION : global flag to use validation or not.
-    // if use google firebase as authentication : TOKEN_VALIDATION_FLAG is true
-    logger(5,isset($verifiedIdToken)?json_encode($verifiedIdToken->getClaims()):"not verified by firebase token");
-    if($TOKEN_VALIDATION_FLAG) // TURE, if we use Firebase Token id
-    {
-        $idToken = isset($request_obj->idToken)?$request_obj->idToken:null; // what if idToken is not here
-
-        $verifiedIdToken= isset($idToken)?get_valid_token($idToken):null;
-
-        // check
-       if(isset($verifiedIdToken)&& !empty($verifiedIdToken))
-       {
-           $uid  = isset( $verifiedIdToken)? $verifiedIdToken->getClaim('sub'):null ;
-           $email  = isset( $verifiedIdToken)? $verifiedIdToken->getClaim('email'):null ;
-           if(isset($uid)) {
-               $store_user_info = get_store_id_n_user_id_with_uid($uid, $dataConn);
-               if(isset($store_user_info)){
-                   $request_obj->params->store_user_id = $store_user_info["store_user_id"] ;
-                   $request_obj->params->store_id = $store_user_info["store_id"] ;
-                   logger(5,"store_user_id[".$request_obj->params->store_user_id."]");
-                   logger(5,"store_id".$request_obj->params->store_id."]");
-               }else{
-                   $route = "/damogo_store/logout";
-               }
-           }else{
-               $route = "/damogo_store/logout";
-           }
-       }
-    }//TOKEN validation flag
-    else{
+   if(false){
+       logger(5,">>>> TEST ENVIRONMENT TOKEN");
+       logger(5,json_encode($request_obj));
 
        $uid = $request_obj->idToken??'' ;
-       logger(5,">>>>>>>>>>>>>>>>>test id token:".$uid);
-       $store_user_info = get_store_id_n_user_id_with_uid($uid, $dataConn);
+       $store_user_info = get_store_id_n_user_id_with_uid_test($uid, $dataConn);
        if(isset($store_user_info)){
            $request_obj->params->store_user_id = $store_user_info["store_user_id"] ;
            $request_obj->params->store_id = $store_user_info["store_id"] ;
-           logger(5,"store_user_id[".$request_obj->params->store_user_id."]");
-           logger(5,"store_id[".$request_obj->params->store_id."]");
        }else{
            $route = "/damogo_store/logout";
        }
     }
 
+}//is html test version will be delted after testing
+
     logger(3, "route:".$route);
 
-    switch ($route) {
-        case '/damogo_store/':
-            require './src/login.html';
-            break;
+    logger(3,"SESSION CHECK");
+    $login_routes = ["/damogo_store/login.html","/damogo_store/login"];
+    if(!in_array($route, $login_routes)&&!$is_html){
+        $session_id = isset($request_obj->session_id)?$request_obj->session_id:'';
+        $device_id = isset($request_obj->device_id)?$request_obj->device_id:'';
 
+        logger(5, "ession id : " . $session_id);
+
+        $result_response = check_session($session_id,$device_id);
+        logger(3, "SESSION CHECK ENDED ");
+        if(!$result_response->isOKstatus()) {
+            logger(3, "NOT OK");
+            echo(json_encode($result_response));
+            return;
+        }else{
+            logger(3, "apply user ");
+            $store_user_info = $result_response->getData();
+            logger(3,json_encode($store_user_info));
+            $request_obj->params->store_user_id = $store_user_info["store_user_id"] ;
+            $request_obj->params->store_id = $store_user_info["store_id"] ;
+            logger(3,"store_user_id[".$store_user_info["store_user_id"]."]");
+            logger(3,"store_id[".$store_user_info["store_id"]."]");
+        }
+    }
+
+    switch ($route) {
+        case '/damogo_store/login.html':
+            require './src/view/firebase_login_example.html';
+            break;
+        case '/damogo_store/login':
+            require './src/login.php';
+            break;
         case '/damogo_store/store_product.html':
         case '/damogo_store/product.html':
             require './src/view/store_product.html';
@@ -159,29 +158,4 @@
         }
         return $input_var;
     }
-
-    function get_valid_token($idToken){
-        $serviceAccount = ServiceAccount::fromJsonFile(FIREBASE_SERVICE_ACCOUNT);
-        $firebase = (new Factory)
-            ->withServiceAccount($serviceAccount)
-            ->create();
-        $auth = $firebase->getAuth();
-        $verifiedIdToken ='';
-
-        try{
-            $verifiedIdToken  = $auth->verifyIdToken( $idToken,true) ;
-        }catch(\Kreait\Firebase\Exception\FirebaseException $fire_ex){
-            if($fire_ex->getMessage() === "id-token-revoked") {
-                logger(1, json_encode($fire_ex));
-            }else{
-                logger(1,json_encode($fire_ex));
-            }
-        }catch(Exception $e){
-            logger(1,$e->getMessage());
-        }
-        return $verifiedIdToken;
-    }
-
-
-    //} // if-else session logged in check
     ?>
