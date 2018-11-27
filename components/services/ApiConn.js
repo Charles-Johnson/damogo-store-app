@@ -177,6 +177,22 @@ class ApiConn {
             return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
         else
             return this.fetchJson('/damogo_store/supply', 'POST', jsonObj);
+    };
+    loginRequest = function(){
+        const jsonObj = {
+            route: '',
+            store_user_id: 0,
+            store_id: 0,
+            session_token: Config.sessionToken,
+            params: {
+                order_date
+            }
+        }
+
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
+        else
+            return this.fetchJson('/damogo_store/', 'POST', jsonObj);
     }
 }
 

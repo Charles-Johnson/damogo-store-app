@@ -7,7 +7,8 @@ import {
     TouchableOpacity,
     Dimensions,
     FlatList,
-    StyleSheet
+    StyleSheet,
+    Alert
 } from 'react-native'
 import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
 
@@ -75,7 +76,7 @@ class SuppliesOrderHistory extends React.Component {
 
         return (
             <View style={{ flex: 1, alignItems: 'center', backgroundColor: '#34495e' }}>
-                <Header style={styles.headerText} title="Order History" filterFunction={() => { }} />
+                <Header style={styles.headerText} title="Order History" filterFunction={() => {Alert.alert("pst")}} />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>

@@ -60,6 +60,7 @@ export default class OfferPage extends React.Component {
         this.setState({ refreshing: true, });
 
         ApiConn.getListOfTemplates(10, this.state.page).then((result) => {
+            console.log("getLitOfTemplates: ", result)
             this.setState({
                 templates: result,
                 refreshing: false

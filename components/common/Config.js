@@ -110,10 +110,24 @@ class Config {
 
     };
 
-    checkStorage = function (keyToCheck, valueToCheck = null) {
-        AsyncStorage.getItem(keyToCheck).then(value => {
-            if (value === valueToCheck) {
-
+    checkStorage = function (key,value) {
+        AsyncStorage.getItem(key).then(response => {
+            if (response !== null && response === value) {
+                return true
+            }
+            else{
+                return false
+            }
+        })
+    };
+    setToStorage = function (keyToUpdate,valToUpdate){
+        AsyncStorage.setItem(keyToUpdate, valToUpdate);
+        return true
+    };
+    getFromStorage = function(key){
+        AsyncStorage.getItem(key).then(value => {
+            if (value !== null) {
+                return {"key":key,"value":value}
             }
         })
     };
@@ -141,42 +155,6 @@ class Config {
         })
     };
 
-
-    signIn = function (login_user_id, password) {
-        // try {
-        //     const response = await fetch('/damogo_store/login', {
-        //         method:'POST',
-        //         headers:{
-        //             Accept: 'application/json',
-        //             'Content-Type': 'application/json',
-        //         },
-        //         body: JSON.stringify({
-        //             route:'login',
-        //             // store_user_id:1,
-        //             // store_id:1,
-        //             // session_token:'1wc1',
-        //             params:{
-        //                 login_user_id:login_user_id,
-        //                 password:password
-        //             }
-
-        //         })
-        //     });
-        //     const responseJson = await response.json();
-        //     AsyncStorage.setItem("session_token",responseJson.session_token);
-        //     return true
-        // }
-        // catch (error) {
-        //     console.error(error);
-        // }
-        if (login_user_id in this.TempUsers && this.TempUsers[login_user_id] === password) {
-            AsyncStorage.setItem("session_token", this.GUID());
-            return true
-        }
-        else {
-            return "ERROR"
-        }
-    };
     GUID = function () {
         function s4() {
             return Math.floor((1 + Math.random()) * 0x10000)
@@ -185,6 +163,7 @@ class Config {
         }
         return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
     };
+
     signedIn = async function () {
         try {
             //   await AsyncStorage.getItem("session_token").then(value => {

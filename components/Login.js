@@ -8,11 +8,18 @@ import {
     Dimensions,
     Alert,
     Modal,
-    StyleSheet
+    StyleSheet,
+    AsyncStorage
     } from 'react-native'
 import App from './App';
 import Config from './common/Config';
-// import firebase from 'react-native-firebase';
+import firebase from 'react-native-firebase';
+
+import Header from './common/Header';
+
+import Styles from './common/Styles';
+import ApiConn from './services/ApiConn';
+
 export default class StoreLogin extends React.Component {
     constructor(props){
         super(props);
@@ -29,53 +36,41 @@ export default class StoreLogin extends React.Component {
         var loggedOrNot = Config.temproraryLogInCheck()
         this.setState({
             status:loggedOrNot,
-
         })
+        var config = {
+            apiKey: "AIzaSyA2-Sbe2y-ogG5Snx22cXqvPhPwQvKrA3g",
+            authDomain: "test-project-damogo.firebaseapp.com",
+            databaseURL: "https://test-project-damogo.firebaseio.com",
+            projectId: "test-project-damogo",
+            storageBucket: "test-project-damogo.appspot.com",
+            messagingSenderId: "1084821748222"
+          };
+          firebase.initializeApp(config);
+        
+          console.log("Navigation: ",this.props.navigation)
     }
-    logInTry = () =>{
-        var tempStatus = Config.signIn(this.state.currentLogin, this.state.currentPswrd);
-        console.log('Login status of signIn: ',tempStatus)
-        if (tempStatus === "ERROR"){
-            Alert.alert("Wrong pass or login", "its Qweasd Qwe123. \n "+this.state.count+" tries left");
-            this.setState({
-                count:this.state.count-1,
-                currentLogin: "Qweasd",
-                currentPswrd: "Qwe123"
+
+    onLogin = () => {
+        this.setState({requestLoading:true})
+        const{currentLogin,currentPswrd}=this.state;
+        
+        firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
+        .then((response)=>{
+            console.log(response);
+            console.log(response.user.uid);
+            Config.setToStorage("session_token",response.user.uid)
+            // ApiConn.then((response)=>{
+            //     AsyncStorage.setItem("session_token",response.session_token)
+            // })
+            this.state({requestLoading:false});
+            // this.props.navigation.navigate()
             })
-        }
-        else{
-            this.setState({status:tempStatus,})
-        }
-
+        .catch(()=>{
+            this.state({error:'Authentication failed',requestLoading:false});
+        })
+        
     }
 
-    // onLogin = () => {
-    //     this.setState({error:'',requestLoading:true})
-    //     const{currentLogin,currentPswrd}=this.state;
-        
-    //     firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
-    //     .then(()=>{
-    //         this.state({error:'',requestLoading:false});
-    //         // this.props.navigation.navigate()
-    //         })
-    //     .catch(()=>{
-    //         this.state({error:'Authentication failed',requestLoading:false});
-    //     })
-        
-    // }
-    // onSignUp = () => {
-    //     this.setState({error:'',requestLoading:true})
-    //     const{currentLogin,currentPswrd}=this.state;
-        
-    //     firebase.auth().createUserWithEmailAndPassword(currentLogin,currentPswrd)
-    //     .then(()=>{
-    //         this.state({error:'',requestLoading:false});
-    //         // this.props.navigation.navigate()
-    //         })
-    //     .catch(()=>{
-    //         this.state({error:'Authentication failed',requestLoading:false});
-    //     })
-    // }
     
     render() {
         if (this.state.status == true) {
@@ -102,7 +97,7 @@ export default class StoreLogin extends React.Component {
                         value={this.state.currentPswrd}/>
                     <TouchableOpacity 
                         style={styles.loginButton}
-                        onPress={()=>{this.logInTry()}}>
+                        onPress={()=>{this.onLogin()}}>
                         <Text style={styles.loginButtonText}>Sign In</Text>
                     </TouchableOpacity>
                 </View>
