@@ -1,0 +1,296 @@
+import React from 'react';
+import {
+    Platform,
+    StyleSheet,
+    Text,
+    View,
+    FlatList,
+    Dimensions,
+    Image,
+    TouchableOpacity,
+    Button,
+    ActivityIndicator,
+    Modal,
+    TouchableHighlight,
+    TouchableWithoutFeedback,
+    Alert,
+    ScrollView,
+    RefreshControl
+} from 'react-native';
+
+import Header from './common/Header';
+import FilterButton from './common/FilterButton';
+
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/ApiConn';
+
+
+export default class TemplatesPage extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            refreshToggle: true,  // For refreshing on landscape/portrait rotations.
+            refreshing: false,  // For refreshing on pull-down of ScrollView.
+            modalVisible: false,
+            viewingPortions: true,
+        }
+
+        this.currentOffset = 0;  // For lazy-loading.
+    }
+
+    componentDidMount() {
+        Config.log(3, "TemplatesPage: componentDidMount.");
+
+        // Event Listener for orientation changes, for the Scrollview crappiness.
+        Dimensions.addEventListener('change', () => {
+            this.setState({ refreshToggle: !this.state.refreshToggle, });
+        });
+
+        // Listen for any changes in the templates list.
+        Config.addTemplatesUpdatedListener((listShouldReset) => {
+            Config.log(5, "TemplatesPage: addTemplatesUpdatedListener: handler: List updated.");
+
+            // Adjust the currentOffset for lazy-loading.
+            if (listShouldReset) { this.currentOffset = Config.allTemplates.length; }
+            else { this.currentOffset += Config.allTemplates.length; }
+
+            this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
+        });
+    }
+
+    refreshList() {
+        Config.log(3, "TemplatesPage: refreshList.");
+
+        this.setState({ refreshing: true, });  // Start the spinner!
+
+        ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+    }
+
+    setModalVisible = (visible) => {
+        this.setState({ modalVisible: visible });
+    }
+
+    filterItemPressed(inValue) {
+        Config.log(3, "TemplatesPage: filterItemPressed: inValue:", inValue);
+        this.setState({ viewingPortions: (inValue === 'PORTION') });
+    }
+
+    renderUnderHeader() {
+        Config.log(3, "TemplatesPage: renderUnderHeader.");
+
+        const custStyle = StyleSheet.flatten(styles.filterToggleButton);  // Flatten back to standard object to send to child.
+
+        return (
+            <View style={Styles.common.filterWrapper}>
+                <View style={Styles.common.headerSeparator}></View>
+                <TouchableOpacity style={styles.addTemplateWrapper} onPress={() => this.addTemplatePressed()}>
+                    <Text style={styles.addTemplateText}>New Template</Text>
+                    <Text style={styles.addTemplateTextEditIcon}></Text>
+                </TouchableOpacity>
+                <View style={Styles.common.filterToggleWrapper}>
+                    <FilterButton custStyle={custStyle} value='PORTION' enabled={(this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                    <FilterButton custStyle={custStyle} value='ITEM' enabled={(!this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                </View>
+            </View>
+        );
+    }
+
+    renderListItem(thisItem) {
+        Config.log(3, "TemplatesPage: renderListItem: thisItem:", thisItem);
+        return (
+            <View style={Styles.common.itemOuterView}>
+                <View style={Styles.common.itemSideMargin}></View>
+                <View style={Styles.common.itemInnerView}>
+                    <Image style={Styles.common.itemPic} source={require('../assets/images/uploads/default_sm.jpg')} />
+                    <View style={Styles.common.itemTextWrapper}>
+                        <View style={styles.itemTextLeft}>
+                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
+                            <View style={styles.itemTextPrices}>
+                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}₩</Text>
+                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}₩</Text>
+                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
+                            </View>
+                            <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
+                        </View>
+                        <View style={styles.itemTextRight}>
+                            <Text style={styles.itemTextAddOffer}></Text>
+                        </View>
+                    </View>
+                </View>
+                <View style={Styles.common.itemSideMargin}></View>
+            </View>
+        );
+    }
+
+    render() {
+        Config.log(3, "TemplatesPage: render.");
+
+        // Need to use Dimensions for the ScrollView crappiness.
+        const fullWidth = Dimensions.get('window').width;
+
+        return (
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                {
+                    // <Modal
+                    //     transparent={true}
+                    //     visible={this.state.modalVisible}
+                    //     onRequestClose={() => { this.setModalVisible(!this.state.modalVisible) }}>
+                    //     <TouchableOpacity
+                    //         style={styles.modalOpacity}
+                    //         onPress={() => { this.setModalVisible(!this.state.modalVisible) }}>
+                    //         <TouchableWithoutFeedback >
+                    //             <View style={styles.modalView}>
+                    //                 <TouchableOpacity
+                    //                     onPress={() => { Alert.alert('dsa') }}
+                    //                     style={styles.modalButton}>
+                    //                     <Text>
+                    //                         Add by porion
+                    //                     </Text>
+                    //                 </TouchableOpacity>
+                    //                 <TouchableOpacity
+                    //                     onPress={() => { Alert.alert('dsa') }}
+                    //                     style={styles.modalButton}>
+                    //                     <Text>
+                    //                         Add by specific item
+                    //                     </Text>
+                    //                 </TouchableOpacity>
+                    //             </View>
+                    //         </TouchableWithoutFeedback>
+                    //     </TouchableOpacity>
+                    // </Modal>
+                }
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
+                    <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
+                }>
+                    <View style={Styles.common.mainBody}>
+                        <View style={Styles.common.outerListWrapper}>
+                            {/* <View style={Styles.common.itemsListTitleWrapper}>
+                                <Text style={Styles.common.itemsListTitle}>{Config.itemStates[inKey]}</Text>
+                            </View> */}
+                            <View style={Styles.common.itemsListWrapper}>
+                                <FlatList
+                                    style={styles.flatList}
+                                    data={(this.state.viewingPortions) ? Config.allPortions : Config.allSingles}
+                                    renderItem={this.renderListItem}
+                                    keyExtractor={(item, index) => index.toString()}
+                                />
+                            </View>
+                        </View>
+                    </View>
+                </ScrollView>
+            </View>
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    addTemplateWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+        paddingTop: 5,
+        // paddingVertical: 10,
+        // backgroundColor: 'yellow',
+    },
+    addTemplateText: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+        // height: 30,
+        // backgroundColor: 'blue',
+    },
+    addTemplateTextEditIcon: {
+        // marginTop: 10,
+        marginHorizontal: 10,
+        fontFamily: 'Font Awesome 5 Free Solid',
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+        // height: 30,
+        // backgroundColor: 'green',
+    },
+    filterToggleButton: {
+        width: 150,
+    },
+    addTemplateOpacity: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        width: Dimensions.get('window').width - 20,
+        justifyContent: 'space-around',
+        backgroundColor: 'rgb(0, 117, 191)',
+        height: 50,
+        borderRadius: 10
+    },
+    itemTextTitle: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 18,
+    },
+    itemTextPrices: {
+        flexDirection: 'row',
+    },
+    itemTextOriginalPrice: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        textDecorationColor: 'red',
+    },
+    itemTextSalePrice: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        marginHorizontal: 10,
+    },
+    itemTextDiscount: {
+        fontFamily: Styles.fonts.mainFontRegular,
+    },
+    itemTextAvailableTimes: {
+        fontFamily: Styles.fonts.mainFontRegular,
+    },
+    itemTextRight: {
+        justifyContent: 'center',
+        paddingRight: 5,
+    },
+    itemTextAddOffer: {
+        fontFamily: 'FontAwesome',
+        fontSize: 30,
+    },
+
+
+    modalOpacity: {
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#00000080'
+    },
+    modalView: {
+        width: 300,
+        height: 300,
+        backgroundColor: 'white',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    modalButton: {
+        width: '60%',
+        height: 50,
+        borderWidth: 2,
+        borderColor: 'black',
+        marginBottom: 15
+    },
+    flatList: {
+        width: Dimensions.get('window').width - 12
+    },
+    flatListItem: {
+        flexDirection: 'row',
+        padding: 10,
+        height: 44,
+        marginLeft: 5,
+        borderWidth: 2,
+        borderColor: 'black',
+        backgroundColor: 'white'
+    },
+    flatListItemText: {
+        marginLeft: 100,
+        fontSize: 10
+    }
+})

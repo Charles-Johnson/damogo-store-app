@@ -12,7 +12,7 @@ import StoreLogin from './Login';
 import FirstLaunch from './_Carousel';
 import SignOut from './SignOut';
 import FoodIsGone from './FoodIsGone';
-import OfferPage from './OfferPage';
+import TemplatesPage from './TemplatesPage';
 import SoldNotifications from './SoldNotifications';
 import { SettingsScreenStackNav } from './SettingsScreen';
 import { ReorderSuppliesStackNav } from './ReorderSupplies';
@@ -47,12 +47,12 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
 
         // Get uploads data from API server for today.
-        // ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
-        ApiConn.getListOfUploads(new Date(2018, 10, 3), Object.keys(Config.itemStates));
+        ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
+        // ApiConn.getListOfUploads(new Date(2018, 10, 3), Object.keys(Config.itemStates));
 
-        // Assign to the Config a reference to the drawer navigator.
-        // Config.drawerNavigator = this.refs.mainDrawer;
-        Config.drawerNavigator = MainDrawer.navigationOptions;
+        // Get templates from API server from beginning.
+        ApiConn.getListOfTemplates(Config.pageSize, 0);
+        // ApiConn.getListOfTemplates(0, 10);
 
         // await
         setTimeout(() => {
@@ -64,7 +64,7 @@ export default class App extends Component {
         return (
             this.state.view === "SplashScreen" ? <SplashScreen />
                 : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
-                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer ref="mainDrawer" />
+                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
                         : <Error />
             // <HomeStoreUploads></HomeStoreUploads>
         )
@@ -88,8 +88,8 @@ const TabsScreen = createBottomTabNavigator({
             }
         }),
     },
-    OfferPage: {
-        screen: OfferPage,
+    TemplatesPage: {
+        screen: TemplatesPage,
         navigationOptions: () => ({
             tabBarIcon: ({ tintColor }) => {
                 return (<Text style={{ fontFamily: "Font Awesome 5 Free Solid", fontSize: 24, color: tintColor, }}></Text>);
@@ -109,7 +109,7 @@ const TabsScreen = createBottomTabNavigator({
         order: [
             'FoodIsGone',
             'Home',
-            'OfferPage',
+            'TemplatesPage',
             // 'SoldNotifications'
         ],
         tabBarOptions: {

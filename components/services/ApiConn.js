@@ -28,7 +28,7 @@ class ApiConn {
                     if (response.status === 200) {
                         response.json()
                             .then((body) => {
-                                Config.log(5, "ApiService: fetchJson: fetch: response: body:", body);
+                                Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response: body:", body);
                                 if (body !== null) {
                                     if (body.status === "OK") resolve(body.result);
                                     else reject("Data Error: Server has problems.");
@@ -52,12 +52,10 @@ class ApiConn {
     };
 
     // Used on the HomeStoreUploads component to get a list of offers.
-    // The filtes params is an array containing any/all of the following:
+    // The filters params is an array containing any/all of the following:
     // S: Sold items
     // U: Unsold items
     // P: Picked-up items
-    //
-    // Returns a Promise.
     getListOfUploads = function (inDate, inFilters) {
         Config.log(3, "ApiConn: getListOfUploads: inDate:", inDate, "inFilters:", inFilters);
         const jsonObj = {
@@ -74,13 +72,14 @@ class ApiConn {
 
         if (Config.STUB_DATA) {
             Config.log(5, "ApiConn: getListOfUploads: STUB_DATA!");
-            this._newUploadsReceived(Config.testData.get_offer);
+            this._newUploadsReceived(Config.testData.get_offers);
         }
         else {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfUploads: result:", result);
-                    this._newUploadsReceived(result);
+                    if (result.length > 0) this._newUploadsReceived(result);
+                    else Config.log(5, "ApiConn: getListOfUploads: No new results to add.");
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -91,10 +90,9 @@ class ApiConn {
     }
 
     _newUploadsReceived = function (inUploads) {
-        Config.log(3, "ApiConn: newUploadsReceived: inUploads:", inUploads);
+        Config.log(3, "ApiConn: _newUploadsReceived: inUploads:", inUploads);
 
-        // Check that inUploads has a value.
-        if (typeof inUploads === 'undefined') inUploads = [];
+        if (typeof inUploads === 'undefined') inUploads = [];  // Check that inUploads has a value.
 
         // First, empty out the existing lists.
         Config.allSold = [];
@@ -106,31 +104,71 @@ class ApiConn {
             if (inUploads[i].offer_state === 'S') Config.allSold.push(inUploads[i]);
             else if (inUploads[i].offer_state === 'U') Config.allUnsold.push(inUploads[i]);
             else if (inUploads[i].offer_state === 'P') Config.allPickedup.push(inUploads[i]);
-            else Config.log(1, "ApiConn: newUploadsReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
+            else Config.log(1, "ApiConn: _newUploadsReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
         }
 
-        Config.notifyListUpdatedListeners();  // Let everyone know there's new data!
+        Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }
 
 
+    // Used on the TemplatesPage component to get a list of templates.
     getListOfTemplates = function (limit, offset) {
         Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
         const jsonObj = {
-            route: 'get_product',
+            route: 'get_products',
             store_user_id: 0,
             store_id: 0,
             session_token: Config.sessionToken,
+            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
             params: {
                 limit: limit,
-                offset: offset + 1,
+                offset: offset,
             }
         }
 
-        if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.get_templates); });
-        else
-            return this.fetchJson('/damogo-store/product', 'POST', jsonObj);
+        if (Config.STUB_DATA) {
+            Config.log(5, "ApiConn: getListOfTemplates: STUB_DATA!");
+            this._newTemplatesReceived(Config.testData.get_templates, true);
+
+            // TODO: Add lazy-loading capability to the stub data!
+        }
+        else {
+            this.fetchJson('damogo_store/product', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getListOfTemplates: result:", result);
+                    if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
+                    else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", JSON.stringify(error));
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                });
+        }
     };
+
+    _newTemplatesReceived = function (inTemplates, listShouldReset) {
+        Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
+
+        if (typeof inTemplates === 'undefined') inTemplates = [];  // Check that inTemplates has a value.
+
+        // First, empty out the existing lists.
+        if (listShouldReset) {
+            Config.allPortions = [];
+            Config.allSingles = [];
+        }
+
+        // Then, fill in the various lists.
+        for (let i = 0; i < inTemplates.length; i++) {
+            if (inTemplates[i].product_type === 'P') Config.allPortions.push(inTemplates[i]);
+            else if (inTemplates[i].product_type === 'S') Config.allSingles.push(inTemplates[i]);
+            else Config.log(1, "ApiConn: _newTemplatesReceived: UNKNOWN PRODUCT TYPE:", inTemplates[i]);
+        }
+
+        Config.notifyTemplatesUpdatedListeners(listShouldReset);  // Let everyone know there's new data!
+    }
+
+
     getStoreProfile = function () {
         const jsonObj = {
             route: 'get_store_profile',
@@ -146,6 +184,7 @@ class ApiConn {
         else
             return this.fetchJson('/damogo_store/profile', 'POST', jsonObj);
     };
+
     updateStoreProfile = function (owner_name, store_name, postal_address, phone_number, homepage, open_hours, open_days) {
         const jsonObj = {
             route: 'udpate_store_profile',

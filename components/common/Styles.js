@@ -75,6 +75,9 @@ class Styles {
             alignItems: 'center',
             width: '100%',
         },
+        filterWrapper: {
+            width: '100%',
+        },
         headerSeparator: {
             alignSelf: 'center',
             width: '90%',
@@ -150,7 +153,7 @@ class Styles {
             flex: 1,
             flexDirection: 'row',
             justifyContent: 'space-between',
-            paddingLeft: 20,
+            paddingLeft: 10,
         },
         itemPic: {
             marginTop: 1,
