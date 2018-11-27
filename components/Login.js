@@ -6,59 +6,142 @@ import {
     TextInput,
     TouchableOpacity,
     Dimensions,
-    Alert
+    Alert,
+    Modal,
+    StyleSheet
     } from 'react-native'
-
+import App from './App';
+import Config from './common/Config';
+// import firebase from 'react-native-firebase';
 export default class StoreLogin extends React.Component {
     constructor(props){
         super(props);
         this.state = {
             currentLogin: "",
             currentPswrd: "",
-
+            status: "",
+            count:3,
+            requestLoading:false
         }
     }
+
+    componentDidMount(){
+        var loggedOrNot = Config.temproraryLogInCheck()
+        this.setState({
+            status:loggedOrNot,
+
+        })
+    }
+    logInTry = () =>{
+        var tempStatus = Config.signIn(this.state.currentLogin, this.state.currentPswrd);
+        console.log('Login status of signIn: ',tempStatus)
+        if (tempStatus === "ERROR"){
+            Alert.alert("Wrong pass or login", "its Qweasd Qwe123. \n "+this.state.count+" tries left");
+            this.setState({
+                count:this.state.count-1,
+                currentLogin: "Qweasd",
+                currentPswrd: "Qwe123"
+            })
+        }
+        else{
+            this.setState({status:tempStatus,})
+        }
+
+    }
+
+    // onLogin = () => {
+    //     this.setState({error:'',requestLoading:true})
+    //     const{currentLogin,currentPswrd}=this.state;
+        
+    //     firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
+    //     .then(()=>{
+    //         this.state({error:'',requestLoading:false});
+    //         // this.props.navigation.navigate()
+    //         })
+    //     .catch(()=>{
+    //         this.state({error:'Authentication failed',requestLoading:false});
+    //     })
+        
+    // }
+    // onSignUp = () => {
+    //     this.setState({error:'',requestLoading:true})
+    //     const{currentLogin,currentPswrd}=this.state;
+        
+    //     firebase.auth().createUserWithEmailAndPassword(currentLogin,currentPswrd)
+    //     .then(()=>{
+    //         this.state({error:'',requestLoading:false});
+    //         // this.props.navigation.navigate()
+    //         })
+    //     .catch(()=>{
+    //         this.state({error:'Authentication failed',requestLoading:false});
+    //     })
+    // }
+    
     render() {
-        return(
-            <View style={{ flex:1, justifyContent: 'space-between',alignItems:'center', backgroundColor:'#34495e'}}>
-                <View style={{alignItems:'center', backgroundColor:'#34495e'}}>{/* <StatusBar backgroundColor="#2c3e50" barStyle="light-content"/> */}
-                    <Text style={{ color: 'white', fontSize:50}}>DamoGO</Text>
-                    <Text style={{ color: 'white', fontSize:15, marginTop:-7}}>Save on food. Save on waste</Text>
-                    <TextInput style={{backgroundColor:"white",width:250,marginTop:50}} placeholder="E-mail address Or Login" onChangeText={(currentLogin) => this.setState({currentLogin})} value={this.state.currentLogin}/>
-                    <TextInput style={{backgroundColor:"white",width:250, }} placeholder="Password" onChangeText={(currentPswrd) => this.setState({currentPswrd})} value={this.state.currentPswrd}/>
-
+        if (this.state.status == true) {
+            return(<App/>)
+        }
+        else {
+            return(
+                <View style={styles.container}>
+                    <Text style={{ color: 'white', fontSize:50}}>
+                        DamoGO
+                    </Text>
+                    <Text style={styles.logoText}>
+                        Save on food. Save on waste
+                    </Text>
+                    <TextInput 
+                        style={[styles.textInputs, styles.marginForInput]} 
+                        placeholder="ID Here" 
+                        onChangeText={(currentLogin) => this.setState({currentLogin})} 
+                        value={this.state.currentLogin}/>
+                    <TextInput 
+                        style={styles.textInputs} 
+                        placeholder="Password" 
+                        onChangeText={(currentPswrd) => this.setState({currentPswrd})} 
+                        value={this.state.currentPswrd}/>
                     <TouchableOpacity 
-                        style={{marginTop:20, width:300,height:40,backgroundColor:"#f8981c",justifyContent:"center",borderColor:"black",borderWidth:1}} 
-                        onPress={()=>Alert.alert('Inputed Info for request',
-                            'Login: '+this.state.currentLogin+"\nPassword: "+this.state.currentPswrd,
-                            [{text:"meh",style:'cancel'},
-                            {text:"ok",onPress:()=>console.log(this.state.currentLogin,this.state.currentPswrd)}],
-                            {cancelable:false})}>
-                        <Text style={{textAlign:"center",fontSize:30,fontWeight:"bold"}}>Sign In</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={{marginTop:20, width:300,height:40,backgroundColor:"#0f5394",justifyContent:"center",borderColor:"black",borderWidth:1}}>
-                        <Text style={{textAlign:"center",fontSize:20,fontWeight:"bold"}}>Sign In with Facebook</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={{width:300,height:40,backgroundColor:"#93c47b",justifyContent:"center",borderColor:"black",borderWidth:1}}>
-                        <Text style={{textAlign:"center",fontSize:20,fontWeight:"bold"}}>Sign In with Naver</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={{marginTop:20}}>
-                        <Text style={{textAlign:"center",fontSize:15,fontWeight:"bold"}}>Just see offers as a guest</Text>
+                        style={styles.loginButton}
+                        onPress={()=>{this.logInTry()}}>
+                        <Text style={styles.loginButtonText}>Sign In</Text>
                     </TouchableOpacity>
                 </View>
-                <View style={{flexDirection:"row", justifyContent:'space-around', width:'100%', marginBottom:20,}}>
-                    <TouchableOpacity>
-                        <Text>Forgot password?</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity>
-                        <Text>New user? Sign Up!</Text>
-                    </TouchableOpacity>
-                </View>
-            </View>
-        )
+            )
+        }
     }
 }
+
+const styles = StyleSheet.create({
+    container:{
+        flex:1,
+        justifyContent:'center',
+        alignItems:'center',
+        backgroundColor:'#34495e'
+    },
+    logoText:{
+        color: 'white',
+        fontSize:15,
+        marginTop:-7
+    },
+    textInputs:{
+        backgroundColor:"white",
+        width:250,
+    },
+    marginForInput:{
+        marginTop:50
+    },
+    loginButton:{
+        marginTop:20,
+        width:300,
+        height:40,
+        backgroundColor:"#f8981c",
+        justifyContent:"center",
+        borderColor:"black",
+        borderWidth:1
+    },
+    loginButtonText:{
+        textAlign:"center",
+        fontSize:30,
+        fontWeight:"bold"
+    }
+})

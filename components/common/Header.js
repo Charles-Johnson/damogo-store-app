@@ -49,6 +49,10 @@ export default class Header extends Component {
                         color: Styles.colors.textBlue,
                         fontSize: 25,
                     }}>{this.props.title}</Text>
+                    <View>
+                        {(this.props.filterFunction) ? <TouchableOpacity onPress={() => this.props.filterFunction()}><Text>ICON</Text></TouchableOpacity> : null}
+
+                    </View>
                 </View>
                 {(typeof this.props.addUnderHeader !== 'undefined' && this.props.addUnderHeader !== null) ? this.props.addUnderHeader : null}
             </View>

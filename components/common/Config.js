@@ -10,7 +10,7 @@ class Config {
     STUB_DATA = true;
     SHOW_ERROR_ALERTS = true;
 
-    // Used by the apiConn to point to the API server.
+    // Used by the ApiConn to point to the API server.
     apiUrl = "http://damogoapi.wcoding.com:8088/";
 
     // Used to translate item state codes into Strings
@@ -52,6 +52,7 @@ class Config {
         generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
         generalFirstLaunch2: require('../../assets/images/Placeholder.png'),
         genaralFirstLaunch3: require('../../assets/images/Placeholder.png'),
+        damogoLogo: require('../../assets/images/logo.png')
 
     };
 
@@ -121,7 +122,91 @@ class Config {
     // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
     log = function (inLevel, ...inMessage) {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
-    }
+    };
+
+
+    temproraryLogOut = function () {
+        AsyncStorage.removeItem("alreadyLaunched");
+        AsyncStorage.removeItem("LoggedIn");
+    };
+    TempUsers = { 'Lkispl': 'Qwe123', 'Qweasd': 'Qwe123' };
+    temproraryLogInCheck = function () {
+        AsyncStorage.getItem("LoggedIn").then(value => {
+            if (value === null) {
+                return 'NotLogged'
+            }
+            else {
+                return "Logged"
+            }
+        })
+    };
+
+
+    signIn = function (login_user_id, password) {
+        // try {
+        //     const response = await fetch('/damogo_store/login', {
+        //         method:'POST',
+        //         headers:{
+        //             Accept: 'application/json',
+        //             'Content-Type': 'application/json',
+        //         },
+        //         body: JSON.stringify({
+        //             route:'login',
+        //             // store_user_id:1,
+        //             // store_id:1,
+        //             // session_token:'1wc1',
+        //             params:{
+        //                 login_user_id:login_user_id,
+        //                 password:password
+        //             }
+
+        //         })
+        //     });
+        //     const responseJson = await response.json();
+        //     AsyncStorage.setItem("session_token",responseJson.session_token);
+        //     return true
+        // }
+        // catch (error) {
+        //     console.error(error);
+        // }
+        if (login_user_id in this.TempUsers && this.TempUsers[login_user_id] === password) {
+            AsyncStorage.setItem("session_token", this.GUID());
+            return true
+        }
+        else {
+            return "ERROR"
+        }
+    };
+    GUID = function () {
+        function s4() {
+            return Math.floor((1 + Math.random()) * 0x10000)
+                .toString(16)
+                .substring(1);
+        }
+        return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
+    };
+    signedIn = async function () {
+        try {
+            //   await AsyncStorage.getItem("session_token").then(value => {
+            //     if(value === null){
+            //          return false
+            //     }
+            //     else{
+            //          return true
+            //     }})
+            const value = await AsyncStorage.getItem("session_token");
+            if (value === null) {
+                return false
+            }
+            else {
+                return true
+            }
+        }
+        catch (error) {
+            console.error(error);
+        }
+
+    };
 
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
@@ -169,7 +254,82 @@ class Config {
                 product_id: 1,
                 offer_id: 1,
             },
+        ],
+        get_templates: [
+            {
+                key: 'Kimbap',
+                status: 'Sold But Not picked up'
+            },
+            {
+                key: 'Sandwich',
+                status: 'Sold & Picked Up'
+            },
+            {
+                key: 'Sausage',
+                status: 'Sold & Picked Up'
+            },
+            {
+                key: 'HotDog',
+                status: 'unsold'
+            },
+            {
+                key: 'Chocolate',
+                status: 'unsold'
+            },
+            {
+                key: 'Mandu',
+                status: 'unsold'
+            },
+            {
+                key: 'Hamburger',
+                status: 'unsold'
+            },
+            {
+                key: 'Pizza',
+                status: 'unsold'
+            },
+        ],
+        get_storeProfile:
+        {
+            owner_name: 'smbdy',
+            store_name: 'GS',
+            postal_address: 'Gangnam, Seoul',
+            phone_number: '+821032137219',
+            homepage: 'homepage.html',
+            open_hours: 'eh 9 to 12',
+            open_days: 'all days lel',
+        },
+        getOrderHistory: [
+            {
+                supply_name: 'container',
+                supply_product_id: 10,
+                supply_order_id: 1234213,
+                quantity: 100,
+                created_time: "2014-02-02 05:23:11"
+            },
+            {
+                supply_name: 'bags',
+                supply_product_id: 22,
+                supply_order_id: 67538,
+                quantity: 500,
+                created_time: "2014-08-24 14:42:12"
+            },
+            {
+                supply_name: 'container',
+                supply_product_id: 10,
+                supply_order_id: 6458654,
+                quantity: 300,
+                created_time: "2012-12-12 20:12:44"
+            },
+            {
+                supply_name: 'Damogo',
+                supply_product_id: 241,
+                supply_order_id: 76857645,
+                quantity: 150,
+                created_time: "2012-12-12 20:12:44"
+            },
         ]
+
     };
 };
 

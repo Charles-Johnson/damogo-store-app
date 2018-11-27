@@ -1,8 +1,10 @@
 import React from 'react';
 import {
     View,
-    Text
+    Text,
+    Button
 } from 'react-native'
+import Config from './common/Config';
 
 export default class SignOut extends React.Component {
     
@@ -13,7 +15,7 @@ export default class SignOut extends React.Component {
     render() {
         return(
             <View style={{ flex:1,paddingTop:100, alignItems: 'center', backgroundColor:'#34495e'}}>
-                <Text style={{ color: 'white', fontSize:15}}>Sign Out</Text>
+                <Button onPress={() => Config.temproraryLogOut()} title={"Sign Out"}/>
             </View>
         )
     }

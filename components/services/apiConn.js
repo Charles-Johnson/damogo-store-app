@@ -102,6 +102,82 @@ class ApiConn {
 
         Config.notifyListUpdatedListeners();  // Let everyone know there's new data!
     }
+
+
+    getListOfTemplates = function (limit, offset) {
+        Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
+        const jsonObj = {
+            route: 'get_product',
+            store_user_id: 0,
+            store_id: 0,
+            session_token: Config.sessionToken,
+            params: {
+                limit: limit,
+                offset: offset + 1,
+            }
+        }
+
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.get_templates); });
+        else
+            return this.fetchJson('/damogo-store/product', 'POST', jsonObj);
+    };
+    getStoreProfile = function () {
+        const jsonObj = {
+            route: 'get_store_profile',
+            store_user_id: 0,
+            store_id: 0,
+            session_token: Config.sessionToken,
+            params: {
+            }
+        }
+
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
+        else
+            return this.fetchJson('/damogo_store/profile', 'POST', jsonObj);
+    };
+    updateStoreProfile = function (owner_name, store_name, postal_address, phone_number, homepage, open_hours, open_days) {
+        const jsonObj = {
+            route: 'udpate_store_profile',
+            store_user_id: 0,
+            store_id: 0,
+            session_token: Config.sessionToken,
+            params: {
+                owner_name,
+                store_name,
+                postal_address,
+                phone_number,
+                homepage,
+                open_hours,
+                open_days
+            }
+        }
+
+        if (Config.STUB_DATA) {
+            Config.testData.get_storeProfile = jsonObj.params;
+            return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
+
+        }
+        else
+            return this.fetchJson('/damogo_store/profile', 'POST', jsonObj);
+    };
+    getOrderHistory = function (order_date) {
+        const jsonObj = {
+            route: 'get_supply_list',
+            store_user_id: 0,
+            store_id: 0,
+            session_token: Config.sessionToken,
+            params: {
+                order_date
+            }
+        }
+
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
+        else
+            return this.fetchJson('/damogo_store/supply', 'POST', jsonObj);
+    }
 }
 
 export default new ApiConn();

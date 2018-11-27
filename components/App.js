@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
-import { Platform, StyleSheet, Text, View, AsyncStorage } from 'react-native';
-import { DrawerNavigator, TabNavigator, createBottomTabNavigator } from 'react-navigation'
+import { Platform, StyleSheet, Text, View, AsyncStorage, YellowBox, TouchableOpacity } from 'react-native';
+import { createDrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -9,18 +9,25 @@ import ApiConn from './services/ApiConn';
 import SplashScreen from './SplashScreen';
 import HomeStoreUploads from './HomeStoreUploads';
 import StoreLogin from './Login';
-import FirstLaunch from './FirstLaunch';
-import SettingsScreen from './SettingsScreen';
-import ReorderSupplies from './ReorderSupplies';
-import SuppliesOrderHistory from './SuppliesOrderHistory';
-import CustomerSupport from './CustomerSupport';
-import Faq from './Faq';
-import Disclaimer from './Disclaimer';
+import FirstLaunch from './_Carousel';
 import SignOut from './SignOut';
-import HowToUse from './HowToUse';
 import FoodIsGone from './FoodIsGone';
 import OfferPage from './OfferPage';
-import SoldNotifications from './SoldNotifications'
+import SoldNotifications from './SoldNotifications';
+import { SettingsScreenStackNav } from './SettingsScreen';
+import { ReorderSuppliesStackNav } from './ReorderSupplies';
+import { SuppliesOrderHistoryStackNav } from './SuppliesOrderHistory';
+import { CustomerSupportStackNav } from './CustomerSupport';
+import { HowToUseStackNav } from './HowToUse';
+import { FaqStackNav } from './Faq';
+import { DisclaimerStackNav } from './Disclaimer';
+
+
+// TODO: Figure these out.
+YellowBox.ignoreWarnings([
+    "Warning: isMounted(...) is deprecated",
+    "Possible Unhandled Promise Rejection"
+]);
 
 
 export default class App extends Component {
@@ -106,67 +113,40 @@ const TabsScreen = createBottomTabNavigator({
         }
     });
 
-const MainDrawer = DrawerNavigator({
+const MainDrawer = createDrawerNavigator({
     ReorderSupplies: {
-        screen: ReorderSupplies
+        screen: ReorderSuppliesStackNav,
     },
     Settings: {
-        screen: SettingsScreen,
+        screen: SettingsScreenStackNav,
     },
     SuppliesOrderHistory: {
-        screen: SuppliesOrderHistory,
+        screen: SuppliesOrderHistoryStackNav,
     },
     CustomerSupport: {
-        screen: CustomerSupport,
+        screen: CustomerSupportStackNav,
     },
     HowToUse: {
-        screen: HowToUse,
+        screen: HowToUseStackNav,
     },
     Faq: {
-        screen: Faq
+        screen: FaqStackNav
     },
     Disclaimer: {
-        screen: Disclaimer
+        screen: DisclaimerStackNav
     },
     SignOut: {
         screen: SignOut,
     },
     Tab: {
-        screen: TabsScreen
+        screen: TabsScreen,
     }
 }, {
         initialRouteName: 'Tab',
         order: ['Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut', 'Tab'],
+        drawerToggleRoute: 'DrawerToggle',
         contentOptions: {
             activeTintColor: '#e91e63',
         }
     });
 
-
-
-
-
-
-
-
-
-
-
-
-
-// const hamburgerIcon = ({ navigation }) => ({
-//   headerLeft:
-//       <TouchableOpacity
-//           onPress={() => navigation.navigate('DrawerToggle')}
-//           style={{
-//               height: '100%',
-//               width: 60,
-//               // marginLeft: 10,
-//               justifyContent: 'center',
-//               alignItems: 'center',
-//               // borderWidth: 1, borderColor: 'red',
-//           }}
-//       >
-//           <Text style={{ fontFamily: 'FontAwesome', fontSize: 25, }} ></Text>
-//       </TouchableOpacity>
-// });
