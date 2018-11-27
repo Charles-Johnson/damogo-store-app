@@ -11,7 +11,8 @@ import {
     StyleSheet
     } from 'react-native'
 import App from './App';
-import Config from './services/config';
+import Config from './common/Config';
+// import firebase from 'react-native-firebase';
 export default class StoreLogin extends React.Component {
     constructor(props){
         super(props);
@@ -20,6 +21,7 @@ export default class StoreLogin extends React.Component {
             currentPswrd: "",
             status: "",
             count:3,
+            requestLoading:false
         }
     }
 
@@ -46,6 +48,34 @@ export default class StoreLogin extends React.Component {
         }
 
     }
+
+    // onLogin = () => {
+    //     this.setState({error:'',requestLoading:true})
+    //     const{currentLogin,currentPswrd}=this.state;
+        
+    //     firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
+    //     .then(()=>{
+    //         this.state({error:'',requestLoading:false});
+    //         // this.props.navigation.navigate()
+    //         })
+    //     .catch(()=>{
+    //         this.state({error:'Authentication failed',requestLoading:false});
+    //     })
+        
+    // }
+    // onSignUp = () => {
+    //     this.setState({error:'',requestLoading:true})
+    //     const{currentLogin,currentPswrd}=this.state;
+        
+    //     firebase.auth().createUserWithEmailAndPassword(currentLogin,currentPswrd)
+    //     .then(()=>{
+    //         this.state({error:'',requestLoading:false});
+    //         // this.props.navigation.navigate()
+    //         })
+    //     .catch(()=>{
+    //         this.state({error:'Authentication failed',requestLoading:false});
+    //     })
+    // }
     
     render() {
         if (this.state.status == true) {

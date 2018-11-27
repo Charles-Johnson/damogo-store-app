@@ -5,7 +5,11 @@ import {
     Switch,
     StyleSheet
 } from 'react-native'
+import Header from './common/Header';
 
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/apiConn';
 export default class NotificationSettings extends React.Component {
 
     static navigationOptions = {

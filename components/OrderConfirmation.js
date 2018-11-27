@@ -52,18 +52,41 @@ export default class OrderConfirmation extends React.Component {
                 }
               }, 2000);
 
+              this.containers = 0;
+              this.bags = 0;
+              this.DamoGO = 0;
+              this.displayList = [];
+
+              cbdList = this.props.navigation.getParam('cbd');
+
+              for (let i = 0; i < cbdList.length; i++) {
+                  if (cbdList[i].key === 'containers') this.containers =cbdList[i].value;
+                  else if (cbdList[i].key === 'bags') this.bags=cbdList[i].value;
+                  else if (cbdList[i].key === 'DamoGO') this.DamoGO=cbdList[i].value;
+                  this.displayList.push(cbdList[i].key)
+              }
+
+
             this.setState({
-                cbd:this.props.navigation.getParam('cbd').filter((item)=>item.value > 0),
-                tempOrder:this.tempOrder(),
+                cbd:this.props.navigation.getParam('cbd')
             })
         }
         catch (error) {
             console.error(error);
         }
     }
+    
+    renderList = (keyName, value) => {
+        return(
+            <View>
+                {(keyName === "containers") ? <Text>{value} Food Containers</Text> : null}
+                {(keyName === "bags") ? <Text>{value} Bags</Text> : null}
+                {(keyName === "DamoGO") ? <Text>{value} Damogo</Text> : null}
+            </View>
+        )
+    }
 
     render(){
-        const loopRender = this.state.cbd.map((item)=>{ return([item.value,item.key,"\n"].join(' '))})
 
         if (this.state.isLoading == true){
             return(
@@ -79,9 +102,11 @@ export default class OrderConfirmation extends React.Component {
                     <Text>
                         Order #{this.state.tempOrder}
                     </Text>
-                    <Text>
-                        {loopRender}
-                    </Text>
+                    <View>
+                        {(this.displayList.indexOf('containers') !== -1 && this.containers !== 0) ? this.renderList("containers", this.containers) : null}
+                        {(this.displayList.indexOf('bags') !== -1 && this.bags !== 0) ? this.renderList("bags", this.bags) : null}
+                        {(this.displayList.indexOf('DamoGO') !== -1 && this.DamoGO !== 0) ? this.renderList("DamoGO", this.DamoGO) : null}
+                    </View>
                     <Text 
                         style={{marginLeft:10, fontWeight:'bold', color:'black'}}>
                             Order on {new Date().getDate()+'/'+new Date().getMonth() +'/'+ new Date().getFullYear()+' at '+new Date().getHours()+':'+new Date().getMinutes()}

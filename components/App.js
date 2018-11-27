@@ -7,7 +7,7 @@ import SplashScreen from './SplashScreen';
 import HomeStoreUploads from './HomeStoreUploads';
 import StoreLogin from './Login';
 import FirstLaunch from './_Carousel';
-import Config from './services/config';
+import Config from './common/Config';
 import SignOut from './SignOut';
 import FoodIsGone from './FoodIsGone';
 import OfferPage from './OfferPage';
@@ -40,35 +40,20 @@ export default class App extends Component {
 
       var updateStatus = Config.updateStorage("alreadyLaunched", true)
       var userStatusVar = Config.signedIn()
-      this.setState({
-        view:"SplashScreen"
-      });
+
       if (updateStatus === 'created'){
-        this.setState({
-          firstLaunch:true
-        });
+        this.setState({ firstLaunch:true, view: "SplashScreen" });
       }
       else{
-        this.setState({
-          firstLaunch:false
-        });
+        this.setState({ firstLaunch:false, view: "SplashScreen" });
       }
-      
-        this.setState({
-          userStatus:userStatusVar
-        });
-      // console.log('status: ', this.state.userStatus);
-      // console.log('statusVar: ', userStatusVar);
-
       
       //await
     setTimeout(()=>{
       if(true){
-        this.setState({
-          view:"Home"
-        })
+        this.setState({ view:"Home" })
       }
-    }, 100);
+    }, 4000);
     
     
   }
@@ -79,8 +64,6 @@ export default class App extends Component {
       this.state.view === "SplashScreen" ? <SplashScreen/> 
         : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch/> 
           : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
-          // : this.state.view === "Home" && this.state.firstLaunch == false && this.state.userStatus == true ? <MainDrawer />
-            // : this.state.view === "Home" && this.state.firstLaunch == false  ? <StoreLogin /> 
               : <Error/>
       
     )

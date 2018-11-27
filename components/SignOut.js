@@ -4,7 +4,7 @@ import {
     Text,
     Button
 } from 'react-native'
-import Config from './services/config';
+import Config from './common/Config';
 
 export default class SignOut extends React.Component {
     

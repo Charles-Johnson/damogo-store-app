@@ -10,6 +10,11 @@ import {
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
 
+import Header from './common/Header';
+
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/apiConn';
 
 import ProfileSettings from './ProfileSettings'
 import NotificationSettings from './NotificationSettings'
@@ -20,17 +25,17 @@ import TabNav from './_TabNav';
 class SettingsScreen extends React.Component {
     
     static navigationOptions = {
-        //     header: null
-                title:'Settings'
+            header: null
         }
 
     constructor(props){
         super(props);
     }
+
     render() {
         return(
             <View>
-                {/* <Button title="das" onPress={()=>this.props.navigation.navigate('MainDrawer')}></Button> */}
+                <Header style={styles.headerText} title="Settings"/>
                 <TouchableOpacity 
                     onPress={()=>this.props.navigation.navigate('Profile')} 
                     style={styles.mainButtons}>

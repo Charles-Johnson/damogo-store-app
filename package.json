@@ -7,11 +7,15 @@
     "test": "jest"
   },
   "dependencies": {
-    "native-base": "^2.8.1",
     "react": "16.3.1",
     "react-native": "0.55.4",
     "react-native-app-intro-slider": "^1.0.1",
     "react-navigation": "^2.17.0"
+  },
+  "rnpm": {
+    "assets": [
+      "./assets/fonts/"
+    ]
   },
   "devDependencies": {
     "babel-jest": "23.6.0",

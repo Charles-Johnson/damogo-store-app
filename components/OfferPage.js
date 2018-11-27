@@ -1,9 +1,28 @@
 import React from 'react';
-import {Platform, StyleSheet, Text, View, FlatList, Dimensions, Image, TouchableOpacity, Button, ActivityIndicator, Modal, TouchableHighlight, TouchableWithoutFeedback, Alert} from 'react-native';
+import {
+    Platform, 
+    StyleSheet, 
+    Text, 
+    View, 
+    FlatList, 
+    Dimensions, 
+    Image, 
+    TouchableOpacity, 
+    Button, 
+    ActivityIndicator, 
+    Modal, 
+    TouchableHighlight, 
+    TouchableWithoutFeedback, 
+    Alert,
+    ScrollView,
+    RefreshControl
+} from 'react-native';
 
+import Header from './common/Header';
 
-import Header from './_Headerbar'
-import Config from './services/config';
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/apiConn';
 
 
 export default class OfferPage extends React.Component {
@@ -12,23 +31,18 @@ export default class OfferPage extends React.Component {
     super(props);
     this.state = {
         isLoading: true,
-        modalVisible: false
+        modalVisible: false,
+        templates:[],
+        page:0,
+        refreshToggle:true,
+        refreshing:false
     }
   }
 
   async componentDidMount(){
-    // try {
-    //       const response = await fetch('somewhere');
-    //       const responseJson = await response.json();
-    //       this.setState({
-    //           isLoading: false,
-    //           dataSource: responseJson.templates,
-    //       }, function () {
-    //       });
-    //   }
-    //   catch (error) {
-    //       console.error(error);
-    //   }
+    
+    this.refreshList();
+
     await setTimeout(()=>{
         if(true){
             this.setState({
@@ -36,11 +50,23 @@ export default class OfferPage extends React.Component {
             })
         }
     }, 1000);
+    Dimensions.addEventListener('change', () => {
+        this.setState({ refreshToggle: !this.state.refreshToggle, });
+    });
   }
 
-//   addTemplate=()=>{
-      
-//   }
+  refreshList = () => {
+
+    this.setState({ refreshing: true, });
+
+    ApiConn.getListOfTemplates(10,this.state.page).then((result)=>{
+        this.setState({
+            templates:result,
+            refreshing: false
+        })
+
+    })
+  }
 
   setModalVisible = (visible) => {
     this.setState({modalVisible: visible});
@@ -51,7 +77,7 @@ export default class OfferPage extends React.Component {
     if(this.state.isLoading){
       return(
         <View style={styles.container}>
-            <Header screen="PRODUCT SETUP"/>
+            <Header style={styles.headerText} title="Product Setup"/>
             <TouchableOpacity style={styles.addTemplateOpacity}>
                 <Text style={{}}>icon</Text>
                 <Text>Add New Template</Text>
@@ -61,10 +87,10 @@ export default class OfferPage extends React.Component {
         
       ) 
     }
-
+    const fullWidth = Dimensions.get('window').width
     return(
         <View style={styles.container}>
-        <Header screen="PRODUCT SETUP"/>
+        <Header style={styles.headerText} title="Product Setup"/>
         <TouchableOpacity 
             style={styles.addTemplateOpacity} 
             onPress={() => {this.setModalVisible(true)}} >
@@ -98,26 +124,23 @@ export default class OfferPage extends React.Component {
                     </TouchableWithoutFeedback>
             </TouchableOpacity>
         </Modal>
-        <FlatList
-            style={styles.flatList}
-            data={[
-                {key: 'Kimbap', status:'Sold But Not picked up'},
-                {key: 'Sandwich', status:'Sold & Picked Up'},
-                {key: 'Sausage', status:'Sold & Picked Up'},
-                {key: 'HotDog', status:'unsold'},
-                {key: 'Chocolate', status:'unsold'},
-                {key: 'Mandu', status:'unsold'},
-                {key: 'Hamburger', status:'unsold'},
-                {key: 'Pizza', status:'unsold'},
-                ]}
-                renderItem={({item}) => <View style={styles.flatListItem}>
-                                            <Text>
-                                                {item.key}
-                                            </Text>
-                                            <Text style={styles.flatListItemText}>
-                                                {item.status}
-                                            </Text>
-                                        </View>}/>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
+            <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
+        }>
+            <FlatList
+                style={styles.flatList}
+                data={this.state.templates}
+                renderItem={({item}) => 
+                    <View style={Styles.common.itemOuterView}>
+                        <Text>
+                            {item.key}
+                        </Text>
+                        <Text style={Styles.itemText}>
+                            {item.status}
+                        </Text>
+                    </View>}/>
+        </ScrollView>
+        
     </View>
     );
   }
@@ -127,14 +150,14 @@ const styles = StyleSheet.create({
     container:{
         flex:1,
         alignItems: 'center',
-        backgroundColor:'#34495e'
+        backgroundColor:Styles.backgroundWhite
     },
     addTemplateOpacity:{
         flexDirection:'row',
         alignItems:'center',
         width:Dimensions.get('window').width-20, 
         justifyContent:'space-around',
-        backgroundColor:'grey',
+        backgroundColor:'rgb(0, 117, 191)',
         height:50,
         borderRadius:10
     },

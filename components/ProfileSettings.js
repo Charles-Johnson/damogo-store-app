@@ -5,9 +5,14 @@ import {
     Image,
     TextInput,
     TouchableOpacity,
-    StyleSheet
+    StyleSheet,
+    ActivityIndicator
 } from 'react-native'
+import Header from './common/Header';
 
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/apiConn';
 export default class ProfileSettings extends React.Component {
 
     static navigationOptions = {
@@ -22,16 +27,66 @@ export default class ProfileSettings extends React.Component {
             currentStoreName:"",
             currentAddress:"",
             currentPhoneNumber:"",
-            currentOpenClose:""
+            currentHomePage:"",
+            currentOpenHours:"",
+            currentOpenDays:"",
+            isLoading:true,
+
         }
     }
-    componentDidMount(){
-        //fetch for info
+    async componentDidMount(){
+    
+        this.refreshList();
+    
+        await setTimeout(()=>{
+            if(true){
+                this.setState({
+                    isLoading: false
+                })
+            }
+        }, 1000);
+      }
+    
+    refreshList = () => {
+
+        this.setState({ refreshing: true, });
+
+        ApiConn.getStoreProfile().then((result)=>{
+            this.setState({
+                currentOwner:result.owner_name,
+                currentStoreName:result.store_name,
+                currentAddress:result.postal_address,
+                currentPhoneNumber:result.phone_number,
+                currentHomepage:result.homepage,
+                currentOpenHours:result.open_hours,
+                currentOpenDays:result.open_days,
+                refreshing: false
+            })
+        })
     }
+
     saveFunction = () =>{
-        //fetch with all info
+        ApiConn.updateStoreProfile(
+            this.state.currentOwner,
+            this.state.currentStoreName,
+            this.state.currentAddress,
+            this.state.currentPhoneNumber,
+            this.state.currentHomepage,
+            this.state.currentOpenHours,
+            this.state.currentOpenDays).then((result)=>{
+                this.refreshList()
+            })
     }
+
     render() {
+        if(this.state.isLoading){
+            return(
+                <View style={styles.container}>
+                    <ActivityIndicator/>
+                </View>
+            ) 
+          }
+          
         return(
             <View style={styles.container}>
                 <View style={styles.lineView}>
@@ -78,16 +133,35 @@ export default class ProfileSettings extends React.Component {
                 </View>
                 <View style={styles.lineView}>
                     <Text>
-                        Store Open Hours and Days
+                        Home Page
                     </Text>
                     <TextInput 
                         style={styles.inputElem} 
-                        onChangeText={(currentOpenClose) => this.setState({currentOpenClose})} 
-                        value={this.state.currentOpenClose}/>
+                        onChangeText={(currentHomepage) => this.setState({currentHomepage})} 
+                        value={this.state.currentHomepage}/>
+                </View>
+                <View style={styles.lineView}>
+                    <Text>
+                        Store Open Hours
+                    </Text>
+                    <TextInput 
+                        style={styles.inputElem} 
+                        onChangeText={(currentOpenHours) => this.setState({currentOpenHours})} 
+                        value={this.state.currentOpenHours}/>
+                </View>
+                <View style={styles.lineView}>
+                    <Text>
+                        Store Open Days
+                    </Text>
+                    <TextInput 
+                        style={styles.inputElem} 
+                        onChangeText={(currentOpenDays) => this.setState({currentOpenDays})} 
+                        value={this.state.currentOpenDays}/>
                 </View>
                 <View style={styles.lineView}>
                     <TouchableOpacity 
-                        style={styles.saveButton}>
+                        style={styles.saveButton}
+                        onPress={()=>this.saveFunction()}>
                             <Text>
                                 SAVE
                             </Text>
