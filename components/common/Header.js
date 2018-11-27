@@ -50,7 +50,7 @@ export default class Header extends Component {
                         fontSize: 25,
                     }}>{this.props.title}</Text>
                     <View>
-                    {(this.props.filter) ? <TouchableOpacity onPress={()=> this.props.filterFunction()}><Text>ICON</Text></TouchableOpacity>:null}
+                    {(this.props.filterFunction) ? <TouchableOpacity onPress={()=> this.props.filterFunction()}><Text>ICON</Text></TouchableOpacity>:null}
                         
                     </View>
                 </View>
