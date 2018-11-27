@@ -85,7 +85,6 @@ export default class HomeStoreUploads extends React.Component {
 
     async datePressed() {
         Config.log(3, "HomeStoreUploads: datePressed.");
-        Config.log(5, "HomeStoreUploads: datePressed. this:", this);
         try {
             const { action, year, month, day } = await DatePickerAndroid.open({
                 date: this.state.currentDate,
