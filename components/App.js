@@ -47,7 +47,8 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
 
         // Get uploads data from API server for today.
-        ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
+        // ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
+        ApiConn.getListOfUploads(new Date(2018, 10, 3), Object.keys(Config.itemStates));
 
         // Assign to the Config a reference to the drawer navigator.
         // Config.drawerNavigator = this.refs.mainDrawer;

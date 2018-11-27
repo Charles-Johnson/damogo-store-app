@@ -4,9 +4,10 @@ import {
     View,
     ScrollView,
     Text,
+    Image,
     FlatList,
     TouchableOpacity,
-    Alert,
+    // Alert,
     DatePickerAndroid,
     RefreshControl,
     Dimensions,
@@ -185,12 +186,15 @@ export default class HomeStoreUploads extends React.Component {
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
                 <View style={Styles.common.itemInnerView}>
-                    <Text style={styles.itemText}>
-                        {thisItem.item.product_name}
-                    </Text>
-                    <Text style={styles.itemText}>
-                        {thisItem.item.num_offers}
-                    </Text>
+                    <Image style={Styles.common.itemPic} source={require('../assets/images/uploads/default_sm.jpg')} />
+                    <View style={Styles.common.itemTextWrapper}>
+                        <Text style={styles.itemText}>
+                            {thisItem.item.product_name}
+                        </Text>
+                        <Text style={styles.itemText}>
+                            {thisItem.item.num_offers}
+                        </Text>
+                    </View>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
             </View>
@@ -249,6 +253,11 @@ const styles = {
         color: Styles.colors.textBlue,
         // height: 30,
         // backgroundColor: 'green',
+    },
+    itemText: {
+        fontWeight: 'bold',
+        // borderWidth: 1,
+        // borderColor: 'red'
     },
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
