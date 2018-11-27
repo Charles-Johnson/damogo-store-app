@@ -7,8 +7,8 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    STUB_DATA = true;
-    // STUB_DATA = false;
+    // STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
     pageSize = 10;
@@ -17,7 +17,8 @@ class Config {
     drawerNavigator = null;
 
     // Used by the ApiConn to point to the API server.
-    apiUrl = "http://damogoapi.wcoding.com:8880/";
+    // apiUrl = "http://damogoapi.wcoding.com:8880/";
+    apiUrl = "https://damogoapi.wcoding.com:8844/";
 
 
     // =======================================================================
