@@ -65,7 +65,7 @@ class ApiConn {
             store_user_id: 0,
             store_id: 0,
             session_token: Config.sessionToken,
-            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',
+            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
             params: {
                 offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
                 filter: inFilters,

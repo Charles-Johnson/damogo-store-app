@@ -206,7 +206,7 @@ export default class HomeStoreUploads extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderAllFilters()}></Header>
+                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderAllFilters()} navigation={this.props.navigation}></Header>
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
@@ -217,7 +217,7 @@ export default class HomeStoreUploads extends React.Component {
                         {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
                     </View>
                 </ScrollView>
-            </View>
+            </View >
         )
     }
 }

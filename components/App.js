@@ -49,6 +49,10 @@ export default class App extends Component {
         // Get uploads data from API server for today.
         ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
 
+        // Assign to the Config a reference to the drawer navigator.
+        // Config.drawerNavigator = this.refs.mainDrawer;
+        Config.drawerNavigator = MainDrawer.navigationOptions;
+
         // await
         setTimeout(() => {
             this.setState({ view: "Home" });
@@ -59,7 +63,7 @@ export default class App extends Component {
         return (
             this.state.view === "SplashScreen" ? <SplashScreen />
                 : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
-                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
+                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer ref="mainDrawer" />
                         : <Error />
             // <HomeStoreUploads></HomeStoreUploads>
         )

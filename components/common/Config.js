@@ -11,6 +11,9 @@ class Config {
     STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
+    // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
+    drawerNavigator = null;
+
     // Used by the ApiConn to point to the API server.
     apiUrl = "http://damogoapi.wcoding.com:8880/";
 
