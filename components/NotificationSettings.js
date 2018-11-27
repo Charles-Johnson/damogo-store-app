@@ -9,24 +9,24 @@ import Header from './common/Header';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/apiConn';
+import ApiConn from './services/ApiConn';
 export default class NotificationSettings extends React.Component {
 
     static navigationOptions = {
         //     header: null
-                title:'Notifications'
-        }
+        title: 'Notifications'
+    }
 
-    constructor(props){
+    constructor(props) {
         super(props);
-        this.state={
-            switchValuePush:false,
-            switchValueMute:false
+        this.state = {
+            switchValuePush: false,
+            switchValueMute: false
         }
     }
 
     render() {
-        return(
+        return (
             <View style={styles.container}>
                 <Text style={styles.descriptionText}>
                     You will receive notifications when a customer makes a purchase
@@ -35,16 +35,16 @@ export default class NotificationSettings extends React.Component {
                     <Text>
                         Push Notifications
                     </Text>
-                    <Switch 
-                        onValueChange={(val) => { this.setState({switchValuePush:val})}} 
-                        value={this.state.switchValuePush}/>
+                    <Switch
+                        onValueChange={(val) => { this.setState({ switchValuePush: val }) }}
+                        value={this.state.switchValuePush} />
                 </View>
                 <View style={styles.itemContainer}>
                     <Text>ICON</Text>
                     <Text>Mute Notifications</Text>
-                    <Switch 
-                        onValueChange={(val) => { this.setState({switchValueMute:val})}} 
-                        value={this.state.switchValueMute}/>
+                    <Switch
+                        onValueChange={(val) => { this.setState({ switchValueMute: val }) }}
+                        value={this.state.switchValueMute} />
                 </View>
             </View>
         )
@@ -52,18 +52,18 @@ export default class NotificationSettings extends React.Component {
 }
 
 const styles = StyleSheet.create({
-    container:{
-        flex:1,
-        paddingTop:10,
+    container: {
+        flex: 1,
+        paddingTop: 10,
         alignItems: 'center',
-        backgroundColor:'#34495e'
+        backgroundColor: '#34495e'
     },
-    descriptionText:{
+    descriptionText: {
         color: 'white',
-        fontSize:15
+        fontSize: 15
     },
-    itemContainer:{
-        flexDirection:'row',
-        alignItems:'center'
+    itemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center'
     }
 })

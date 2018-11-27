@@ -8,13 +8,13 @@ import {
     Button,
     StyleSheet
 } from 'react-native'
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
+import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
 
 import Header from './common/Header';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/apiConn';
+import ApiConn from './services/ApiConn';
 
 import ProfileSettings from './ProfileSettings'
 import NotificationSettings from './NotificationSettings'
@@ -23,43 +23,43 @@ import TabNav from './_TabNav';
 
 
 class SettingsScreen extends React.Component {
-    
-    static navigationOptions = {
-            header: null
-        }
 
-    constructor(props){
+    static navigationOptions = {
+        header: null
+    }
+
+    constructor(props) {
         super(props);
     }
 
     render() {
-        return(
+        return (
             <View>
-                <Header style={styles.headerText} title="Settings"/>
-                <TouchableOpacity 
-                    onPress={()=>this.props.navigation.navigate('Profile')} 
+                <Header style={styles.headerText} title="Settings" />
+                <TouchableOpacity
+                    onPress={() => this.props.navigation.navigate('Profile')}
                     style={styles.mainButtons}>
-                        <Text>
-                            Profile
-                        </Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                    onPress={()=>this.props.navigation.navigate('Notifications')}
-                    style={styles.mainButtons}>
-                        <Text>
-                            NotificationSettings
+                    <Text>
+                        Profile
                         </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                    onPress={()=>this.props.navigation.navigate('ChangePassword')}
+                    onPress={() => this.props.navigation.navigate('Notifications')}
                     style={styles.mainButtons}>
-                        <Text>
-                            PasswordSettiings
+                    <Text>
+                        NotificationSettings
+                        </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    onPress={() => this.props.navigation.navigate('ChangePassword')}
+                    style={styles.mainButtons}>
+                    <Text>
+                        PasswordSettiings
                         </Text>
                 </TouchableOpacity>
             </View>
         )
-    } 
+    }
 }
 
 export const SettingsScreenStackNav = createStackNavigator({
@@ -70,11 +70,11 @@ export const SettingsScreenStackNav = createStackNavigator({
 })
 
 const styles = StyleSheet.create({
-    mainButtons:{
-        height:40,
-        justifyContent:'center',
-        alignItems:'center',
-        borderColor:'grey',
-        borderWidth:1
+    mainButtons: {
+        height: 40,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderColor: 'grey',
+        borderWidth: 1
     }
 })
