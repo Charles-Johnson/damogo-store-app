@@ -75,6 +75,9 @@ class Styles {
             alignItems: 'center',
             width: '100%',
         },
+        filterWrapper: {
+            width: '100%',
+        },
         headerSeparator: {
             alignSelf: 'center',
             width: '90%',
@@ -130,9 +133,9 @@ class Styles {
             // backgroundColor: 'blue',
         },
         itemInnerView: {
-            paddingHorizontal: 20,
+            paddingHorizontal: 10,
             flexDirection: 'row',
-            justifyContent: 'space-between',
+            // justifyContent: 'space-between',
             alignItems: 'center',
             width: '100%',
             height: '100%',
@@ -144,7 +147,17 @@ class Styles {
             position: 'absolute',
             left: 0,
             width: 10,
-            height: '80%',
+            height: 65,
+        },
+        itemTextWrapper: {
+            flex: 1,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingLeft: 10,
+        },
+        itemPic: {
+            marginTop: 1,
+            height: 65,
         },
         dropShadow: {
             // For Android.

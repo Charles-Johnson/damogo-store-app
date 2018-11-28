@@ -5,6 +5,7 @@ import {
     TouchableOpacity,
 } from 'react-native';
 
+import Config from './Config';
 import Styles from './Styles';
 
 export default class Header extends Component {
@@ -26,7 +27,10 @@ export default class Header extends Component {
                     position: 'relative',
                 }}>
                     <TouchableOpacity
-                        onPress={() => navigation.navigate('DrawerToggle')}
+                        onPress={() => {
+                            if (typeof this.props.navigation !== 'undefined') this.props.navigation.openDrawer();
+                            else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
+                        }}
                         style={{
                             height: '100%',
                             width: 60,

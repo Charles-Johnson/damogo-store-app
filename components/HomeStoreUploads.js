@@ -4,9 +4,10 @@ import {
     View,
     ScrollView,
     Text,
+    Image,
     FlatList,
     TouchableOpacity,
-    Alert,
+    // Alert,
     DatePickerAndroid,
     RefreshControl,
     Dimensions,
@@ -16,6 +17,7 @@ import {
 // import SettingsScreen from './SettingsScreen'
 // import {hamburgerIcon} from './../App'
 import Header from './common/Header';
+import FilterButton from './common/FilterButton';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -50,9 +52,10 @@ export default class HomeStoreUploads extends React.Component {
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
 
-        Config.addListUpdatedListener(() => {
-            Config.log(5, "HomeStoreUploads: addListUpdatedListener: handler: List updated.");
-            this.setState({ refreshing: false, });
+        // Listen for any changes in the offer list.
+        Config.addOffersUpdatedListener(() => {
+            Config.log(5, "HomeStoreUploads: addOffersUpdatedListener: handler: List updated.");
+            this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
         });
     }
 
@@ -61,23 +64,24 @@ export default class HomeStoreUploads extends React.Component {
     refreshList() {
         Config.log(3, "HomeStoreUploads: refreshList.");
 
-        this.setState({ refreshing: true, });
+        this.setState({ refreshing: true, });  // Start the spinner!
 
-        // Get new list of uploads from the API server!
-        ApiConn.getListOfUploads(this.state.currentDate, this.state.showingItems);
+        ApiConn.getListOfUploads(this.state.currentDate, this.state.showingItems);  // Get new list of uploads from the API server!
     }
 
 
-    filterItemPressed(inKey) {
-        Config.log(3, "HomeStoreUploads: filterItemPressed: inKey:", inKey);
+    filterItemPressed(inValue) {
+        Config.log(3, "HomeStoreUploads: filterItemPressed: inValue:", inValue);
+
+        const thisKey = Object.keys(Config.itemStates).find(key => Config.itemStates[key].toUpperCase() === inValue);  // Get array key for incoming value.
 
         // Toggle the existence of a offer_state within the this.state.showingItems.
-        const idxStatus = this.state.showingItems.indexOf(inKey);  // Check to see if the key is already in the status list.
+        const idxStatus = this.state.showingItems.indexOf(thisKey);  // Check to see if the key is already in the status list.
         Config.log(5, "HomeStoreUploads: filterItemPressed: idxStatus:", idxStatus);
 
         let tempStatuses = this.state.showingItems;  // Have to use a temp, because splice and push changes in place and returns something else.
         if (idxStatus !== -1) { tempStatuses.splice(idxStatus, 1); }  // If it exists, remove it.
-        else { tempStatuses.push(inKey); }  // Else, add it.
+        else { tempStatuses.push(thisKey); }  // Else, add it.
 
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
@@ -85,7 +89,6 @@ export default class HomeStoreUploads extends React.Component {
 
     async datePressed() {
         Config.log(3, "HomeStoreUploads: datePressed.");
-        Config.log(5, "HomeStoreUploads: datePressed. this:", this);
         try {
             const { action, year, month, day } = await DatePickerAndroid.open({
                 date: this.state.currentDate,
@@ -104,8 +107,8 @@ export default class HomeStoreUploads extends React.Component {
     }
 
 
-    renderAllFilters() {
-        Config.log(3, "HomeStoreUploads: renderAllFilters.");
+    renderUnderHeader() {
+        Config.log(3, "HomeStoreUploads: renderUnderHeader.");
 
         // Create the date String to display in the header area.
         const dateString = monthNames[this.state.currentDate.getMonth()] + ' ' + this.state.currentDate.getDate() + ', ' + this.state.currentDate.getFullYear();
@@ -113,33 +116,16 @@ export default class HomeStoreUploads extends React.Component {
         // Create an array of <TouchableOpacity> items for each of the filter items.
         let allItems = [];
         for (let key in Config.itemStates) {
-            if (Config.itemStates.hasOwnProperty(key)) {
-                Config.log(5, "HomeStoreUploads: renderAllFilters: key:", key);
+            Config.log(5, "HomeStoreUploads: renderUnderHeader: key:", key);
 
-                // Defaults.
-                let enabledFilter = null;
-                let enabledFilterClose = null;
-                let closeIcon = "O";
-
-                // If the current state processed is a displayed state.
-                if (this.state.showingItems.indexOf(key) !== -1) {
-                    enabledFilter = Styles.common.filterToggleEnabled;
-                    enabledFilterClose = Styles.common.filterToggleEnabledClose;
-                    closeIcon = "X";
-                }
-
-                // Add the JSX snippets!
-                allItems.push(
-                    <TouchableOpacity style={[Styles.common.filterToggle, enabledFilter]} key={key} onPress={() => this.filterItemPressed(key)}>
-                        <Text style={[Styles.common.filterToggleClose, enabledFilterClose]}>{closeIcon}</Text>
-                        <Text style={Styles.common.filterToggleText}>{Config.itemStates[key].toUpperCase()}</Text>
-                    </TouchableOpacity>
-                );
-            }
+            // Add the JSX snippets!
+            allItems.push(
+                <FilterButton key={key} value={Config.itemStates[key].toUpperCase()} enabled={(this.state.showingItems.indexOf(key) !== -1)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+            );
         }
 
         return (
-            <View style={styles.filterWrapper}>
+            <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
                 <TouchableOpacity style={styles.dateWrapper} onPress={() => this.datePressed()}>
                     <Text style={styles.dateText}>{dateString}</Text>
@@ -186,12 +172,16 @@ export default class HomeStoreUploads extends React.Component {
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
                 <View style={Styles.common.itemInnerView}>
-                    <Text style={styles.itemText}>
-                        {thisItem.item.product_name}
-                    </Text>
-                    <Text style={styles.itemText}>
-                        {thisItem.item.offer_state}
-                    </Text>
+                    {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
+                    <Image style={Styles.common.itemPic} source={require('../assets/images/uploads/default_sm.jpg')} />
+                    <View style={Styles.common.itemTextWrapper}>
+                        <Text style={styles.itemText}>
+                            {thisItem.item.product_name}
+                        </Text>
+                        <Text style={styles.itemText}>
+                            {thisItem.item.num_offers}
+                        </Text>
+                    </View>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
             </View>
@@ -200,14 +190,14 @@ export default class HomeStoreUploads extends React.Component {
 
     render() {
         Config.log(3, "HomeStoreUploads: render.");
-        Config.log(5, "HomeStoreUploads: render. this.state:", this.state);
+        // Config.log(5, "HomeStoreUploads: render. this.state:", this.state);
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderAllFilters()}></Header>
+                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
@@ -218,15 +208,12 @@ export default class HomeStoreUploads extends React.Component {
                         {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
                     </View>
                 </ScrollView>
-            </View>
+            </View >
         )
     }
 }
 
 const styles = {
-    filterWrapper: {
-        width: '100%',
-    },
     dateWrapper: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -243,13 +230,18 @@ const styles = {
         // backgroundColor: 'blue',
     },
     dateTextEditIcon: {
-        marginTop: 10,
+        // marginTop: 10,
         marginHorizontal: 10,
         fontFamily: 'FontAwesome',
         fontSize: 20,
         color: Styles.colors.textBlue,
         // height: 30,
         // backgroundColor: 'green',
+    },
+    itemText: {
+        fontWeight: 'bold',
+        // borderWidth: 1,
+        // borderColor: 'red'
     },
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },

@@ -7,11 +7,23 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    STUB_DATA = true;
+    // STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
+    pageSize = 10;
+
+    // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
+    drawerNavigator = null;
+
     // Used by the ApiConn to point to the API server.
-    apiUrl = "http://damogoapi.wcoding.com:8088/";
+    // apiUrl = "http://damogoapi.wcoding.com:8880/";
+    apiUrl = "https://damogoapi.wcoding.com:8844/";
+
+
+    // =======================================================================
+    // OFFERS
+    // =======================================================================
 
     // Used to translate item state codes into Strings
     itemStates = {
@@ -29,21 +41,50 @@ class Config {
     uploadsListUpdated = [];
 
     // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addListUpdatedListener = function (newListener) {
-        this.log(3, "Config: addListUpdatedListener: newListener:", newListener);
+    addOffersUpdatedListener = function (newListener) {
+        this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the uploadsListUpdated array.
         const idxListener = this.uploadsListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the uploadsListUpdated list.
-        this.log(5, "Config: addListUpdatedListener: idxListener:", idxListener);
+        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener !== -1) { this.uploadsListUpdated.splice(idxListener, 1); }  // If it exists, remove it.
-        else { this.uploadsListUpdated.push(newListener); }  // Else, add it.
+        if (idxListener === -1) { this.uploadsListUpdated.push(newListener); }  // If it doesn't exist, add it.
     };
 
     // Convenience function to notify everyone on the uploadsListUpdated list.
-    notifyListUpdatedListeners = function () {
-        this.log(3, "Config: notifyListUpdatedListeners.");
+    notifyOffersUpdatedListeners = function () {
+        this.log(3, "Config: notifyOffersUpdatedListeners.");
         for (let i = 0; i < this.uploadsListUpdated.length; i++) {
             if (typeof this.uploadsListUpdated[i] === 'function') this.uploadsListUpdated[i]();
+        }
+    };
+
+
+    // =======================================================================
+    // TEMPLATES
+    // =======================================================================
+
+    // Storage for all things coming in.
+    allPortions = [];
+    allSingles = [];
+
+    // Components that want to know when new things come in. Should be populated with callbacks.
+    templatesListUpdated = [];
+
+    // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
+    addTemplatesUpdatedListener = function (newListener) {
+        this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
+        // Toggle the existence of a listener within the templatesListUpdated array.
+        const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
+        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener);
+
+        if (idxListener === -1) { this.templatesListUpdated.push(newListener); }  // If it doesn't exist, add it.
+    };
+
+    // Convenience function to notify everyone on the templatesListUpdated list.
+    notifyTemplatesUpdatedListeners = function (listShouldReset) {
+        this.log(3, "Config: notifyTemplatesUpdatedListeners.");
+        for (let i = 0; i < this.templatesListUpdated.length; i++) {
+            if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
         }
     };
 
@@ -190,13 +231,14 @@ class Config {
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {
-        get_offer: [
+        get_offers: [
             {
                 product_name: "Cheese Pizza",
                 store_id: 0,
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 1,
             },
             {
                 product_name: "Pepperoni Pizza",
@@ -204,6 +246,7 @@ class Config {
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 2,
             },
             {
                 product_name: "Mushroom Pizza",
@@ -211,6 +254,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 3,
             },
             {
                 product_name: "Calzone",
@@ -218,6 +262,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 4,
             },
             {
                 product_name: "Cobb Salad",
@@ -225,6 +270,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 5,
             },
             {
                 product_name: "Bread Sticks",
@@ -232,40 +278,105 @@ class Config {
                 offer_state: 'P',
                 product_id: 1,
                 offer_id: 1,
+                num_offers: 6,
             },
         ],
         get_templates: [
             {
-                key: 'Kimbap',
-                status: 'Sold But Not picked up'
+                product_id: 1,
+                product_type: 'P',
+                product_name: 'Kimbap',
+                original_price: 5000,
+                sale_price: 2500,
+                discount: 50,
+                unit: "1 roll",
+                pickup_start_time: "18:00",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Sandwich',
-                status: 'Sold & Picked Up'
+                product_id: 2,
+                product_type: 'S',
+                product_name: 'Sandwhich',
+                original_price: 10000,
+                sale_price: 6000,
+                discount: 40,
+                unit: "1",
+                pickup_start_time: "17:00",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Sausage',
-                status: 'Sold & Picked Up'
+                product_id: 3,
+                product_type: 'P',
+                product_name: 'Sausage',
+                original_price: 10000,
+                sale_price: 4000,
+                discount: 60,
+                unit: "1 link",
+                pickup_start_time: "18:00",
+                pickup_end_time: "21:00",
+                image_path: ""
             },
             {
-                key: 'HotDog',
-                status: 'unsold'
+                product_id: 4,
+                product_type: 'S',
+                product_name: 'Hot Dog',
+                original_price: 5000,
+                sale_price: 3000,
+                discount: parseInt((3000 / 5000) * 100),
+                unit: "1",
+                pickup_start_time: "19:00",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Chocolate',
-                status: 'unsold'
+                product_id: 5,
+                product_type: 'P',
+                product_name: 'Chocolate',
+                original_price: 15000,
+                sale_price: 6000,
+                discount: parseInt((6000 / 15000) * 100),
+                unit: "1 kg",
+                pickup_start_time: "20:00",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Mandu',
-                status: 'unsold'
+                product_id: 6,
+                product_type: 'P',
+                product_name: 'Mandu',
+                original_price: 4000,
+                sale_price: 2000,
+                discount: 50,
+                unit: "5 mandus",
+                pickup_start_time: "16:00",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Hamburger',
-                status: 'unsold'
+                product_id: 7,
+                product_type: 'S',
+                product_name: 'Hamburger',
+                original_price: 15000,
+                sale_price: 6000,
+                discount: parseInt((6000 / 15000) * 100),
+                unit: "1",
+                pickup_start_time: "19:30",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
             {
-                key: 'Pizza',
-                status: 'unsold'
+                product_id: 8,
+                product_type: 'P',
+                product_name: 'Pizza',
+                original_price: 8000,
+                sale_price: 4000,
+                discount: 50,
+                unit: "2 slices",
+                pickup_start_time: "18:45",
+                pickup_end_time: "22:00",
+                image_path: ""
             },
         ],
         get_storeProfile:
