@@ -15,7 +15,7 @@ export default class SignOut extends React.Component {
     render() {
         return(
             <View style={{ flex:1,paddingTop:100, alignItems: 'center', backgroundColor:'#34495e'}}>
-                <Button onPress={() => Config.temproraryLogOut()} title={"Sign Out"}/>
+                <Button onPress={() => Config.LogOut()} title={"Sign Out"}/>
             </View>
         )
     }

@@ -35,7 +35,7 @@ class SettingsScreen extends React.Component {
     render() {
         return (
             <View>
-                <Header style={styles.headerText} title="Settings" />
+                <Header style={styles.headerText} title="Settings" navigation={this.props.navigation} />
                 <TouchableOpacity
                     onPress={() => this.props.navigation.navigate('Profile')}
                     style={styles.mainButtons}>

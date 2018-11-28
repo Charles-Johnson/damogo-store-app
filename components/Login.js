@@ -38,14 +38,15 @@ export default class StoreLogin extends React.Component {
             status:loggedOrNot,
         })
         var config = {
-            apiKey: "AIzaSyA2-Sbe2y-ogG5Snx22cXqvPhPwQvKrA3g",
-            authDomain: "test-project-damogo.firebaseapp.com",
-            databaseURL: "https://test-project-damogo.firebaseio.com",
-            projectId: "test-project-damogo",
-            storageBucket: "test-project-damogo.appspot.com",
-            messagingSenderId: "1084821748222"
-          };
-          firebase.initializeApp(config);
+            apiKey: "AIzaSyA9umF2ITEM0qL8UQvmVqzffvSRiH4pRlY",
+            authDomain: "damogo-store.firebaseapp.com",
+            databaseURL: "https://damogo-store.firebaseio.com",
+            projectId: "damogo-store",
+            storageBucket: "damogo-store.appspot.com",
+            messagingSenderId: "466819530480"
+        };
+        firebase.initializeApp(config);
+
         
           console.log("Navigation: ",this.props.navigation)
     }

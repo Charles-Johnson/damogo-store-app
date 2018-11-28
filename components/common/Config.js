@@ -151,7 +151,8 @@ class Config {
         }
 
     };
-    //Check if the AsyncStorage has the same key and value
+    // Check if the AsyncStorage has the same key and value
+    // Returns true if exist
     checkStorage = function (key,value) {
         AsyncStorage.getItem(key).then(response => {
             if (response !== null && response === value) {
@@ -182,12 +183,15 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     };
 
-    // should be removed
-    temproraryLogOut = function () {
+    LogOut = function () {
+        // testing first launch functionality
         AsyncStorage.removeItem("alreadyLaunched");
-        AsyncStorage.removeItem("LoggedIn");
+
+        //removing from config and asyncstorage
+        AsyncStorage.removeItem("session_token");
+        this.results = null
     };
-    TempUsers = { 'Lkispl': 'Qwe123', 'Qweasd': 'Qwe123' };
+    //should be removed
     temproraryLogInCheck = function () {
         AsyncStorage.getItem("LoggedIn").then(value => {
             if (value === null) {

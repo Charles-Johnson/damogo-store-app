@@ -41,10 +41,14 @@ export default class App extends Component {
     }
 
     componentDidMount() {
+        // checking if the app was launched before
+        var updateStatus = Config.checkStorage("alreadyLaunched", true)
 
-        var updateStatus = Config.updateStorage("alreadyLaunched", true)
-
-        if (updateStatus === 'created') { this.setState({ firstLaunch: true, view: "SplashScreen" }); }
+        if (!updateStatus) { 
+            // First launch detected and setting to the async that it was launched.
+            this.setState({ firstLaunch: true, view: "SplashScreen" });
+            Config.setToStorage("alreadyLaunched",true)
+        }
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
 
         // Get uploads data from API server for today.
@@ -54,23 +58,45 @@ export default class App extends Component {
         // Get templates from API server from beginning.
         ApiConn.getListOfTemplates(Config.pageSize, 0);
         // ApiConn.getListOfTemplates(0, 10);
-
-        // await
-        setTimeout(() => {
-            this.setState({ view: "Home" });
-        }, 1000);
+        Config.initializeConfig()
+        // 
+        this.setState({ view: "Home" });
     }
 
     render() {
         return (
-            this.state.view === "SplashScreen" ? <SplashScreen />
-                : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstLaunch />
-                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
+            this.state.view === "SplashScreen" ? <SplashStack />
+                : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstStack />
+                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainStack />
                         : <Error />
             // <HomeStoreUploads></HomeStoreUploads>
         )
     }
 }
+const MainStack = createStackNavigator({
+    MainDrawer:{screen:MainDrawer},
+    SplashScreen:{screen:SplashScreen},
+    FirstLaunch:{screen:FirstLaunch}
+},
+{
+    initialRouteName:"MainDrawer"
+})
+const SplashStack = createStackNavigator({
+    SplashScreen:{screen:SplashScreen},
+    FirstLaunch:{screen:FirstLaunch}, 
+    MainDrawer:{screen:MainDrawer},
+},
+{
+    initialRouteName:"SplashScreen"
+})
+const FirstStack = createStackNavigator({
+    FirstLaunch:{screen:FirstLaunch},
+    MainDrawer:{screen:MainDrawer},
+    SplashScreen:{screen:SplashScreen}
+},
+{
+    initialRouteName:"FirstLaunch"
+})
 
 const TabsScreen = createBottomTabNavigator({
     FoodIsGone: {
