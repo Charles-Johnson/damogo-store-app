@@ -7,14 +7,14 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    // STUB_DATA = true;
-    STUB_DATA = false;
+    STUB_DATA = true;
+    // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
     pageSize = 10;
 
     // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-    drawerNavigator = null;
+    // drawerNavigator = null;
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
@@ -133,6 +133,7 @@ class Config {
         }
     }
 
+    //should be deleted following 3 functions to replace it.
     updateStorage = function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
         if (resetItemFlag == true) {
             AsyncStorage.setItem(keyToUpdate, valueToUpdate);
@@ -150,7 +151,7 @@ class Config {
         }
 
     };
-
+    //Check if the AsyncStorage has the same key and value
     checkStorage = function (key,value) {
         AsyncStorage.getItem(key).then(response => {
             if (response !== null && response === value) {
@@ -161,10 +162,12 @@ class Config {
             }
         })
     };
+    //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate,valToUpdate){
         AsyncStorage.setItem(keyToUpdate, valToUpdate);
         return true
     };
+    //Get the item from AsyncStorage by key
     getFromStorage = function(key){
         AsyncStorage.getItem(key).then(value => {
             if (value !== null) {
@@ -179,7 +182,7 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     };
 
-
+    // should be removed
     temproraryLogOut = function () {
         AsyncStorage.removeItem("alreadyLaunched");
         AsyncStorage.removeItem("LoggedIn");
@@ -195,7 +198,7 @@ class Config {
             }
         })
     };
-
+    //should be removed. For testing purposes only
     GUID = function () {
         function s4() {
             return Math.floor((1 + Math.random()) * 0x10000)
@@ -204,7 +207,7 @@ class Config {
         }
         return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
     };
-
+    //Should be removed replaced with getFromStorage
     signedIn = async function () {
         try {
             //   await AsyncStorage.getItem("session_token").then(value => {

@@ -155,4 +155,3 @@ const MainDrawer = createDrawerNavigator({
             activeTintColor: '#e91e63',
         }
     });
-
