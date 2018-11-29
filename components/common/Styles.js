@@ -128,7 +128,7 @@ class Styles {
             justifyContent: 'center',
             alignItems: 'center',
             position: "relative",
-            height: 80,
+            height: 75,
             width: '100%',
             // backgroundColor: 'blue',
         },

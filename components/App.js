@@ -94,7 +94,7 @@ export default class App extends Component {
         Config.log(3, "App: allDataComplete.");
 
         // this.setState({ view: "Home", });  // Redirect the app to Home.
-        setTimeout(() => { this.setState({ view: "Home" }); }, 1000);
+        setTimeout(() => { this.setState({ view: "Home" }); }, 500);
     }
 
 
