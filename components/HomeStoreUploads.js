@@ -27,6 +27,11 @@ const monthNames = ["January", "February", "March", "April", "May", "June", "Jul
 
 export default class HomeStoreUploads extends React.Component {
 
+
+    static navigationOptions = {
+        header: null
+    }
+    
     constructor() {
         super();
 

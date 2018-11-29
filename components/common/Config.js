@@ -153,8 +153,9 @@ class Config {
     };
     // Check if the AsyncStorage has the same key and value
     // Returns true if exist
-    checkStorage = function (key,value) {
-        AsyncStorage.getItem(key).then(response => {
+    // await because was returning undefined for the next step after the function
+    checkStorage = async function (key,value) {
+        await AsyncStorage.getItem(key).then(response => {
             if (response !== null && response === value) {
                 return true
             }
@@ -166,11 +167,12 @@ class Config {
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate,valToUpdate){
         AsyncStorage.setItem(keyToUpdate, valToUpdate);
+        console.log("setted to storage: ", keyToUpdate, valToUpdate)
         return true
     };
     //Get the item from AsyncStorage by key
-    getFromStorage = function(key){
-        AsyncStorage.getItem(key).then(value => {
+    getFromStorage = async function(key){
+        await AsyncStorage.getItem(key).then(value => {
             if (value !== null) {
                 return {"key":key,"value":value}
             }

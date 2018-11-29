@@ -36,20 +36,23 @@ export default class App extends Component {
         super();
         this.state = {
             view: "SplashScreen",
-            firstLaunch: null
+            firstLaunch: null,
+            loginStatus:false
         }
     }
 
     componentDidMount() {
         // checking if the app was launched before
-        var updateStatus = Config.checkStorage("alreadyLaunched", true)
+        console.log("1")
+        Config.initializeConfig()
 
-        if (!updateStatus) { 
+        if (!Config.checkStorage("alreadyLaunched", true)) { 
             // First launch detected and setting to the async that it was launched.
             this.setState({ firstLaunch: true, view: "SplashScreen" });
             Config.setToStorage("alreadyLaunched",true)
         }
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
+        console.log("2")
 
         // Get uploads data from API server for today.
         ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
@@ -58,45 +61,24 @@ export default class App extends Component {
         // Get templates from API server from beginning.
         ApiConn.getListOfTemplates(Config.pageSize, 0);
         // ApiConn.getListOfTemplates(0, 10);
-        Config.initializeConfig()
-        // 
+
         this.setState({ view: "Home" });
+
     }
 
     render() {
+        console.log("4")
+
         return (
-            this.state.view === "SplashScreen" ? <SplashStack />
+            this.state.view === "SplashScreen" ? <SplashScreen />
                 : this.state.view === "Home" && this.state.firstLaunch == true ? <FirstStack />
-                    : this.state.view === "Home" && this.state.firstLaunch == false ? <MainStack />
-                        : <Error />
+                    : this.state.view === "Home" && this.state.firstLaunch == false && this.state.loginStatus == true ? <MainStack />
+                        : this.state.view === "Home" && this.state.firstLaunch == false && this.state.loginStatus == false ? <StoreLoginStack />
+                            : <Error />
             // <HomeStoreUploads></HomeStoreUploads>
         )
     }
 }
-const MainStack = createStackNavigator({
-    MainDrawer:{screen:MainDrawer},
-    SplashScreen:{screen:SplashScreen},
-    FirstLaunch:{screen:FirstLaunch}
-},
-{
-    initialRouteName:"MainDrawer"
-})
-const SplashStack = createStackNavigator({
-    SplashScreen:{screen:SplashScreen},
-    FirstLaunch:{screen:FirstLaunch}, 
-    MainDrawer:{screen:MainDrawer},
-},
-{
-    initialRouteName:"SplashScreen"
-})
-const FirstStack = createStackNavigator({
-    FirstLaunch:{screen:FirstLaunch},
-    MainDrawer:{screen:MainDrawer},
-    SplashScreen:{screen:SplashScreen}
-},
-{
-    initialRouteName:"FirstLaunch"
-})
 
 const TabsScreen = createBottomTabNavigator({
     FoodIsGone: {
@@ -146,38 +128,71 @@ const TabsScreen = createBottomTabNavigator({
     });
 
 const MainDrawer = createDrawerNavigator({
-    ReorderSupplies: {
-        screen: ReorderSuppliesStackNav,
-    },
-    Settings: {
-        screen: SettingsScreenStackNav,
-    },
-    SuppliesOrderHistory: {
-        screen: SuppliesOrderHistoryStackNav,
-    },
-    CustomerSupport: {
-        screen: CustomerSupportStackNav,
-    },
-    HowToUse: {
-        screen: HowToUseStackNav,
-    },
-    Faq: {
-        screen: FaqStackNav
-    },
-    Disclaimer: {
-        screen: DisclaimerStackNav
-    },
-    SignOut: {
-        screen: SignOut,
-    },
-    Tab: {
-        screen: TabsScreen,
-    }
+    ReorderSupplies: {screen: ReorderSuppliesStackNav},
+    Settings: {screen: SettingsScreenStackNav},
+    SuppliesOrderHistory: {screen: SuppliesOrderHistoryStackNav},
+    CustomerSupport: {screen: CustomerSupportStackNav},
+    HowToUse: {screen: HowToUseStackNav},
+    Faq: {screen: FaqStackNav},
+    Disclaimer: {screen: DisclaimerStackNav},
+    SignOut: {screen: SignOut},
+    Tab: {screen: TabsScreen}
 }, {
         initialRouteName: 'Tab',
-        order: ['Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut', 'Tab'],
+        order: [
+            'Settings',
+            'ReorderSupplies',
+            'SuppliesOrderHistory',
+            'CustomerSupport',
+            'HowToUse',
+            'Faq',
+            'Disclaimer',
+            'SignOut',
+            'Tab'
+        ],
         drawerToggleRoute: 'DrawerToggle',
-        contentOptions: {
-            activeTintColor: '#e91e63',
-        }
+        contentOptions: {activeTintColor: '#e91e63'}
     });
+
+const MainStack = createStackNavigator({
+    MainDrawer:{
+        screen:MainDrawer,
+        navigationOptions:{header: null}
+    },
+    Login: {
+        screen:StoreLogin,
+        navigationOptions:{header: null}
+    }
+},{
+    initialRouteName:'MainDrawer'
+})
+const FirstStack = createStackNavigator({
+    FirstLaunch:{
+        screen:FirstLaunch,
+        navigationOptions:{header: null}
+    },
+    MainDrawer:{
+        screen:MainDrawer,
+        navigationOptions:{header: null}
+    },
+    Login: {
+        screen:StoreLogin,
+        navigationOptions:{header: null}
+    }
+},
+{
+    initialRouteName:"FirstLaunch"
+})
+const StoreLoginStack = createStackNavigator({
+    Login: {
+        screen:StoreLogin,
+        navigationOptions:{header: null}
+    },
+    MainDrawer:{
+        screen:MainDrawer,
+        navigationOptions:{header: null}
+    },
+},
+{
+    initialRouteName:'Login'
+})

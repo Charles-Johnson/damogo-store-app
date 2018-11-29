@@ -52,23 +52,24 @@ export default class StoreLogin extends React.Component {
     }
 
     onLogin = () => {
-        this.setState({requestLoading:true})
-        const{currentLogin,currentPswrd}=this.state;
+        this.props.navigation.navigate('MainDrawer')
+        // this.setState({requestLoading:true})
+        // const{currentLogin,currentPswrd}=this.state;
         
-        firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
-        .then((response)=>{
-            console.log(response);
-            console.log(response.user.uid);
-            Config.setToStorage("session_token",response.user.uid)
-            // ApiConn.then((response)=>{
-            //     AsyncStorage.setItem("session_token",response.session_token)
-            // })
-            this.state({requestLoading:false});
-            // this.props.navigation.navigate()
-            })
-        .catch(()=>{
-            this.state({error:'Authentication failed',requestLoading:false});
-        })
+        // firebase.auth().signInWithEmailAndPassword(currentLogin,currentPswrd)
+        // .then((response)=>{
+        //     console.log(response);
+        //     console.log(response.user.uid);
+        //     Config.setToStorage("session_token",response.user.uid)
+        //     // ApiConn.then((response)=>{
+        //     //     AsyncStorage.setItem("session_token",response.session_token)
+        //     // })
+        //     this.state({requestLoading:false});
+        //     // this.props.navigation.navigate()
+        //     })
+        // .catch(()=>{
+        //     this.state({error:'Authentication failed',requestLoading:false});
+        // })
         
     }
 
