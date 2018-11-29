@@ -66,14 +66,18 @@ export default class HomeStoreUploads extends React.Component {
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
-        ApiConn.getListOfUploads(this.state.currentDate, this.state.showingItems);  // Get new list of uploads from the API server!
+        ApiConn.getListOfOffers(this.state.currentDate, this.state.showingItems);  // Get new list of uploads from the API server!
     }
 
 
     filterItemPressed(inValue) {
         Config.log(3, "HomeStoreUploads: filterItemPressed: inValue:", inValue);
 
-        const thisKey = Object.keys(Config.itemStates).find(key => Config.itemStates[key].toUpperCase() === inValue);  // Get array key for incoming value.
+        // Buttons use full state names. Find the key that matches the state name (value) in Config.itemStates.
+        const thisKey = Object.keys(Config.itemStates)  // Get all the keys (properties) of the object in Config.itemStates
+            .find((key) => {  // Filter through the object (loop through)
+                return Config.itemStates[key].toUpperCase() === inValue;  // Look for the key with a value matching the incoming value, using UPPERCASE.
+            });
 
         // Toggle the existence of a offer_state within the this.state.showingItems.
         const idxStatus = this.state.showingItems.indexOf(thisKey);  // Check to see if the key is already in the status list.

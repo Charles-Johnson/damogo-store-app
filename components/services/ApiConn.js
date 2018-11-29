@@ -56,8 +56,8 @@ class ApiConn {
     // S: Sold items
     // U: Unsold items
     // P: Picked-up items
-    getListOfUploads = function (inDate, inFilters) {
-        Config.log(3, "ApiConn: getListOfUploads: inDate:", inDate, "inFilters:", inFilters);
+    getListOfOffers = function (inDate, inFilters) {
+        Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters);
         const jsonObj = {
             route: 'get_offers',
             store_user_id: 0,
@@ -71,15 +71,15 @@ class ApiConn {
         }
 
         if (Config.STUB_DATA) {
-            Config.log(5, "ApiConn: getListOfUploads: STUB_DATA!");
-            this._newUploadsReceived(Config.testData.get_offers);
+            Config.log(5, "ApiConn: getListOfOffers: STUB_DATA!");
+            this._newOffersReceived(Config.testData.get_offers);
         }
         else {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: getListOfUploads: result:", result);
-                    if (result.length > 0) this._newUploadsReceived(result);
-                    else Config.log(5, "ApiConn: getListOfUploads: No new results to add.");
+                    Config.log(5, "ApiConn: getListOfOffers: result:", result);
+                    if (result.length > 0) this._newOffersReceived(result);
+                    else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -89,8 +89,8 @@ class ApiConn {
         }
     }
 
-    _newUploadsReceived = function (inUploads) {
-        Config.log(3, "ApiConn: _newUploadsReceived: inUploads:", inUploads);
+    _newOffersReceived = function (inUploads) {
+        Config.log(3, "ApiConn: _newOffersReceived: inUploads:", inUploads);
 
         if (typeof inUploads === 'undefined') inUploads = [];  // Check that inUploads has a value.
 
@@ -104,7 +104,7 @@ class ApiConn {
             if (inUploads[i].offer_state === 'S') Config.allSold.push(inUploads[i]);
             else if (inUploads[i].offer_state === 'U') Config.allUnsold.push(inUploads[i]);
             else if (inUploads[i].offer_state === 'P') Config.allPickedup.push(inUploads[i]);
-            else Config.log(1, "ApiConn: _newUploadsReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
+            else Config.log(1, "ApiConn: _newOffersReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
         }
 
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!

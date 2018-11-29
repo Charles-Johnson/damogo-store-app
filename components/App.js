@@ -35,30 +35,68 @@ export default class App extends Component {
         super();
         this.state = {
             view: "SplashScreen",
-            firstLaunch: null
+            firstLaunch: true,
         }
+
+        this.offersReturned = false;
+        this.templatesReturned = false;
     }
 
     componentDidMount() {
 
         var updateStatus = Config.updateStorage("alreadyLaunched", true)
 
-        if (updateStatus === 'created') { this.setState({ firstLaunch: true, view: "SplashScreen" }); }
-        else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
+        if (updateStatus === 'created') { this.setState({ firstLaunch: true, }); }
+        else { this.setState({ firstLaunch: false, }); }
+
+        // Setup a listener to for when the getListOfOffers call is completed.
+        Config.addOffersUpdatedListener(() => this.offersUpdatedHandler());
+
+        //Setup a listener for when the getListOfTemplates call is complete.
+        Config.addTemplatesUpdatedListener(() => this.templatesUpdatedHandler());
 
         // Get uploads data from API server for today.
-        ApiConn.getListOfUploads(new Date(), Object.keys(Config.itemStates));
-        // ApiConn.getListOfUploads(new Date(2018, 10, 3), Object.keys(Config.itemStates));
+        ApiConn.getListOfOffers(new Date(), Object.keys(Config.itemStates));
+        // ApiConn.getListOfOffers(new Date(2018, 10, 3), Object.keys(Config.itemStates));
 
         // Get templates from API server from beginning.
         ApiConn.getListOfTemplates(Config.pageSize, 0);
         // ApiConn.getListOfTemplates(0, 10);
-
-        // await
-        setTimeout(() => {
-            this.setState({ view: "Home" });
-        }, 1000);
     }
+
+
+    // After the offers data loads.
+    offersUpdatedHandler() {
+        Config.log(3, "App: offersUpdatedHandler.");
+        Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Don't need the handler after this.
+        this.offersReturned = true;
+
+        // If everything came in, call allDataComplete().
+        Config.log(5, "App: offersUpdatedHandler: offersReturned:", this.offersReturned, " templatesReturned:", this.templatesReturned);
+        if (this.templatesReturned) this.allDataComplete();
+    }
+
+
+    // After the template data loads.
+    templatesUpdatedHandler() {
+        Config.log(3, "App: templatesUpdatedHandler.");
+        Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);  // Don't need the handler after this.
+        this.templatesReturned = true;
+
+        // If everything came in, call allDataComplete().
+        Config.log(5, "App: templatesUpdatedHandler: offersReturned:", this.offersReturned, " templatesReturned:", this.templatesReturned);
+        if (this.offersReturned) this.allDataComplete();
+    }
+
+
+    // After all the data has loaded for the app.
+    allDataComplete() {
+        Config.log(3, "App: allDataComplete.");
+
+        // this.setState({ view: "Home", });  // Redirect the app to Home.
+        setTimeout(() => { this.setState({ view: "Home" }); }, 1000);
+    }
+
 
     render() {
         return (
@@ -67,6 +105,7 @@ export default class App extends Component {
                     : this.state.view === "Home" && this.state.firstLaunch == false ? <MainDrawer />
                         : <Error />
             // <HomeStoreUploads></HomeStoreUploads>
+            // <SplashScreen></SplashScreen>
         )
     }
 }

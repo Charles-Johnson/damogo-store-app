@@ -22,7 +22,7 @@ export default class Header extends Component {
                     flexDirection: 'row',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    height: 60,
+                    height: 50,
                     width: '100%',
                     position: 'relative',
                 }}>

@@ -7,8 +7,8 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    // STUB_DATA = true;
-    STUB_DATA = false;
+    STUB_DATA = true;
+    // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
     pageSize = 10;
@@ -38,23 +38,34 @@ class Config {
     allPickedup = [];
 
     // Components that want to know when new things come in. Should be populated with callbacks.
-    uploadsListUpdated = [];
+    offersListUpdated = [];
 
-    // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
+    // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
     addOffersUpdatedListener = function (newListener) {
         this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
-        // Toggle the existence of a listener within the uploadsListUpdated array.
-        const idxListener = this.uploadsListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the uploadsListUpdated list.
+        // Toggle the existence of a listener within the offersListUpdated array.
+        const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
         this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener === -1) { this.uploadsListUpdated.push(newListener); }  // If it doesn't exist, add it.
+        if (idxListener === -1) { this.offersListUpdated.push(newListener); }  // If it doesn't exist, add it.
     };
 
-    // Convenience function to notify everyone on the uploadsListUpdated list.
+    // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
+    removeOffersUpdatedListener = function (newListener) {
+        this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
+        // Toggle the existence of a listener within the offersListUpdated array.
+        const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
+        this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
+
+        if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
+    };
+
+    // Convenience function to notify everyone on the offersListUpdated list.
     notifyOffersUpdatedListeners = function () {
         this.log(3, "Config: notifyOffersUpdatedListeners.");
-        for (let i = 0; i < this.uploadsListUpdated.length; i++) {
-            if (typeof this.uploadsListUpdated[i] === 'function') this.uploadsListUpdated[i]();
+        for (let i = 0; i < this.offersListUpdated.length; i++) {
+            if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
         }
     };
 
@@ -78,6 +89,17 @@ class Config {
         this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener);
 
         if (idxListener === -1) { this.templatesListUpdated.push(newListener); }  // If it doesn't exist, add it.
+    };
+
+    // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
+    removeTemplatesUpdatedListener = function (newListener) {
+        this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
+        // Toggle the existence of a listener within the templatesListUpdated array.
+        const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
+        this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
+
+        if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
     };
 
     // Convenience function to notify everyone on the templatesListUpdated list.

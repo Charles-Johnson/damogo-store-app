@@ -1,47 +1,46 @@
 import React from 'react';
 import {
-    StatusBar,
     View,
     Text,
     Image,
-    ActivityIndicator
 } from 'react-native'
 
 import Config from './common/Config';
+import Styles from './common/Styles';
 
 export default class SplashScreen extends React.Component {
     render() {
-        return(
-            <View 
-                style={{ 
-                    flex:1,
+        return (
+            <View
+                style={{
+                    flex: 1,
                     alignItems: 'center',
-                    justifyContent:'center', 
-                    backgroundColor:'#ffffff'}}>
-                {/* <StatusBar backgroundColor="#2c3e50" barStyle="light-content"/> */}
-                    {/* <Text 
-                        style={{ 
-                            color: 'white', 
-                            fontSize:50}}>
-                                DamoGO
-                    </Text> */}
-                    <View 
+                    justifyContent: 'center',
+                    backgroundColor: '#ffffff'
+                }}>
+                <View
+                    style={{
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}>
+                    <Image
                         style={{
-                            alignItems: 'center',
-                            justifyContent:'center', 
+                            height: 60,
+                            width: 200,
+                            // borderWidth: 1, borderColor: 'red',
+                        }}
+                        resizeMode='contain'
+                        source={Config.images.damogoLogo} />
+                    <Text
+                        style={{
+                            fontFamily: Styles.fonts.mainFontRegular,
+                            color: Styles.colors.darkGrey,
+                            fontSize: 16,
+                            // marginTop: 10
                         }}>
-                        <Image 
-                            source={Config.images.damogoLogo}/>
-                        <Text 
-                            style={{ 
-                                color: '#817d7d', 
-                                fontSize:22, 
-                                marginTop:10}}>
-                                    Create taste, not waste
+                        Save on food. Stop waste.
                         </Text>
-                    </View>
-                    
-                    {/* <ActivityIndicator color={'white'} style={{paddingTop:15}}/> */}
+                </View>
             </View>
         )
     }
