@@ -133,24 +133,6 @@ class Config {
         }
     }
 
-    //should be deleted following 3 functions to replace it.
-    updateStorage = function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
-        if (resetItemFlag == true) {
-            AsyncStorage.setItem(keyToUpdate, valueToUpdate);
-        }
-        else {
-            AsyncStorage.getItem(keyToUpdate).then(value => {
-                if (value === null) {
-                    AsyncStorage.setItem(keyToUpdate, valueToUpdate);
-                    return 'created'
-                }
-                else {
-                    return [keyToUpdate, value]
-                }
-            });
-        }
-
-    };
     // Check if the AsyncStorage has the same key and value
     // Returns true if exist
     // await because was returning undefined for the next step after the function
@@ -193,50 +175,6 @@ class Config {
         AsyncStorage.removeItem("session_token");
         this.results = null
     };
-    //should be removed
-    temproraryLogInCheck = function () {
-        AsyncStorage.getItem("LoggedIn").then(value => {
-            if (value === null) {
-                return 'NotLogged'
-            }
-            else {
-                return "Logged"
-            }
-        })
-    };
-    //should be removed. For testing purposes only
-    GUID = function () {
-        function s4() {
-            return Math.floor((1 + Math.random()) * 0x10000)
-                .toString(16)
-                .substring(1);
-        }
-        return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
-    };
-    //Should be removed replaced with getFromStorage
-    signedIn = async function () {
-        try {
-            //   await AsyncStorage.getItem("session_token").then(value => {
-            //     if(value === null){
-            //          return false
-            //     }
-            //     else{
-            //          return true
-            //     }})
-            const value = await AsyncStorage.getItem("session_token");
-            if (value === null) {
-                return false
-            }
-            else {
-                return true
-            }
-        }
-        catch (error) {
-            console.error(error);
-        }
-
-    };
-
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {

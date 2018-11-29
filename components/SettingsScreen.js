@@ -35,28 +35,31 @@ class SettingsScreen extends React.Component {
     render() {
         return (
             <View>
-                <Header style={styles.headerText} title="Settings" navigation={this.props.navigation} />
-                <TouchableOpacity
-                    onPress={() => this.props.navigation.navigate('Profile')}
-                    style={styles.mainButtons}>
-                    <Text>
-                        Profile
+                <Header style={styles.headerText} title="Settings" navigation={this.props.navigation} goBack={true}/>
+                {/*goBack === true navigation.dismiss/ goBack ==== goBack => navigation.goBack*/}
+                <View style={styles.wrapper}>
+                    <TouchableOpacity
+                        onPress={() => this.props.navigation.navigate('Profile')}
+                        style={styles.mainButtons}>
+                        <Text style={styles.forText}>
+                            Profile
                         </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => this.props.navigation.navigate('Notifications')}
-                    style={styles.mainButtons}>
-                    <Text>
-                        NotificationSettings
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        onPress={() => this.props.navigation.navigate('Notifications')}
+                        style={styles.mainButtons}>
+                        <Text style={styles.forText}>
+                            NotificationSettings
                         </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => this.props.navigation.navigate('ChangePassword')}
-                    style={styles.mainButtons}>
-                    <Text>
-                        PasswordSettiings
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        onPress={() => this.props.navigation.navigate('ChangePassword')}
+                        style={styles.mainButtons}>
+                        <Text style={styles.forText}>
+                            PasswordSettiings
                         </Text>
-                </TouchableOpacity>
+                    </TouchableOpacity>
+                </View>
             </View>
         )
     }
@@ -72,9 +75,18 @@ export const SettingsScreenStackNav = createStackNavigator({
 const styles = StyleSheet.create({
     mainButtons: {
         height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderColor: 'grey',
-        borderWidth: 1
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        // borderColor: 'grey',
+        // borderWidth: 1,
+        marginTop:30,
+        marginLeft:30
+    },
+    wrapper:{
+        marginTop:70
+    },
+    forText:{
+        fontSize:17,
     }
+    
 })

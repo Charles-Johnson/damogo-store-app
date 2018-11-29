@@ -7,12 +7,12 @@ import {
     Image,
     FlatList,
     TouchableOpacity,
-    // Alert,
+    Alert,
     DatePickerAndroid,
     RefreshControl,
     Dimensions,
 } from 'react-native';
-
+import { NavigationActions, StackActions } from 'react-navigation';
 // import { DrawerNavigator } from 'react-navigation'
 // import SettingsScreen from './SettingsScreen'
 // import {hamburgerIcon} from './../App'
@@ -31,7 +31,8 @@ export default class HomeStoreUploads extends React.Component {
     static navigationOptions = {
         header: null
     }
-    
+
+
     constructor() {
         super();
 
@@ -62,6 +63,11 @@ export default class HomeStoreUploads extends React.Component {
             Config.log(5, "HomeStoreUploads: addOffersUpdatedListener: handler: List updated.");
             this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
         });
+        // const resetAction = StackActions.reset({
+        //     index: 0,
+        //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })]
+        // });
+        // this.props.navigation.dispatch(resetAction);
     }
 
 
@@ -84,9 +90,18 @@ export default class HomeStoreUploads extends React.Component {
         const idxStatus = this.state.showingItems.indexOf(thisKey);  // Check to see if the key is already in the status list.
         Config.log(5, "HomeStoreUploads: filterItemPressed: idxStatus:", idxStatus);
 
+
+        // Alex's way
         let tempStatuses = this.state.showingItems;  // Have to use a temp, because splice and push changes in place and returns something else.
+
         if (idxStatus !== -1) { tempStatuses.splice(idxStatus, 1); }  // If it exists, remove it.
         else { tempStatuses.push(thisKey); }  // Else, add it.
+
+        // Ilya's pathetic try
+        // if (idxStatus !== -1) { this.setState({showingItems:this.state.showingItems.filter((item)=>item!==thisKey)}); }
+        // else { this.setState({showingItems:this.state.showingItems.push(thisKey)}); }
+
+
 
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
@@ -202,7 +217,7 @@ export default class HomeStoreUploads extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation} filterFunction={()=>Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}></Header>
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>

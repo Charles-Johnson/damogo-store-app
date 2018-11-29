@@ -6,12 +6,17 @@ import {
     TouchableOpacity,
     StyleSheet
 } from 'react-native'
+import Header from './common/Header';
+
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/ApiConn';
 
 export default class PasswordSettiings extends React.Component {
 
     static navigationOptions = {
-    //     header: null
-            title:'Password Settings'
+        header: null
+            // title:'Password Settings'
     }
     constructor(props){
         super(props);
@@ -24,38 +29,41 @@ export default class PasswordSettiings extends React.Component {
 
     render() {
         return(
-            
-            <View style={styles.container}>
-                <View style={styles.lineView}>
-                    <Text style={{fontSize:20}}>Change Password</Text>
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title="Password Settings" navigation={this.props.navigation} goBack={"goBack"}/>
+
+                <View style={styles.container}>
+                    <View style={styles.lineView}>
+                        <Text style={{fontSize:20}}>Change Password</Text>
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>Old password</Text>
+                        <TextInput 
+                            style={styles.lineViewInput} 
+                            onChangeText={(oldPassword) => this.setState({oldPassword})} 
+                            value={this.state.oldPassword}/>
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>New Password</Text>
+                        <TextInput 
+                            style={styles.lineViewInput} 
+                            onChangeText={(newPassword) => this.setState({newPassword})}
+                            value={this.state.newPassword}/>
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>Confirm Password</Text>
+                        <TextInput 
+                            style={styles.lineViewInput} 
+                            onChangeText={(confirmPassword) => this.setState({confirmPassword})} 
+                            value={this.state.confirmPassword}/>
+                    </View>
+                    <TouchableOpacity 
+                        style={styles.saveButton}>
+                        <Text>
+                            SAVE
+                        </Text>
+                    </TouchableOpacity>
                 </View>
-                <View style={styles.lineView}>
-                    <Text>Old password</Text>
-                    <TextInput 
-                        style={styles.lineViewInput} 
-                        onChangeText={(oldPassword) => this.setState({oldPassword})} 
-                        value={this.state.oldPassword}/>
-                </View>
-                <View style={styles.lineView}>
-                    <Text>New Password</Text>
-                    <TextInput 
-                        style={styles.lineViewInput} 
-                        onChangeText={(newPassword) => this.setState({newPassword})}
-                        value={this.state.newPassword}/>
-                </View>
-                <View style={styles.lineView}>
-                    <Text>Confirm Password</Text>
-                    <TextInput 
-                        style={styles.lineViewInput} 
-                        onChangeText={(confirmPassword) => this.setState({confirmPassword})} 
-                        value={this.state.confirmPassword}/>
-                </View>
-                <TouchableOpacity 
-                    style={styles.saveButton}>
-                    <Text>
-                        SAVE
-                    </Text>
-                </TouchableOpacity>
             </View>
         )
     }
@@ -66,7 +74,6 @@ const styles = StyleSheet.create({
         flex:1,
         paddingTop:10,
         alignItems: 'center',
-        backgroundColor:'#34495e'
     },
     lineView:{
         flexDirection:'row',

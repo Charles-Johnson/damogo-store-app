@@ -11,12 +11,9 @@ import {
     StyleSheet,
     AsyncStorage
     } from 'react-native'
-import App from './App';
+
 import Config from './common/Config';
 import firebase from 'react-native-firebase';
-
-import Header from './common/Header';
-
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
@@ -26,17 +23,13 @@ export default class StoreLogin extends React.Component {
         this.state = {
             currentLogin: "",
             currentPswrd: "",
-            status: "",
             count:3,
             requestLoading:false
         }
     }
 
     componentDidMount(){
-        var loggedOrNot = Config.temproraryLogInCheck()
-        this.setState({
-            status:loggedOrNot,
-        })
+
         var config = {
             apiKey: "AIzaSyA9umF2ITEM0qL8UQvmVqzffvSRiH4pRlY",
             authDomain: "damogo-store.firebaseapp.com",
@@ -48,7 +41,7 @@ export default class StoreLogin extends React.Component {
         firebase.initializeApp(config);
 
         
-          console.log("Navigation: ",this.props.navigation)
+        //   console.log("Navigation: ",this.props.navigation)
     }
 
     onLogin = () => {
@@ -75,36 +68,31 @@ export default class StoreLogin extends React.Component {
 
     
     render() {
-        if (this.state.status == true) {
-            return(<App/>)
-        }
-        else {
-            return(
-                <View style={styles.container}>
-                    <Text style={{ color: 'white', fontSize:50}}>
-                        DamoGO
-                    </Text>
-                    <Text style={styles.logoText}>
-                        Save on food. Save on waste
-                    </Text>
-                    <TextInput 
-                        style={[styles.textInputs, styles.marginForInput]} 
-                        placeholder="ID Here" 
-                        onChangeText={(currentLogin) => this.setState({currentLogin})} 
-                        value={this.state.currentLogin}/>
-                    <TextInput 
-                        style={styles.textInputs} 
-                        placeholder="Password" 
-                        onChangeText={(currentPswrd) => this.setState({currentPswrd})} 
-                        value={this.state.currentPswrd}/>
-                    <TouchableOpacity 
-                        style={styles.loginButton}
-                        onPress={()=>{this.onLogin()}}>
-                        <Text style={styles.loginButtonText}>Sign In</Text>
-                    </TouchableOpacity>
-                </View>
-            )
-        }
+        return(
+            <View style={styles.container}>
+                <Text style={{ color: 'white', fontSize:50}}>
+                    DamoGO
+                </Text>
+                <Text style={styles.logoText}>
+                    Save on food. Save on waste
+                </Text>
+                <TextInput 
+                    style={[styles.textInputs, styles.marginForInput]} 
+                    placeholder="ID Here" 
+                    onChangeText={(currentLogin) => this.setState({currentLogin})} 
+                    value={this.state.currentLogin}/>
+                <TextInput 
+                    style={styles.textInputs} 
+                    placeholder="Password" 
+                    onChangeText={(currentPswrd) => this.setState({currentPswrd})} 
+                    value={this.state.currentPswrd}/>
+                <TouchableOpacity 
+                    style={styles.loginButton}
+                    onPress={()=>{this.onLogin()}}>
+                    <Text style={styles.loginButtonText}>Sign In</Text>
+                </TouchableOpacity>
+            </View>
+        )
     }
 }
 
