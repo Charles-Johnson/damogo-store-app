@@ -12,12 +12,24 @@
     require('./src/apidb.php');
     require_once('./src/ResultResponse.php');
 
-    // set error handler will redirect all error message to outside log file
+    // Redirect Error Handling message to custom log file  php_error.log
     set_error_handler('customErrorHandler');
+
+    // Response message object for index
     $result_response = new ResultResponse();
 
-   //echo('<p>hello</p>');
-// Login Id Validation
+    // Disassemble requests
+    // Store URI part into request_uri
+    // Store request body into inputStr
+    /**
+     *  Seprate request into request_URI and request body part.
+     *  TODO:  $is_html is only used for test purpose should be removed after test period
+     *  $iputStr is request body when POST request is sent.
+     *  $inputStr will have its value into $request_obj depending on the content type. If content type is multipart
+     *  $inputStr will not have any value at all.
+     *  $route will have REQUEST_URI
+     *
+     */
     $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
     $route = $request_uri[0];
     $is_html = strpos($route,".html");
@@ -26,56 +38,42 @@
     $input ="";
     $inputStr = file_get_contents("php://input");  // Reading raw POST string input.
     logger(5,">>>>>>>>>>>>>>>>>>>>>>>INDEX.php<<<<<<<<<<<<<<<<<<<<<<<<");
-    $input_method = "";
     $request_obj = json_decode('{}');
-    logger(5, "inputStr:" . $inputStr);
+    logger(5, "inputStr>>>".$inputStr);
 
     // TESTING purpose code block , should be removed after production
-    // TODO : should be removed after testing
+    // TODO : should be removed after testing if(!is_html)
 if(!$is_html){
-    if(isset($inputStr)){
+    if(isset($inputStr)&&!empty($input)){
         $request_obj = json_decode($inputStr);
-        $input_method = "php input";
+        logger(5, "ISHTML : request_obj>>".json_encode($request_obj));
     }else{
-        // case :  multipart
-        //convert POST to object undder request_obj
+        logger(5,"input str is not set");
        $request_obj->route  = $_POST['route']??'';
        $request_obj->idToken  = $_POST['idToken']??'';
+       $request_obj->session_id  = $_POST['session_id']??'';
        $request_obj->params = json_decode($_POST['params']);
-       $input_method = "multipart";
     }
-
-    // $TOKEN_VALIDATION : global flag to use validation or not.
-   if(false){
-       logger(5,">>>> TEST ENVIRONMENT TOKEN");
-       logger(5,json_encode($request_obj));
-
-       $uid = $request_obj->idToken??'' ;
-       $store_user_info = get_store_id_n_user_id_with_uid_test($uid, $dataConn);
-       if(isset($store_user_info)){
-           $request_obj->params->store_user_id = $store_user_info["store_user_id"] ;
-           $request_obj->params->store_id = $store_user_info["store_id"] ;
-       }else{
-           $route = "/damogo_store/logout";
-       }
-    }
+    logger(5, "request_obj>>" . json_encode($request_obj));
 
 }//is html test version will be delted after testing
 
     logger(3, "route:".$route);
 
-    logger(3,"SESSION CHECK");
     $login_routes = ["/damogo_store/login.html","/damogo_store/login"];
-    if(!in_array($route, $login_routes)&&!$is_html){
+
+    // Session Check for non login process
+    if(!$is_html&&!in_array($route, $login_routes)){
+        logger(3,"SESSION CHECK");
         $session_id = isset($request_obj->session_id)?$request_obj->session_id:'';
         $device_id = isset($request_obj->device_id)?$request_obj->device_id:'';
 
-        logger(5, "ession id : " . $session_id);
+        logger(5, "session id : " . $session_id);
 
         $result_response = check_session($session_id,$device_id);
-        logger(3, "SESSION CHECK ENDED ");
+
         if(!$result_response->isOKstatus()) {
-            logger(3, "NOT OK");
+            logger(3, "SESSION NOT AVILABLE");
             echo(json_encode($result_response));
             return;
         }else{

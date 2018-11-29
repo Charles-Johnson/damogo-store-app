@@ -75,7 +75,9 @@ function get_products($params, PDO $dataConn)
                 pickup_end_time,
                 image_path
              FROM store_product
-            WHERE store_id=:store_id
+            WHERE 1=1 
+            AND store_id=:store_id
+            AND active = 1
             LIMIT :per_page OFFSET :page_offset; 
             ";
 
@@ -103,7 +105,8 @@ function get_products($params, PDO $dataConn)
 }
 
 /**
- * Upload a product.
+ * Will upload a product template information.
+ * Assuming front end use FormData of HTML5 to send file over network
  * @param $params
  * @param PDO $dataConn
  */
@@ -125,14 +128,16 @@ function create_product($params,PDO $dataConn)
     $product_type = isset($params->product_type)?$params->product_type:"";
 
     $image = $_FILES['image'];
-    $image_path = get_file_path($image,'store_product',$store_id);
+    $image_path = get_file_path($image,'product',$store_id);
 
-   //
-    if(is_object($image_path)){
-       echo(json_encode($image_path)) ;
-       return;
+    /**
+     * $imapge_path should return image path but if there is exceptional case
+     * it will return ResultResponse contianing error message
+     * **/
+    if(is_object($image_path)&& $image_path instanceof ResultResponse){
+        echo(json_encode($image_path));
+        return;
     }
-   //validation
 
     // Start transaction
     // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
@@ -151,8 +156,7 @@ function create_product($params,PDO $dataConn)
             `pickup_end_time`,
             `image_path`,
             `created_user`,
-            `created_datetime`,
-            `active_status`
+            `created_datetime`
             )
             VALUES (
             :store_id,
@@ -166,8 +170,7 @@ function create_product($params,PDO $dataConn)
             :pickup_end_time,
             :image_path,
             :created_user,
-            now(),
-           1
+            now()
             )';
 
         // Binding Params

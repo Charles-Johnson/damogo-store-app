@@ -32,6 +32,7 @@ if(isset($request_obj->route) ) {
             $device_id = $request_obj->device_id??'';
 
             // find user by email : store_id, store_user_id, fb_uid,
+            $result = json_decode('{}');
             $result =get_store_user_info_by_email($email);
            if($result){
                $result->device_id ='';
@@ -60,6 +61,7 @@ if(isset($request_obj->route) ) {
 function get_valid_token($idToken){
     logger(5, "get_valid_token");
     logger(5,"document root".$_SERVER['DOCUMENT_ROOT']);
+    logger(5, "FIREBASE_SERVICE_ACCOUMT_PATH:" . FIREBASE_SERVICE_ACCOUNT);
     $serviceAccount = ServiceAccount::fromJsonFile(FIREBASE_SERVICE_ACCOUNT);
     $firebase = (new Factory)
         ->withServiceAccount($serviceAccount)
@@ -69,8 +71,10 @@ function get_valid_token($idToken){
 
     try{
         logger(5, "before verfiedToken");
-        $verifiedIdToken  = $auth->verifyIdToken( $idToken,true) ;
+        $verifiedIdToken  = $auth->verifyIdToken( $idToken) ;
         logger(5, "after verfiedToken");
+        logger(5, "authtime" . $verifiedIdToken->getClaim("auth_time"));
+        logger(5, "system_time:" . date(DATE_RFC3339));
 
     }catch(\Kreait\Firebase\Exception\FirebaseException $fire_ex){
         if($fire_ex->getMessage() === "id-token-revoked") {
@@ -81,10 +85,17 @@ function get_valid_token($idToken){
     }catch(\Firebase\Auth\Token\Exception\IssuedInTheFuture $e){
         logger(1,$e->getMessage());
         $verifiedIdToken = $e->getToken();
-        logger(3,"get_validToken : token : ".$verifiedIdToken);
+//        logger(3,"get_validToken : token : ".$verifiedIdToken);
+        logger(5, "after verfiedToken");
+        logger(5, "auth _time :" .gmdate(DATE_RFC3339,$verifiedIdToken->getClaim("auth_time")));
+        logger(5, "system_time:" .gmdate(DATE_RFC3339));
         return $verifiedIdToken;
     }catch(\Firebase\Auth\Token\Exception\InvalidToken $e){
+        logger(1, json_encode(  $e->getToken()->getClaims()));
         logger(1, $e->getMessage());
+        logger(5, "InvalidToken Exeception : AFTEr ");
+        logger(5, "auth _time :" .gmdate(DATE_RFC3339,$verifiedIdToken->getClaim("auth_time")));
+        logger(5, "system_time:" .gmdate(DATE_RFC3339));
     }
     return $verifiedIdToken;
 }

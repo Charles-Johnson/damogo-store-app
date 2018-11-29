@@ -144,9 +144,9 @@ function customErrorHandler( $errno, $errstr, $errfile, $errline)
  * for default image file will be saved when no image file is uploaded
  * When it is empty should return default value
  * @param array  $file
- * @return file_path if it process correclty
+ * @return file_path if it process correclty ; ELSE ; it will return ResultResponse Object
  */
-function get_file_path( $file, string $table_name, string $store_id)
+function get_file_path( $file, string $table_name, string $store_id, string $file_name)
 {
     global $result_response;
     $result_response->clearAll();
@@ -155,11 +155,11 @@ function get_file_path( $file, string $table_name, string $store_id)
 
 
     if(!isset($file)) {
-       logger(1,"file is missing");
+       logger(1,"File is nto attached");
 
        // return
        switch($table_name) {
-           case "store_product":
+           case "product":
                $file_path = "product/default_product.jpg";
                break;
            case "store":
@@ -220,8 +220,13 @@ function get_file_path( $file, string $table_name, string $store_id)
     }
 
     $file_extension = strtolower(pathinfo($file['name'],PATHINFO_EXTENSION));
-    $file_name =  's'.$store_id.'t'.round(microtime(true)).'.'.$file_extension;
-    $path = IMAGE_PATH.$file_name;
+//    $file_name =  's'.$store_id.'t'.round(microtime(true)).'.'.$file_extension;
+    $file_name = $file_name.'.'.$file_extension;
+    $path_folder = IMAGE_PATH.$table_name."/".$store_id;
+    if(!file_exists($path_folder)){
+        mkdir($_SERVER['DOCUMENT_ROOT'].$path_folder);
+    }
+    $path = $path_folder."/".$file_name;
     $destination = $_SERVER['DOCUMENT_ROOT'].$path;
 
     if(!move_uploaded_file($file['tmp_name'],$destination)){
@@ -233,16 +238,29 @@ function get_file_path( $file, string $table_name, string $store_id)
     return $path;
 }
 
+/**
+ *  Will return its result as ResultResponse object after checking validity of session.
+ * It will accept session id and device id as parameters and hash with SHA256  and compare it in the database
+ * @param $session_id
+ * @param $device_id
+ * @return ResultResponse
+ */
 function check_session($session_id,$device_id){
     global $dataConn;
     $result_response = new ResultResponse() ;
 
+    logger(3, ">>>>  check Session");
+    logger(3, "SessionID:".$session_id);
+    logger(3, "DeviceID:".$device_id);
+
     $hashed_id  = hash('sha256',$device_id.$session_id);
+    logger(5, ">>HashedId:" . $hashed_id);
     try{
         $sql =
             "SELECT hashed_id, store_id, store_user_id, device_id
             FROM store_session
             WHERE hashed_id = :hashed_id AND NOW() < store_session.expire_datetime
+            AND valid =1
             LIMIT 1";
 
        $stmt = $dataConn->prepare($sql);
@@ -263,6 +281,23 @@ function check_session($session_id,$device_id){
         $result_response->setPDOError();
     }
     return $result_response;
+}
+
+/**
+ * Invalidate session id by setting valid value to 0
+ * @param $session_id
+ */
+function invalidate_session ($session_id){
+    global $dataConn;
+    try {
+        $sql = "UPDATE store_session SET valid = 0 WHERE hashed_id = :session_id;";
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(":session_id", $session_id);
+        $stmt->execute();
+    }catch(Exception $ex){
+        logger(1, $ex->getMessage());
+    }
+
 }
 
 

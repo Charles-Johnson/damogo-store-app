@@ -53,7 +53,7 @@ function get_offers($params, PDO $dataConn){
     $is_valid_param = $is_valid_param && validate_date_format($offer_date);
     $result_response = new ResultResponse();
 
-    $sql = "
+    $sql1 = "
 WITH offer_sum AS (
 SELECT count(offer_id) AS num_offers , product_id, offer_state, created_date
 FROM store_offer
@@ -74,13 +74,52 @@ WHERE 1=1
   AND so.created_date = :offer_date
   AND store_id = :store_id
                 ";
+    $sql ="
+      WITH `sum_order` AS (
+        SELECT COUNT(a.offer_id) AS `total_qty`,
+         a.product_id,
+         b.customer_order_id,
+         b.customer_user_id,
+          a.offer_state,
+         a.created_date as offer_date
+        FROM store_offer a
+        LEFT JOIN customer_order b
+        ON b.customer_order_id = a.customer_order_id
+        WHERE 1=1
+        GROUP BY a.product_id, b.customer_order_id, a.offer_state,b.customer_user_id,a.created_date
+        )
+     SELECT d.customer_order_id ,
+          c.product_type,
+          c.product_name,
+          c.original_price,
+          c.sale_price,
+          c.discount,
+          c.unit,
+          c.pickup_start_time,
+          c.pickup_end_time,
+          c.image_path,
+          d.product_id,
+         CASE WHEN d.offer_state is null THEN \"UNSOLD\" ELSE d.offer_state END AS `offer_state`,
+          d.total_qty,
+          e.name as `customer_name`,
+          e.phone as `customer_phone`,
+          d.offer_date as `offer_date`
+      FROM store_product c
+     INNER JOIN `sum_order` AS d
+        ON c.product_id = d.product_id
+     LEFT JOIN customer_user e
+        ON  d.customer_user_id = e.customer_user_id
+     WHERE 1=1
+       AND c.store_id = :store_id 
+       AND d.offer_date = :offer_date
+    ";
     $sql_show_option ="";
     if(count($filters)>0){
         $sql_show_option = $sql_show_option." AND ( 1<>1 ";
         $filters = array_map(function ($value){return strtoupper($value);},$filters ); // convert to Uppeercase in array string.
-        if(in_array("U", $filters) > 0) $sql_show_option=$sql_show_option."OR offer_state is null ";
-        if(in_array("P", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state = 'P' ";
-        if(in_array("S", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state ='S' ";
+        if(in_array("UNSOLD", $filters) > 0) $sql_show_option=$sql_show_option."OR offer_state is null ";
+        if(in_array("PICK", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state = 'PICK`' ";
+        if(in_array("SOLD", $filters) > 0 ) $sql_show_option=$sql_show_option."OR offer_state ='SOLD' ";
         $sql_show_option = $sql_show_option.")";
     }
     $sql = $sql.$sql_show_option;
