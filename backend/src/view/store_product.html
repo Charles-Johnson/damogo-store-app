@@ -44,7 +44,8 @@
        reqObj['session_id']= "1CBE5099-96CB-4833-9A80-0A5828F0FEFA";
        reqObj['params'] = {};
        reqObj['params']['store_id'] = 1;
-       reqObj['params']['page'] = 0;
+       reqObj['params']['limit'] = 20;
+       reqObj['params']['offset'] = 0;
 
        console.log(reqObj.route);
        xhr.send(JSON.stringify(reqObj));
@@ -144,7 +145,7 @@
         //reqObj['idToken'] ="vhqglsOEi6S0d3BrrFSzyaU97XO2";
 //        reqObj['route'] = "create_product";
         reqObj = {};
-        reqObj['product_type'] = "P";
+        reqObj['product_type'] = "PORTION";
         reqObj['store_user_id'] = 1;
         reqObj['store_id'] = 1;
       reqObj['session_id']= "1CBE5099-96CB-4833-9A80-0A5828F0FEFA";

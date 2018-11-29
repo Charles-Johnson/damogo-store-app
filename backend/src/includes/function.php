@@ -220,7 +220,7 @@ function get_file_path( $file, string $table_name, string $store_id, string $fil
     }
 
     $file_extension = strtolower(pathinfo($file['name'],PATHINFO_EXTENSION));
-//    $file_name =  's'.$store_id.'t'.round(microtime(true)).'.'.$file_extension;
+//  $file_name =  's'.$store_id.'t'.round(microtime(true)).'.'.$file_extension;
     $file_name = $file_name.'.'.$file_extension;
     $path_folder = IMAGE_PATH.$table_name."/".$store_id;
     if(!file_exists($path_folder)){

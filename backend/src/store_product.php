@@ -70,10 +70,11 @@ function get_products($params, PDO $dataConn)
                 original_price,
                 sale_price,
                 discount,
-                unit,
+                product_unit,
                 pickup_start_time,
                 pickup_end_time,
-                image_path
+                image_path,
+                image_uuid
              FROM store_product
             WHERE 1=1 
             AND store_id=:store_id
@@ -128,7 +129,9 @@ function create_product($params,PDO $dataConn)
     $product_type = isset($params->product_type)?$params->product_type:"";
 
     $image = $_FILES['image'];
-    $image_path = get_file_path($image,'product',$store_id);
+    $file_name = uniqid("p".$store_id);
+    logger(5,"FileName :: ".$file_name);
+    $image_path = get_file_path($image,'product',$store_id,$file_name);
 
     /**
      * $imapge_path should return image path but if there is exceptional case
@@ -136,6 +139,13 @@ function create_product($params,PDO $dataConn)
      * **/
     if(is_object($image_path)&& $image_path instanceof ResultResponse){
         echo(json_encode($image_path));
+        return;
+    }
+
+   // validation for portion or item
+    if(!($product_type === "PORTION" || $product_type === "ITEM")){
+       $result_response->setValidationError("Wrong product type: POTION or ITEM ") ;
+        echo(json_encode($result_response));
         return;
     }
 
@@ -148,13 +158,14 @@ function create_product($params,PDO $dataConn)
           ( `store_id`,
             `product_name`,
             `product_type`,
-            `unit`,
+            `product_unit`,
             `original_price`,
             `sale_price`,
             `discount`,
             `pickup_start_time`,
             `pickup_end_time`,
             `image_path`,
+            `image_uuid`,
             `created_user`,
             `created_datetime`
             )
@@ -162,13 +173,14 @@ function create_product($params,PDO $dataConn)
             :store_id,
             :product_name,
             :product_type,
-            :unit,
+            :product_unit,
             :original_price,
             :sale_price,
             :discount,
             :pickup_start_time,
             :pickup_end_time,
             :image_path,
+            :image_uuid,
             :created_user,
             now()
             )';
@@ -178,13 +190,14 @@ function create_product($params,PDO $dataConn)
         $stmt->bindParam(':store_id', $store_id, PDO::PARAM_INT);
         $stmt->bindParam(':product_name', $product_name, PDO::PARAM_STR);
         $stmt->bindParam(':product_type', $product_type,PDO::PARAM_STR);
-        $stmt->bindParam(':unit', $product_unit, PDO::PARAM_INT);
+        $stmt->bindParam(':product_unit', $product_unit, PDO::PARAM_INT);
         $stmt->bindParam(':original_price', $original_price, PDO::PARAM_INT);
         $stmt->bindParam(':sale_price', $sale_price, PDO::PARAM_INT);
         $stmt->bindParam(':discount', $discount, PDO::PARAM_INT);
         $stmt->bindParam(':pickup_start_time', $pickup_start_time, PDO::PARAM_STR);
         $stmt->bindParam(':pickup_end_time', $pickup_end_time, PDO::PARAM_STR);
         $stmt->bindParam(':image_path',$image_path,PDO::PARAM_STR);
+        $stmt->bindParam(':image_uuid',$image_uuid,PDO::PARAM_STR);
         $stmt->bindParam(':created_user', $store_user_id, PDO::PARAM_INT);
         $stmt->execute();
         $rowInserted = $stmt->rowCount();
@@ -233,7 +246,7 @@ function update_product($params,PDO $dataConn ){
                   , original_price = :original_price
                   , sale_price = :sale_price
                   , discount = :discount
-                  , unit = :unit
+                  , product_unit = :product_unit
                   , pickup_start_time = :pickup_start_time
                   , pickup_end_time = :pickup_end_time
                   , image_path = :image_path
@@ -244,7 +257,7 @@ function update_product($params,PDO $dataConn ){
         $stmt->bindParam(':original_price', $original_price, PDO::PARAM_INT);
         $stmt->bindParam(':sale_price', $sale_price, PDO::PARAM_INT);
         $stmt->bindParam(':discount', $discount, PDO::PARAM_INT);
-        $stmt->bindParam(':unit', $product_unit, PDO::PARAM_INT);
+        $stmt->bindParam(':product_unit', $product_unit, PDO::PARAM_INT);
         $stmt->bindParam(':pickup_start_time', $pickup_start_time, PDO::PARAM_STR);
         $stmt->bindParam(':pickup_end_time', $pickup_end_time, PDO::PARAM_STR);
         $stmt->bindParam(':image_path', $image_path, PDO::PARAM_STR);

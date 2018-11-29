@@ -94,7 +94,7 @@ WHERE 1=1
           c.original_price,
           c.sale_price,
           c.discount,
-          c.unit,
+          c.product_unit,
           c.pickup_start_time,
           c.pickup_end_time,
           c.image_path,

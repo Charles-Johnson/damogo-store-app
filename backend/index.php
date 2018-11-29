@@ -44,7 +44,7 @@
     // TESTING purpose code block , should be removed after production
     // TODO : should be removed after testing if(!is_html)
 if(!$is_html){
-    if(isset($inputStr)&&!empty($input)){
+    if(isset($inputStr)&&!empty($inputStr)){
         $request_obj = json_decode($inputStr);
         logger(5, "ISHTML : request_obj>>".json_encode($request_obj));
     }else{
