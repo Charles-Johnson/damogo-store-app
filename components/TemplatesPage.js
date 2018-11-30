@@ -102,13 +102,14 @@ export default class TemplatesPage extends React.Component {
             <View style={Styles.common.itemOuterView}>
                 <View style={Styles.common.itemSideMargin}></View>
                 <View style={Styles.common.itemInnerView}>
-                    <Image style={Styles.common.itemPic} source={require('../assets/images/uploads/default_sm.jpg')} />
+                    <Image style={Styles.common.itemPic}
+                        source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
                     <View style={Styles.common.itemTextWrapper}>
                         <View style={styles.itemTextLeft}>
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
                             <View style={styles.itemTextPrices}>
-                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}₩</Text>
-                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}₩</Text>
+                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
+                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}{Config.currencySymbol}</Text>
                                 <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
@@ -131,7 +132,7 @@ export default class TemplatesPage extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} action="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
                 {
                     // <Modal
                     //     transparent={true}
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
     addTemplateTextEditIcon: {
         // marginTop: 10,
         marginHorizontal: 10,
-        fontFamily: 'Font Awesome 5 Free Solid',
+        fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 20,
         color: Styles.colors.textBlue,
         // height: 30,
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
         paddingRight: 5,
     },
     itemTextAddOffer: {
-        fontFamily: 'FontAwesome',
+        fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 30,
     },
 

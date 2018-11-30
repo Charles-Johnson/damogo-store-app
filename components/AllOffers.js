@@ -177,7 +177,8 @@ export default class HomeStoreUploads extends React.Component {
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
                 <View style={Styles.common.itemInnerView}>
                     {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
-                    <Image style={Styles.common.itemPic} source={require('../assets/images/uploads/default_sm.jpg')} />
+                    <Image style={Styles.common.itemPic}
+                        source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
                     <View style={Styles.common.itemTextWrapper}>
                         <Text style={styles.itemText}>
                             {thisItem.item.product_name}
@@ -201,7 +202,7 @@ export default class HomeStoreUploads extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} action="drawer" title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
@@ -236,7 +237,7 @@ const styles = {
     dateTextEditIcon: {
         // marginTop: 10,
         marginHorizontal: 10,
-        fontFamily: 'FontAwesome',
+        fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 20,
         color: Styles.colors.textBlue,
         // height: 30,

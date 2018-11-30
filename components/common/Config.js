@@ -11,6 +11,10 @@ class Config {
     // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
 
+    // Make sure the input values only contains numbers, letters, and choice extras.
+    allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
+    allowedNums = /^[0-9]+$/g;
+    currencySymbol = "₩";
     pageSize = 10;
 
     // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
@@ -19,6 +23,21 @@ class Config {
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     apiUrl = "https://damogoapi.wcoding.com:8844/";
+
+
+    // Simple existence checking for a property inside an object, and the property is not null.
+    exists(inProp, inObj) {
+        if (inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
+            // Special check for strings -- make sure they have a non-blank value!
+            if (typeof inObj[inProp] === 'string') {
+                if (inObj[inProp] !== "") return true;
+            }
+            else return true;
+        }
+
+        // Any other case...
+        return false;
+    }
 
 
     // =======================================================================
@@ -115,8 +134,10 @@ class Config {
         generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
         generalFirstLaunch2: require('../../assets/images/Placeholder.png'),
         genaralFirstLaunch3: require('../../assets/images/Placeholder.png'),
-        damogoLogo: require('../../assets/images/logo.png')
-
+        damogoLogo: require('../../assets/images/logo.png'),
+        defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
+        defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
+        noFoodPic: require('../../assets/images/logogrey.png'),
     };
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.

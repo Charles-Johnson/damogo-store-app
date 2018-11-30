@@ -4,6 +4,8 @@ const fonts = {
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
+    awesomeRegular: 'FontAwesome',
+    awesomeSolid: 'Font Awesome 5 Free Solid',
 }
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
@@ -22,6 +24,7 @@ const colors = {
     lightGrey: "rgb(232, 229, 229)",
     midGrey1: "rgb(219, 214, 209)",
     midGrey2: "rgb(196, 196, 196)",
+    midGrey3: "rgb(169, 169, 169)",
     darkGrey: "rgb(129, 125, 125)",
 
     // Basic common colors.
@@ -34,6 +37,10 @@ const colors = {
     disabledGreyClose: "rgb(232, 229, 229)",
     enabledBlue: "rgb(0, 117, 191)",
     enabledBlueClose: "rgb(3, 46, 71)",
+    textInputBackground: "rgb(232, 229, 229)",
+    textInputBorder: "rgb(196, 196, 196)",
+    textInputPlaceholder: "rgb(169, 169, 169)",
+    textInputInvalid: "rgba(255, 52, 52, 0.3)",
 }
 
 // Shared styles.
@@ -202,7 +209,23 @@ class Styles {
         },
         filterToggleEnabledClose: {
             color: colors.enabledBlueClose,
-        }
+        },
+        textInputWrapper: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: colors.textInputBackground,
+            borderRadius: 5,
+            borderWidth: 1, borderColor: colors.textInputBorder,
+            margin: 10,
+        },
+        textInput: {
+            fontFamily: fonts.mainFontRegular,
+            fontSize: 18,
+            width: 200,
+            // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
+            borderRadius: 5,
+            padding: 10,
+        },
     }
 }
 
