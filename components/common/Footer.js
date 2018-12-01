@@ -54,6 +54,8 @@ const styles = {
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
+        borderTopWidth: 1,
+        borderTopColor: Styles.colors.disabledGrey,
     },
     iconTextWrapper: {
         flex: 1,
@@ -67,9 +69,10 @@ const styles = {
     iconText: {
         color: Styles.colors.disabledGrey,
         fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 24,
+        fontSize: 18,
     },
     iconTextEnabled: {
         color: Styles.colors.enabledBlue,
+        fontSize: 30,
     }
 }

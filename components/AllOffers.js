@@ -6,15 +6,11 @@ import {
     Image,
     FlatList,
     TouchableOpacity,
-    // Alert,
     DatePickerAndroid,
     RefreshControl,
     Dimensions,
 } from 'react-native';
 
-// import { DrawerNavigator } from 'react-navigation'
-// import SettingsScreen from './SettingsScreen'
-// import {hamburgerIcon} from './../App'
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';

@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-    Platform,
     StyleSheet,
     Text,
     View,
@@ -8,15 +7,11 @@ import {
     Dimensions,
     Image,
     TouchableOpacity,
-    Button,
-    ActivityIndicator,
-    Modal,
-    TouchableHighlight,
-    TouchableWithoutFeedback,
-    Alert,
     ScrollView,
     RefreshControl
 } from 'react-native';
+
+import { withNavigation } from 'react-navigation';
 
 import Header from './common/Header';
 import Footer from './common/Footer';
@@ -26,8 +21,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
-
-export default class AllTemplates extends React.Component {
+class AllTemplates extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -90,6 +84,13 @@ export default class AllTemplates extends React.Component {
         }
     }
 
+    editTemplate(inItem) {
+        Config.log(3, "AllTemplates: editTemplate: inValue:", inItem);
+
+        // Go to the EditTemplate page, passing the item to display.
+        this.props.navigation.navigate('EditTemplate', { templateItem: inItem, });
+    }
+
     renderUnderHeader() {
         Config.log(3, "AllTemplates: renderUnderHeader.");
 
@@ -98,7 +99,7 @@ export default class AllTemplates extends React.Component {
         return (
             <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
-                <TouchableOpacity style={styles.addTemplateWrapper} onPress={() => this.addTemplatePressed()}>
+                <TouchableOpacity style={styles.addTemplateWrapper} onPress={() => this.editTemplate({ product_type: (this.state.viewingPortions) ? 'P' : 'S', })}>
                     <Text style={styles.addTemplateText}>New Template</Text>
                     <Text style={styles.addTemplateTextEditIcon}></Text>
                 </TouchableOpacity>
@@ -128,9 +129,9 @@ export default class AllTemplates extends React.Component {
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
                         </View>
-                        <View style={styles.itemTextRight}>
+                        <TouchableOpacity style={styles.itemTextRight} onPress={() => this.editTemplate(thisItem.item)}>
                             <Text style={styles.itemTextAddOffer}></Text>
-                        </View>
+                        </TouchableOpacity>
                     </View>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
@@ -188,7 +189,7 @@ export default class AllTemplates extends React.Component {
                                 <FlatList
                                     style={styles.flatList}
                                     data={(this.state.viewingPortions) ? Config.allPortions : Config.allSingles}
-                                    renderItem={this.renderListItem}
+                                    renderItem={(item) => this.renderListItem(item)}
                                     keyExtractor={(item, index) => index.toString()}
                                 />
                             </View>
@@ -200,6 +201,8 @@ export default class AllTemplates extends React.Component {
         );
     }
 }
+
+export default withNavigation(AllTemplates);
 
 const styles = StyleSheet.create({
     addTemplateWrapper: {

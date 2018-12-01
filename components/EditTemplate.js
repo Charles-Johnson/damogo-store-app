@@ -15,99 +15,162 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
 
-
 export default class SplashScreen extends React.Component {
     constructor() {
+        // Config.log(3, "EditTemplate: constructor.");
         super();
 
-        this.state = {
-            nameBackground: { backgroundColor: Styles.colors.lightGrey, },
-            originalPriceBackground: { backgroundColor: Styles.colors.lightGrey, },
-            salePriceBackground: { backgroundColor: Styles.colors.lightGrey, },
-            discountBackground: { backgroundColor: Styles.colors.lightGrey, },
-            // salePriceValue: "",
-            // discountValue: "",
-            startTime: "18:00",
-            endTime: "24:00",
-            unitValue: "grams",
-        }
-
+        this.type = "";
+        this.id = "";
         this.name = "";
+        this.image_path = "";
+        this.unit_value = "";
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
-        this.pickup_time_start = "";
-        this.pickup_time_end = "";
+        this.pickup_time_start = "18:00";
+        this.pickup_time_end = "22:00";
+        this.unit_custom_val = "";
+
+        this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
+        this.originalPriceBackground = { backgroundColor: Styles.colors.lightGrey, }
+        this.salePriceBackground = { backgroundColor: Styles.colors.lightGrey, }
+        this.discountBackground = { backgroundColor: Styles.colors.lightGrey, }
+        this.unitCustomBackground = { backgroundColor: Styles.colors.backgroundWhite, }
+
+        this.unitOptions = {
+            orders: "Order(s)",
+            grams: "Grams",
+            small: "Small",
+            medium: "Medium",
+            large: "Large",
+            regular: "Regular",
+            ml: "mL",
+            pieces: "Piece(s)",
+            cups: "Cup(s)",
+            bottles: "Bottle(s)",
+            packs: "Pack(s)",
+            boxes: "Box(es)",
+            sets: "Set(s)",
+            portions: "Portion(s)",
+            bunches: "Bunch(es)",
+            cake: "Cake(s)",
+            sandwiches: "Sandwhich(es)",
+            custom: "Custom",
+        }
+
+        this.state = {
+            refreshToggle: true,
+        }
     }
 
+    componentDidMount() {
+        // If something was passed in, let's start processing for local use!
+        // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
+        let thisItem = {};  // Handle for cases of no item passed in.
+        if (Config.exists('templateItem', this.props.navigation.state.params))  // Handle for when something is passed in.
+            thisItem = this.props.navigation.state.params.templateItem;
+
+        Config.log(5, "EditTemplate: componentDidMount: thisItem:", thisItem);
+        if (Config.exists('product_type', thisItem)) this.type = thisItem.product_type;
+        if (Config.exists('product_id', thisItem)) this.id = thisItem.product_id;
+        if (Config.exists('product_name', thisItem)) {
+            this.name = thisItem.product_name;
+            if (this.name !== "") this.nameBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        }
+        if (Config.exists('image_path', thisItem)) this.image_path = thisItem.image_path;
+        if (Config.exists('unit', thisItem)) this.unit_value = thisItem.unit;
+        if (Config.exists('original_price', thisItem)) {
+            this.original_price = thisItem.original_price;
+            if (this.original_price !== "") this.originalPriceBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        }
+        if (Config.exists('sale_price', thisItem)) {
+            this.sale_price = thisItem.sale_price;
+            if (this.sale_price !== "") this.salePriceBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        }
+        if (Config.exists('discount', thisItem)) {
+            this.discount = thisItem.discount;
+            if (this.discount !== "") this.discountBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        }
+        if (Config.exists('pickup_start_time', thisItem)) this.pickup_time_start = thisItem.pickup_start_time;
+        if (Config.exists('pickup_end_time', thisItem)) this.pickup_time_end = thisItem.pickup_end_time;
+        if (Config.exists('unit_custom_val', thisItem)) this.unit_custom_val = thisItem.unit_custom_val;
+
+        this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
+    }
 
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
         // TODO: Upload image stuff.
     }
 
-
     // Change background color, depending on the status of the input.
     validateInputString(inStr, allowedRe, whichBack) {
         // Config.log(3, "EditTemplate: validateInputString: inStr", inStr);
 
-        let newObj = {};  // What we use as state depends on what was passed in, so we're going to create the object dynamically.
-        newObj[whichBack]
         if (inStr.length > 0) {
             if (inStr.match(allowedRe)) {
                 // All things going peach if we got in here...
-
                 // Check numeric fields. Not the best way to detect which input we're checking, but does the business.
                 if (whichBack === 'salePriceBackground' || whichBack === 'originalPriceBackground' || whichBack === 'discountBackground') {
                     if (!isNaN(inStr)) {
-                        newObj[whichBack] = { backgroundColor: Styles.colors.backgroundWhite, };  // All good. Change background.
+                        this[whichBack] = { backgroundColor: Styles.colors.backgroundWhite, };  // All good. Change background.
 
                         // Then, do some automatic calculations.
                         const currOrig = parseInt(this.original_price);
                         if (whichBack === 'salePriceBackground') {
-                            newObj['discountBackground'] = { backgroundColor: Styles.colors.backgroundWhite, };  // Also change background of discount field.
+                            this.discountBackground = { backgroundColor: Styles.colors.backgroundWhite, };  // Also change background of discount field.
                             this.sale_price = parseInt(inStr);
                             this.discount = 0;
                             console.log("currOrig:", currOrig, "this.sale_price:", this.sale_price);
                             if (!isNaN(currOrig) && !isNaN(this.sale_price) && currOrig > 0) {
                                 this.discount = Math.round((1 - (this.sale_price / currOrig)) * 100);  // Set the discount price.
                             }
-                            // newObj.discountValue = this.discount;
+                            // this.discountValue = this.discount;
                         }
                         else if (whichBack === 'discountBackground') {
-                            newObj['salePriceBackground'] = { backgroundColor: Styles.colors.backgroundWhite, };  // Also change background of sale field.
+                            this.salePriceBackground = { backgroundColor: Styles.colors.backgroundWhite, };  // Also change background of sale field.
                             this.discount = parseInt(inStr);
                             this.sale_price = 0;
                             if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
-                                this.sale_price = Math.round(currOrig * ((100 - this.discount) / 100));  // Set the discount price.
+                                this.sale_price = Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
                             }
-                            // newObj.saleValue = this.sale_price;
+                            // this.saleValue = this.sale_price;
+                        }
+                        else if (whichBack === 'originalPriceBackground') {
+                            if (this.discount !== "" && this.sale_price !== "") {
+                                // this.discount = parseInt(inStr);
+                                this.sale_price = 0;
+                                if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
+                                    this.sale_price = Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
+                                }
+                            }
                         }
                     }
-                    else newObj[whichBack] = { backgroundColor: Styles.colors.textInputInvalid, };  // Not a number!
+                    else this[whichBack] = { backgroundColor: Styles.colors.textInputInvalid, };  // Not a number!
                 }
-                else newObj[whichBack] = { backgroundColor: Styles.colors.backgroundWhite, };
+                else this[whichBack] = { backgroundColor: Styles.colors.backgroundWhite, };
             }
-            else newObj[whichBack] = { backgroundColor: Styles.colors.textInputInvalid, };
+            else this[whichBack] = { backgroundColor: Styles.colors.textInputInvalid, };
         }
         else {
-            newObj[whichBack] = { backgroundColor: Styles.colors.lightGrey, };
+            this[whichBack] = { backgroundColor: Styles.colors.lightGrey, };
 
             // Allow the set value fields to return to blank, if they delete everything.
             if (whichBack === 'salePriceBackground' || whichBack === 'discountBackground') {
                 this.sale_price = "";
                 this.discount = "";
                 if (whichBack === 'salePriceBackground')
-                    newObj['discountBackground'] = { backgroundColor: Styles.colors.lightGrey, };  // Also change background of discount field.
+                    this.discountBackground = { backgroundColor: Styles.colors.lightGrey, };  // Also change background of discount field.
                 else
-                    newObj['salePriceBackground'] = { backgroundColor: Styles.colors.lightGrey, };  // Also change background of sale field.
+                    this.salePriceBackground = { backgroundColor: Styles.colors.lightGrey, };  // Also change background of sale field.
             }
         }
 
-        Config.log(5, "EditTemplate: validateInputString: newObj:", newObj);
-        if (Object.keys(newObj).length > 0) { this.setState(newObj); }  // Update state if we changed anything.
+        Config.log(5, "EditTemplate: validateInputString: this:", this);
+        // if (Object.keys(this).length > 0) { this.setState(this); }  // Update state if we changed anything.
+        this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
-
 
     // TODO: Submit validation.
     // checkName(inInput) {
@@ -117,48 +180,88 @@ export default class SplashScreen extends React.Component {
     //     }
     // }
 
-
     deletePressed() {
         Config.log(3, "EditTemplate: deletePressed.");
     }
 
-
     async timePressed(inTime) {
         Config.log(3, "EditTemplate: timePressed.");
         try {
-            const timeArr = this.state[inTime].split(":");
+            const timeArr = this[inTime].split(":");
             const { action, hour, minute } = await TimePickerAndroid.open({
                 hour: parseInt(timeArr[0]),
                 minute: parseInt(timeArr[1]),
                 is24Hour: true, // Will display '2 PM'
             });
             if (action !== TimePickerAndroid.dismissedAction) {
-                let newObj = {};  // Building the state object outside of setState to interpolate the inTime argument as a property of the object.
-                newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-                this.setState(newObj);  // Set the new time.
+                this[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
             }
         } catch ({ code, message }) {
             Config.log(1, "EditTemplate: datePressed: Cannot open time picker:", message);
         }
     }
 
+    renderPickerItems() {
+        Config.log(3, "EditTemplate: renderPickerItems. this.unitOptions:", this.unitOptions);
+        if (this.unit_value === "" || (this.unit_value !== "custom" && this.unitOptions.hasOwnProperty(this.unit_value))) {
+            let allUnits = [];
+            for (thisKey in this.unitOptions) { allUnits.push(<Picker.Item label={this.unitOptions[thisKey]} value={thisKey} key={thisKey} />) }
+
+            return (
+                <Picker
+                    selectedValue={this.unit_value}
+                    style={styles.inputPicker}
+                    onValueChange={(itemValue, itemIndex) => { this.unit_value = itemValue; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}>
+                    {allUnits}
+                </Picker>
+            );
+        }
+        else {
+            if (this.unit_value === "custom") this.unit_value = "";  // Reset, for when choosing 'custom' or typing in 'custom'.
+
+            return (
+                // <View style={[Styles.common.textInputWrapper, this.unitCustomBackground]}>
+                <TextInput
+                    style={[Styles.common.textInput, styles.inputName]}
+                    // label="Portion Name"
+                    placeholder="Please enter custom unit."
+                    placeholderTextColor={Styles.colors.textInputPlaceholder}
+                    underlineColorAndroid="transparent"
+                    // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                    onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
+                    onEndEditing={(evt) => this.unit_value = evt.nativeEvent.text}
+                    // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                    value={this.unit_value}
+                />
+                // </View>
+            );
+        }
+        // return null;
+    }
 
     render() {
-        // Handle for cases of no item passed in.
-        // let thisItem = { image_path: Config.images.defaultFoodPic, };
-        let thisItem = {};
-        if (Config.exists('item', this.props)) thisItem = this.props.item;
+        Config.log(3, "EditTemplate: render: this:", this);
+
+        let unitComponent = null;
+        if (this.type === 'P') {
+            unitComponent = (
+                <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper]}>
+                    {this.renderPickerItems()}
+                </View>
+            )
+        }
 
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
         // bottom margins.
         return (
-            <KeyboardAvoidingView style={{ flex: 1, }} behavior="position">
+            <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <Header style={styles.headerText}
                         left="back"
-                        title={Config.exists('action', this.props) ? this.props.action + " Portion" : "New Portion"}
+                        title={((this.name === "") ? "New " : "Edit ") + ((this.type === 'P') ? "Portion" : "Item")}
                         navigation={this.props.navigation}
                         right={{
                             icon: '\uf2ed',
@@ -169,12 +272,12 @@ export default class SplashScreen extends React.Component {
                         <TouchableOpacity style={styles.portionPicWrapper} onPress={this.changeImage}>
                             <Image style={styles.portionPic}
                                 resizeMode='contain'
-                                source={Config.exists('image_path', thisItem) ? thisItem.image_path : Config.images.noFoodPic} />
+                                source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
                             <View style={styles.portionPicEditWrapper}>
                                 <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
                             </View>
                         </TouchableOpacity>
-                        <View style={[Styles.common.textInputWrapper, this.state.nameBackground]}>
+                        <View style={[Styles.common.textInputWrapper, this.nameBackground]}>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputName]}
                                 // label="Portion Name"
@@ -182,38 +285,14 @@ export default class SplashScreen extends React.Component {
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => this.validateInputString(inStr, Config.allowedChars, 'nameBackground')}
+                                onChangeText={(inStr) => { this.name = inStr; this.validateInputString(inStr, Config.allowedChars, 'nameBackground'); }}
                                 onEndEditing={(evt) => this.name = evt.nativeEvent.text}
-                            // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                                value={this.name}
                             />
                         </View>
-                        <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper]}>
-                            <Picker
-                                selectedValue={this.state.unitValue}
-                                style={styles.inputPicker}
-                                onValueChange={(itemValue, itemIndex) => this.setState({ unitValue: itemValue, })}>
-                                <Picker.Item label="Grams" value="grams" />
-                                <Picker.Item label="Small" value="small" />
-                                <Picker.Item label="Medium" value="medium" />
-                                <Picker.Item label="Large" value="large" />
-                                <Picker.Item label="Regular" value="regular" />
-                                <Picker.Item label="mL" value="ml" />
-                                <Picker.Item label="Piece(s)" value="pieces" />
-                                <Picker.Item label="Cup(s)" value="cups" />
-                                <Picker.Item label="Bottle(s)" value="bottles" />
-                                <Picker.Item label="Pack(s)" value="packs" />
-                                <Picker.Item label="Box(es)" value="boxes" />
-                                <Picker.Item label="Set(s)" value="sets" />
-                                <Picker.Item label="Portions(s)" value="portions" />
-                                <Picker.Item label="Bunch(es)" value="bunches" />
-                                <Picker.Item label="Cake(s)" value="cakes" />
-                                <Picker.Item label="Orders(s)" value="orders" />
-                                <Picker.Item label="Sandwich(es)" value="sandwiches" />
-                                <Picker.Item label="Orders(s)" value="orders" />
-                                <Picker.Item label="Custom" value="custom" />
-                            </Picker>
-                        </View>
-                        <View style={[Styles.common.textInputWrapper, this.state.originalPriceBackground]}>
+                        {unitComponent}
+                        <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
                             <Text style={styles.inputLeftMargin}>{Config.currencySymbol}</Text>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPrice]}
@@ -221,12 +300,13 @@ export default class SplashScreen extends React.Component {
                                 placeholder="Original Price"
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
-                                onChangeText={(inStr) => this.validateInputString(inStr, Config.allowedNums, 'originalPriceBackground')}
+                                onChangeText={(inStr) => { this.original_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'originalPriceBackground'); }}
                                 onEndEditing={(evt) => this.original_price = evt.nativeEvent.text}
+                                value={"" + this.original_price}
                             />
                         </View>
                         <View style={styles.inputPriceWrapper}>
-                            <View style={[Styles.common.textInputWrapper, this.state.salePriceBackground]}>
+                            <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
                                 <Text style={styles.inputLeftMargin}>{Config.currencySymbol}</Text>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
@@ -234,19 +314,19 @@ export default class SplashScreen extends React.Component {
                                     placeholder="Sale Price"
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
-                                    onChangeText={(inStr) => this.validateInputString(inStr, Config.allowedNums, 'salePriceBackground')}
+                                    onChangeText={(inStr) => { this.sale_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'salePriceBackground'); }}
                                     onEndEditing={(evt) => this.sale_price = evt.nativeEvent.text}
                                     value={"" + this.sale_price}
                                 />
                             </View>
-                            <View style={[Styles.common.textInputWrapper, this.state.discountBackground]}>
+                            <View style={[Styles.common.textInputWrapper, this.discountBackground]}>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
                                     placeholder="Discount"
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
-                                    onChangeText={(inStr) => this.validateInputString(inStr, Config.allowedNums, 'discountBackground')}
+                                    onChangeText={(inStr) => { this.discount = inStr; this.validateInputString(inStr, Config.allowedNums, 'discountBackground'); }}
                                     onEndEditing={(evt) => this.discount = evt.nativeEvent.text}
                                     value={"" + this.discount}
                                 />
@@ -257,12 +337,12 @@ export default class SplashScreen extends React.Component {
                             <Text style={styles.inputTimeTitle}>Pickup Times</Text>
                         </View>
                         <View style={styles.inputTimeWrapper}>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('startTime')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.state.startTime}</Text>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_time_start')}>
+                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_time_start}</Text>
                             </TouchableOpacity>
                             <Text style={styles.inputTimeDivider}> - </Text>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('endTime')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.state.endTime}</Text>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_time_end')}>
+                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_time_end}</Text>
                             </TouchableOpacity>
                         </View>
                         <TouchableOpacity
@@ -287,7 +367,7 @@ const styles = {
         width: 150,
         height: 150,
         borderRadius: 5,
-        borderWidth: 5, borderColor: Styles.colors.medBlue1,
+        borderWidth: 3, borderColor: Styles.colors.medBlue1,
         overflow: 'hidden',
         position: 'relative',
     },
@@ -304,9 +384,9 @@ const styles = {
         right: 0,
         bottom: 0,
         borderTopLeftRadius: 5,
-        paddingTop: 10,
+        paddingTop: 8,
         paddingRight: 5,
-        paddingBottom: 5,
+        paddingBottom: 7,
         paddingLeft: 10,
         backgroundColor: Styles.colors.medBlue1,
     },
