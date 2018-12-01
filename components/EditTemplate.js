@@ -42,14 +42,14 @@ export default class SplashScreen extends React.Component {
 
 
     changeImage() {
-        Config.log(3, "EditPortion: changeImage.");
+        Config.log(3, "EditTemplate: changeImage.");
         // TODO: Upload image stuff.
     }
 
 
     // Change background color, depending on the status of the input.
     validateInputString(inStr, allowedRe, whichBack) {
-        // Config.log(3, "EditPortion: validateInputString: inStr", inStr);
+        // Config.log(3, "EditTemplate: validateInputString: inStr", inStr);
 
         let newObj = {};  // What we use as state depends on what was passed in, so we're going to create the object dynamically.
         newObj[whichBack]
@@ -104,7 +104,7 @@ export default class SplashScreen extends React.Component {
             }
         }
 
-        Config.log(5, "EditPortion: validateInputString: newObj:", newObj);
+        Config.log(5, "EditTemplate: validateInputString: newObj:", newObj);
         if (Object.keys(newObj).length > 0) { this.setState(newObj); }  // Update state if we changed anything.
     }
 
@@ -119,12 +119,12 @@ export default class SplashScreen extends React.Component {
 
 
     deletePressed() {
-        Config.log(3, "EditPortion: deletePressed.");
+        Config.log(3, "EditTemplate: deletePressed.");
     }
 
 
     async timePressed(inTime) {
-        Config.log(3, "EditPortion: timePressed.");
+        Config.log(3, "EditTemplate: timePressed.");
         try {
             const timeArr = this.state[inTime].split(":");
             const { action, hour, minute } = await TimePickerAndroid.open({
@@ -138,7 +138,7 @@ export default class SplashScreen extends React.Component {
                 this.setState(newObj);  // Set the new time.
             }
         } catch ({ code, message }) {
-            Config.log(1, "EditPortion: datePressed: Cannot open time picker:", message);
+            Config.log(1, "EditTemplate: datePressed: Cannot open time picker:", message);
         }
     }
 

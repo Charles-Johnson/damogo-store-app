@@ -111,7 +111,7 @@ class ApiConn {
     }
 
 
-    // Used on the TemplatesPage component to get a list of templates.
+    // Used on the AllTemplates component to get a list of templates.
     getListOfTemplates = function (limit, offset) {
         Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
         const jsonObj = {

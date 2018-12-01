@@ -7,13 +7,14 @@ import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
 import SplashScreen from './SplashScreen';
+import HomeStack from './HomeStack';
 import AllOffers from './AllOffers';
 import StoreLogin from './Login';
 import FirstLaunch from './_Carousel';
 import SignOut from './SignOut';
 import FoodIsGone from './FoodIsGone';
-import TemplatesPage from './TemplatesPage';
-import EditPortion from './EditPortion';
+import AllTemplates from './AllTemplates';
+import EditTemplate from './EditTemplate';
 import SoldNotifications from './SoldNotifications';
 import { SettingsScreenStackNav } from './SettingsScreen';
 import { ReorderSuppliesStackNav } from './ReorderSupplies';
@@ -110,71 +111,71 @@ export default class App extends Component {
                             : <Error />}
                 {/* <AllOffers></AllOffers> */}
                 {/* <SplashScreen></SplashScreen> */}
-                {/* <EditPortion /> */}
+                {/* <EditTemplate /> */}
             </View >
         )
     }
 }
 
-const OffersTabs = createBottomTabNavigator({
-    FoodIsGone: {
-        screen: FoodIsGone,
-        navigationOptions: () => ({
-            tabBarIcon: ({ tintColor }) => {
-                return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
-            }
-        }),
-    },
-    AllOffers: {
-        screen: AllOffers,
-        navigationOptions: () => ({
-            tabBarIcon: ({ tintColor }) => {
-                return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
-            }
-        }),
-    },
-    TemplatesPage: {
-        screen: TemplatesPage,
-        navigationOptions: () => ({
-            tabBarIcon: ({ tintColor }) => {
-                return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
-            }
-        }),
-    },
-    EditPortion: {
-        screen: EditPortion,
-        navigationOptions: () => ({
-            tabBarIcon: ({ tintColor }) => {
-                return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 12, color: tintColor, }}>Portion</Text>);
-            }
-        }),
-    }
-    // SoldNotifications: {
-    //     screen: SoldNotifications,
-    //     navigationOptions: () => ({
-    //         tabBarIcon: ({ tintColor }) => {
-    //             return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
-    //         }
-    //     }),
-    // }
-}, {
-        initialRouteName: 'AllOffers',
-        order: [
-            'FoodIsGone',
-            'AllOffers',
-            'TemplatesPage',
-            'EditPortion'
-            // 'SoldNotifications'
-        ],
-        tabBarOptions: {
-            activeTintColor: Styles.colors.enabledBlue,
-            showLabel: false,
-        }
-    });
+// const OffersTabs = createBottomTabNavigator({
+//     FoodIsGone: {
+//         screen: FoodIsGone,
+//         navigationOptions: () => ({
+//             tabBarIcon: ({ tintColor }) => {
+//                 return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
+//             }
+//         }),
+//     },
+//     AllOffers: {
+//         screen: AllOffers,
+//         navigationOptions: () => ({
+//             tabBarIcon: ({ tintColor }) => {
+//                 return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
+//             }
+//         }),
+//     },
+//     AllTemplates: {
+//         screen: AllTemplates,
+//         navigationOptions: () => ({
+//             tabBarIcon: ({ tintColor }) => {
+//                 return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
+//             }
+//         }),
+//     },
+//     EditTemplate: {
+//         screen: EditTemplate,
+//         navigationOptions: () => ({
+//             tabBarIcon: ({ tintColor }) => {
+//                 return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 12, color: tintColor, }}>Portion</Text>);
+//             }
+//         }),
+//     }
+//     // SoldNotifications: {
+//     //     screen: SoldNotifications,
+//     //     navigationOptions: () => ({
+//     //         tabBarIcon: ({ tintColor }) => {
+//     //             return (<Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 24, color: tintColor, }}></Text>);
+//     //         }
+//     //     }),
+//     // }
+// }, {
+//         initialRouteName: 'AllOffers',
+//         order: [
+//             'FoodIsGone',
+//             'AllOffers',
+//             'AllTemplates',
+//             'EditTemplate'
+//             // 'SoldNotifications'
+//         ],
+//         tabBarOptions: {
+//             activeTintColor: Styles.colors.enabledBlue,
+//             showLabel: false,
+//         }
+//     });
 
 const MainDrawer = createDrawerNavigator({
     OffersTabs: {
-        screen: OffersTabs,
+        screen: HomeStack,
         navigationOptions: {
             drawerLabel: "My Uploads",
         }

@@ -1,5 +1,4 @@
 import React from 'react';
-
 import {
     View,
     ScrollView,
@@ -17,6 +16,7 @@ import {
 // import SettingsScreen from './SettingsScreen'
 // import {hamburgerIcon} from './../App'
 import Header from './common/Header';
+import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 
 import Config from './common/Config';
@@ -38,7 +38,6 @@ export default class HomeStoreUploads extends React.Component {
         }
     }
 
-
     componentDidMount() {
         // Set the date header to today's date.
         // this.setState({ currentDate: new Date(), });
@@ -59,7 +58,6 @@ export default class HomeStoreUploads extends React.Component {
         });
     }
 
-
     // Should be refreshed on load, when hitting the refresh button or swipe up, or when notification comes in.
     refreshList() {
         Config.log(3, "HomeStoreUploads: refreshList.");
@@ -68,7 +66,6 @@ export default class HomeStoreUploads extends React.Component {
 
         ApiConn.getListOfOffers(this.state.currentDate, this.state.showingItems);  // Get new list of uploads from the API server!
     }
-
 
     filterItemPressed(inValue) {
         Config.log(3, "HomeStoreUploads: filterItemPressed: inValue:", inValue);
@@ -90,7 +87,6 @@ export default class HomeStoreUploads extends React.Component {
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
 
-
     async datePressed() {
         Config.log(3, "HomeStoreUploads: datePressed.");
         try {
@@ -110,12 +106,10 @@ export default class HomeStoreUploads extends React.Component {
         }
     }
 
-
     cameraPressed() {
         Config.log(3, "HomeStoreUploads: cameraPressed.");
         // TODO: QR SCANNING!
     }
-
 
     renderUnderHeader() {
         Config.log(3, "HomeStoreUploads: renderUnderHeader.");
@@ -148,7 +142,6 @@ export default class HomeStoreUploads extends React.Component {
         );
     }
 
-
     renderList(inKey, listArr) {
         Config.log(3, "HomeStoreUploads: renderList: inKey:", inKey, "listArr:", listArr);
 
@@ -168,7 +161,6 @@ export default class HomeStoreUploads extends React.Component {
             </View>
         );
     }
-
 
     renderListItem(thisItem) {
         Config.log(3, "HomeStoreUploads: renderListItem: thisItem:", thisItem);
@@ -228,6 +220,7 @@ export default class HomeStoreUploads extends React.Component {
                         {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
                     </View>
                 </ScrollView>
+                <Footer active="offers" />
             </View >
         )
     }

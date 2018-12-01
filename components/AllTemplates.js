@@ -19,6 +19,7 @@ import {
 } from 'react-native';
 
 import Header from './common/Header';
+import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 
 import Config from './common/Config';
@@ -26,7 +27,7 @@ import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
 
-export default class TemplatesPage extends React.Component {
+export default class AllTemplates extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -40,7 +41,7 @@ export default class TemplatesPage extends React.Component {
     }
 
     componentDidMount() {
-        Config.log(3, "TemplatesPage: componentDidMount.");
+        Config.log(3, "AllTemplates: componentDidMount.");
 
         // Event Listener for orientation changes, for the Scrollview crappiness.
         Dimensions.addEventListener('change', () => {
@@ -49,7 +50,7 @@ export default class TemplatesPage extends React.Component {
 
         // Listen for any changes in the templates list.
         Config.addTemplatesUpdatedListener((listShouldReset) => {
-            Config.log(5, "TemplatesPage: addTemplatesUpdatedListener: handler: List updated.");
+            Config.log(5, "AllTemplates: addTemplatesUpdatedListener: handler: List updated.");
 
             // Adjust the currentOffset for lazy-loading.
             if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
@@ -66,7 +67,7 @@ export default class TemplatesPage extends React.Component {
     }
 
     refreshList() {
-        Config.log(3, "TemplatesPage: refreshList.");
+        Config.log(3, "AllTemplates: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
@@ -78,11 +79,11 @@ export default class TemplatesPage extends React.Component {
     }
 
     filterItemPressed(inValue) {
-        Config.log(3, "TemplatesPage: filterItemPressed: inValue:", inValue);
+        Config.log(3, "AllTemplates: filterItemPressed: inValue:", inValue);
 
         // If the button pressed is different than the one currently being shown.
         if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
-            Config.log(5, "TemplatesPage: filterItemPressed: resetting the currrentOffset -- inValue:".inValue, " this.state.viewingPortions:", this.state.viewingPortions);
+            Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:".inValue, " this.state.viewingPortions:", this.state.viewingPortions);
             this.currentOffset = 0;
 
             this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
@@ -90,7 +91,7 @@ export default class TemplatesPage extends React.Component {
     }
 
     renderUnderHeader() {
-        Config.log(3, "TemplatesPage: renderUnderHeader.");
+        Config.log(3, "AllTemplates: renderUnderHeader.");
 
         const custStyle = StyleSheet.flatten(styles.filterToggleButton);  // Flatten back to standard object to send to child.
 
@@ -110,7 +111,7 @@ export default class TemplatesPage extends React.Component {
     }
 
     renderListItem(thisItem) {
-        Config.log(3, "TemplatesPage: renderListItem: thisItem:", thisItem);
+        Config.log(3, "AllTemplates: renderListItem: thisItem:", thisItem);
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={Styles.common.itemSideMargin}></View>
@@ -138,7 +139,7 @@ export default class TemplatesPage extends React.Component {
     }
 
     render() {
-        Config.log(3, "TemplatesPage: render.");
+        Config.log(3, "AllTemplates: render.");
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width;
@@ -194,6 +195,7 @@ export default class TemplatesPage extends React.Component {
                         </View>
                     </View>
                 </ScrollView>
+                <Footer active="templates" />
             </View>
         );
     }

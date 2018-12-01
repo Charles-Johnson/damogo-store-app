@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import {
     View,
     Text,
@@ -8,7 +8,7 @@ import {
 import Config from './Config';
 import Styles from './Styles';
 
-export default class Header extends Component {
+export default class Header extends React.Component {
 
     renderNavIcon(iconUnicode, iconClickHandler, right) {
         // Determine what side to put the icon on.
