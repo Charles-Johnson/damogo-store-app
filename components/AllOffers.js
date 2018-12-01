@@ -111,6 +111,12 @@ export default class HomeStoreUploads extends React.Component {
     }
 
 
+    cameraPressed() {
+        Config.log(3, "HomeStoreUploads: cameraPressed.");
+        // TODO: QR SCANNING!
+    }
+
+
     renderUnderHeader() {
         Config.log(3, "HomeStoreUploads: renderUnderHeader.");
 
@@ -202,7 +208,16 @@ export default class HomeStoreUploads extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} left="drawer" title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText}
+                    left="drawer"
+                    title="My Uploads"
+                    addUnderHeader={this.renderUnderHeader()}
+                    navigation={this.props.navigation}
+                    right={{
+                        icon: '\uf029',
+                        onPress: this.cameraPressed,
+                    }}
+                />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
