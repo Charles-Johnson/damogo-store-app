@@ -27,6 +27,7 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     exists(inProp, inObj) {
+        // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
         if (inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
             // Special check for strings -- make sure they have a non-blank value!
             if (typeof inObj[inProp] === 'string') {
@@ -66,7 +67,10 @@ class Config {
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
         this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener === -1) { this.offersListUpdated.push(newListener); }  // If it doesn't exist, add it.
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.offersListUpdated.push(newListener);
+            return newLen - 1;
+        }
     };
 
     // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
@@ -107,7 +111,10 @@ class Config {
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
         this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener === -1) { this.templatesListUpdated.push(newListener); }  // If it doesn't exist, add it.
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.templatesListUpdated.push(newListener);
+            return newLen - 1;  // Return the index of the new listener.
+        }
     };
 
     // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).

@@ -9,7 +9,12 @@ import Config from './Config';
 import Styles from './Styles';
 
 export default class Header extends Component {
-    renderNavIcon(iconUnicode, iconClickHandler) {
+
+    renderNavIcon(iconUnicode, iconClickHandler, right) {
+        // Determine what side to put the icon on.
+        let side = { left: 0, };
+        if (typeof right !== 'undefined' && right !== null && right) { side = { right: 0, }; }  // If on right.
+
         return (
             <TouchableOpacity
                 onPress={() => iconClickHandler()}  // Need to use an empty parameter to make goBack() happy.
@@ -20,12 +25,12 @@ export default class Header extends Component {
                     justifyContent: 'center',
                     alignItems: 'center',
                     position: 'absolute',
-                    left: 0,
                     // borderWidth: 1, borderColor: 'red',
+                    ...side,
                 }}
             >
                 <Text style={{
-                    fontFamily: Styles.fonts.awesomeRegular,
+                    fontFamily: Styles.fonts.awesomeSolid,
                     fontSize: 25,
                     color: Styles.colors.textBlue,
                 }} >{iconUnicode}</Text>
@@ -35,15 +40,22 @@ export default class Header extends Component {
 
     render() {
         // Icon on the left side.
-        let actionIcon = null;
+        let leftIcon = null;
 
         if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
-            if (Config.exists('action'), this.props) {  // Then see if one was requested.
-                if (this.props.action === 'back') { actionIcon = this.renderNavIcon('\uf104', this.props.navigation.goBack); }
-                else if (this.props.action === 'drawer') { actionIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
+            if (Config.exists('left', this.props)) {  // Then see if one was requested.
+                if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
+                else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
             }
         }
         else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
+
+        // Icon on the right side.
+        let rightIcon = null;
+
+        if (Config.exists('right', this.props)) {  // Then see if one was requested.
+            rightIcon = this.renderNavIcon(this.props.right.icon, this.props.right.onPress, true);
+        }
 
         return (
             <View style={{
@@ -61,15 +73,13 @@ export default class Header extends Component {
                     width: '100%',
                     position: 'relative',
                 }}>
-                    {actionIcon}
+                    {leftIcon}
                     <Text style={{
                         fontFamily: Styles.fonts.mainFontRegular,
                         color: Styles.colors.textBlue,
                         fontSize: 25,
                     }}>{this.props.title}</Text>
-                    <View>
-                        {(this.props.filterFunction) ? <TouchableOpacity onPress={() => this.props.filterFunction()}><Text>ICON</Text></TouchableOpacity> : null}
-                    </View>
+                    {rightIcon}
                 </View>
                 {Config.exists('addUnderHeader', this.props) ? this.props.addUnderHeader : null}
             </View>

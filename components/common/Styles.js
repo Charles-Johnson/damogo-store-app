@@ -74,6 +74,9 @@ class Styles {
             alignItems: 'center',
             backgroundColor: colors.backgroundWhite,
             width: '100%',
+            // height: '100%',
+            // height: 100,
+            // borderWidth: 2, borderColor: 'pink',
         },
         mainBody: {
             marginBottom: 20,
@@ -216,7 +219,7 @@ class Styles {
             backgroundColor: colors.textInputBackground,
             borderRadius: 5,
             borderWidth: 1, borderColor: colors.textInputBorder,
-            margin: 10,
+            margin: 7,
         },
         textInput: {
             fontFamily: fonts.mainFontRegular,
@@ -224,7 +227,7 @@ class Styles {
             width: 200,
             // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
             borderRadius: 5,
-            padding: 10,
+            padding: 7,
         },
     }
 }

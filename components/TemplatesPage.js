@@ -52,8 +52,14 @@ export default class TemplatesPage extends React.Component {
             Config.log(5, "TemplatesPage: addTemplatesUpdatedListener: handler: List updated.");
 
             // Adjust the currentOffset for lazy-loading.
-            if (listShouldReset) { this.currentOffset = Config.allTemplates.length; }
-            else { this.currentOffset += Config.allTemplates.length; }
+            if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
+                if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
+                else this.currentOffset = Config.allSingles.length;
+            }
+            else {  // Additional pages -- current offset gets more added on.
+                if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
+                else this.currentOffset += Config.allSingles.length;
+            }
 
             this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
         });
@@ -73,7 +79,14 @@ export default class TemplatesPage extends React.Component {
 
     filterItemPressed(inValue) {
         Config.log(3, "TemplatesPage: filterItemPressed: inValue:", inValue);
-        this.setState({ viewingPortions: (inValue === 'PORTION') });
+
+        // If the button pressed is different than the one currently being shown.
+        if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
+            Config.log(5, "TemplatesPage: filterItemPressed: resetting the currrentOffset -- inValue:".inValue, " this.state.viewingPortions:", this.state.viewingPortions);
+            this.currentOffset = 0;
+
+            this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
+        }
     }
 
     renderUnderHeader() {
@@ -132,7 +145,7 @@ export default class TemplatesPage extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} action="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
                 {
                     // <Modal
                     //     transparent={true}

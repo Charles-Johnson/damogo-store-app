@@ -195,14 +195,14 @@ export default class HomeStoreUploads extends React.Component {
 
     render() {
         Config.log(3, "HomeStoreUploads: render.");
-        // Config.log(5, "HomeStoreUploads: render. this.state:", this.state);
+        Config.log(5, "HomeStoreUploads: render. this.state:", this.state);
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} action="drawer" title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} left="drawer" title="My Uploads" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>

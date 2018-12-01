@@ -41,6 +41,8 @@ export default class App extends Component {
 
         this.offersReturned = false;
         this.templatesReturned = false;
+        this.offersListener = 0;
+        this.templatesListener = 0;
     }
 
     componentDidMount() {
@@ -51,10 +53,10 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, }); }
 
         // Setup a listener to for when the getListOfOffers call is completed.
-        Config.addOffersUpdatedListener(() => this.offersUpdatedHandler());
+        Config.addOffersUpdatedListener(this.offersUpdatedHandler);
 
         //Setup a listener for when the getListOfTemplates call is complete.
-        Config.addTemplatesUpdatedListener(() => this.templatesUpdatedHandler());
+        Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
 
         // Get uploads data from API server for today.
         ApiConn.getListOfOffers(new Date(), Object.keys(Config.itemStates));
@@ -67,7 +69,7 @@ export default class App extends Component {
 
 
     // After the offers data loads.
-    offersUpdatedHandler() {
+    offersUpdatedHandler = () => {  // Arrow function keeps the function signature consistent for adding/removing as a handler, while still having this pointer.
         Config.log(3, "App: offersUpdatedHandler.");
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Don't need the handler after this.
         this.offersReturned = true;
@@ -79,7 +81,7 @@ export default class App extends Component {
 
 
     // After the template data loads.
-    templatesUpdatedHandler() {
+    templatesUpdatedHandler = () => {  // Arrow function keeps the function signature consistent for adding/removing as a handler, while still having this pointer.
         Config.log(3, "App: templatesUpdatedHandler.");
         Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);  // Don't need the handler after this.
         this.templatesReturned = true;
@@ -101,13 +103,15 @@ export default class App extends Component {
 
     render() {
         return (
-            // this.state.view === "SplashScreen" ? <SplashScreen />
-            //     : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstLaunch />
-            //         : this.state.view === "AllOffers" && this.state.firstLaunch == false ? <MainDrawer />
-            //             : <Error />
-            // <AllOffers></AllOffers>
-            // <SplashScreen></SplashScreen>
-            <EditPortion />
+            <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
+                {this.state.view === "SplashScreen" ? <SplashScreen />
+                    : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstLaunch />
+                        : this.state.view === "AllOffers" && this.state.firstLaunch == false ? <MainDrawer />
+                            : <Error />}
+                {/* <AllOffers></AllOffers> */}
+                {/* <SplashScreen></SplashScreen> */}
+                {/* <EditPortion /> */}
+            </View >
         )
     }
 }
