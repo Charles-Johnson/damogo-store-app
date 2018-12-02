@@ -31,7 +31,7 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     exists(inProp, inObj) {
-        // Config.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
+        // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
         if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
             // Special check for strings -- make sure they have a non-blank value!
             if (typeof inObj[inProp] === 'string') {
@@ -66,10 +66,10 @@ class Config {
 
     // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
     addOffersUpdatedListener = function (newListener) {
-        Config.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
+        this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the offersListUpdated array.
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        Config.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
+        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.offersListUpdated.push(newListener);
@@ -79,18 +79,18 @@ class Config {
 
     // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
     removeOffersUpdatedListener = function (newListener) {
-        Config.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
+        this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
         // Toggle the existence of a listener within the offersListUpdated array.
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        Config.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
+        this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
 
         if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        Config.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
+        this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
     };
 
     // Convenience function to notify everyone on the offersListUpdated list.
     notifyOffersUpdatedListeners = function () {
-        Config.log(3, "Config: notifyOffersUpdatedListeners.");
+        this.log(3, "Config: notifyOffersUpdatedListeners.");
         for (let i = 0; i < this.offersListUpdated.length; i++) {
             if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
         }
@@ -110,10 +110,10 @@ class Config {
 
     // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
     addTemplatesUpdatedListener = function (newListener) {
-        Config.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
+        this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the templatesListUpdated array.
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        Config.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
+        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.templatesListUpdated.push(newListener);
@@ -123,18 +123,18 @@ class Config {
 
     // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
     removeTemplatesUpdatedListener = function (newListener) {
-        Config.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
+        this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
         // Toggle the existence of a listener within the templatesListUpdated array.
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        Config.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
+        this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
 
         if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        Config.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
+        this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
     };
 
     // Convenience function to notify everyone on the templatesListUpdated list.
     notifyTemplatesUpdatedListeners = function (listShouldReset) {
-        Config.log(3, "Config: notifyTemplatesUpdatedListeners.");
+        this.log(3, "Config: notifyTemplatesUpdatedListeners.");
         for (let i = 0; i < this.templatesListUpdated.length; i++) {
             if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
         }
@@ -155,7 +155,7 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = async function () {
         // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-        Config.log(3, "Config: initializeConfig.");
+        this.log(3, "Config: initializeConfig.");
         try {
             // Using await, since it makes sense to block while loading this stuff.
             const results = await AsyncStorage.multiGet(
@@ -167,7 +167,7 @@ class Config {
                 ]
             );
 
-            Config.log(5, "Config: initializeConfig: results:", results);
+            this.log(5, "Config: initializeConfig: results:", results);
             this.sessionToken = results[0][1];
             this.storeName = results[1][1];
             this.storeId = results[2][1];
@@ -176,7 +176,7 @@ class Config {
             // If the first time running, or the sessionToken is blank, send the user back to the login screen.
             // TODO: Also check the validity of the token and the expiration, against Google.
             if (this.sessionToken === '') {
-                Config.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
+                this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
                 const resetAction = NavigationActions.reset({
                     index: 0,
                     actions: [NavigationActions.navigate({ routeName: 'Login' })]
@@ -184,7 +184,7 @@ class Config {
                 this.props.navigation.dispatch(resetAction);
             }
         } catch (e) {
-            Config.log(1, "Config: initializeConfig: CATCH: e:", e);
+            this.log(1, "Config: initializeConfig: CATCH: e:", e);
         }
     }
 
@@ -193,22 +193,21 @@ class Config {
 
         if (resetItemFlag == true) {
             AsyncStorage.setItem(keyToUpdate, valueToUpdate)
-                .catch((error) => { console.log(1, "Config: updateStorage: setItem: error:", error); });
+                .catch((error) => { this.log(1, "Config: updateStorage: setItem: error:", error); });
         }
         else {
             AsyncStorage.getItem(keyToUpdate)
                 .then(value => {
                     if (value === null) {
                         AsyncStorage.setItem(keyToUpdate, valueToUpdate)
-                            // .catch((error) => { Config.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
-                            .catch((error) => { console.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
+                            .catch((error) => { this.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
                         return 'created'
                     }
                     else {
                         return [keyToUpdate, value]
                     }
                 })
-                .catch((error) => { console.log(1, "Config: updateStorage: getItem: error:", error); });
+                .catch((error) => { this.log(1, "Config: updateStorage: getItem: error:", error); });
         }
 
     };
@@ -220,21 +219,21 @@ class Config {
 
                 }
             })
-            .catch((error) => { console.log(1, "Config: checkStorage: getItem: error:", error); });
+            .catch((error) => { this.log(1, "Config: checkStorage: getItem: error:", error); });
     };
 
     // Considating all logging here to allow for custom handling of logging.
     // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
     log = function (inLevel, ...inMessage) {
-        if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
+        if (inLevel <= this.LOG_LEVEL) { this.log(...inMessage); }
     };
 
 
     temproraryLogOut = function () {
         AsyncStorage.removeItem("alreadyLaunched")
-            .catch((error) => { console.log(1, "Config: temproraryLogOut: removeItem: alreadyLaunched: error:", error); });
+            .catch((error) => { this.log(1, "Config: temproraryLogOut: removeItem: alreadyLaunched: error:", error); });
         AsyncStorage.removeItem("LoggedIn")
-            .catch((error) => { console.log(1, "Config: temproraryLogOut: removeItem: LoggedIn: error:", error); });
+            .catch((error) => { this.log(1, "Config: temproraryLogOut: removeItem: LoggedIn: error:", error); });
     };
     TempUsers = { 'Lkispl': 'Qwe123', 'Qweasd': 'Qwe123' };
     temproraryLogInCheck = function () {
@@ -247,7 +246,7 @@ class Config {
                     return "Logged"
                 }
             })
-            .catch((error) => { console.log(1, "Config: temproraryLogOut: getItem: LoggedIn: error:", error); });
+            .catch((error) => { this.log(1, "Config: temproraryLogOut: getItem: LoggedIn: error:", error); });
     };
 
 
@@ -280,7 +279,7 @@ class Config {
         // }
         if (login_user_id in this.TempUsers && this.TempUsers[login_user_id] === password) {
             AsyncStorage.setItem("session_token", this.GUID())
-                .catch((error) => { console.log(1, "Config: signIn: setItem: session_token: error:", error); });
+                .catch((error) => { this.log(1, "Config: signIn: setItem: session_token: error:", error); });
             return true
         }
         else {
@@ -313,7 +312,7 @@ class Config {
             }
         }
         catch (error) {
-            console.log(1, "Config: signedIn: CATCH: error:", error);
+            this.log(1, "Config: signedIn: CATCH: error:", error);
         }
 
     };

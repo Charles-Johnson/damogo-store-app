@@ -67,7 +67,7 @@ export default class CameraPic extends React.Component {
                         ref={ref => { this.camera = ref; }}
                         style={styles.preview}
                         type={Camera.Constants.Type.back}
-                        flashMode={Camera.Constants.FlashMode.on}
+                        // flashMode={Camera.Constants.FlashMode.on}
                         permissionDialogTitle={'Permission to use camera'}
                         permissionDialogMessage={'We need your permission to use your camera phone'}
                     />
