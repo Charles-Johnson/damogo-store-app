@@ -43,21 +43,28 @@ class AllTemplates extends React.Component {
         });
 
         // Listen for any changes in the templates list.
-        Config.addTemplatesUpdatedListener((listShouldReset) => {
-            Config.log(5, "AllTemplates: addTemplatesUpdatedListener: handler: List updated.");
+        Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
+    }
 
-            // Adjust the currentOffset for lazy-loading.
-            if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
-                if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
-                else this.currentOffset = Config.allSingles.length;
-            }
-            else {  // Additional pages -- current offset gets more added on.
-                if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
-                else this.currentOffset += Config.allSingles.length;
-            }
+    componentWillUnmount() {
+        Config.log(5, "AllTemplates: componentWillUnmount.");
+        Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);
+    }
 
-            this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
-        });
+    templatesUpdatedHandler = (listShouldReset) => {
+        Config.log(5, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
+
+        // Adjust the currentOffset for lazy-loading.
+        if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
+            if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
+            else this.currentOffset = Config.allSingles.length;
+        }
+        else {  // Additional pages -- current offset gets more added on.
+            if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
+            else this.currentOffset += Config.allSingles.length;
+        }
+
+        this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
     refreshList() {
@@ -85,10 +92,14 @@ class AllTemplates extends React.Component {
     }
 
     editTemplate(inItem) {
-        Config.log(3, "AllTemplates: editTemplate: inValue:", inItem);
+        Config.log(3, "AllTemplates: editTemplate: inItem:", inItem);
 
         // Go to the EditTemplate page, passing the item to display.
         this.props.navigation.navigate('EditTemplate', { templateItem: inItem, });
+    }
+
+    addOffer(inItem) {
+        Config.log(3, "AllTemplates: addOffer: inItem:", inItem);
     }
 
     renderUnderHeader() {
@@ -117,10 +128,11 @@ class AllTemplates extends React.Component {
             <View style={Styles.common.itemOuterView}>
                 <View style={Styles.common.itemSideMargin}></View>
                 <View style={Styles.common.itemInnerView}>
-                    <Image style={Styles.common.itemPic}
-                        source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
-                    <View style={Styles.common.itemTextWrapper}>
-                        <View style={styles.itemTextLeft}>
+                    <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => this.editTemplate(thisItem.item)}>
+                        <Image style={Styles.common.itemPic}
+                            source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
+                        <View style={Styles.common.itemTextWrapper}>
+                            {/* <View style={styles.itemTextLeft}> */}
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
                             <View style={styles.itemTextPrices}>
                                 <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
@@ -128,14 +140,15 @@ class AllTemplates extends React.Component {
                                 <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
+                            {/* </View> */}
                         </View>
-                        <TouchableOpacity style={styles.itemTextRight} onPress={() => this.editTemplate(thisItem.item)}>
-                            <Text style={styles.itemTextAddOffer}></Text>
-                        </TouchableOpacity>
-                    </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.itemTextRight} onPress={() => this.addOffer(thisItem.item)}>
+                        <Text style={Styles.common.itemTextRightIcon}></Text>
+                    </TouchableOpacity>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
-            </View>
+            </View >
         );
     }
 
@@ -270,8 +283,7 @@ const styles = StyleSheet.create({
         paddingRight: 5,
     },
     itemTextAddOffer: {
-        fontFamily: Styles.fonts.awesomeRegular,
-        fontSize: 30,
+
     },
 
 

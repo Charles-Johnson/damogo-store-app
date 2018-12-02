@@ -123,7 +123,7 @@ class Styles {
             // borderWidth: 1, borderColor: 'red',
         },
         itemsList: {
-            paddingHorizontal: 20,
+            paddingHorizontal: 10,
             backgroundColor: colors.backgroundWhite,
             borderRadius: 10,
             overflow: 'hidden',
@@ -159,11 +159,20 @@ class Styles {
             width: 10,
             height: 65,
         },
-        itemTextWrapper: {
+        itemTextLeft: {
             flex: 1,
             flexDirection: 'row',
             justifyContent: 'space-between',
+        },
+        itemTextWrapper: {
+            flex: 1,
+            // flexDirection: 'row',
+            // justifyContent: 'space-between',
             paddingLeft: 10,
+        },
+        itemTextRightIcon: {
+            fontFamily: fonts.awesomeSolid,
+            fontSize: 22,
         },
         itemPic: {
             marginTop: 1,

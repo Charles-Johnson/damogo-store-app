@@ -65,7 +65,7 @@ class Config {
         this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the offersListUpdated array.
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener);
+        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.offersListUpdated.push(newListener);
@@ -109,7 +109,7 @@ class Config {
         this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the templatesListUpdated array.
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener);
+        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.templatesListUpdated.push(newListener);

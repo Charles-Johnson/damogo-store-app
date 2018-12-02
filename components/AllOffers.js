@@ -45,20 +45,27 @@ class AllOffers extends React.Component {
 
         // Event Listener for orientation changes, for the Scrollview crappiness.
         Dimensions.addEventListener('change', () => {
-            Config.log(5, "HomeStoreUploads: addEventListener: Dimension change handler.");
+            Config.log(5, "AllOffers: addEventListener: Dimension change handler.");
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
 
         // Listen for any changes in the offer list.
-        Config.addOffersUpdatedListener(() => {
-            Config.log(5, "HomeStoreUploads: addOffersUpdatedListener: handler: List updated.");
-            this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
-        });
+        Config.addOffersUpdatedListener(this.offersUpdatedHandler);
+    }
+
+    componentWillUnmount() {
+        Config.log(5, "AllOffers: componentWillUnmount.");
+        Config.removeOffersUpdatedListener(this.offersUpdatedHandler);
+    }
+
+    offersUpdatedHandler = () => {
+        Config.log(5, "AllOffers: offersUpdatedHandler: handler: List updated.");
+        this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
     // Should be refreshed on load, when hitting the refresh button or swipe up, or when notification comes in.
     refreshList() {
-        Config.log(3, "HomeStoreUploads: refreshList.");
+        Config.log(3, "AllOffers: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
@@ -66,7 +73,7 @@ class AllOffers extends React.Component {
     }
 
     filterItemPressed(inValue) {
-        Config.log(3, "HomeStoreUploads: filterItemPressed: inValue:", inValue);
+        Config.log(3, "AllOffers: filterItemPressed: inValue:", inValue);
 
         // Buttons use full state names. Find the key that matches the state name (value) in Config.itemStates.
         const thisKey = Object.keys(Config.itemStates)  // Get all the keys (properties) of the object in Config.itemStates
@@ -76,7 +83,7 @@ class AllOffers extends React.Component {
 
         // Toggle the existence of a offer_state within the this.state.showingItems.
         const idxStatus = this.state.showingItems.indexOf(thisKey);  // Check to see if the key is already in the status list.
-        Config.log(5, "HomeStoreUploads: filterItemPressed: idxStatus:", idxStatus);
+        Config.log(5, "AllOffers: filterItemPressed: idxStatus:", idxStatus);
 
         let tempStatuses = this.state.showingItems;  // Have to use a temp, because splice and push changes in place and returns something else.
         if (idxStatus !== -1) { tempStatuses.splice(idxStatus, 1); }  // If it exists, remove it.
@@ -86,7 +93,7 @@ class AllOffers extends React.Component {
     }
 
     async datePressed() {
-        Config.log(3, "HomeStoreUploads: datePressed.");
+        Config.log(3, "AllOffers: datePressed.");
         try {
             const { action, year, month, day } = await DatePickerAndroid.open({
                 date: this.state.currentDate,
@@ -100,18 +107,28 @@ class AllOffers extends React.Component {
             }
         }
         catch ({ code, message }) {
-            Config.log(1, 'HomeStoreUploads: datePressed: Cannot open date picker:', message);
+            Config.log(1, 'AllOffers: datePressed: Cannot open date picker:', message);
         }
     }
 
     cameraPressed() {
-        Config.log(3, "HomeStoreUploads: cameraPressed.");
+        Config.log(3, "AllOffers: cameraPressed.");
 
         if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
     }
 
+    editAvailable(inItem) {
+        Config.log(3, "AllOffers: editAvailable: inItem:", inItem);
+        // TODO: Fill out!
+    }
+
+    showReceipt(inItem) {
+        Config.log(3, "AllOffers: showReceipt: inItem:", inItem);
+        // TODO: Fill out!
+    }
+
     renderUnderHeader() {
-        Config.log(3, "HomeStoreUploads: renderUnderHeader.");
+        Config.log(3, "AllOffers: renderUnderHeader.");
 
         // Create the date String to display in the header area.
         const dateString = monthNames[this.state.currentDate.getMonth()] + ' ' + this.state.currentDate.getDate() + ', ' + this.state.currentDate.getFullYear();
@@ -119,7 +136,7 @@ class AllOffers extends React.Component {
         // Create an array of <TouchableOpacity> items for each of the filter items.
         let allItems = [];
         for (let key in Config.itemStates) {
-            Config.log(5, "HomeStoreUploads: renderUnderHeader: key:", key);
+            Config.log(5, "AllOffers: renderUnderHeader: key:", key);
 
             // Add the JSX snippets!
             allItems.push(
@@ -142,7 +159,7 @@ class AllOffers extends React.Component {
     }
 
     renderList(inKey, listArr) {
-        Config.log(3, "HomeStoreUploads: renderList: inKey:", inKey, "listArr:", listArr);
+        Config.log(3, "AllOffers: renderList: inKey:", inKey, "listArr:", listArr);
 
         return (
             <View style={Styles.common.outerListWrapper}>
@@ -153,7 +170,7 @@ class AllOffers extends React.Component {
                     <FlatList
                         style={[Styles.common.itemsList, Styles.common.dropShadow]}
                         data={listArr}
-                        renderItem={this.renderListItem}
+                        renderItem={(item) => this.renderListItem(item)}
                         keyExtractor={(item, index) => index.toString()}
                     />
                 </View>
@@ -162,28 +179,46 @@ class AllOffers extends React.Component {
     }
 
     renderListItem(thisItem) {
-        Config.log(3, "HomeStoreUploads: renderListItem: thisItem:", thisItem);
+        Config.log(3, "AllOffers: renderListItem: thisItem:", thisItem);
 
         // Set the color of the left band on the item.
-        let itemStateStyle = styles.itemLeftMarginUnsold;
-        if (thisItem.item.offer_state === 'S') itemStateStyle = styles.itemLeftMarginSold;
-        else if (thisItem.item.offer_state === 'P') itemStateStyle = styles.itemLeftMarginPickedup;
+        let itemStateStyle = styles.itemLeftMarginPickedup;
+        let itemRightIcon = '\uf571';
+        let itemRightHandler = this.showReceipt;
+        let itemRightIconStyle = null;
+
+        if (thisItem.item.offer_state === 'S') {
+            itemStateStyle = styles.itemLeftMarginSold;
+            itemRightIcon = '\uf571';
+            itemRightHandler = this.showReceipt;
+        }
+        else if (thisItem.item.offer_state === 'U') {
+            itemStateStyle = styles.itemLeftMarginUnsold;
+            itemRightIcon = '\uf044';
+            itemRightHandler = this.editAvailable;
+            itemRightIconStyle = { fontSize: 18, };
+        }
 
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
                 <View style={Styles.common.itemInnerView}>
-                    {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
-                    <Image style={Styles.common.itemPic}
-                        source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
-                    <View style={Styles.common.itemTextWrapper}>
-                        <Text style={styles.itemText}>
-                            {thisItem.item.product_name}
-                        </Text>
-                        <Text style={styles.itemText}>
-                            {thisItem.item.num_offers}
-                        </Text>
-                    </View>
+                    <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => { }}>
+                        {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
+                        <Image style={Styles.common.itemPic}
+                            source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
+                        <View style={Styles.common.itemTextWrapper}>
+                            <Text style={styles.itemText}>
+                                {thisItem.item.product_name}
+                            </Text>
+                            <Text style={styles.itemText}>
+                                {thisItem.item.num_offers}
+                            </Text>
+                        </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.itemTextRight} onPress={() => itemRightHandler(thisItem.item)}>
+                        <Text style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</Text>
+                    </TouchableOpacity>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
             </View>
@@ -191,8 +226,8 @@ class AllOffers extends React.Component {
     }
 
     render() {
-        Config.log(3, "HomeStoreUploads: render.");
-        Config.log(5, "HomeStoreUploads: render. this.state:", this.state);
+        Config.log(3, "AllOffers: render.");
+        Config.log(5, "AllOffers: render. this.state:", this.state);
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
@@ -254,8 +289,14 @@ const styles = {
     },
     itemText: {
         fontWeight: 'bold',
-        // borderWidth: 1,
-        // borderColor: 'red'
+        // borderWidth: 1, borderColor: 'red',
+    },
+    itemTextRight: {
+        paddingLeft: 10,
+        // paddingVertical: 10,
+        justifyContent: 'center',
+        height: '100%',
+        // borderWidth: 1, borderColor: 'red',
     },
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
