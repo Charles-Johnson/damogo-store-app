@@ -9,13 +9,15 @@ import {
     Alert,
     TimePickerAndroid,
     Picker,
-} from 'react-native'
+} from 'react-native';
+
+import { withNavigation } from 'react-navigation';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
 
-export default class SplashScreen extends React.Component {
+class EditTemplate extends React.Component {
     constructor() {
         // Config.log(3, "EditTemplate: constructor.");
         super();
@@ -61,6 +63,7 @@ export default class SplashScreen extends React.Component {
 
         this.state = {
             refreshToggle: true,
+            imageUri: "",
         }
     }
 
@@ -68,7 +71,7 @@ export default class SplashScreen extends React.Component {
         // If something was passed in, let's start processing for local use!
         // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
         let thisItem = {};  // Handle for cases of no item passed in.
-        if (Config.exists('templateItem', this.props.navigation.state.params))  // Handle for when something is passed in.
+        if (Config.exists('navigation', this.props) && Config.exists('templateItem', this.props.navigation.state.params))  // Handle for when something is passed in.
             thisItem = this.props.navigation.state.params.templateItem;
 
         Config.log(5, "EditTemplate: componentDidMount: thisItem:", thisItem);
@@ -99,9 +102,19 @@ export default class SplashScreen extends React.Component {
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
 
+    // When the user clicks on the image to change it.
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
-        // TODO: Upload image stuff.
+
+        this.props.navigation.navigate("CameraPic", { uriPicHandler: (inUri) => this.uriPicHandler(inUri), });  // Go take a picture!
+    }
+
+    // Callback from the CameraPic.
+    uriPicHandler(inUri) {
+        Config.log(3, "EditTemplate: uriPicHandler: inUri:", inUri);
+
+        this.setState({ imageUri: inUri, });
+        //TODO: Send via API!
     }
 
     // Change background color, depending on the status of the input.
@@ -110,7 +123,7 @@ export default class SplashScreen extends React.Component {
 
         if (inStr.length > 0) {
             if (inStr.match(allowedRe)) {
-                // All things going peach if we got in here...
+                // All things going peachy if we got in here...
                 // Check numeric fields. Not the best way to detect which input we're checking, but does the business.
                 if (whichBack === 'salePriceBackground' || whichBack === 'originalPriceBackground' || whichBack === 'discountBackground') {
                     if (!isNaN(inStr)) {
@@ -280,10 +293,11 @@ export default class SplashScreen extends React.Component {
                         }}
                     />
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.portionPicWrapper} onPress={this.changeImage}>
+                        <TouchableOpacity style={styles.portionPicWrapper} onPress={() => this.changeImage()}>
                             <Image style={styles.portionPic}
                                 resizeMode='contain'
-                                source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
+                                // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
+                                source={(this.state.imageUri !== "") ? { uri: this.state.imageUri } : Config.images.noFoodPic} />
                             <View style={styles.portionPicEditWrapper}>
                                 <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
                             </View>
@@ -313,6 +327,7 @@ export default class SplashScreen extends React.Component {
                                 underlineColorAndroid="transparent"
                                 onChangeText={(inStr) => { this.original_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'originalPriceBackground'); }}
                                 onEndEditing={(evt) => this.original_price = evt.nativeEvent.text}
+                                keyboardType="numeric"
                                 value={"" + this.original_price}
                             />
                         </View>
@@ -327,6 +342,7 @@ export default class SplashScreen extends React.Component {
                                     underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.sale_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'salePriceBackground'); }}
                                     onEndEditing={(evt) => this.sale_price = evt.nativeEvent.text}
+                                    keyboardType="numeric"
                                     value={"" + this.sale_price}
                                 />
                             </View>
@@ -339,6 +355,7 @@ export default class SplashScreen extends React.Component {
                                     underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.discount = inStr; this.validateInputString(inStr, Config.allowedNums, 'discountBackground'); }}
                                     onEndEditing={(evt) => this.discount = evt.nativeEvent.text}
+                                    keyboardType="numeric"
                                     value={"" + this.discount}
                                 />
                                 <Text style={styles.inputRightMargin}>%</Text>
@@ -367,6 +384,8 @@ export default class SplashScreen extends React.Component {
         )
     }
 }
+
+export default withNavigation(EditTemplate);
 
 const styles = {
     mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.

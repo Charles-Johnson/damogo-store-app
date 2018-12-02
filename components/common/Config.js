@@ -12,6 +12,9 @@ class Config {
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
+    RESIZED_HEIGHT = 400;
+    RESIZED_WIDTH = 300;
+
     // Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
@@ -28,8 +31,8 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     exists(inProp, inObj) {
-        // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
-        if (inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
+        // Config.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
+        if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
             // Special check for strings -- make sure they have a non-blank value!
             if (typeof inObj[inProp] === 'string') {
                 if (inObj[inProp] !== "") return true;
@@ -63,10 +66,10 @@ class Config {
 
     // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
     addOffersUpdatedListener = function (newListener) {
-        this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
+        Config.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the offersListUpdated array.
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
+        Config.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.offersListUpdated.push(newListener);
@@ -76,18 +79,18 @@ class Config {
 
     // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
     removeOffersUpdatedListener = function (newListener) {
-        this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
+        Config.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
         // Toggle the existence of a listener within the offersListUpdated array.
         const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
+        Config.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
 
         if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
+        Config.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
     };
 
     // Convenience function to notify everyone on the offersListUpdated list.
     notifyOffersUpdatedListeners = function () {
-        this.log(3, "Config: notifyOffersUpdatedListeners.");
+        Config.log(3, "Config: notifyOffersUpdatedListeners.");
         for (let i = 0; i < this.offersListUpdated.length; i++) {
             if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
         }
@@ -107,10 +110,10 @@ class Config {
 
     // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
     addTemplatesUpdatedListener = function (newListener) {
-        this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
+        Config.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the templatesListUpdated array.
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
+        Config.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.templatesListUpdated.push(newListener);
@@ -120,18 +123,18 @@ class Config {
 
     // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
     removeTemplatesUpdatedListener = function (newListener) {
-        this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
+        Config.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
         // Toggle the existence of a listener within the templatesListUpdated array.
         const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
+        Config.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
 
         if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
+        Config.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
     };
 
     // Convenience function to notify everyone on the templatesListUpdated list.
     notifyTemplatesUpdatedListeners = function (listShouldReset) {
-        this.log(3, "Config: notifyTemplatesUpdatedListeners.");
+        Config.log(3, "Config: notifyTemplatesUpdatedListeners.");
         for (let i = 0; i < this.templatesListUpdated.length; i++) {
             if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
         }
@@ -152,7 +155,7 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = async function () {
         // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-        this.log(3, "Config: initializeConfig.");
+        Config.log(3, "Config: initializeConfig.");
         try {
             // Using await, since it makes sense to block while loading this stuff.
             const results = await AsyncStorage.multiGet(
@@ -164,7 +167,7 @@ class Config {
                 ]
             );
 
-            this.log(5, "Config: initializeConfig: results:", results);
+            Config.log(5, "Config: initializeConfig: results:", results);
             this.sessionToken = results[0][1];
             this.storeName = results[1][1];
             this.storeId = results[2][1];
@@ -173,7 +176,7 @@ class Config {
             // If the first time running, or the sessionToken is blank, send the user back to the login screen.
             // TODO: Also check the validity of the token and the expiration, against Google.
             if (this.sessionToken === '') {
-                this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
+                Config.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
                 const resetAction = NavigationActions.reset({
                     index: 0,
                     actions: [NavigationActions.navigate({ routeName: 'Login' })]
@@ -181,34 +184,43 @@ class Config {
                 this.props.navigation.dispatch(resetAction);
             }
         } catch (e) {
-            this.log(1, "Config: initializeConfig: CATCH: e:", e);
+            Config.log(1, "Config: initializeConfig: CATCH: e:", e);
         }
     }
 
     updateStorage = function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
+        if (typeof valueToUpdate === 'boolean') valueToUpdate = (valueToUpdate) ? "true" : "false";  // Do explicit casting for boolean->string.
+
         if (resetItemFlag == true) {
-            AsyncStorage.setItem(keyToUpdate, valueToUpdate);
+            AsyncStorage.setItem(keyToUpdate, valueToUpdate)
+                .catch((error) => { console.log(1, "Config: updateStorage: setItem: error:", error); });
         }
         else {
-            AsyncStorage.getItem(keyToUpdate).then(value => {
-                if (value === null) {
-                    AsyncStorage.setItem(keyToUpdate, valueToUpdate);
-                    return 'created'
-                }
-                else {
-                    return [keyToUpdate, value]
-                }
-            });
+            AsyncStorage.getItem(keyToUpdate)
+                .then(value => {
+                    if (value === null) {
+                        AsyncStorage.setItem(keyToUpdate, valueToUpdate)
+                            // .catch((error) => { Config.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
+                            .catch((error) => { console.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
+                        return 'created'
+                    }
+                    else {
+                        return [keyToUpdate, value]
+                    }
+                })
+                .catch((error) => { console.log(1, "Config: updateStorage: getItem: error:", error); });
         }
 
     };
 
     checkStorage = function (keyToCheck, valueToCheck = null) {
-        AsyncStorage.getItem(keyToCheck).then(value => {
-            if (value === valueToCheck) {
+        AsyncStorage.getItem(keyToCheck)
+            .then(value => {
+                if (value === valueToCheck) {
 
-            }
-        })
+                }
+            })
+            .catch((error) => { console.log(1, "Config: checkStorage: getItem: error:", error); });
     };
 
     // Considating all logging here to allow for custom handling of logging.
@@ -219,19 +231,23 @@ class Config {
 
 
     temproraryLogOut = function () {
-        AsyncStorage.removeItem("alreadyLaunched");
-        AsyncStorage.removeItem("LoggedIn");
+        AsyncStorage.removeItem("alreadyLaunched")
+            .catch((error) => { console.log(1, "Config: temproraryLogOut: removeItem: alreadyLaunched: error:", error); });
+        AsyncStorage.removeItem("LoggedIn")
+            .catch((error) => { console.log(1, "Config: temproraryLogOut: removeItem: LoggedIn: error:", error); });
     };
     TempUsers = { 'Lkispl': 'Qwe123', 'Qweasd': 'Qwe123' };
     temproraryLogInCheck = function () {
-        AsyncStorage.getItem("LoggedIn").then(value => {
-            if (value === null) {
-                return 'NotLogged'
-            }
-            else {
-                return "Logged"
-            }
-        })
+        AsyncStorage.getItem("LoggedIn")
+            .then(value => {
+                if (value === null) {
+                    return 'NotLogged'
+                }
+                else {
+                    return "Logged"
+                }
+            })
+            .catch((error) => { console.log(1, "Config: temproraryLogOut: getItem: LoggedIn: error:", error); });
     };
 
 
@@ -263,7 +279,8 @@ class Config {
         //     console.error(error);
         // }
         if (login_user_id in this.TempUsers && this.TempUsers[login_user_id] === password) {
-            AsyncStorage.setItem("session_token", this.GUID());
+            AsyncStorage.setItem("session_token", this.GUID())
+                .catch((error) => { console.log(1, "Config: signIn: setItem: session_token: error:", error); });
             return true
         }
         else {
@@ -296,7 +313,7 @@ class Config {
             }
         }
         catch (error) {
-            console.error(error);
+            console.log(1, "Config: signedIn: CATCH: error:", error);
         }
 
     };
@@ -311,7 +328,7 @@ class Config {
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 1,
+                offer_qty: 1,
             },
             {
                 product_name: "Pepperoni Pizza",
@@ -319,7 +336,7 @@ class Config {
                 offer_state: 'S',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 2,
+                offer_qty: 2,
             },
             {
                 product_name: "Mushroom Pizza",
@@ -327,7 +344,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 3,
+                offer_qty: 3,
             },
             {
                 product_name: "Calzone",
@@ -335,7 +352,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 4,
+                offer_qty: 4,
             },
             {
                 product_name: "Cobb Salad",
@@ -343,7 +360,7 @@ class Config {
                 offer_state: 'U',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 5,
+                offer_qty: 5,
             },
             {
                 product_name: "Bread Sticks",
@@ -351,7 +368,7 @@ class Config {
                 offer_state: 'P',
                 product_id: 1,
                 offer_id: 1,
-                num_offers: 6,
+                offer_qty: 6,
             },
         ],
         get_templates: [

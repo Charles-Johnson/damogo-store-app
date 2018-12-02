@@ -1,21 +1,19 @@
 import React, { Component } from 'react';
-import { Platform, StyleSheet, Text, View, AsyncStorage, YellowBox, TouchableOpacity } from 'react-native';
-import { createDrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
+import {
+    View,
+    YellowBox,
+} from 'react-native';
+
+import { createDrawerNavigator } from 'react-navigation'
 
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/ApiConn';
 
 import SplashScreen from './SplashScreen';
 import HomeStack from './HomeStack';
-import AllOffers from './AllOffers';
 import StoreLogin from './Login';
 import FirstLaunch from './_Carousel';
 import SignOut from './SignOut';
-import FoodIsGone from './FoodIsGone';
-import AllTemplates from './AllTemplates';
-import EditTemplate from './EditTemplate';
-import SoldNotifications from './SoldNotifications';
 import { SettingsScreenStackNav } from './SettingsScreen';
 import { ReorderSuppliesStackNav } from './ReorderSupplies';
 import { SuppliesOrderHistoryStackNav } from './SuppliesOrderHistory';
@@ -25,11 +23,10 @@ import { FaqStackNav } from './Faq';
 import { DisclaimerStackNav } from './Disclaimer';
 
 
-// TODO: Figure these out.
 YellowBox.ignoreWarnings([
-    "Remote debugger is in a background tab",
-    "Warning: isMounted(...) is deprecated",
-    // "Possible Unhandled Promise Rejection"
+    "Remote debugger is in a background tab",  // This one is just annoying.
+    "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
+    // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
 
@@ -55,6 +52,16 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, }); }
 
         this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
+
+        if (__DEV__) {
+            const old87 = Promise._87
+            const new87 = (promise, err) => {
+                // console.tron.reportError(err)
+                console.log("ERRRRRRRRRROOORRRR:", promise, err);
+                old87(promise, err)
+            }
+            Promise._87 = new87
+        }
     }
 
     // After all the data has loaded for the app.
@@ -65,6 +72,10 @@ export default class App extends Component {
         setTimeout(() => { this.setState({ view: "AllOffers" }); }, 500);
     }
 
+    componentDidCatch(error, info) {
+        Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
+    }
+
     render() {
         return (
             <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
@@ -72,9 +83,7 @@ export default class App extends Component {
                     : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstLaunch />
                         : this.state.view === "AllOffers" && this.state.firstLaunch == false ? <MainDrawer />
                             : <Error />}
-                {/* <AllOffers></AllOffers> */}
                 {/* <SplashScreen></SplashScreen> */}
-                {/* <EditTemplate /> */}
             </View >
         )
     }

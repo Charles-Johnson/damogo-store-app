@@ -16,6 +16,7 @@ import { withNavigation } from 'react-navigation';
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
+import NumberModal from './common/NumberModal';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -33,7 +34,10 @@ class AllOffers extends React.Component {
             refreshing: false,  // For refreshing on pull-down of ScrollView.
             currentDate: new Date(),
             showingItems: ["U", "S"],
+            numModalVisible: false,
         }
+
+        this.numModalItem = null;
     }
 
     componentDidMount() {
@@ -120,11 +124,25 @@ class AllOffers extends React.Component {
     editAvailable(inItem) {
         Config.log(3, "AllOffers: editAvailable: inItem:", inItem);
         // TODO: Fill out! Show amounts dialog.
+
+        this.numModalItem = inItem;
+        this.setState({ numModalVisible: true, });
     }
 
     showReceipt(inItem) {
         Config.log(3, "AllOffers: showReceipt: inItem:", inItem);
         // TODO: Fill out! Show order details dialog/page.
+    }
+
+    submitOfferNum(inItem) {
+        Config.log(3, "AllTemplates: submitOfferNum: inItem:", inItem);
+
+        this.closeOfferNumModal();
+    }
+
+    closeOfferNumModal() {
+        Config.log(3, "AllTemplates: closeOfferNumModal.");
+        this.setState({ numModalVisible: false, });
     }
 
     renderUnderHeader() {
@@ -185,18 +203,16 @@ class AllOffers extends React.Component {
         // Set the color of the left band on the item.
         let itemStateStyle = styles.itemLeftMarginPickedup;
         let itemRightIcon = '\uf571';
-        let itemRightHandler = this.showReceipt;
+        let itemRightHandler = () => this.showReceipt(thisItem.item);
         let itemRightIconStyle = null;
 
         if (thisItem.item.offer_state === 'S') {
             itemStateStyle = styles.itemLeftMarginSold;
-            itemRightIcon = '\uf571';
-            itemRightHandler = this.showReceipt;
         }
         else if (thisItem.item.offer_state === 'U') {
             itemStateStyle = styles.itemLeftMarginUnsold;
             itemRightIcon = '\uf044';
-            itemRightHandler = this.editAvailable;
+            itemRightHandler = () => this.editAvailable(thisItem.item);
             itemRightIconStyle = { fontSize: 18, };
         }
 
@@ -213,7 +229,7 @@ class AllOffers extends React.Component {
                                 {thisItem.item.product_name}
                             </Text>
                             <Text style={styles.itemText}>
-                                {thisItem.item.num_offers}
+                                {thisItem.item.offer_qty}
                             </Text>
                         </View>
                     </TouchableOpacity>
@@ -232,6 +248,15 @@ class AllOffers extends React.Component {
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
+
+        let numItemsModal = null;
+        if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
+            <NumberModal
+                visible={this.state.numModalVisible}
+                close={() => this.closeOfferNumModal()}
+                submit={(thisItem) => this.submitOfferNum(thisItem)}
+                item={this.numModalItem}
+            />);
 
         return (
             <View style={Styles.common.mainContainer}>
@@ -256,6 +281,7 @@ class AllOffers extends React.Component {
                     </View>
                 </ScrollView>
                 <Footer active="offers" />
+                {numItemsModal}
             </View >
         )
     }

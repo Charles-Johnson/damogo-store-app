@@ -17,6 +17,7 @@ import { withNavigation } from 'react-navigation';
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
+import NumberModal from './common/NumberModal';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -28,11 +29,12 @@ class AllTemplates extends React.Component {
         this.state = {
             refreshToggle: true,  // For refreshing on landscape/portrait rotations.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
-            // modalVisible: false,
+            numModalVisible: false,
             viewingPortions: true,
         }
 
         this.currentOffset = 0;  // For lazy-loading.
+        this.numModalItem = null;
     }
 
     componentDidMount() {
@@ -71,10 +73,6 @@ class AllTemplates extends React.Component {
         ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
     }
 
-    setModalVisible = (visible) => {
-        this.setState({ modalVisible: visible });
-    }
-
     filterItemPressed(inValue) {
         Config.log(3, "AllTemplates: filterItemPressed: inValue:", inValue);
 
@@ -98,7 +96,20 @@ class AllTemplates extends React.Component {
         Config.log(3, "AllTemplates: addOffer: inItem:", inItem);
 
         // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
-        // TODO: Dialog with amounts to add.
+        this.numModalItem = inItem;
+        this.setState({ numModalVisible: true, });
+    }
+
+    submitOffer(inItem) {
+        Config.log(3, "AllTemplates: submitOffer: inItem:", inItem);
+
+        this.closeModal();
+        // TODO: Attach to API.
+    }
+
+    closeModal() {
+        Config.log(3, "AllTemplates: closeModal.");
+        this.setState({ numModalVisible: false, });
     }
 
     renderUnderHeader() {
@@ -141,7 +152,7 @@ class AllTemplates extends React.Component {
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.itemTextRight} onPress={() => this.addOffer(thisItem.item)}>
-                        <Text style={Styles.common.itemTextRightIcon}></Text>
+                        <Text style={Styles.common.itemTextRightIcon}>{'\uf067'}</Text>
                     </TouchableOpacity>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
@@ -155,38 +166,18 @@ class AllTemplates extends React.Component {
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width;
 
+        let numItemsModal = null;
+        if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
+            <NumberModal
+                visible={this.state.numModalVisible}
+                close={() => this.closeModal()}
+                submit={(thisItem) => this.submitOffer(thisItem)}
+                item={this.numModalItem}
+            />);
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
-                {
-                    // <Modal
-                    //     transparent={true}
-                    //     visible={this.state.modalVisible}
-                    //     onRequestClose={() => { this.setModalVisible(!this.state.modalVisible) }}>
-                    //     <TouchableOpacity
-                    //         style={styles.modalOpacity}
-                    //         onPress={() => { this.setModalVisible(!this.state.modalVisible) }}>
-                    //         <TouchableWithoutFeedback >
-                    //             <View style={styles.modalView}>
-                    //                 <TouchableOpacity
-                    //                     onPress={() => { Alert.alert('dsa') }}
-                    //                     style={styles.modalButton}>
-                    //                     <Text>
-                    //                         Add by porion
-                    //                     </Text>
-                    //                 </TouchableOpacity>
-                    //                 <TouchableOpacity
-                    //                     onPress={() => { Alert.alert('dsa') }}
-                    //                     style={styles.modalButton}>
-                    //                     <Text>
-                    //                         Add by specific item
-                    //                     </Text>
-                    //                 </TouchableOpacity>
-                    //             </View>
-                    //         </TouchableWithoutFeedback>
-                    //     </TouchableOpacity>
-                    // </Modal>
-                }
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
@@ -205,6 +196,7 @@ class AllTemplates extends React.Component {
                     </View>
                 </ScrollView>
                 <Footer active="templates" />
+                {numItemsModal}
             </View>
         );
     }
@@ -279,28 +271,5 @@ const styles = StyleSheet.create({
     },
     itemTextAddOffer: {
 
-    },
-
-
-    modalOpacity: {
-        flex: 1,
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#00000080'
-    },
-    modalView: {
-        width: 300,
-        height: 300,
-        backgroundColor: 'white',
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    modalButton: {
-        width: '60%',
-        height: 50,
-        borderWidth: 2,
-        borderColor: 'black',
-        marginBottom: 15
     },
 })
