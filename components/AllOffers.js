@@ -40,9 +40,6 @@ class AllOffers extends React.Component {
         // Set the date header to today's date.
         // this.setState({ currentDate: new Date(), });
 
-        // Get new list of items from the API Server.
-        // this.refreshList();
-
         // Event Listener for orientation changes, for the Scrollview crappiness.
         Dimensions.addEventListener('change', () => {
             Config.log(5, "AllOffers: addEventListener: Dimension change handler.");
@@ -51,6 +48,9 @@ class AllOffers extends React.Component {
 
         // Listen for any changes in the offer list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);
+
+        // Get new list of items from the API Server.
+        this.refreshList();
     }
 
     componentWillUnmount() {
@@ -119,12 +119,12 @@ class AllOffers extends React.Component {
 
     editAvailable(inItem) {
         Config.log(3, "AllOffers: editAvailable: inItem:", inItem);
-        // TODO: Fill out!
+        // TODO: Fill out! Show amounts dialog.
     }
 
     showReceipt(inItem) {
         Config.log(3, "AllOffers: showReceipt: inItem:", inItem);
-        // TODO: Fill out!
+        // TODO: Fill out! Show order details dialog/page.
     }
 
     renderUnderHeader() {
@@ -136,7 +136,7 @@ class AllOffers extends React.Component {
         // Create an array of <TouchableOpacity> items for each of the filter items.
         let allItems = [];
         for (let key in Config.itemStates) {
-            Config.log(5, "AllOffers: renderUnderHeader: key:", key);
+            // Config.log(5, "AllOffers: renderUnderHeader: key:", key);
 
             // Add the JSX snippets!
             allItems.push(
@@ -172,6 +172,7 @@ class AllOffers extends React.Component {
                         data={listArr}
                         renderItem={(item) => this.renderListItem(item)}
                         keyExtractor={(item, index) => index.toString()}
+                        extraData={this.state.refreshing}  // Have the FlatList watch this for refresh.
                     />
                 </View>
             </View>

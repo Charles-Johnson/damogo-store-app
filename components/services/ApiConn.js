@@ -128,9 +128,16 @@ class ApiConn {
 
         if (Config.STUB_DATA) {
             Config.log(5, "ApiConn: getListOfTemplates: STUB_DATA!");
-            this._newTemplatesReceived(Config.testData.get_templates, true);
 
-            // TODO: Add lazy-loading capability to the stub data!
+            // this._newTemplatesReceived(Config.testData.get_templates, true);
+
+            // Lazy-loading!
+            let returnArr = [];
+            for (var i = 0; i < limit && Config.testData.get_templates.length > (offset + i); i++) {  // Used var i to use after the loop.
+                returnArr.push(Config.testData.get_templates[offset + i]);
+            }
+
+            this._newTemplatesReceived(returnArr, (offset === 0));
         }
         else {
             this.fetchJson('damogo_store/product', 'POST', jsonObj)

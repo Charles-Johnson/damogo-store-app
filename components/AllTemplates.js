@@ -8,7 +8,8 @@ import {
     Image,
     TouchableOpacity,
     ScrollView,
-    RefreshControl
+    RefreshControl,
+    Alert
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
@@ -27,7 +28,7 @@ class AllTemplates extends React.Component {
         this.state = {
             refreshToggle: true,  // For refreshing on landscape/portrait rotations.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
-            modalVisible: false,
+            // modalVisible: false,
             viewingPortions: true,
         }
 
@@ -42,8 +43,15 @@ class AllTemplates extends React.Component {
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
 
+        // Adjust the current offset to get the next page in lazy-loading.
+        // this.currentOffset = Config.allPortions.length + Config.allSingles.length;
+
         // Listen for any changes in the templates list.
         Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
+
+        // Get templates from API server from beginning.
+        // ApiConn.getListOfTemplates(Config.pageSize, 0);
+        this.refreshList();
     }
 
     componentWillUnmount() {
@@ -54,24 +62,25 @@ class AllTemplates extends React.Component {
     templatesUpdatedHandler = (listShouldReset) => {
         Config.log(5, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
 
-        // Adjust the currentOffset for lazy-loading.
-        if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
-            if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
-            else this.currentOffset = Config.allSingles.length;
-        }
-        else {  // Additional pages -- current offset gets more added on.
-            if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
-            else this.currentOffset += Config.allSingles.length;
-        }
+        this.currentOffset = Config.allPortions.length + Config.allSingles.length;
 
-        this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
+        // Adjust the currentOffset for lazy-loading.
+        // if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
+        //     if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
+        //     else this.currentOffset = Config.allSingles.length;
+        // }
+        // else {  // Additional pages -- current offset gets more added on.
+        //     if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
+        //     else this.currentOffset += Config.allSingles.length;
+        // }
+
+        this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
     refreshList() {
         Config.log(3, "AllTemplates: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
-
         ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
     }
 
@@ -84,8 +93,8 @@ class AllTemplates extends React.Component {
 
         // If the button pressed is different than the one currently being shown.
         if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
-            Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:".inValue, " this.state.viewingPortions:", this.state.viewingPortions);
-            this.currentOffset = 0;
+            Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:", inValue, " this.state.viewingPortions:", this.state.viewingPortions);
+            // this.currentOffset = 0;
 
             this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
         }
@@ -100,6 +109,9 @@ class AllTemplates extends React.Component {
 
     addOffer(inItem) {
         Config.log(3, "AllTemplates: addOffer: inItem:", inItem);
+
+        // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
+        // TODO: Dialog with amounts to add.
     }
 
     renderUnderHeader() {
@@ -132,7 +144,6 @@ class AllTemplates extends React.Component {
                         <Image style={Styles.common.itemPic}
                             source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
-                            {/* <View style={styles.itemTextLeft}> */}
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
                             <View style={styles.itemTextPrices}>
                                 <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
@@ -140,7 +151,6 @@ class AllTemplates extends React.Component {
                                 <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
-                            {/* </View> */}
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.itemTextRight} onPress={() => this.addOffer(thisItem.item)}>
@@ -204,6 +214,7 @@ class AllTemplates extends React.Component {
                                     data={(this.state.viewingPortions) ? Config.allPortions : Config.allSingles}
                                     renderItem={(item) => this.renderListItem(item)}
                                     keyExtractor={(item, index) => index.toString()}
+                                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 />
                             </View>
                         </View>

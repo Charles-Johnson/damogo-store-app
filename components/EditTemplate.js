@@ -172,6 +172,13 @@ export default class SplashScreen extends React.Component {
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
 
+    deletePressed() {
+        Config.log(3, "EditTemplate: deletePressed.");
+
+        Alert.alert("Delete Template", "Are you sure you want to delete this template?");
+        // TODO: Tie in delete with API.
+    }
+
     // TODO: Submit validation.
     // checkName(inInput) {
     //     if (!inStr.match(Config.allowedChars)) {
@@ -180,8 +187,13 @@ export default class SplashScreen extends React.Component {
     //     }
     // }
 
-    deletePressed() {
-        Config.log(3, "EditTemplate: deletePressed.");
+    editTemplate() {
+        Config.log(3, "EditTemplate: editTemplate.");
+
+        // Validation
+
+        // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
+        // TODO: Tie in add/edit with API.
     }
 
     async timePressed(inTime) {
@@ -346,7 +358,7 @@ export default class SplashScreen extends React.Component {
                         </View>
                         <TouchableOpacity
                             style={styles.submitButton}
-                            onPress={() => { }}>
+                            onPress={() => this.editTemplate()}>
                             <Text style={styles.submitButtonText}>Save</Text>
                         </TouchableOpacity>
                     </View>

@@ -38,6 +38,7 @@ class Footer extends React.Component {
 
     pressedClose() {
         Config.log(3, "Footer: pressedClose.");
+        // TODO: Tie in with closing API.
     }
 
     pressedOffers() {

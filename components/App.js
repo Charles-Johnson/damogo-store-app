@@ -54,18 +54,20 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, }); }
 
         // Setup a listener to for when the getListOfOffers call is completed.
-        Config.addOffersUpdatedListener(this.offersUpdatedHandler);
+        // Config.addOffersUpdatedListener(this.offersUpdatedHandler);
 
         //Setup a listener for when the getListOfTemplates call is complete.
-        Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
+        // Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
 
         // Get uploads data from API server for today.
-        ApiConn.getListOfOffers(new Date(), Object.keys(Config.itemStates));
+        // ApiConn.getListOfOffers(new Date(), Object.keys(Config.itemStates));
         // ApiConn.getListOfOffers(new Date(2018, 10, 3), Object.keys(Config.itemStates));
 
         // Get templates from API server from beginning.
-        ApiConn.getListOfTemplates(Config.pageSize, 0);
+        // ApiConn.getListOfTemplates(Config.pageSize, 0);
         // ApiConn.getListOfTemplates(0, 10);
+
+        this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
     }
 
 

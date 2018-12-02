@@ -449,6 +449,102 @@ class Config {
                 pickup_end_time: "22:00",
                 image_path: ""
             },
+            {
+                product_id: 1,
+                product_type: 'P',
+                product_name: 'Bibimbop',
+                original_price: 5000,
+                sale_price: 2500,
+                discount: 50,
+                unit: "1 roll",
+                pickup_start_time: "18:00",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 2,
+                product_type: 'S',
+                product_name: 'Taco',
+                original_price: 10000,
+                sale_price: 6000,
+                discount: 40,
+                unit: "1",
+                pickup_start_time: "17:00",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 3,
+                product_type: 'P',
+                product_name: 'Dukbokki',
+                original_price: 10000,
+                sale_price: 4000,
+                discount: 60,
+                unit: "1 link",
+                pickup_start_time: "18:00",
+                pickup_end_time: "21:00",
+                image_path: ""
+            },
+            {
+                product_id: 4,
+                product_type: 'S',
+                product_name: 'Hododuk',
+                original_price: 5000,
+                sale_price: 3000,
+                discount: parseInt((3000 / 5000) * 100),
+                unit: "1",
+                pickup_start_time: "19:00",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 5,
+                product_type: 'P',
+                product_name: 'Jokbal',
+                original_price: 15000,
+                sale_price: 6000,
+                discount: parseInt((6000 / 15000) * 100),
+                unit: "1 kg",
+                pickup_start_time: "20:00",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 6,
+                product_type: 'P',
+                product_name: 'Donkasu',
+                original_price: 4000,
+                sale_price: 2000,
+                discount: 50,
+                unit: "5 mandus",
+                pickup_start_time: "16:00",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 7,
+                product_type: 'S',
+                product_name: 'Dupbap',
+                original_price: 15000,
+                sale_price: 6000,
+                discount: parseInt((6000 / 15000) * 100),
+                unit: "1",
+                pickup_start_time: "19:30",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
+            {
+                product_id: 8,
+                product_type: 'P',
+                product_name: '닭갈비',
+                original_price: 8000,
+                sale_price: 4000,
+                discount: 50,
+                unit: "2 slices",
+                pickup_start_time: "18:45",
+                pickup_end_time: "22:00",
+                image_path: ""
+            },
         ],
         get_storeProfile:
         {

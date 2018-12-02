@@ -25,6 +25,8 @@ export default class ScanQR extends React.Component {
         if (this.data === "" && Config.exists('data', evt)) {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
             this.data = evt.data;
+
+        // TODO: Tie in with item. Maybe search, first?
         }
     }
 
