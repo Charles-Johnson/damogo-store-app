@@ -10,6 +10,7 @@ class Config {
     STUB_DATA = true;
     // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
+    // SHOW_ERROR_ALERTS = false;
 
     // Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
@@ -141,6 +142,7 @@ class Config {
         generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
         generalFirstLaunch2: require('../../assets/images/Placeholder.png'),
         genaralFirstLaunch3: require('../../assets/images/Placeholder.png'),
+        placeholderPic: require('../../assets/images/Placeholder.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
         defaultFoodPic: require('../../assets/images/uploads/default.jpg'),

@@ -43,9 +43,6 @@ class AllTemplates extends React.Component {
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
 
-        // Adjust the current offset to get the next page in lazy-loading.
-        // this.currentOffset = Config.allPortions.length + Config.allSingles.length;
-
         // Listen for any changes in the templates list.
         Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
 
@@ -59,20 +56,10 @@ class AllTemplates extends React.Component {
         Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);
     }
 
-    templatesUpdatedHandler = (listShouldReset) => {
+    templatesUpdatedHandler = () => {
         Config.log(5, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
 
         this.currentOffset = Config.allPortions.length + Config.allSingles.length;
-
-        // Adjust the currentOffset for lazy-loading.
-        // if (listShouldReset) {  // Reset pages -- the current offset should be the number that came back.
-        //     if (this.state.viewingPortions) this.currentOffset = Config.allPortions.length;
-        //     else this.currentOffset = Config.allSingles.length;
-        // }
-        // else {  // Additional pages -- current offset gets more added on.
-        //     if (this.state.viewingPortions) this.currentOffset += Config.allPortions.length;
-        //     else this.currentOffset += Config.allSingles.length;
-        // }
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
@@ -205,9 +192,6 @@ class AllTemplates extends React.Component {
                 }>
                     <View style={Styles.common.mainBody}>
                         <View style={Styles.common.outerListWrapper}>
-                            {/* <View style={Styles.common.itemsListTitleWrapper}>
-                                <Text style={Styles.common.itemsListTitle}>{Config.itemStates[inKey]}</Text>
-                            </View> */}
                             <View style={Styles.common.itemsListWrapper}>
                                 <FlatList
                                     style={styles.flatList}
@@ -319,20 +303,4 @@ const styles = StyleSheet.create({
         borderColor: 'black',
         marginBottom: 15
     },
-    flatList: {
-        width: Dimensions.get('window').width - 12
-    },
-    flatListItem: {
-        flexDirection: 'row',
-        padding: 10,
-        height: 44,
-        marginLeft: 5,
-        borderWidth: 2,
-        borderColor: 'black',
-        backgroundColor: 'white'
-    },
-    flatListItemText: {
-        marginLeft: 100,
-        fontSize: 10
-    }
 })

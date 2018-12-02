@@ -31,7 +31,7 @@ class ApiConn {
                                 Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response: body:", body);
                                 if (body !== null) {
                                     if (body.status === "OK") resolve(body.result);
-                                    else reject("Data Error: Server has problems.");
+                                    else reject("Data Error: Server has problems. [" + JSON.stringify(body) + "]");
                                 }
                             })
                             .catch((err) => {
@@ -83,8 +83,10 @@ class ApiConn {
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", JSON.stringify(error));
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+
+                    this._newOffersReceived();
                 });
         }
     }
@@ -92,7 +94,7 @@ class ApiConn {
     _newOffersReceived = function (inUploads) {
         Config.log(3, "ApiConn: _newOffersReceived: inUploads:", inUploads);
 
-        if (typeof inUploads === 'undefined') inUploads = [];  // Check that inUploads has a value.
+        if (typeof inUploads === 'undefined' || inUploads === null) inUploads = [];  // Check that inUploads has a value.
 
         // First, empty out the existing lists.
         Config.allSold = [];
@@ -148,8 +150,10 @@ class ApiConn {
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", JSON.stringify(error));
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+
+                    this._newTemplatesReceived(null, false);
                 });
         }
     };
@@ -157,7 +161,7 @@ class ApiConn {
     _newTemplatesReceived = function (inTemplates, listShouldReset) {
         Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
 
-        if (typeof inTemplates === 'undefined') inTemplates = [];  // Check that inTemplates has a value.
+        if (typeof inTemplates === 'undefined' || inTemplates === null) inTemplates = [];  // Check that inTemplates has a value.
 
         // First, empty out the existing lists.
         if (listShouldReset) {
@@ -172,7 +176,7 @@ class ApiConn {
             else Config.log(1, "ApiConn: _newTemplatesReceived: UNKNOWN PRODUCT TYPE:", inTemplates[i]);
         }
 
-        Config.notifyTemplatesUpdatedListeners(listShouldReset);  // Let everyone know there's new data!
+        Config.notifyTemplatesUpdatedListeners();  // Let everyone know there's new data!
     }
 
 

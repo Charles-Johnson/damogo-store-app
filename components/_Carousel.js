@@ -48,14 +48,14 @@ const slides = [
 ];
 
 export default class FirstLaunch extends React.Component {
-  
-    constructor(){
-        super();
-        this.state = {
-            showRealApp: false
-          }
-      }
-    
+
+  constructor() {
+    super();
+    this.state = {
+      showRealApp: false
+    }
+  }
+
   _onDone = () => {
     this.setState({ showRealApp: true });
   }
@@ -63,7 +63,7 @@ export default class FirstLaunch extends React.Component {
     if (this.state.showRealApp) {
       return <MainDrawer />;
     } else {
-      return <AppIntroSlider slides={slides} onDone={this._onDone} showSkipButton={true} onSkip={this._onDone}/>;
+      return <AppIntroSlider slides={slides} onDone={this._onDone} showSkipButton={true} onSkip={this._onDone} />;
     }
   }
 }

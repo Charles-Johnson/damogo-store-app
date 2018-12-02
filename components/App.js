@@ -28,7 +28,7 @@ import { DisclaimerStackNav } from './Disclaimer';
 // TODO: Figure these out.
 YellowBox.ignoreWarnings([
     "Warning: isMounted(...) is deprecated",
-    "Possible Unhandled Promise Rejection"
+    // "Possible Unhandled Promise Rejection"
 ]);
 
 
