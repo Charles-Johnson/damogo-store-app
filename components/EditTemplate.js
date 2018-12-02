@@ -262,7 +262,6 @@ export default class SplashScreen extends React.Component {
                     <Header style={styles.headerText}
                         left="back"
                         title={((this.name === "") ? "New " : "Edit ") + ((this.type === 'P') ? "Portion" : "Item")}
-                        navigation={this.props.navigation}
                         right={{
                             icon: '\uf2ed',
                             onPress: this.deletePressed,

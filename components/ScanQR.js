@@ -1,0 +1,151 @@
+import React from 'react';
+import {
+    View,
+    Image,
+    Dimensions,
+    Animated,
+    Text,
+} from 'react-native';
+
+import Config from './common/Config';
+import Styles from './common/Styles';
+import Header from './common/Header';
+
+import { RNCamera as Camera } from 'react-native-camera';
+
+export default class ScanQR extends React.Component {
+    constructor() {
+        super();
+        this.data = "";
+    }
+
+    handleBarCodeRead(evt) {
+        // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
+
+        if (this.data === "" && Config.exists('data', evt)) {
+            Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
+            this.data = evt.data;
+        }
+    }
+
+    render() {
+        return (
+            <View style={Styles.common.mainContainer}>
+                <Header left="back" title="Scan QR Code" />
+                <View style={[Styles.common.mainBody, styles.mainBody]}>
+                    <Image
+                        style={styles.topLogo}
+                        resizeMode='contain'
+                        source={Config.images.damogoLogo} />
+                    <Camera
+                        style={[styles.camera, this.props.cameraStyle]}
+                        type={Camera.Constants.Type.back}
+                        // flashMode={Camera.Constants.FlashMode.on}
+                        onBarCodeRead={(evt) => this.handleBarCodeRead(evt)}
+                        barCodeTypes={[Camera.Constants.BarCodeType.qr]}
+                        // onGoogleVisionBarcodesDetected={({ barcodes }) => {
+                        //     // console.log(barcodes)
+                        //     alert("Barcode Found! \nType: " + barcodes[0].type + "\nData: " + barcodes[0].data);
+                        // }}
+                        permissionDialogTitle={'Permission to use camera'}
+                        permissionDialogMessage={'We need your permission to use your camera phone'}
+                        {...this.props.cameraProps}
+                    >
+                        <View style={styles.rectangleContainer}>
+                            <View style={[styles.rectangle, this.props.markerStyle ? this.props.markerStyle : null]}>
+                                <SweepingLine
+                                    style={{
+                                        width: '100%',
+                                        position: 'absolute',
+                                        top: 0,
+                                        left: 0,
+                                        borderBottomWidth: 1,
+                                        borderBottomColor: 'red',
+                                        // backgroundColor: 'red',
+                                    }}
+                                    maxHeight={250}>
+                                </SweepingLine>
+                            </View>
+                        </View>
+                    </Camera>
+                </View>
+            </View>
+        );
+    }
+}
+
+const styles = {
+    mainBody: {
+        flex: 1,
+        // justifyContent: 'center',
+        // borderWidth: 2, borderColor: 'red',
+    },
+    topLogo: {
+        height: 60,
+        width: 150,
+        marginTop: 20,
+        // borderWidth: 1, borderColor: 'red',
+    },
+    camera: {
+        flex: 0,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'transparent',
+        // width: '100%',
+        height: Dimensions.get('window').width,
+        width: Dimensions.get('window').width,
+    },
+    rectangleContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'transparent',
+        position: 'relative',
+    },
+    rectangle: {
+        height: 250,
+        width: 250,
+        borderWidth: 2,
+        borderColor: Styles.colors.backgroundBlue,
+        backgroundColor: 'transparent',
+    },
+}
+
+class SweepingLine extends React.Component {
+    state = {
+        height: new Animated.Value(1),
+    }
+
+    componentDidMount() {
+        Config.log(3, "SweepingLine: componentDidMount: this.props.maxHeight:", this.props.maxHeight);
+        this.startSweep(parseInt(this.props.maxHeight));
+    }
+
+    startSweep(inLimit) {
+        Animated.timing(
+            this.state.height,
+            {
+                toValue: inLimit,
+                // toValue: 100,
+                duration: 2000,
+                useNativeDriver: true,  // The react-native bridge is too slow!
+            }
+        ).start(() => {
+            if (inLimit === 1) this.startSweep(parseInt(this.props.maxHeight));
+            else this.startSweep(1);
+        });
+    }
+
+    render() {
+        return (
+            <Animated.View style={{
+                ...this.props.style,
+                transform: [{ translateY: this.state.height, }],
+                // height: this.state.height,  // The react-native bridge is too slow!
+                // height: 100,
+            }} >
+                {this.props.children}
+            </Animated.View>
+        );
+    }
+}

@@ -11,6 +11,8 @@ import {
     Dimensions,
 } from 'react-native';
 
+import { withNavigation } from 'react-navigation';
+
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
@@ -21,7 +23,7 @@ import ApiConn from './services/ApiConn';
 
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export default class HomeStoreUploads extends React.Component {
+class AllOffers extends React.Component {
 
     constructor() {
         super();
@@ -104,7 +106,8 @@ export default class HomeStoreUploads extends React.Component {
 
     cameraPressed() {
         Config.log(3, "HomeStoreUploads: cameraPressed.");
-        // TODO: QR SCANNING!
+
+        if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
     }
 
     renderUnderHeader() {
@@ -203,7 +206,7 @@ export default class HomeStoreUploads extends React.Component {
                     navigation={this.props.navigation}
                     right={{
                         icon: '\uf029',
-                        onPress: this.cameraPressed,
+                        onPress: () => this.cameraPressed(),
                     }}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
@@ -221,6 +224,8 @@ export default class HomeStoreUploads extends React.Component {
         )
     }
 }
+
+export default withNavigation(AllOffers);
 
 const styles = {
     dateWrapper: {

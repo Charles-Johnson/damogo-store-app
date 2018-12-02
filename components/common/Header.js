@@ -8,7 +8,9 @@ import {
 import Config from './Config';
 import Styles from './Styles';
 
-export default class Header extends React.Component {
+import { withNavigation } from 'react-navigation';
+
+class Header extends React.Component {
 
     renderNavIcon(iconUnicode, iconClickHandler, right) {
         // Determine what side to put the icon on.
@@ -42,13 +44,13 @@ export default class Header extends React.Component {
         // Icon on the left side.
         let leftIcon = null;
 
-        if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
-            if (Config.exists('left', this.props)) {  // Then see if one was requested.
-                if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
-                else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
-            }
+        // if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
+        if (Config.exists('left', this.props)) {  // Then see if one was requested.
+            if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
+            else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
         }
-        else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
+        // }
+        // else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
 
         // Icon on the right side.
         let rightIcon = null;
@@ -86,3 +88,5 @@ export default class Header extends React.Component {
         )
     }
 }
+
+export default withNavigation(Header);
