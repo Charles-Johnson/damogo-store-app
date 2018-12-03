@@ -226,21 +226,17 @@ class ApiConn {
         else
             return this.fetchJson('/damogo_store/supply', 'POST', jsonObj);
     };
-    loginRequest = function(){
+    loginRequest = function(idToken, device_id){
         const jsonObj = {
-            route: '',
-            store_user_id: 0,
-            store_id: 0,
-            session_token: Config.sessionToken,
-            params: {
-                order_date
-            }
+            idToken: idToken,
+            device_id: device_id,
         }
-
+        console.log("ApiConn idToken on loginRequest: ", idToken)
+        console.log("ApiConn device_id on loginRequest: ", device_id)
         if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
+            return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
         else
-            return this.fetchJson('/damogo_store/', 'POST', jsonObj);
+            return this.fetchJson('/damogo_store/login', 'POST', jsonObj);
     }
 }
 

@@ -365,7 +365,14 @@ class Config {
                 quantity: 150,
                 created_time: "2012-12-12 20:12:44"
             },
-        ]
+        ],
+        loginTest:{
+            status:"OK",
+            message:"",
+            result:{
+                session_id:"1CBE5099-96CB-4833-9A80-0A5828F0FEFA"
+            }
+        }
 
     };
 };
