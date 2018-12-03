@@ -5,22 +5,27 @@
  *  Date : 2018-10-25
  */
 
-logger(3,"Entered");
+logger(3,"store_product");
 require_once('ResultResponse.php');
 
-global $SALT, $dataConn, $inputStr;
-
+global $SALT, $dataConn, $inputStr, $result_response;
+//logger(5,"request obj".json_encode($request_obj));
 if(isset($request_obj->route)){
     $route = $request_obj->route;
-    $params = isset($request_obj->param)?$request_obj->param:[];
-
-    $store_information = get_store_id_n_user_id($parmas->session_token);
-    $params["store_user_id"] = $store_information["store_user_id"];
-    $params["store_id"] = $store_information["store_id"];
+    if(isset($request_obj->params)){
+       $params = $request_obj->params;
+       logger(5,"params:".json_encode($params));
+    }else{
+        $result_response->clearAll();
+        $result_response->setStatus("ERR_03");
+        $result_response->setMessage("parasm not set");
+        echo(json_encode($result_response));
+        return;
+    }
 
     switch($route){
-        case 'get_product':
-            get_product($params,$dataConn);
+        case 'get_products':
+            get_products($params,$dataConn);
             break;
         case 'create_product':
             create_product($params,$dataConn);
@@ -29,114 +34,184 @@ if(isset($request_obj->route)){
             update_product($params,$dataConn);
             break;
         default :
-            echo(json_encode($result_response));
+            echo(json_encode($result_response->setError("No Routes ")));
     }
+}else{
+
+    $result_response->clearAll();
+    $result_response->setStatus("ERR_03");
+    $result_response->setMessage("no req obj");
+    echo(json_encode($result_response));
+    return;
 }
 
 /**
- * Retrieve product template by store_id
+ * Return a list of product templates by store id
  * @param $params
  * @param PDO $dataConn
+ * @return product_id, product_type,
  */
-function get_product($params, PDO $dataConn)
+function get_products($params, PDO $dataConn)
 {
-    logger(3,"get_product:".json_encode($params));
-   //Parameter setting
-    $store_id = $params->store_id;
+    logger(3, "get_products");
     $result_response = new ResultResponse();
 
-    //query
-    $sql = "SELECT product_id,store_id,product_type,product_name, original_price, sale_price, discount, unit,
-                    pickup_start_time, pickup_end_time, image_path, active_status 
-              FROM store_product
-            WHERE store_id=:store_id
+   //Parameter setting
+    $store_id = isset($params->store_id)?$params->store_id:"";
+    $limit = $params->limit??10;
+    $page_offset = $params->offset??0;
+
+    //paramter validation
+
+    $sql = "SELECT
+                product_id,
+                product_type,
+                product_name,
+                original_price,
+                sale_price,
+                discount,
+                product_unit,
+                pickup_start_time,
+                pickup_end_time,
+                image_path,
+                image_uuid
+             FROM store_product
+            WHERE 1=1 
+            AND store_id=:store_id
+            AND active = 1
+            LIMIT :per_page OFFSET :page_offset; 
             ";
-    // LIMIT 5 , 100;
-    // order by product_id
+
     //bind parameter
-    logger(5,"store_id:".$store_id);
-    $stmt = $dataConn->prepare($sql);
-    $stmt->bindParam(':store_id', $store_id);
-    $rows = [];
-    $exectue_result = $stmt->execute();
-      $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-      $result_response->setSuccessfulSelect($rows);
+    try{
+        $stmt = $dataConn->prepare($sql);
+        $stmt->bindParam(':store_id', $store_id, PDO::PARAM_INT);
+        $stmt->bindParam(':per_page',$limit,PDO::PARAM_INT );
+        $stmt->bindParam(':page_offset',$page_offset,PDO::PARAM_INT);
+        $stmt->execute();
+
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if(is_array($rows)&& count($rows) >0 ){
+            $result_response->setSuccessfulSelect($rows);
+        }else{
+           $result_response->setNoAvailable();
+        }
+
+    }catch(Exception $ex){
+        $result_response->setPDOError();
+        logger(1, $ex->getMessage());
+    }
     echo(json_encode($result_response));
 }
 
-
+/**
+ * Will upload a product template information.
+ * Assuming front end use FormData of HTML5 to send file over network
+ * @param $params
+ * @param PDO $dataConn
+ */
 function create_product($params,PDO $dataConn)
 {
     logger(3,"create_product");
-    $result_response = new ResultResponse();
+    global $result_response;
+    $result_response->clearAll();
 
-    $product_name = $params->product_name;
-    $store_user_id = $params->store_user_id;
-    $store_id = $params->store_id;
-    $product_unit = $params->product_unit;
-    $original_price = $params->original_price;
-    $sale_price = $params->sale_price;
-    $discount = $params->discount;
-    $pickup_start_time = $params->pickup_start_time;
-    $pickup_end_time = $params->pickup_end_time;
-    $product_type = $params->product_type;
+    $store_id = isset($params->store_id)?$params->store_id:"";
+    $store_user_id = isset($params->store_user_id)?$params->store_user_id:"";
+    $product_name = isset($params->product_name)?$params->product_name:"";
+    $product_unit = isset($params->product_unit)?$params->product_unit:"";
+    $original_price = isset($params->original_price)?$params->original_price:"";
+    $sale_price = isset($params->sale_price)?$params->sale_price:"";
+    $discount = isset($params->discount)?$params->discount:"";
+    $pickup_start_time = isset($params->pickup_start_time)?$params->pickup_start_time:"";
+    $pickup_end_time = isset($params->pickup_end_time)?$params->pickup_end_time:"";
+    $product_type = isset($params->product_type)?$params->product_type:"";
 
-    // prepare and bin
+    $image = $_FILES['image'];
+    $file_name = uniqid("p".$store_id);
+    logger(5,"FileName :: ".$file_name);
+    $image_path = get_file_path($image,'product',$store_id,$file_name);
+
+    /**
+     * $imapge_path should return image path but if there is exceptional case
+     * it will return ResultResponse contianing error message
+     * **/
+    if(is_object($image_path)&& $image_path instanceof ResultResponse){
+        echo(json_encode($image_path));
+        return;
+    }
+
+   // validation for portion or item
+    if(!($product_type === "PORTION" || $product_type === "ITEM")){
+       $result_response->setValidationError("Wrong product type: POTION or ITEM ") ;
+        echo(json_encode($result_response));
+        return;
+    }
+
     // Start transaction
     // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
     $dataConn->beginTransaction();
     try {
         $sql_product = '
-                      INSERT INTO store_product
-                      ( `store_id`,
-                        `product_name`,
-                        `product_type`,
-                        `unit`,
-                        `original_price`,
-                        `sale_price`,
-                        `discount`,
-                        `pickup_start_time`,
-                        `pickup_end_time`,
-                        `created_user`,
-                        `created_time`,
-                        `active_status`
-                        )
-                        VALUES (
-                        :store_id,
-                        :product_name,
-                        :product_type,
-                        :unit,
-                        :original_price,
-                        :sale_price,
-                        :discount,
-                        :pickup_start_time,
-                        :pickup_end_time,
-                        :created_user,
-                        now(),
-                       1 
-                        )';
+          INSERT INTO store_product
+          ( `store_id`,
+            `product_name`,
+            `product_type`,
+            `product_unit`,
+            `original_price`,
+            `sale_price`,
+            `discount`,
+            `pickup_start_time`,
+            `pickup_end_time`,
+            `image_path`,
+            `image_uuid`,
+            `created_user`,
+            `created_datetime`
+            )
+            VALUES (
+            :store_id,
+            :product_name,
+            :product_type,
+            :product_unit,
+            :original_price,
+            :sale_price,
+            :discount,
+            :pickup_start_time,
+            :pickup_end_time,
+            :image_path,
+            :image_uuid,
+            :created_user,
+            now()
+            )';
 
         // Binding Params
         $stmt = $dataConn->prepare($sql_product);
         $stmt->bindParam(':store_id', $store_id, PDO::PARAM_INT);
         $stmt->bindParam(':product_name', $product_name, PDO::PARAM_STR);
-        $stmt->bindParam(':product_type', $product_type);
-        $stmt->bindParam(':unit', $product_unit, PDO::PARAM_INT);
+        $stmt->bindParam(':product_type', $product_type,PDO::PARAM_STR);
+        $stmt->bindParam(':product_unit', $product_unit, PDO::PARAM_INT);
         $stmt->bindParam(':original_price', $original_price, PDO::PARAM_INT);
         $stmt->bindParam(':sale_price', $sale_price, PDO::PARAM_INT);
         $stmt->bindParam(':discount', $discount, PDO::PARAM_INT);
         $stmt->bindParam(':pickup_start_time', $pickup_start_time, PDO::PARAM_STR);
         $stmt->bindParam(':pickup_end_time', $pickup_end_time, PDO::PARAM_STR);
-//      $stmt->bindParam(':image_path',$product_name,PDO::PARAM_STR);
-// // image_path is not defined yet TODO : how to upload image should be resolved
+        $stmt->bindParam(':image_path',$image_path,PDO::PARAM_STR);
+        $stmt->bindParam(':image_uuid',$image_uuid,PDO::PARAM_STR);
         $stmt->bindParam(':created_user', $store_user_id, PDO::PARAM_INT);
         $stmt->execute();
         $rowInserted = $stmt->rowCount();
-        $dataConn->commit();
-        $result_response->setSuccessful();
 
+        $dataConn->commit();
+
+        if($rowInserted>0){
+            $result_response->setSuccessful();
+        }else{
+            $result_response->setSuccessful("No rows inserted");
+        }
     }catch(Exception $ex){
         $result_response->setError("while inserting,".$ex->getMessage());
+        logger(1,$ex->getMessage());
     }
     echo(json_encode($result_response));
 }
@@ -150,33 +225,18 @@ function update_product($params,PDO $dataConn ){
      logger(3,"update_product");
     $result_response = new ResultResponse();
 
-    $product_name = $params->product_name;
-    $store_user_id = $params->store_user_id;
-    $store_id = $params->store_id;
-    $product_unit = $params->product_unit;
-    $original_price = $params->original_price;
-    $sale_price = $params->sale_price;
-    $discount = $params->discount;
-    $pickup_start_time = $params->pickup_start_time;
-    $pickup_end_time = $params->pickup_end_time;
-    //$product_type = $params->product_type;
-    $product_id = $params->product_id;
+    $product_name = isset($params->product_name)?$params->product_name:"";
+    $store_user_id = isset($params->store_user_id)?$params->store_user_id:"";
+    $store_id = isset($params->store_id)?$params->store_id:"";
+    $product_unit = isset($params->product_unit)?$params->product_unit:"";
+    $original_price = isset($params->original_price)?$params->original_price:"";
+    $sale_price = isset($params->sale_price)?$params->sale_price:"";
+    $discount = isset($params->discount)?$params->discount:"";
+    $pickup_start_time = isset($params->pickup_start_time)?$params->pickup_start_time:"";
+    $pickup_end_time = isset($params->pickup_end_time)?$params->pickup_end_time:"";
+    //$product_type = isset($params->product_type)?$params->product_type:"";
+    $product_id = isset($params->product_id)?$params->product_id:"";
 
-    // prepare and bin
-    // Start transaction
-    // transaction try catch comes from http://thisinterestsme.com/php-pdo-transaction-example/
-    /*
-     *
-                product_type = :product_type
-                  , product_name = :product_name
-                  , original_price = :original_price
-                  , sale_price = :sale_price
-                  , discount = :discount
-                  , unit = :unit
-                  , pickup_start_time = :pickup_start_time
-                  , pickup_end_time = :pickup_end_time
-                  , image_path = :image_path
-     */
     $dataConn->beginTransaction();
     try {
         $sql="";
@@ -186,39 +246,38 @@ function update_product($params,PDO $dataConn ){
                   , original_price = :original_price
                   , sale_price = :sale_price
                   , discount = :discount
-                  , unit = :unit
+                  , product_unit = :product_unit
                   , pickup_start_time = :pickup_start_time
                   , pickup_end_time = :pickup_end_time
                   , image_path = :image_path
                 where product_id = :product_id;";
         $stmt = $dataConn->prepare($sql);
 
-        logger(5,json_encode($params));
-        logger(5, "product_id : ".$product_id);
-     //   $stmt->bindParam(':product_type', $product_type);
         $stmt->bindParam(':product_name', $product_name, PDO::PARAM_STR);
         $stmt->bindParam(':original_price', $original_price, PDO::PARAM_INT);
         $stmt->bindParam(':sale_price', $sale_price, PDO::PARAM_INT);
         $stmt->bindParam(':discount', $discount, PDO::PARAM_INT);
-        $stmt->bindParam(':unit', $product_unit, PDO::PARAM_INT);
+        $stmt->bindParam(':product_unit', $product_unit, PDO::PARAM_INT);
         $stmt->bindParam(':pickup_start_time', $pickup_start_time, PDO::PARAM_STR);
         $stmt->bindParam(':pickup_end_time', $pickup_end_time, PDO::PARAM_STR);
         $stmt->bindParam(':image_path', $image_path, PDO::PARAM_STR);
         $stmt->bindParam(':product_id', $product_id, PDO::PARAM_INT);
 
         $stmt->execute();
-        $row_updated = $stmt->rowCount();
-        logger(5,"row updated : ".$row_updated);
-        logger(5, "stmt :\n ".$stmt->queryString);
         $dataConn->commit();
-        $result_response->setSuccessful("Successful");
+        $row_updated = $stmt->rowCount();
+        if($row_updated>0){
+            $result_response->setSuccessful("Successful");
+        }else{
+            $result_response->setSuccessful("No Rows Updated");
+        }
 
     }catch(Exception $ex){
        $dataConn->rollBack();
        $result_response->setError("DB ERROR");
        $result_response->setMessage("Unsuccessful Update".$ex->getMessage());
 
-        logger(5,$ex->getMessage());
+       logger(5,$ex->getMessage());
        logger(5,$ex->getTraceAsString());
     }
 

@@ -92,7 +92,7 @@ function login_user($params, PDO $dataConn, $SALT){
        $dataConn->beginTransaction();
        try {
            // session
-           $sql = "INSERT INTO store_session (hashed_id, ip_address, login_user_id,action_time,last_activity,store_id,store_user_id) 
+           $sql = "INSERT INTO store_session (hashed_id, ip_address, login_user_id,created_datetime,expire_datetime,store_id,store_user_id) 
                           VALUES(:hashed_id, :ip_address, :login_user_id,:action_time, :last_activity,:store_id, :store_user_id)";
            $stmt = $dataConn->prepare($sql);
            $stmt->bindParam(':hashed_id', $hashed_id);
@@ -148,7 +148,6 @@ function get_store_user_infomration($user_login_id, $password){
         logger(1,$ex);
     }
     return $row;
-
 }
 
 
