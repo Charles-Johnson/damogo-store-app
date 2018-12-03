@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import AppIntroSlider from 'react-native-app-intro-slider';
 
-import MainDrawer from './App.js'
+import { HomeStack } from './HomeStack'
 import Config from './common/Config';
 
 const styles = StyleSheet.create({
@@ -61,7 +61,7 @@ export default class FirstLaunch extends React.Component {
   }
   render() {
     if (this.state.showRealApp) {
-      return <MainDrawer />;
+      this.props.navigation.navigate("Login")
     } else {
       return <AppIntroSlider slides={slides} onDone={this._onDone} showSkipButton={true} onSkip={this._onDone} />;
     }

@@ -97,7 +97,7 @@ export default class App extends Component {
             <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
                 {this.state.view === "SplashScreen" ? <SplashScreen />
                     : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstStack />
-                        : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <MainStack />
+                        : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == true ? <MainStack />
                             : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <StoreLoginStack />
                                 : <Error />}
                 {/* <SplashScreen></SplashScreen> */}

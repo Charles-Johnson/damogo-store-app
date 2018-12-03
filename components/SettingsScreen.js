@@ -19,7 +19,6 @@ import ApiConn from './services/ApiConn';
 import ProfileSettings from './ProfileSettings'
 import NotificationSettings from './NotificationSettings'
 import PasswordSettiings from './PasswordSettiings'
-import TabNav from './_TabNav';
 
 
 class SettingsScreen extends React.Component {

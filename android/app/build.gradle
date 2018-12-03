@@ -170,12 +170,24 @@ dependencies {
     implementation project(':react-native-firebase')
     // implementation "com.google.android.gms:play-services-base:16.0.1"
     // implementation "com.google.firebase:firebase-core:16.0.4"
-    implementation "com.google.android.gms:play-services-base:15.0.0"
-    implementation "com.google.firebase:firebase-core:15.0.2"
-    implementation "com.google.firebase:firebase-messaging:15.0.2"
 
-    implementation "com.google.firebase:firebase-auth:15.1.0"
-    implementation "com.google.firebase:firebase-storage:15.0.2"
+    // old versions
+    // implementation "com.google.android.gms:play-services-base:15.0.0"
+    // implementation "com.google.firebase:firebase-core:15.0.2"
+    // implementation "com.google.firebase:firebase-messaging:15.0.2"
+
+    // implementation "com.google.firebase:firebase-auth:15.1.0"
+    // implementation "com.google.firebase:firebase-storage:15.0.2"
+
+    // new try versions
+    // it is working omg
+    implementation "com.google.android.gms:play-services-base:16.0.1"
+    implementation "com.google.firebase:firebase-core:16.0.5"
+    implementation "com.google.firebase:firebase-messaging:17.3.4"
+
+    implementation "com.google.firebase:firebase-auth:16.0.5"
+    implementation "com.google.firebase:firebase-storage:16.0.5"
+
 }
 
 // Run this once to be able to run the application with BUCK
@@ -184,4 +196,4 @@ task copyDownloadableDepsToLibs(type: Copy) {
     from configurations.compile
     into 'libs'
 }
-// apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.gms.google-services'
