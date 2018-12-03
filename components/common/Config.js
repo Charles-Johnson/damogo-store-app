@@ -225,7 +225,7 @@ class Config {
     // Considating all logging here to allow for custom handling of logging.
     // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
     log = function (inLevel, ...inMessage) {
-        if (inLevel <= this.LOG_LEVEL) { this.log(...inMessage); }
+        if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     };
 
     LogOut = function () {

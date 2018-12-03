@@ -69,6 +69,9 @@ class AllOffers extends React.Component {
         //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })]
         // });
         // this.props.navigation.dispatch(resetAction);
+
+        // Get new list of items from the API Server.
+        this.refreshList();
     }
 
     componentWillUnmount() {
