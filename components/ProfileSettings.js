@@ -16,7 +16,7 @@ import ApiConn from './services/ApiConn';
 export default class ProfileSettings extends React.Component {
 
     static navigationOptions = {
-        //     header: null
+        header: null,
         title: 'Profile Settings'
     }
 
@@ -88,86 +88,91 @@ export default class ProfileSettings extends React.Component {
         }
 
         return (
-            <View style={styles.container}>
-                <View style={styles.lineView}>
-                    <Image
-                        source={Config.images.placeholderPic}
-                        style={styles.imageStyle} />
-                    <Text style={{ fontSize: 180 }}>
-                        +
-                    </Text>
-                </View>
-                <View style={styles.lineView}>
-                    <Text>Owner</Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentOwner) => this.setState({ currentOwner })}
-                        value={this.state.currentOwner} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Store Name
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentStoreName) => this.setState({ currentStoreName })}
-                        value={this.state.currentStoreName} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Address
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentAddress) => this.setState({ currentAddress })}
-                        value={this.state.currentAddress} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Phone Number
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentPhoneNumber) => this.setState({ currentPhoneNumber })}
-                        value={this.state.currentPhoneNumber} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Home Page
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentHomepage) => this.setState({ currentHomepage })}
-                        value={this.state.currentHomepage} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Store Open Hours
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentOpenHours) => this.setState({ currentOpenHours })}
-                        value={this.state.currentOpenHours} />
-                </View>
-                <View style={styles.lineView}>
-                    <Text>
-                        Store Open Days
-                    </Text>
-                    <TextInput
-                        style={styles.inputElem}
-                        onChangeText={(currentOpenDays) => this.setState({ currentOpenDays })}
-                        value={this.state.currentOpenDays} />
-                </View>
-                <View style={styles.lineView}>
-                    <TouchableOpacity
-                        style={styles.saveButton}
-                        onPress={() => this.saveFunction()}>
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title="Profile Settings" navigation={this.props.navigation} goBack={"goBack"} />
+
+                <View style={styles.container}>
+                    <View style={styles.lineView}>
+                        <Image
+                            source={require('./Placeholder.png')}
+                            style={styles.imageStyle} />
+                        <Text style={{ fontSize: 180 }}>
+                            +
+                        </Text>
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>Owner</Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentOwner) => this.setState({ currentOwner })}
+                            value={this.state.currentOwner} />
+                    </View>
+                    <View style={styles.lineView}>
                         <Text>
-                            SAVE
-                            </Text>
-                    </TouchableOpacity>
+                            Store Name
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentStoreName) => this.setState({ currentStoreName })}
+                            value={this.state.currentStoreName} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>
+                            Address
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentAddress) => this.setState({ currentAddress })}
+                            value={this.state.currentAddress} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>
+                            Phone Number
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentPhoneNumber) => this.setState({ currentPhoneNumber })}
+                            value={this.state.currentPhoneNumber} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>
+                            Home Page
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentHomepage) => this.setState({ currentHomepage })}
+                            value={this.state.currentHomepage} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>
+                            Store Open Hours
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentOpenHours) => this.setState({ currentOpenHours })}
+                            value={this.state.currentOpenHours} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <Text>
+                            Store Open Days
+                        </Text>
+                        <TextInput
+                            style={styles.inputElem}
+                            onChangeText={(currentOpenDays) => this.setState({ currentOpenDays })}
+                            value={this.state.currentOpenDays} />
+                    </View>
+                    <View style={styles.lineView}>
+                        <TouchableOpacity
+                            style={styles.saveButton}
+                            onPress={() => this.saveFunction()}>
+                            <Text>
+                                SAVE
+                                </Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
+
         )
     }
 }
@@ -177,7 +182,6 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingTop: 10,
         alignItems: 'center',
-        backgroundColor: '#34495e'
     },
     lineView: {
         flexDirection: 'row',

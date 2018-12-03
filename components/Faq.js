@@ -6,17 +6,23 @@ import {
     StyleSheet
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
+import Header from './common/Header';
 
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/ApiConn';
 class Faq extends React.Component {
 
     static navigationOptions = {
-        drawerLabel:"FAQ",
-        title:"FAQ"
+        title:"FAQ",
+        header:null
     }
 
     render() {
         return(
-            <View style={styles.container}>
+            <View style={Styles.colors.textBlue}>
+                <Header style={styles.headerText} title="FAQ" navigation={this.props.navigation} goBack={true} />
+            
                 <Text style={{ color: 'white', fontSize:15}}>Faq</Text>
             </View>
         )

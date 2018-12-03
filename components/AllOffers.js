@@ -6,13 +6,18 @@ import {
     Image,
     FlatList,
     TouchableOpacity,
+    Alert,
     DatePickerAndroid,
     RefreshControl,
     Dimensions,
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
+// import { NavigationActions, StackActions } from 'react-navigation';
 
+// import { DrawerNavigator } from 'react-navigation'
+// import SettingsScreen from './SettingsScreen'
+// import {hamburgerIcon} from './../App'
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
@@ -25,6 +30,12 @@ import ApiConn from './services/ApiConn';
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 class AllOffers extends React.Component {
+
+
+    static navigationOptions = {
+        header: null
+    }
+
 
     constructor() {
         super();
@@ -53,8 +64,11 @@ class AllOffers extends React.Component {
         // Listen for any changes in the offer list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);
 
-        // Get new list of items from the API Server.
-        this.refreshList();
+        // const resetAction = StackActions.reset({
+        //     index: 0,
+        //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })]
+        // });
+        // this.props.navigation.dispatch(resetAction);
     }
 
     componentWillUnmount() {
@@ -89,9 +103,18 @@ class AllOffers extends React.Component {
         const idxStatus = this.state.showingItems.indexOf(thisKey);  // Check to see if the key is already in the status list.
         Config.log(5, "AllOffers: filterItemPressed: idxStatus:", idxStatus);
 
+
+        // Alex's way
         let tempStatuses = this.state.showingItems;  // Have to use a temp, because splice and push changes in place and returns something else.
+
         if (idxStatus !== -1) { tempStatuses.splice(idxStatus, 1); }  // If it exists, remove it.
         else { tempStatuses.push(thisKey); }  // Else, add it.
+
+        // Ilya's pathetic try
+        // if (idxStatus !== -1) { this.setState({showingItems:this.state.showingItems.filter((item)=>item!==thisKey)}); }
+        // else { this.setState({showingItems:this.state.showingItems.push(thisKey)}); }
+
+
 
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
@@ -264,11 +287,12 @@ class AllOffers extends React.Component {
                     left="drawer"
                     title="My Uploads"
                     addUnderHeader={this.renderUnderHeader()}
-                    navigation={this.props.navigation}
+                    // navigation={this.props.navigation}
                     right={{
                         icon: '\uf029',
                         onPress: () => this.cameraPressed(),
                     }}
+                    filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>

@@ -4,6 +4,7 @@ import {
     Text,
     TouchableOpacity,
 } from 'react-native';
+import { StackActions } from 'react-navigation';
 
 import Config from './Config';
 import Styles from './Styles';

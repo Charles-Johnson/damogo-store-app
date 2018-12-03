@@ -13,8 +13,8 @@ import ApiConn from './services/ApiConn';
 export default class NotificationSettings extends React.Component {
 
     static navigationOptions = {
-        //     header: null
-        title: 'Notifications'
+        header: null
+        // title: 'Notifications'
     }
 
     constructor(props) {
@@ -27,24 +27,28 @@ export default class NotificationSettings extends React.Component {
 
     render() {
         return (
-            <View style={styles.container}>
-                <Text style={styles.descriptionText}>
-                    You will receive notifications when a customer makes a purchase
-                </Text>
-                <View style={styles.itemContainer}>
-                    <Text>
-                        Push Notifications
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title="Notification Settings" navigation={this.props.navigation} goBack={"goBack"}/>
+
+                <View style={styles.container}>
+                    <Text style={styles.descriptionText}>
+                        You will receive notifications when a customer makes a purchase
                     </Text>
-                    <Switch
-                        onValueChange={(val) => { this.setState({ switchValuePush: val }) }}
-                        value={this.state.switchValuePush} />
-                </View>
-                <View style={styles.itemContainer}>
-                    <Text>ICON</Text>
-                    <Text>Mute Notifications</Text>
-                    <Switch
-                        onValueChange={(val) => { this.setState({ switchValueMute: val }) }}
-                        value={this.state.switchValueMute} />
+                    <View style={styles.itemContainer}>
+                        <Text>
+                            Push Notifications
+                        </Text>
+                        <Switch
+                            onValueChange={(val) => { this.setState({ switchValuePush: val }) }}
+                            value={this.state.switchValuePush} />
+                    </View>
+                    <View style={styles.itemContainer}>
+                        <Text>ICON</Text>
+                        <Text>Mute Notifications</Text>
+                        <Switch
+                            onValueChange={(val) => { this.setState({ switchValueMute: val }) }}
+                            value={this.state.switchValueMute} />
+                    </View>
                 </View>
             </View>
         )
@@ -56,7 +60,6 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingTop: 10,
         alignItems: 'center',
-        backgroundColor: '#34495e'
     },
     descriptionText: {
         color: 'white',

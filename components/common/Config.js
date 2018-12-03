@@ -2,7 +2,7 @@ import { AsyncStorage } from 'react-native'
 
 class Config {
     // Root name to differentiate from other stuff stored in Async.
-    asyncKey = '@damogo-store:';
+    asyncKey = '@damogo-store:';  // Check to see if this is still required to avoid name clash.
     sessionToken = "";
     storeName = "";
     storeId = "";
@@ -22,7 +22,7 @@ class Config {
     pageSize = 10;
 
     // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-    drawerNavigator = null;
+    // drawerNavigator = null;
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
@@ -188,38 +188,38 @@ class Config {
         }
     }
 
-    updateStorage = function (keyToUpdate, valueToUpdate, resetItemFlag = false) {
-        if (typeof valueToUpdate === 'boolean') valueToUpdate = (valueToUpdate) ? "true" : "false";  // Do explicit casting for boolean->string.
-
-        if (resetItemFlag == true) {
-            AsyncStorage.setItem(keyToUpdate, valueToUpdate)
-                .catch((error) => { this.log(1, "Config: updateStorage: setItem: error:", error); });
-        }
-        else {
-            AsyncStorage.getItem(keyToUpdate)
-                .then(value => {
-                    if (value === null) {
-                        AsyncStorage.setItem(keyToUpdate, valueToUpdate)
-                            .catch((error) => { this.log(1, "Config: updateStorage: setItem: keyToUpdate: error:", error); });
-                        return 'created'
-                    }
-                    else {
-                        return [keyToUpdate, value]
-                    }
-                })
-                .catch((error) => { this.log(1, "Config: updateStorage: getItem: error:", error); });
-        }
-
-    };
-
-    checkStorage = function (keyToCheck, valueToCheck = null) {
-        AsyncStorage.getItem(keyToCheck)
-            .then(value => {
-                if (value === valueToCheck) {
-
-                }
+    // Check if the AsyncStorage has the same key and value
+    // Returns true if exist
+    // await because was returning undefined for the next step after the function
+    checkStorage = async function (key, value) {
+        // TODO: Promise or Async.
+        await AsyncStorage.getItem(key)
+            .then(response => {
+                if (response !== null && response === value) { return true; }
+                else { return false; }
             })
             .catch((error) => { this.log(1, "Config: checkStorage: getItem: error:", error); });
+    };
+
+    //Setting to AsyncStorage regardless of its existence
+    setToStorage = function (keyToUpdate, valToUpdate) {
+        this.log(3, "Config: setToStorage: setted to storage: ", keyToUpdate, valToUpdate);
+
+        AsyncStorage.setItem(keyToUpdate, valToUpdate)
+            .catch((error) => { this.log(1, "Config: setToStorage: setItem: error:", error); });
+
+        // TODO: Most likely unnecessary.
+        return true;
+    };
+
+    //Get the item from AsyncStorage by key
+    getFromStorage = async function (key) {
+        // TODO: Promise or Async.
+        await AsyncStorage.getItem(key).then(value => {
+            if (value !== null) {
+                return { "key": key, "value": value }
+            }
+        })
     };
 
     // Considating all logging here to allow for custom handling of logging.
@@ -228,95 +228,16 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { this.log(...inMessage); }
     };
 
+    LogOut = function () {
+        // TODO: Promise or Async
 
-    temproraryLogOut = function () {
-        AsyncStorage.removeItem("alreadyLaunched")
-            .catch((error) => { this.log(1, "Config: temproraryLogOut: removeItem: alreadyLaunched: error:", error); });
-        AsyncStorage.removeItem("LoggedIn")
-            .catch((error) => { this.log(1, "Config: temproraryLogOut: removeItem: LoggedIn: error:", error); });
+        // testing first launch functionality
+        AsyncStorage.removeItem("alreadyLaunched");
+
+        //removing from config and asyncstorage
+        AsyncStorage.removeItem("session_token");
+        this.results = null
     };
-    TempUsers = { 'Lkispl': 'Qwe123', 'Qweasd': 'Qwe123' };
-    temproraryLogInCheck = function () {
-        AsyncStorage.getItem("LoggedIn")
-            .then(value => {
-                if (value === null) {
-                    return 'NotLogged'
-                }
-                else {
-                    return "Logged"
-                }
-            })
-            .catch((error) => { this.log(1, "Config: temproraryLogOut: getItem: LoggedIn: error:", error); });
-    };
-
-
-    signIn = function (login_user_id, password) {
-        // try {
-        //     const response = await fetch('/damogo_store/login', {
-        //         method:'POST',
-        //         headers:{
-        //             Accept: 'application/json',
-        //             'Content-Type': 'application/json',
-        //         },
-        //         body: JSON.stringify({
-        //             route:'login',
-        //             // store_user_id:1,
-        //             // store_id:1,
-        //             // session_token:'1wc1',
-        //             params:{
-        //                 login_user_id:login_user_id,
-        //                 password:password
-        //             }
-
-        //         })
-        //     });
-        //     const responseJson = await response.json();
-        //     AsyncStorage.setItem("session_token",responseJson.session_token);
-        //     return true
-        // }
-        // catch (error) {
-        //     console.error(error);
-        // }
-        if (login_user_id in this.TempUsers && this.TempUsers[login_user_id] === password) {
-            AsyncStorage.setItem("session_token", this.GUID())
-                .catch((error) => { this.log(1, "Config: signIn: setItem: session_token: error:", error); });
-            return true
-        }
-        else {
-            return "ERROR"
-        }
-    };
-    GUID = function () {
-        function s4() {
-            return Math.floor((1 + Math.random()) * 0x10000)
-                .toString(16)
-                .substring(1);
-        }
-        return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
-    };
-    signedIn = async function () {
-        try {
-            //   await AsyncStorage.getItem("session_token").then(value => {
-            //     if(value === null){
-            //          return false
-            //     }
-            //     else{
-            //          return true
-            //     }})
-            const value = await AsyncStorage.getItem("session_token");
-            if (value === null) {
-                return false
-            }
-            else {
-                return true
-            }
-        }
-        catch (error) {
-            this.log(1, "Config: signedIn: CATCH: error:", error);
-        }
-
-    };
-
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {
@@ -603,7 +524,14 @@ class Config {
                 quantity: 150,
                 created_time: "2012-12-12 20:12:44"
             },
-        ]
+        ],
+        loginTest: {
+            status: "OK",
+            message: "",
+            result: {
+                session_id: "1CBE5099-96CB-4833-9A80-0A5828F0FEFA"
+            }
+        }
 
     };
 };

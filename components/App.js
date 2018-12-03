@@ -4,7 +4,8 @@ import {
     YellowBox,
 } from 'react-native';
 
-import { createDrawerNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator } from 'react-navigation'
+// import firebase from 'react-native-firebase';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -36,6 +37,7 @@ export default class App extends Component {
         this.state = {
             view: "SplashScreen",
             firstLaunch: true,
+            loginStatus: false
         }
 
         this.offersReturned = false;
@@ -45,23 +47,34 @@ export default class App extends Component {
     }
 
     componentDidMount() {
+        // var updateStatus = Config.updateStorage("alreadyLaunched", true)
 
-        var updateStatus = Config.updateStorage("alreadyLaunched", true)
-
-        if (updateStatus === 'created') { this.setState({ firstLaunch: true, }); }
-        else { this.setState({ firstLaunch: false, }); }
+        // if (updateStatus === 'created') { this.setState({ firstLaunch: true, }); }
+        // else { this.setState({ firstLaunch: false, }); }
 
         this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
+        // checking if the app was launched before
+        Config.initializeConfig()
 
-        if (__DEV__) {
-            const old87 = Promise._87
-            const new87 = (promise, err) => {
-                // console.tron.reportError(err)
-                console.log("ERRRRRRRRRROOORRRR:", promise, err);
-                old87(promise, err)
-            }
-            Promise._87 = new87
+        if (!Config.checkStorage("alreadyLaunched", true)) {
+            // First launch detected and setting to the async that it was launched.
+            this.setState({ firstLaunch: true, view: "SplashScreen" });
+            Config.setToStorage("alreadyLaunched", true)
         }
+        else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
+
+        this.setState({ view: "Home" });
+
+        // Promise Warning Tracking
+        // if (__DEV__) {
+        //     const old87 = Promise._87
+        //     const new87 = (promise, err) => {
+        //         // console.tron.reportError(err)
+        //         console.log("ERRRRRRRRRROOORRRR:", promise, err);
+        //         old87(promise, err)
+        //     }
+        //     Promise._87 = new87
+        // }
     }
 
     // After all the data has loaded for the app.
@@ -74,15 +87,19 @@ export default class App extends Component {
 
     componentDidCatch(error, info) {
         Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
+
     }
 
     render() {
+        console.log("4")
+
         return (
             <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
                 {this.state.view === "SplashScreen" ? <SplashScreen />
-                    : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstLaunch />
-                        : this.state.view === "AllOffers" && this.state.firstLaunch == false ? <MainDrawer />
-                            : <Error />}
+                    : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstStack />
+                        : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <MainStack />
+                            : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <StoreLoginStack />
+                                : <Error />}
                 {/* <SplashScreen></SplashScreen> */}
             </View >
         )
@@ -127,8 +144,50 @@ const MainDrawer = createDrawerNavigator({
         initialRouteName: 'OffersTabs',
         order: ['OffersTabs', 'Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'Disclaimer', 'SignOut'],
         drawerToggleRoute: 'DrawerToggle',
-        contentOptions: {
-            activeTintColor: '#e91e63',
-        }
+        contentOptions: { activeTintColor: '#e91e63' }
     });
 
+const MainStack = createStackNavigator({
+    MainDrawer: {
+        screen: MainDrawer,
+        navigationOptions: { header: null }
+    },
+    Login: {
+        screen: StoreLogin,
+        navigationOptions: { header: null }
+    }
+}, {
+        initialRouteName: 'MainDrawer'
+    });
+
+const FirstStack = createStackNavigator({
+    FirstLaunch: {
+        screen: FirstLaunch,
+        navigationOptions: { header: null }
+    },
+    MainDrawer: {
+        screen: MainDrawer,
+        navigationOptions: { header: null }
+    },
+    Login: {
+        screen: StoreLogin,
+        navigationOptions: { header: null }
+    }
+},
+    {
+        initialRouteName: "FirstLaunch"
+    });
+
+const StoreLoginStack = createStackNavigator({
+    Login: {
+        screen: StoreLogin,
+        navigationOptions: { header: null }
+    },
+    MainDrawer: {
+        screen: MainDrawer,
+        navigationOptions: { header: null }
+    },
+},
+    {
+        initialRouteName: 'Login'
+    });

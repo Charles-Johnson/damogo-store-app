@@ -43,14 +43,9 @@ export default class OrderConfirmation extends React.Component {
 
     async componentDidMount(){
         try{
-            //fetch with all props
-            setTimeout(()=>{
-                if(true){
-                  this.setState({
-                    isLoading:false
-                  })
-                }
-              }, 2000);
+            // TODO fetch with all props
+            // its simple request with respone onDone.write to out database?
+            // and then backend handles the request to suppliers?
 
               this.containers = 0;
               this.bags = 0;
@@ -68,7 +63,8 @@ export default class OrderConfirmation extends React.Component {
 
 
             this.setState({
-                cbd:this.props.navigation.getParam('cbd')
+                cbd:this.props.navigation.getParam('cbd'),
+                isLoading:false
             })
         }
         catch (error) {
@@ -100,7 +96,7 @@ export default class OrderConfirmation extends React.Component {
             return(
                 <View>
                     <Text>
-                        Order #{this.state.tempOrder}
+                        Order #{this.tempOrder()}
                     </Text>
                     <View>
                         {(this.displayList.indexOf('containers') !== -1 && this.containers !== 0) ? this.renderList("containers", this.containers) : null}

@@ -6,18 +6,23 @@ import {
     StyleSheet
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
+import Header from './common/Header';
 
+import Config from './common/Config';
+import Styles from './common/Styles';
+import ApiConn from './services/ApiConn';
 class Disclaimer extends React.Component {
 
     static navigationOptions = {
-        drawerLabel:"Disclaimer",
-        title:"Disclaimer"
+        title:"Disclaimer",
+        header:null
     }
 
     render() {
         return(
-            <View style={styles.container}>
-                <Text style={{ color: 'white', fontSize:15}}>Disclaimer</Text>
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title="Disclaimer" navigation={this.props.navigation} goBack={true} />
+                <Text style={{ color: Styles.colors.textBlue, fontSize:15}}>Disclaimer</Text>
             </View>
         )
     }
