@@ -94,7 +94,7 @@ export default class ProfileSettings extends React.Component {
                 <View style={styles.container}>
                     <View style={styles.lineView}>
                         <Image
-                            source={require('./Placeholder.png')}
+                            source={Config.images.placeholderPic}
                             style={styles.imageStyle} />
                         <Text style={{ fontSize: 180 }}>
                             +

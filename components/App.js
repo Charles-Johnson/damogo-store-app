@@ -63,7 +63,7 @@ export default class App extends Component {
         }
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
 
-        this.setState({ view: "Home" });
+        // this.setState({ view: "Home" });
 
         // Promise Warning Tracking
         // if (__DEV__) {
