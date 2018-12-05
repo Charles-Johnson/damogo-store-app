@@ -13,6 +13,11 @@ import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
+
+// TODO
+// upload photo
+// photo from library
+// API connect
 export default class ProfileSettings extends React.Component {
 
     static navigationOptions = {
@@ -89,7 +94,7 @@ export default class ProfileSettings extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Profile Settings" navigation={this.props.navigation} goBack={"goBack"} />
+                <Header style={styles.headerText} title="Profile Settings" left={"back"} />
 
                 <View style={styles.container}>
                     <View style={styles.lineView}>

@@ -19,7 +19,6 @@ import ApiConn from './services/ApiConn';
 import ProfileSettings from './ProfileSettings'
 import NotificationSettings from './NotificationSettings'
 import PasswordSettiings from './PasswordSettiings'
-import TabNav from './_TabNav';
 
 
 class SettingsScreen extends React.Component {
@@ -35,7 +34,7 @@ class SettingsScreen extends React.Component {
     render() {
         return (
             <View>
-                <Header style={styles.headerText} title="Settings" navigation={this.props.navigation} goBack={true}/>
+                <Header style={styles.headerText} title="Settings" left={"back"}/>
                 {/*goBack === true navigation.dismiss/ goBack ==== goBack => navigation.goBack*/}
                 <View style={styles.wrapper}>
                     <TouchableOpacity
@@ -49,14 +48,14 @@ class SettingsScreen extends React.Component {
                         onPress={() => this.props.navigation.navigate('Notifications')}
                         style={styles.mainButtons}>
                         <Text style={styles.forText}>
-                            NotificationSettings
+                            Notifications
                         </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={() => this.props.navigation.navigate('ChangePassword')}
                         style={styles.mainButtons}>
                         <Text style={styles.forText}>
-                            PasswordSettiings
+                            Password Settiings
                         </Text>
                     </TouchableOpacity>
                 </View>

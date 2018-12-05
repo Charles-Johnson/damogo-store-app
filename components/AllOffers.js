@@ -62,12 +62,6 @@ class AllOffers extends React.Component {
         // Listen for any changes in the offer list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);
 
-        // const resetAction = StackActions.reset({
-        //     index: 0,
-        //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })]
-        // });
-        // this.props.navigation.dispatch(resetAction);
-
         // Get new list of items from the API Server.
         this.refreshList();
     }
@@ -82,7 +76,7 @@ class AllOffers extends React.Component {
         Config.log(5, "AllOffers: dimensionsChangeHandler.");
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
-
+    
     offersUpdatedHandler = () => {
         Config.log(5, "AllOffers: offersUpdatedHandler: handler: List updated.");
         this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!

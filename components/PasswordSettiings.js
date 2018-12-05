@@ -16,7 +16,6 @@ export default class PasswordSettiings extends React.Component {
 
     static navigationOptions = {
         header: null
-            // title:'Password Settings'
     }
     constructor(props){
         super(props);
@@ -26,11 +25,16 @@ export default class PasswordSettiings extends React.Component {
             confirmPassword:""
         }
     }
+    onSave=()=>{
+        // TODO
+        // no APi shold it logout all users for relogging in
+        console.log("dsa")
+    }
 
     render() {
         return(
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Password Settings" navigation={this.props.navigation} goBack={"goBack"}/>
+                <Header style={styles.headerText} title="Password Settings" left={"back"}/>
 
                 <View style={styles.container}>
                     <View style={styles.lineView}>
@@ -58,7 +62,8 @@ export default class PasswordSettiings extends React.Component {
                             value={this.state.confirmPassword}/>
                     </View>
                     <TouchableOpacity 
-                        style={styles.saveButton}>
+                        style={styles.saveButton}
+                        onPress={()=>this.onSave()}>
                         <Text>
                             SAVE
                         </Text>

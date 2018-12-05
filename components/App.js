@@ -30,7 +30,8 @@ YellowBox.ignoreWarnings([
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
-
+// TODO
+// all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     constructor() {
         super();
@@ -49,24 +50,37 @@ export default class App extends Component {
     // This is async to make this function wait until intitializeConfig completes reading and loading variables.
     // This keeps other Components and screens that are using Config sure that the Config variables are properly set.
     async componentDidMount() {
-        // var updateStatus = Config.updateStorage("alreadyLaunched", true)
-
-        // if (updateStatus === 'created') { this.setState({ firstLaunch: true, }); }
-        // else { this.setState({ firstLaunch: false, }); }
-
-        // checking if the app was launched before
-        await Config.initializeConfig();
-
-        if (!Config.checkStorage("alreadyLaunched", true)) {
-            // First launch detected and setting to the async that it was launched.
-            this.setState({ firstLaunch: true, view: "SplashScreen" });
-            Config.setToStorage("alreadyLaunched", true)
+        // Session Token for test.
+        // Config.setToStorage("sessionToken", "4B6D1A79-74ED-4CC8-A91A-5465CA07E4B4");
+        try {
+            await Config.initializeConfig();
         }
-        else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
+        catch (err) {
+            console.log(err)
+        }
+        Config.checkStorage('alreadyLaunched')
+            .then((response) => {
+                console.log("DEEEEEBUUUUUUUUUGGGGGG App:checkstorage:response: ", response)
+                if (response !== "ok" || response === null || response === undefined) {
+                    this.setState({ firstLaunch: true, view: "SplashScreen" })
+                }
+                else if (response === "ok") {
+                    Config.checkStorage('sessionToken')
+                        .then((sessionResponse) => {
+                            console.log("DEEEEEBUUUUUUUUUGGGGGG App:checkstorage:sessionResponse: ", sessionResponse)
 
-        // this.setState({ view: "Home" });
-
-        this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
+                            if (sessionResponse === "" || sessionResponse === null || sessionResponse === undefined) {
+                                this.setState({ loginStatus: false })
+                            }
+                            else {
+                                this.setState({ loginStatus: true })
+                            }
+                        })
+                    this.setState({ firstLaunch: false, view: "SplashScreen" });
+                }
+                this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
+            })
+            .catch((err) => { console.log("App: Config.checkStorage: ERR: ", err) });
 
         // Promise Warning Tracking
         // if (__DEV__) {
@@ -79,8 +93,6 @@ export default class App extends Component {
         //     Promise._87 = new87
         // }
 
-        // Session Token for test.
-        // Config.setToStorage("sessionToken", "4B6D1A79-74ED-4CC8-A91A-5465CA07E4B4");
     }
 
     // After all the data has loaded for the app.
@@ -103,7 +115,7 @@ export default class App extends Component {
             <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
                 {this.state.view === "SplashScreen" ? <SplashScreen />
                     : this.state.view === "AllOffers" && this.state.firstLaunch == true ? <FirstStack />
-                        : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <MainStack />
+                        : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == true ? <MainStack />
                             : this.state.view === "AllOffers" && this.state.firstLaunch == false && this.state.loginStatus == false ? <StoreLoginStack />
                                 : <Error />}
                 {/* <SplashScreen></SplashScreen> */}
@@ -121,18 +133,30 @@ const MainDrawer = createDrawerNavigator({
     },
     ReorderSupplies: {
         screen: ReorderSuppliesStackNav,
+        navigationOptions: {
+            drawerLabel: "Reorder Supplies",
+        }
     },
     Settings: {
-        screen: SettingsScreenStackNav,
+        screen: SettingsScreenStackNav
     },
     SuppliesOrderHistory: {
         screen: SuppliesOrderHistoryStackNav,
+        navigationOptions: {
+            drawerLabel: "Order History",
+        }
     },
     CustomerSupport: {
         screen: CustomerSupportStackNav,
+        navigationOptions: {
+            drawerLabel: "Customer Support",
+        }
     },
     HowToUse: {
         screen: HowToUseStackNav,
+        navigationOptions: {
+            drawerLabel: "How to use",
+        }
     },
     Faq: {
         screen: FaqStackNav

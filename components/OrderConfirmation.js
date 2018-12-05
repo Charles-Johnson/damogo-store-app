@@ -8,13 +8,14 @@ import {
     ActivityIndicator
 } from 'react-native'
 import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
+import Header from './common/Header';
+
 const itemList = ['food containers','bags','DamoGO section displays']
 
 export default class OrderConfirmation extends React.Component {
 
     static navigationOptions = {
-        drawerLabel:"Order Confirmation",
-        title:"Order Confirmation"
+        header:null
     }
 
     constructor(props){
@@ -47,18 +48,26 @@ export default class OrderConfirmation extends React.Component {
             // its simple request with respone onDone.write to out database?
             // and then backend handles the request to suppliers?
 
-              this.containers = 0;
-              this.bags = 0;
-              this.DamoGO = 0;
+              this.forksVal = 0;
+              this.spoonsVal = 0;
+              this.chopsticksVal = 0;
+              this.foodContainers = 0;
+              this.bagsVal = 0;
+              this.soupBowls = 0;
               this.displayList = [];
 
               cbdList = this.props.navigation.getParam('cbd');
 
               for (let i = 0; i < cbdList.length; i++) {
-                  if (cbdList[i].key === 'containers') this.containers =cbdList[i].value;
-                  else if (cbdList[i].key === 'bags') this.bags=cbdList[i].value;
-                  else if (cbdList[i].key === 'DamoGO') this.DamoGO=cbdList[i].value;
-                  this.displayList.push(cbdList[i].key)
+                  if (cbdList[i].key === 'forksVal') this.forksVal =cbdList[i].value;
+                  else if (cbdList[i].key === 'spoonsVal') this.spoonsVal=cbdList[i].value;
+                  else if (cbdList[i].key === 'chopsticksVal') this.chopsticksVal=cbdList[i].value;
+                  else if (cbdList[i].key === 'foodContainers') this.foodContainers=cbdList[i].value;
+                  else if (cbdList[i].key === 'bagsVal') this.bagsVal=cbdList[i].value;
+                  else if (cbdList[i].key === 'soupBowls') this.soupBowls=cbdList[i].value;
+                  if (cbdList[i].value !== 0){
+                    this.displayList.push(cbdList[i].key)
+                  }
               }
 
 
@@ -75,9 +84,12 @@ export default class OrderConfirmation extends React.Component {
     renderList = (keyName, value) => {
         return(
             <View>
-                {(keyName === "containers") ? <Text>{value} Food Containers</Text> : null}
-                {(keyName === "bags") ? <Text>{value} Bags</Text> : null}
-                {(keyName === "DamoGO") ? <Text>{value} Damogo</Text> : null}
+                {(keyName === "forksVal") ? <Text>{value} Forks</Text> : null}
+                {(keyName === "spoonsVal") ? <Text>{value} Spoons</Text> : null}
+                {(keyName === "chopsticksVal") ? <Text>{value} Chopsticks</Text> : null}
+                {(keyName === "foodContainers") ? <Text>{value} Food Containers</Text> : null}
+                {(keyName === "bagsVal") ? <Text>{value} Bags</Text> : null}
+                {(keyName === "soupBowls") ? <Text>{value} Soup Bowls</Text> : null}
             </View>
         )
     }
@@ -95,13 +107,17 @@ export default class OrderConfirmation extends React.Component {
         else{
             return(
                 <View>
+                    <Header style={styles.headerText} title="Order Confirmation" left={"back"}/>
                     <Text>
                         Order #{this.tempOrder()}
                     </Text>
                     <View>
-                        {(this.displayList.indexOf('containers') !== -1 && this.containers !== 0) ? this.renderList("containers", this.containers) : null}
-                        {(this.displayList.indexOf('bags') !== -1 && this.bags !== 0) ? this.renderList("bags", this.bags) : null}
-                        {(this.displayList.indexOf('DamoGO') !== -1 && this.DamoGO !== 0) ? this.renderList("DamoGO", this.DamoGO) : null}
+                        {(this.displayList.indexOf('forksVal') !== -1) ? this.renderList("forksVal", this.forksVal) : null}
+                        {(this.displayList.indexOf('spoonsVal') !== -1) ? this.renderList("spoonsVal", this.spoonsVal) : null}
+                        {(this.displayList.indexOf('chopsticksVal') !== -1) ? this.renderList("chopsticksVal", this.chopsticksVal) : null}
+                        {(this.displayList.indexOf('foodContainers') !== -1) ? this.renderList("foodContainers", this.foodContainers) : null}
+                        {(this.displayList.indexOf('bagsVal') !== -1) ? this.renderList("bagsVal", this.bagsVal) : null}
+                        {(this.displayList.indexOf('soupBowls') !== -1) ? this.renderList("soupBowls", this.soupBowls) : null}
                     </View>
                     <Text 
                         style={{marginLeft:10, fontWeight:'bold', color:'black'}}>
@@ -113,3 +129,5 @@ export default class OrderConfirmation extends React.Component {
         
     }
 }
+const styles = StyleSheet.create({
+})

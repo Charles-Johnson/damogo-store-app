@@ -26,10 +26,6 @@ class ReorderSupplies extends React.Component {
     constructor(props){
         super(props);
         this.state= {
-            containersVal:"0",
-            // bagsVal:"0",
-            damoGO:"0",
-
             forksVal:"0",
             spoonsVal:"0",
             chopsticksVal:"0",
@@ -51,24 +47,45 @@ class ReorderSupplies extends React.Component {
         }
     }
     negativeFilter = (val) => {
-        if (val > 0) return (parseInt(val) - 1).toString();
+        if (val > 4) return (parseInt(val) - 5).toString();
         else return '0'
     }
     positiveFilter = (val) => {
-        return (parseInt(val) + 1).toString()
+        return (parseInt(val) + 5).toString()
     }
     accessToSubmitFunction = () => {
         
-        if (this.state.containersVal !== "0" || this.state.damoGO !== "0" || this.state.bagsVal !== "0"){
+        
+        if (this.state.forksVal !== "0" || this.state.spoonsVal !== "0" || this.state.chopsticksVal !== "0" || this.state.foodContainers !== "0" || this.state.bagsVal !== "0" || this.state.soupBowls !== "0"){
             this.setState({
                 accessToSubmit:true
             })
-            this.props.navigation.navigate('OrderConfirmation', {
-                cbd: [
-                    {'key':'containers','value':parseInt(this.state.containersVal)},
-                    {'key':'bags','value':parseInt(this.state.bagsVal)},
-                    {'key':'DamoGO','value':parseInt(this.state.damoGO)}]
-                })
+            Alert.alert(
+                'Submit Order?',
+                'Are you sure you want to submut the order?', [{
+                    text: 'Cancel',
+                    onPress: () => console.log('Cancel Pressed'),
+                    style: 'cancel'
+                }, {
+                    text: 'OK',
+                    onPress: () => {
+                        // TODO api request
+                        // async await and then navigate
+                        this.props.navigation.navigate('OrderConfirmation', {
+                            cbd: [
+                                {'key':'forksVal','value':parseInt(this.state.forksVal)},
+                                {'key':'spoonsVal','value':parseInt(this.state.spoonsVal)},
+                                {'key':'chopsticksVal','value':parseInt(this.state.chopsticksVal)},
+                                {'key':'foodContainers','value':parseInt(this.state.foodContainers)},
+                                {'key':'bagsVal','value':parseInt(this.state.bagsVal)},
+                                {'key':'soupBowls','value':parseInt(this.state.soupBowls)}]
+                            })
+                    }
+                }, ], {
+                    cancelable: false
+                }
+             )
+            
         }
         else{
             this.setState({
@@ -84,12 +101,11 @@ class ReorderSupplies extends React.Component {
     // function that will be rendering all items one by one with different setState values that
     // was passed to the function. 
 
-    // Couldnt figure out how to use passed values to the function as this.state.{value}
+    // Couldnt figure out how to setState({[statename]:this.state[statename] + 1})
 
     // items = [{name: "",stateKey:""}]
 
     // renderList = (name, stateName) => {
-
     //     return(
     //         <View>
     //             <View>
@@ -99,14 +115,14 @@ class ReorderSupplies extends React.Component {
     //                 <View>
     //                     <TouchableOpacity 
     //                         style={styles.plusIcon} 
-    //                         onPress={()=>this.setState({{stateName}:this.positiveFilter(this.state.stateName)})}>
+    //                         onPress={()=>this.setState({[stateName]:this.positiveFilter(this.state[stateName])})}>
     //                             <Text style={styles.iconFont}>
     //                                 +
     //                             </Text>
     //                     </TouchableOpacity>
     //                     <TouchableOpacity 
     //                         style={styles.minusIcon} 
-    //                         onPress={()=>this.setState({containersVal:this.negativeFilter(this.state.stateName)})}>
+    //                         onPress={()=>this.setState({[stateName]:this.negativeFilter(this.state[stateName])})}>
     //                             <Text style={styles.iconFont}>
     //                                 -
     //                             </Text>
@@ -117,7 +133,7 @@ class ReorderSupplies extends React.Component {
     //                         keyboardType='numeric'
     //                         style={styles.numberInput} 
     //                         value={this.state.containersVal}
-    //                         onChangeText={(val) => this.setState({containersVal:this.inputFilter(val)})}
+    //                         onChangeText={(val) => this.setState({[stateName]:this.inputFilter(val)})}
     //                         />
     //                 </View>
     //             </View>
@@ -128,24 +144,24 @@ class ReorderSupplies extends React.Component {
     render() {
         return(
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Reorder Supplies" navigation={this.props.navigation} goBack={"goBack"}/>
-                
+                <Header style={styles.headerText} title="Reorder Supplies" left={"back"}/>
+                {/* {this.renderList("Forks","forksVal")} */}
                 <View style={styles.container}>
                     <View>
-                        <Text style={styles.nameOfItem}>Food containers</Text>
+                        <Text style={styles.nameOfItem}>Forks</Text>
                     </View>
                     <View style={styles.flexRow}>
                         <View>
                             <TouchableOpacity 
                                 style={styles.plusIcon} 
-                                onPress={()=>this.setState({containersVal:this.positiveFilter(this.state.containersVal)})}>
+                                onPress={()=>this.setState({forksVal:this.positiveFilter(this.state.forksVal)})}>
                                     <Text style={styles.iconFont}>
                                         +
                                     </Text>
                             </TouchableOpacity>
                             <TouchableOpacity 
                                 style={styles.minusIcon} 
-                                onPress={()=>this.setState({containersVal:this.negativeFilter(this.state.containersVal)})}>
+                                onPress={()=>this.setState({forksVal:this.negativeFilter(this.state.forksVal)})}>
                                     <Text style={styles.iconFont}>
                                         -
                                     </Text>
@@ -155,16 +171,118 @@ class ReorderSupplies extends React.Component {
                             <TextInput 
                                 keyboardType='numeric'
                                 style={styles.numberInput} 
-                                value={this.state.containersVal}
+                                value={this.state.forksVal}
                                 onChangeText={(val) =>{
                                     this.setState({
-                                        containersVal:this.inputFilter(val)
+                                        forksVal:this.inputFilter(val)
                                     })
                                     
                                 }}/>
                         </View>
                     </View>
 
+
+                    <View>
+                        <Text style={styles.nameOfItem}>Spoons</Text>
+                    </View>
+                    <View style={styles.flexRow}>
+                        <View>
+                            <TouchableOpacity 
+                                style={styles.plusIcon} 
+                                onPress={()=>this.setState({spoonsVal:this.positiveFilter(this.state.spoonsVal)})}>
+                                    <Text style={styles.iconFont}>
+                                        +
+                                    </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity 
+                                style={styles.minusIcon} 
+                                onPress={()=>this.setState({spoonsVal:this.negativeFilter(this.state.spoonsVal)})}>
+                                    <Text style={styles.iconFont}>
+                                        -
+                                    </Text>
+                            </TouchableOpacity>
+                        </View>
+                        <View>
+                            <TextInput 
+                                keyboardType='numeric' 
+                                style={styles.numberInput} 
+                                value={this.state.spoonsVal} 
+                                onChangeText={(val) =>{
+                                    this.setState({
+                                        spoonsVal:this.inputFilter(val)
+                                    })
+                                    
+                                }}/>
+                        </View>
+                    </View>
+
+                    <View>
+                        <Text style={styles.nameOfItem}>Chopsticks</Text>
+                    </View>
+                    <View style={styles.flexRow}>
+                        <View>
+                            <TouchableOpacity 
+                                style={styles.plusIcon} 
+                                onPress={()=>this.setState({chopsticksVal:this.positiveFilter(this.state.chopsticksVal)})}>
+                                    <Text style={styles.iconFont}>
+                                        +
+                                    </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity 
+                                style={styles.minusIcon} 
+                                onPress={()=>this.setState({chopsticksVal:this.negativeFilter(this.state.chopsticksVal)})}>
+                                    <Text style={styles.iconFont}>
+                                        -
+                                    </Text>
+                            </TouchableOpacity>
+                        </View>
+                        <View>
+                            <TextInput 
+                                keyboardType='numeric' 
+                                style={styles.numberInput} 
+                                value={this.state.chopsticksVal} 
+                                onChangeText={(val) => {
+                                    this.setState({
+                                        chopsticksVal:this.inputFilter(val)
+                                    })
+                                    
+                                }}/>
+                        </View>
+                    </View>
+
+                    <View>
+                        <Text style={styles.nameOfItem}>Food Containers</Text>
+                    </View>
+                    <View style={styles.flexRow}>
+                        <View>
+                            <TouchableOpacity 
+                                style={styles.plusIcon} 
+                                onPress={()=>this.setState({foodContainers:this.positiveFilter(this.state.foodContainers)})}>
+                                    <Text style={styles.iconFont}>
+                                        +
+                                    </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity 
+                                style={styles.minusIcon} 
+                                onPress={()=>this.setState({foodContainers:this.negativeFilter(this.state.foodContainers)})}>
+                                    <Text style={styles.iconFont}>
+                                        -
+                                    </Text>
+                            </TouchableOpacity>
+                        </View>
+                        <View>
+                            <TextInput 
+                                keyboardType='numeric' 
+                                style={styles.numberInput} 
+                                value={this.state.foodContainers} 
+                                onChangeText={(val) => {
+                                    this.setState({
+                                        foodContainers:this.inputFilter(val)
+                                    })
+                                    
+                                }}/>
+                        </View>
+                    </View>
 
                     <View>
                         <Text style={styles.nameOfItem}>Bags</Text>
@@ -191,7 +309,7 @@ class ReorderSupplies extends React.Component {
                                 keyboardType='numeric' 
                                 style={styles.numberInput} 
                                 value={this.state.bagsVal} 
-                                onChangeText={(val) =>{
+                                onChangeText={(val) => {
                                     this.setState({
                                         bagsVal:this.inputFilter(val)
                                     })
@@ -199,22 +317,21 @@ class ReorderSupplies extends React.Component {
                                 }}/>
                         </View>
                     </View>
-
                     <View>
-                        <Text style={styles.nameOfItem}>DamoGO Section Displays</Text>
+                        <Text style={styles.nameOfItem}>Soup Bowls</Text>
                     </View>
                     <View style={styles.flexRow}>
                         <View>
                             <TouchableOpacity 
                                 style={styles.plusIcon} 
-                                onPress={()=>this.setState({damoGO:this.positiveFilter(this.state.damoGO)})}>
+                                onPress={()=>this.setState({soupBowls:this.positiveFilter(this.state.soupBowls)})}>
                                     <Text style={styles.iconFont}>
                                         +
                                     </Text>
                             </TouchableOpacity>
                             <TouchableOpacity 
                                 style={styles.minusIcon} 
-                                onPress={()=>this.setState({damoGO:this.negativeFilter(this.state.damoGO)})}>
+                                onPress={()=>this.setState({soupBowls:this.negativeFilter(this.state.soupBowls)})}>
                                     <Text style={styles.iconFont}>
                                         -
                                     </Text>
@@ -224,10 +341,10 @@ class ReorderSupplies extends React.Component {
                             <TextInput 
                                 keyboardType='numeric' 
                                 style={styles.numberInput} 
-                                value={this.state.damoGO} 
+                                value={this.state.soupBowls} 
                                 onChangeText={(val) => {
                                     this.setState({
-                                        damoGO:this.inputFilter(val)
+                                        soupBowls:this.inputFilter(val)
                                     })
                                     
                                 }}/>

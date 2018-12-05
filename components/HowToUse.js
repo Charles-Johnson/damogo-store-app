@@ -20,9 +20,9 @@ export default class HowToUse extends React.Component {
     render() {
         return(
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="How To Use" navigation={this.props.navigation} />
+                <Header style={styles.headerText} title="How To Use" left={"back"} />
 
-                <Text style={{ color: Styles.colors.textBlue, fontSize:15}}>How To Use</Text>
+                <Text style={{ color: Styles.colors.textBlue, fontSize:15}}>How To Use TBD</Text>
             </View>
         )
     }

@@ -33,10 +33,15 @@ class SuppliesOrderHistory extends React.Component {
             isLoading: true,
             refreshToggle: true,
             refreshing: false,
-            filterRecent: true
+            filters: {}
         }
     }
-
+    historyList=[];
+    // TODO filter logic:
+    // componentDidMount get the filters from config
+    // if not exists default filters
+    // after applying filters set ti async and config
+    // filter page
     async componentDidMount() {
 
         await this.refreshList();
@@ -50,27 +55,33 @@ class SuppliesOrderHistory extends React.Component {
 
         this.setState({ refreshing: true, });
 
-        ApiConn.getOrderHistory("date").then((result) => {
+        ApiConn.getOrderHistory("filters").then((result) => {
+            // no need to keep whole list in the state cuz its static refreshs only onRefresh gesture
+            this.historyList = result,
             this.setState({
-                historyList: result,
                 refreshing: false
             })
         })
     }
+
     filterFunction = (value) => {
         this.setState({
             filterRecent: value
         })
 
     }
+
+    applyFilter=()=>{
+        // TODO logic for filters manipulate data
+    }
+
     renderItemList=(item)=>{
-        console.log(item.item.supply_name);
         return(
         <View style={Styles.common.itemOuterView}>
             <View style={Styles.common.itemInnerView}>
                 <View style={Styles.common.itemTextWrapper}>
                     <Text>
-                        {item.supply_name}
+                        {item.item.supply_name}
                     </Text>
                     <Text style={styles.itemText}>
                         Product id {item.item.supply_product_id}
@@ -94,14 +105,15 @@ class SuppliesOrderHistory extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Order History" navigation={this.props.navigation} goBack={true} filterFunction={() => {Alert.alert("pst")}} />
+                <Header style={styles.headerText} title="Order History" navigation={this.props.navigation} left={"back"} right={{icon:'\uf0b0',onPress : ()=>Alert.alert("pst")}} />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                     <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
                 }>
                     <FlatList
                         style={styles.flatList}
-                        data={this.state.historyList}
-                        renderItem={this.renderItemList} />
+                        data={this.historyList}
+                        renderItem={this.renderItemList}
+                        keyExtractor={(item, index) => index.toString()} />
                 </ScrollView>
                 <Text style={{ color: 'white', fontSize: 15 }}>Supplies Order History</Text>
             </View>
