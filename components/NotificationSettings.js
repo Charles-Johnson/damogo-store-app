@@ -10,6 +10,8 @@ import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
+// TODO
+// connect cloud messaging
 export default class NotificationSettings extends React.Component {
 
     static navigationOptions = {
@@ -28,7 +30,7 @@ export default class NotificationSettings extends React.Component {
     render() {
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Notification Settings" navigation={this.props.navigation} goBack={"goBack"}/>
+                <Header style={styles.headerText} title="Notification Settings" left={"back"}/>
 
                 <View style={styles.container}>
                     <Text style={styles.descriptionText}>
@@ -62,7 +64,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     descriptionText: {
-        color: 'white',
+        color: Styles.colors.textBlue,
         fontSize: 15
     },
     itemContainer: {

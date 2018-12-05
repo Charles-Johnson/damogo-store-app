@@ -153,73 +153,79 @@ class Config {
     };
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-    initializeConfig = async function () {
-        // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-        this.log(3, "Config: initializeConfig.");
-        try {
-            // Using await, since it makes sense to block while loading this stuff.
-            const results = await AsyncStorage.multiGet(
-                [
-                    `${this.asyncKey}sessionToken`
-                    , `${this.asyncKey}storeName`
-                    , `${this.asyncKey}storeId`
-                    , `${this.asyncKey}LOGLEVEL`
-                ]
-            );
+    initializeConfig = function () {
+        return new Promise(async (resolve, reject) => {
+            // async function () {
+            // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
+            this.log(3, "Config: initializeConfig.");
+            try {
+                // Using await, since it makes sense to block while loading this stuff.
+                const results = await AsyncStorage.multiGet(
+                    [
+                        `${this.asyncKey}sessionToken`
+                        , `${this.asyncKey}storeName`
+                        , `${this.asyncKey}storeId`
+                        , `${this.asyncKey}LOGLEVEL`
+                        , `${this.asyncKey}alreadyLaunched`
+                    ]
+                );
 
-            this.log(5, "Config: initializeConfig: results:", results);
-            this.sessionToken = results[0][1];
-            this.storeName = results[1][1];
-            this.storeId = results[2][1];
-            this.LOGLEVEL = results[3][1];
+                this.log(5, "Config: initializeConfig: results:", results);
+                this.sessionToken = results[0][1];
+                this.storeName = results[1][1];
+                this.storeId = results[2][1];
+                this.LOGLEVEL = results[3][1];
+                this.alreadyLaunched = results[4][1]
 
-            // If the first time running, or the sessionToken is blank, send the user back to the login screen.
-            // TODO: Also check the validity of the token and the expiration, against Google.
-            if (this.sessionToken === '') {
-                this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
-                const resetAction = NavigationActions.reset({
-                    index: 0,
-                    actions: [NavigationActions.navigate({ routeName: 'Login' })]
-                });
-                this.props.navigation.dispatch(resetAction);
+                // If the first time running, or the sessionToken is blank, send the user back to the login screen.
+                // TODO: Also check the validity of the token and the expiration, against Google.
+                if (this.sessionToken === '') {
+                    this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
+                    const resetAction = NavigationActions.reset({
+                        index: 0,
+                        actions: [NavigationActions.navigate({ routeName: 'Login' })]
+                    });
+                    this.props.navigation.dispatch(resetAction);
+                }
+                console.log("INITIALIZED CONFIG IS NOW:\n sessionToken: ", this.sessionToken, "\n storeName: ", this.storeName, "\n storeId: ", this.storeId, "\n alreadyLaunched: ", this.alreadyLaunched)
+                resolve();
+            } catch (e) {
+                this.log(1, "Config: initializeConfig: CATCH: e:", e);
+                reject();
             }
-        } catch (e) {
-            this.log(1, "Config: initializeConfig: CATCH: e:", e);
-        }
+        });
     }
 
-    // Check if the AsyncStorage has the same key and value
+    // Promise that resolves with value of getItem(key)/this[key]
     // Returns true if exist
     // await because was returning undefined for the next step after the function
-    checkStorage = async function (key, value) {
-        // TODO: Promise or Async.
-        await AsyncStorage.getItem(key)
-            .then(response => {
-                if (response !== null && response === value) { return true; }
-                else { return false; }
-            })
-            .catch((error) => { this.log(1, "Config: checkStorage: getItem: error:", error); });
-    };
+    // promise doesnd work and return undefined which is weird
+    checkStorage = function (key) {
+        // return AsyncStorage.getItem(key)
+
+        return new Promise((resolve, reject) => {
+            if (this[key] !== "" && this[key] !== null && this[key] !== undefined) {
+                resolve(this[key]);
+            }
+            else {
+                AsyncStorage.getItem(`${this.asyncKey}${key}`)
+                    .then(response => {
+                        resolve(response)
+                    })
+                    .catch(err => {
+                        reject(err)
+                    })
+            }
+        });
+    }
+
 
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate, valToUpdate) {
         this.log(3, "Config: setToStorage: setted to storage: ", keyToUpdate, valToUpdate);
-
-        AsyncStorage.setItem(keyToUpdate, valToUpdate)
+        AsyncStorage.setItem(`${this.asyncKey}${keyToUpdate}`, valToUpdate)
+            .then(() => { this[keyToUpdate] = valToUpdate })
             .catch((error) => { this.log(1, "Config: setToStorage: setItem: error:", error); });
-
-        // TODO: Most likely unnecessary.
-        return true;
-    };
-
-    //Get the item from AsyncStorage by key
-    getFromStorage = async function (key) {
-        // TODO: Promise or Async.
-        await AsyncStorage.getItem(key).then(value => {
-            if (value !== null) {
-                return { "key": key, "value": value }
-            }
-        })
     };
 
     // Considating all logging here to allow for custom handling of logging.
@@ -228,14 +234,21 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     };
 
-    LogOut = function () {
+    LogOut = async function () {
         // TODO: Promise or Async
+        try {
+            await AsyncStorage.removeItem(`${this.asyncKey}alreadyLaunched`);
+            await AsyncStorage.removeItem(`${this.asyncKey}sessionToken`);
 
+        }
+        catch (err) {
+
+        }
         // testing first launch functionality
-        AsyncStorage.removeItem("alreadyLaunched");
+
 
         //removing from config and asyncstorage
-        AsyncStorage.removeItem("session_token");
+
         this.results = null
     };
 
@@ -495,36 +508,127 @@ class Config {
             open_hours: 'eh 9 to 12',
             open_days: 'all days lel',
         },
-        getOrderHistory: [
-            {
-                supply_name: 'container',
-                supply_product_id: 10,
-                supply_order_id: 1234213,
-                quantity: 100,
-                created_time: "2014-02-02 05:23:11"
-            },
-            {
-                supply_name: 'bags',
-                supply_product_id: 22,
-                supply_order_id: 67538,
-                quantity: 500,
-                created_time: "2014-08-24 14:42:12"
-            },
-            {
-                supply_name: 'container',
-                supply_product_id: 10,
-                supply_order_id: 6458654,
-                quantity: 300,
-                created_time: "2012-12-12 20:12:44"
-            },
-            {
-                supply_name: 'Damogo',
-                supply_product_id: 241,
-                supply_order_id: 76857645,
-                quantity: 150,
-                created_time: "2012-12-12 20:12:44"
-            },
-        ],
+        getOrderHistory: [{
+            "supply_name": "Stronghold",
+            "supply_product_id": 623,
+            "supply_order_id": 7320,
+            "quantity": 838,
+            "created_time": "2018-01-24 11:26:47"
+        }, {
+            "supply_name": "Veribet",
+            "supply_product_id": 695,
+            "supply_order_id": 7926,
+            "quantity": 813,
+            "created_time": "2018-03-04 10:52:11"
+        }, {
+            "supply_name": "Domainer",
+            "supply_product_id": 905,
+            "supply_order_id": 8668,
+            "quantity": 4,
+            "created_time": "2017-12-30 06:27:41"
+        }, {
+            "supply_name": "Holdlamis",
+            "supply_product_id": 561,
+            "supply_order_id": 6335,
+            "quantity": 469,
+            "created_time": "2018-04-09 20:20:44"
+        }, {
+            "supply_name": "Domainer",
+            "supply_product_id": 739,
+            "supply_order_id": 9654,
+            "quantity": 345,
+            "created_time": "2018-11-07 06:41:46"
+        }, {
+            "supply_name": "Aerified",
+            "supply_product_id": 151,
+            "supply_order_id": 1637,
+            "quantity": 151,
+            "created_time": "2018-07-04 01:04:14"
+        }, {
+            "supply_name": "Namfix",
+            "supply_product_id": 764,
+            "supply_order_id": 3993,
+            "quantity": 283,
+            "created_time": "2018-04-25 06:36:56"
+        }, {
+            "supply_name": "Vagram",
+            "supply_product_id": 64,
+            "supply_order_id": 2148,
+            "quantity": 492,
+            "created_time": "2018-10-07 16:54:19"
+        }, {
+            "supply_name": "Toughjoyfax",
+            "supply_product_id": 271,
+            "supply_order_id": 8066,
+            "quantity": 738,
+            "created_time": "2018-03-03 04:31:35"
+        }, {
+            "supply_name": "Sonair",
+            "supply_product_id": 333,
+            "supply_order_id": 6228,
+            "quantity": 233,
+            "created_time": "2018-02-17 16:59:07"
+        }, {
+            "supply_name": "Treeflex",
+            "supply_product_id": 203,
+            "supply_order_id": 4500,
+            "quantity": 229,
+            "created_time": "2018-06-03 05:18:28"
+        }, {
+            "supply_name": "Rank",
+            "supply_product_id": 721,
+            "supply_order_id": 4440,
+            "quantity": 928,
+            "created_time": "2018-04-26 14:03:18"
+        }, {
+            "supply_name": "Bitchip",
+            "supply_product_id": 446,
+            "supply_order_id": 3307,
+            "quantity": 771,
+            "created_time": "2018-04-03 04:23:34"
+        }, {
+            "supply_name": "Toughjoyfax",
+            "supply_product_id": 376,
+            "supply_order_id": 1931,
+            "quantity": 204,
+            "created_time": "2018-01-08 21:51:59"
+        }, {
+            "supply_name": "Keylex",
+            "supply_product_id": 270,
+            "supply_order_id": 122,
+            "quantity": 889,
+            "created_time": "2018-10-31 16:54:09"
+        }, {
+            "supply_name": "Zoolab",
+            "supply_product_id": 795,
+            "supply_order_id": 1748,
+            "quantity": 11,
+            "created_time": "2018-10-09 08:05:25"
+        }, {
+            "supply_name": "Voyatouch",
+            "supply_product_id": 557,
+            "supply_order_id": 8224,
+            "quantity": 964,
+            "created_time": "2018-02-25 22:15:58"
+        }, {
+            "supply_name": "Namfix",
+            "supply_product_id": 496,
+            "supply_order_id": 4829,
+            "quantity": 50,
+            "created_time": "2018-08-25 21:51:34"
+        }, {
+            "supply_name": "Job",
+            "supply_product_id": 27,
+            "supply_order_id": 3332,
+            "quantity": 534,
+            "created_time": "2018-09-05 13:48:37"
+        }, {
+            "supply_name": "Biodex",
+            "supply_product_id": 638,
+            "supply_order_id": 1049,
+            "quantity": 535,
+            "created_time": "2018-08-29 15:42:49"
+        }],
         loginTest: {
             status: "OK",
             message: "",

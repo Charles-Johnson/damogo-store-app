@@ -51,19 +51,12 @@ export default class FirstLaunch extends React.Component {
 
   constructor() {
     super();
-    this.state = {
-      showRealApp: false
-    }
   }
-
+  
   _onDone = () => {
-    this.setState({ showRealApp: true });
+    this.props.navigation.navigate("Login")
   }
   render() {
-    if (this.state.showRealApp) {
-      this.props.navigation.navigate("Login")
-    } else {
       return <AppIntroSlider slides={slides} onDone={this._onDone} showSkipButton={true} onSkip={this._onDone} />;
-    }
   }
 }

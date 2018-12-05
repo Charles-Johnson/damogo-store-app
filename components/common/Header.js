@@ -20,7 +20,7 @@ class Header extends React.Component {
 
         return (
             <TouchableOpacity
-                onPress={() => iconClickHandler()}  // Need to use an empty parameter to make goBack() happy.
+                onPress={() => iconClickHandler(null)}  // Need to use an empty parameter to make goBack() happy.
                 style={{
                     height: '100%',
                     width: 60,
