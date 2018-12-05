@@ -7,8 +7,8 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    STUB_DATA = true;
-    // STUB_DATA = false;
+    // STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
@@ -26,7 +26,8 @@ class Config {
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
-    apiUrl = "https://damogoapi.wcoding.com:8844/";
+    // apiUrl = "https://damogoapi.wcoding.com:8844/";
+    apiUrl = "http://192.168.1.102/";
 
 
     // Simple existence checking for a property inside an object, and the property is not null.
@@ -150,6 +151,7 @@ class Config {
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
         defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
+        bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
     };
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
@@ -175,14 +177,14 @@ class Config {
 
             // If the first time running, or the sessionToken is blank, send the user back to the login screen.
             // TODO: Also check the validity of the token and the expiration, against Google.
-            if (this.sessionToken === '') {
-                this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
-                const resetAction = NavigationActions.reset({
-                    index: 0,
-                    actions: [NavigationActions.navigate({ routeName: 'Login' })]
-                });
-                this.props.navigation.dispatch(resetAction);
-            }
+            // if (this.sessionToken === null || this.sessionToken === '') {
+            //     this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
+            //     const resetAction = NavigationActions.reset({
+            //         index: 0,
+            //         actions: [NavigationActions.navigate({ routeName: 'Login' })]
+            //     });
+            //     this.props.navigation.dispatch(resetAction);
+            // }
         } catch (e) {
             this.log(1, "Config: initializeConfig: CATCH: e:", e);
         }
@@ -205,7 +207,7 @@ class Config {
     setToStorage = function (keyToUpdate, valToUpdate) {
         this.log(3, "Config: setToStorage: setted to storage: ", keyToUpdate, valToUpdate);
 
-        AsyncStorage.setItem(keyToUpdate, valToUpdate)
+        AsyncStorage.setItem(this.asyncKey + keyToUpdate, valToUpdate)
             .catch((error) => { this.log(1, "Config: setToStorage: setItem: error:", error); });
 
         // TODO: Most likely unnecessary.

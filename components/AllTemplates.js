@@ -9,7 +9,8 @@ import {
     TouchableOpacity,
     ScrollView,
     RefreshControl,
-    Alert
+    Alert,
+    ActivityIndicator,
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
@@ -18,6 +19,7 @@ import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
+import LoadingPopup from './common/LoadingPopup';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -160,6 +162,23 @@ class AllTemplates extends React.Component {
         );
     }
 
+    renderLoadingFooter() {
+        if (this.state.refreshing) {
+            return (
+                <View
+                    style={{
+                        paddingVertical: 20,
+                        borderTopWidth: 1,
+                        borderColor: "#CED0CE"
+                    }}
+                >
+                    <ActivityIndicator animating size="large" />
+                </View>
+            )
+        }
+        else return null;
+    }
+
     render() {
         Config.log(3, "AllTemplates: render.");
 
@@ -175,29 +194,37 @@ class AllTemplates extends React.Component {
                 item={this.numModalItem}
             />);
 
+        let loadingIcon = null;
+        if (this.state.refreshing) {
+            loadingIcon = (<LoadingPopup />);
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
-                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
-                    <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
-                }>
-                    <View style={Styles.common.mainBody}>
-                        <View style={Styles.common.outerListWrapper}>
-                            <View style={Styles.common.itemsListWrapper}>
-                                <FlatList
-                                    style={styles.flatList}
-                                    data={(this.state.viewingPortions) ? Config.allPortions : Config.allSingles}
-                                    renderItem={(item) => this.renderListItem(item)}
-                                    keyExtractor={(item, index) => index.toString()}
-                                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                />
-                            </View>
+                <View style={[Styles.common.mainBody, styles.mainBody]}>
+                    <View style={Styles.common.outerListWrapper}>
+                        <View style={Styles.common.itemsListWrapper}>
+                            <FlatList
+                                style={styles.flatList}
+                                data={(this.state.viewingPortions) ? Config.allPortions : Config.allSingles}
+                                renderItem={(item) => this.renderListItem(item)}
+                                keyExtractor={(item, index) => index.toString()}
+                                extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                                // onRefresh={() => { this.refreshList(); }}
+                                // refreshing={this.state.refreshing}
+                                onEndReached={() => { this.refreshList(); }}
+                                onEndReachedThreshold={0.1}
+                                // ListFooterComponent={() => this.renderLoadingFooter()}
+                                ItemSeparatorComponent={({ highlighted }) => (<View style={[Styles.common.separator, highlighted && { marginLeft: 0 }]} />)}
+                            />
                         </View>
                     </View>
-                </ScrollView>
+                </View>
                 <Footer active="templates" />
                 {numItemsModal}
-            </View>
+                {loadingIcon}
+            </View >
         );
     }
 }
@@ -205,6 +232,10 @@ class AllTemplates extends React.Component {
 export default withNavigation(AllTemplates);
 
 const styles = StyleSheet.create({
+    mainBody: {
+        paddingBottom: 0,
+    },
+    flatList: {},
     addTemplateWrapper: {
         flexDirection: 'row',
         justifyContent: 'center',

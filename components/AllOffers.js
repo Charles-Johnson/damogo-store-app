@@ -22,6 +22,7 @@ import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
+import LoadingPopup from './common/LoadingPopup';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -56,10 +57,7 @@ class AllOffers extends React.Component {
         // this.setState({ currentDate: new Date(), });
 
         // Event Listener for orientation changes, for the Scrollview crappiness.
-        Dimensions.addEventListener('change', () => {
-            Config.log(5, "AllOffers: addEventListener: Dimension change handler.");
-            this.setState({ refreshToggle: !this.state.refreshToggle, });
-        });
+        Dimensions.addEventListener('change', this.dimensionsChangeHandler);
 
         // Listen for any changes in the offer list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);
@@ -77,6 +75,12 @@ class AllOffers extends React.Component {
     componentWillUnmount() {
         Config.log(5, "AllOffers: componentWillUnmount.");
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);
+        Dimensions.removeEventListener(this.dimensionsChangeHandler);
+    }
+
+    dimensionsChangeHandler = () => {
+        Config.log(5, "AllOffers: dimensionsChangeHandler.");
+        this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
 
     offersUpdatedHandler = () => {
@@ -217,6 +221,7 @@ class AllOffers extends React.Component {
                         renderItem={(item) => this.renderListItem(item)}
                         keyExtractor={(item, index) => index.toString()}
                         extraData={this.state.refreshing}  // Have the FlatList watch this for refresh.
+                        ItemSeparatorComponent={({ highlighted }) => (<View style={[Styles.common.separator, highlighted && { marginLeft: 0 }]} />)}
                     />
                 </View>
             </View>
@@ -284,6 +289,11 @@ class AllOffers extends React.Component {
                 item={this.numModalItem}
             />);
 
+        let loadingIcon = null;
+        if (this.state.refreshing) {
+            loadingIcon = (<LoadingPopup />);
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText}
@@ -297,9 +307,24 @@ class AllOffers extends React.Component {
                     }}
                     filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
                 />
-                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
-                    <RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>
-                }>
+                <ScrollView
+                    contentContainerStyle={{ flexGrow: 1, width: fullWidth }}
+                    // refreshControl={<RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={this.state.refreshing}
+                            // refreshing={false}
+                            // all properties must be transparent
+                            tintColor="transparent"
+                            colors={['transparent']}
+                            style={{ backgroundColor: 'transparent' }}
+                            progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
+                            onRefresh={() => this.refreshList()}
+                        />
+                    }
+                // onRefresh={() => { this.refreshList(); }}
+                // refreshing={this.state.refreshing}
+                >
                     <View style={Styles.common.mainBody}>
                         {(this.state.showingItems.indexOf('S') !== -1) ? this.renderList("S", Config.allSold) : null}
                         {(this.state.showingItems.indexOf('U') !== -1) ? this.renderList("U", Config.allUnsold) : null}
@@ -309,6 +334,7 @@ class AllOffers extends React.Component {
                 </ScrollView>
                 <Footer active="offers" />
                 {numItemsModal}
+                {loadingIcon}
             </View >
         )
     }

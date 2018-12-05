@@ -46,15 +46,16 @@ export default class App extends Component {
         this.templatesListener = 0;
     }
 
-    componentDidMount() {
+    // This is async to make this function wait until intitializeConfig completes reading and loading variables.
+    // This keeps other Components and screens that are using Config sure that the Config variables are properly set.
+    async componentDidMount() {
         // var updateStatus = Config.updateStorage("alreadyLaunched", true)
 
         // if (updateStatus === 'created') { this.setState({ firstLaunch: true, }); }
         // else { this.setState({ firstLaunch: false, }); }
 
-        this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
         // checking if the app was launched before
-        Config.initializeConfig()
+        await Config.initializeConfig();
 
         if (!Config.checkStorage("alreadyLaunched", true)) {
             // First launch detected and setting to the async that it was launched.
@@ -64,6 +65,8 @@ export default class App extends Component {
         else { this.setState({ firstLaunch: false, view: "SplashScreen" }); }
 
         // this.setState({ view: "Home" });
+
+        this.allDataComplete();  // Was going to load stuff beforehand, but having problems working out sync issues. So, whatev's.
 
         // Promise Warning Tracking
         // if (__DEV__) {
@@ -75,6 +78,9 @@ export default class App extends Component {
         //     }
         //     Promise._87 = new87
         // }
+
+        // Session Token for test.
+        // Config.setToStorage("sessionToken", "4B6D1A79-74ED-4CC8-A91A-5465CA07E4B4");
     }
 
     // After all the data has loaded for the app.

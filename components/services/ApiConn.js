@@ -26,17 +26,21 @@ class ApiConn {
                 .then((response) => {
                     Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response:", response);
                     if (response.status === 200) {
-                        response.json()
-                            .then((body) => {
-                                Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response: body:", body);
-                                if (body !== null) {
-                                    if (body.status === "OK") resolve(body.result);
-                                    else reject("Data Error: Server has problems. [" + JSON.stringify(body) + "]");
+                        response.text()
+                            .then((bodyText) => {
+                                Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                if (bodyText !== null && bodyText !== "") {
+                                    try {
+                                        let bodyObj = JSON.parse(bodyText);
+                                        if (bodyObj.status === "OK") { resolve(bodyObj.result); }
+                                        else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
+                                    }
+                                    catch (err) {
+                                        Config.log(1, "ApiService: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
+                                        reject("Data Error: Bad format.");
+                                    }
                                 }
-                            })
-                            .catch((err) => {
-                                Config.log(1, "ApiService: fetchJson: fetch: JSON ERROR: address:", address, "response:", response, "err:", err);
-                                reject("Data Error: Bad format.");
+                                else reject("Data Error: Server has problems. No body!");
                             });
                     }
                     else {
@@ -57,12 +61,12 @@ class ApiConn {
     // U: Unsold items
     // P: Picked-up items
     getListOfOffers = function (inDate, inFilters) {
-        Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters);
+        Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters, "Config.sessionToken:", Config.sessionToken);
         const jsonObj = {
             route: 'get_offers',
             store_user_id: 0,
             store_id: 0,
-            session_token: Config.sessionToken,
+            session_id: Config.sessionToken,
             idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
             params: {
                 offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
@@ -78,8 +82,9 @@ class ApiConn {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfOffers: result:", result);
-                    if (result.length > 0) this._newOffersReceived(result);
-                    else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
+                    // if (result.length > 0) this._newOffersReceived(result);
+                    // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
+                    this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -120,7 +125,7 @@ class ApiConn {
             route: 'get_products',
             store_user_id: 0,
             store_id: 0,
-            session_token: Config.sessionToken,
+            session_id: Config.sessionToken,
             idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
             params: {
                 limit: limit,
@@ -145,8 +150,9 @@ class ApiConn {
             this.fetchJson('damogo_store/product', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfTemplates: result:", result);
-                    if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
-                    else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
+                    // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
+                    // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
+                    this._newTemplatesReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -185,7 +191,7 @@ class ApiConn {
             route: 'get_store_profile',
             store_user_id: 0,
             store_id: 0,
-            session_token: Config.sessionToken,
+            session_id: Config.sessionToken,
             params: {
             }
         }
@@ -201,7 +207,7 @@ class ApiConn {
             route: 'udpate_store_profile',
             store_user_id: 0,
             store_id: 0,
-            session_token: Config.sessionToken,
+            session_id: Config.sessionToken,
             params: {
                 owner_name,
                 store_name,
@@ -226,7 +232,7 @@ class ApiConn {
             route: 'get_supply_list',
             store_user_id: 0,
             store_id: 0,
-            session_token: Config.sessionToken,
+            session_id: Config.sessionToken,
             params: {
                 order_date
             }
@@ -237,7 +243,7 @@ class ApiConn {
         else
             return this.fetchJson('/damogo_store/supply', 'POST', jsonObj);
     };
-    loginRequest = function(idToken, device_id){
+    loginRequest = function (idToken, device_id) {
         const jsonObj = {
             idToken: idToken,
             device_id: device_id,

@@ -79,11 +79,12 @@ class Styles {
             // borderWidth: 2, borderColor: 'pink',
         },
         mainBody: {
-            marginBottom: 20,
+            paddingBottom: 20,
             flex: 1,
             justifyContent: 'flex-start',
             alignItems: 'center',
             width: '100%',
+            // borderWidth: 2, borderColor: 'green',
         },
         filterWrapper: {
             width: '100%',
@@ -116,11 +117,12 @@ class Styles {
             // backgroundColor: 'green',
         },
         itemsListWrapper: {
+            // flex: 1,
             // marginTop: 10,
             // marginBottom: 10,
             paddingHorizontal: 10,
             width: '100%',
-            // borderWidth: 1, borderColor: 'red',
+            // borderWidth: 1, borderColor: 'blue',
         },
         itemsList: {
             paddingHorizontal: 10,
@@ -149,8 +151,8 @@ class Styles {
             alignItems: 'center',
             width: '100%',
             height: '100%',
-            borderBottomWidth: 1,
-            borderBottomColor: colors.separatorGrey,
+            // borderBottomWidth: 1,
+            // borderBottomColor: colors.separatorGrey,
             // backgroundColor: 'red',
         },
         itemSideMargin: {
@@ -177,6 +179,10 @@ class Styles {
         itemPic: {
             marginTop: 1,
             height: 65,
+        },
+        separator: {
+            borderBottomWidth: 1,
+            borderBottomColor: colors.separatorGrey,
         },
         dropShadow: {
             // For Android.
