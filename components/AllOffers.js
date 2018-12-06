@@ -76,7 +76,7 @@ class AllOffers extends React.Component {
         Config.log(5, "AllOffers: dimensionsChangeHandler.");
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
-    
+
     offersUpdatedHandler = () => {
         Config.log(5, "AllOffers: offersUpdatedHandler: handler: List updated.");
         this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
