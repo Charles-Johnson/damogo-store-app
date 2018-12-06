@@ -52,6 +52,7 @@ export default class App extends Component {
     async componentDidMount() {
         // Session Token for test.
         // Config.setToStorage("sessionToken", "4B6D1A79-74ED-4CC8-A91A-5465CA07E4B4");
+        console.log("YOOOOOOOOSH THIS.PROPS.NAV at ApP: ", MainStack)
         try {
             await Config.initializeConfig();
         }

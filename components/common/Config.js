@@ -7,8 +7,8 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    // STUB_DATA = true;
-    STUB_DATA = false;
+    STUB_DATA = true;
+    // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
@@ -29,6 +29,17 @@ class Config {
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     apiUrl = "http://192.168.1.102/";
 
+
+    // Saving Navigation container to navigate in certain navigation
+    // reason is, there are a lot of different stack navs and need to navigate within one that is
+    // deeper and cannot be reached by calling this.props.navigate
+    navigatorContainer
+    setNavigatorContainer = (container) => {
+        this.navigatorContainer = container;
+    }
+    navigate = (nameOfScreen, moreProps) => {
+        this.navigatorContainer.navigate(nameOfScreen, moreProps);
+    }
 
     // Simple existence checking for a property inside an object, and the property is not null.
     exists(inProp, inObj) {
