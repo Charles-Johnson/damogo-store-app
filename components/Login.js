@@ -2,16 +2,11 @@ import React from 'react';
 import {
     StyleSheet,
     Image,
-    StatusBar,
     View,
     Text,
     TextInput,
     TouchableOpacity,
-    Dimensions,
     Alert,
-    Modal,
-    AsyncStorage,
-    ActivityIndicator
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -30,6 +25,8 @@ export default class StoreLogin extends React.Component {
         super(props);
         this.state = {
             requestLoading: false,  // Loading spinner.
+            // email: "",
+            // pass: "",
             email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
             pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
