@@ -1,27 +1,27 @@
 {
   "project_info": {
-    "project_number": "1084821748222",
-    "firebase_url": "https://test-project-damogo.firebaseio.com",
-    "project_id": "test-project-damogo",
-    "storage_bucket": "test-project-damogo.appspot.com"
+    "project_number": "466819530480",
+    "firebase_url": "https://damogo-store.firebaseio.com",
+    "project_id": "damogo-store",
+    "storage_bucket": "damogo-store.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1084821748222:android:41274da755d38057",
+        "mobilesdk_app_id": "1:466819530480:android:41274da755d38057",
         "android_client_info": {
           "package_name": "com.damogostore"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1084821748222-06bpk3a9k3khsubrfffikdchajoq3n66.apps.googleusercontent.com",
+          "client_id": "466819530480-n2j25ajber35o3nqj1lgqvqfs5m0evsr.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBcSeF9T_OhWr8-rQ5Pqm5NZGkwvM3nRT4"
+          "current_key": "AIzaSyDAFpqwtWiRK_qCH7eBbsprl6XzlkJw1eo"
         }
       ],
       "services": {

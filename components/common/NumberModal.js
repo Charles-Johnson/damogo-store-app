@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     Modal,
     TouchableOpacity,
     View,
@@ -134,7 +135,7 @@ export default class NumberModal extends React.Component {
     }
 }
 
-const styles = {
+const styles = StyleSheet.create({
     modalOpacity: {
         flex: 1,
         justifyContent: 'center',
@@ -234,4 +235,4 @@ const styles = {
         fontSize: 18,
         color: Styles.colors.textWhite,
     },
-}
+});

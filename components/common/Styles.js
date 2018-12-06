@@ -55,17 +55,17 @@ class Styles {
     // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
     colors = {
         ...colors,  // Repeated in the exported class object for access by other components.
-        listItemBackground: 'white',
-        listItemSeparator: 'grey',
-        generalBackground: 'cornflowerblue',
-        generalTextColor: 'white',
-        buttonBackground: 'cornflowerblue',
-        buttonTextColor: 'white',
-        dialogBackground: 'darkblue',
-        dialogTextColor: 'white',
-        adBackground: 'white',
-        splashBackground: 'white',
-        splashTextColor: 'grey',
+        listItemBackground: colors.backgroundWhite,
+        listItemSeparator: colors.midGrey3,
+        generalBackground: colors.backgroundWhite,
+        generalTextColor: colors.textWhite,
+        buttonBackground: colors.backgroundBlue,
+        buttonTextColor: colors.brightWhite1,
+        dialogBackground: colors.darkBlue1,
+        dialogTextColor: colors.textWhite,
+        adBackground: colors.backgroundWhite,
+        splashBackground: colors.backgroundWhite,
+        splashTextColor: colors.midGrey1,
     };
 
     common = {

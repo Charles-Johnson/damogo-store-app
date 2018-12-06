@@ -1,11 +1,11 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     Text,
     Image,
     TouchableOpacity,
     ImageEditor,
-    Alert,
 } from 'react-native';
 
 import { RNCamera as Camera } from 'react-native-camera';
@@ -82,7 +82,7 @@ export default class CameraPic extends React.Component {
     }
 }
 
-const styles = {
+const styles = StyleSheet.create({
     mainBody: {
         flex: 1,
         backgroundColor: Styles.colors.backgroundWhite,
@@ -113,4 +113,4 @@ const styles = {
         fontSize: 16,
         color: Styles.colors.textWhite,
     }
-};
+});

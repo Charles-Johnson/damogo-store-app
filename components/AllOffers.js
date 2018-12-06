@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     ScrollView,
     Text,
@@ -76,7 +77,7 @@ class AllOffers extends React.Component {
         Config.log(5, "AllOffers: dimensionsChangeHandler.");
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
-    
+
     offersUpdatedHandler = () => {
         Config.log(5, "AllOffers: offersUpdatedHandler: handler: List updated.");
         this.setState({ refreshing: false, });  // Stop the spinner! Refresh page with results!
@@ -336,7 +337,7 @@ class AllOffers extends React.Component {
 
 export default withNavigation(AllOffers);
 
-const styles = {
+const styles = StyleSheet.create({
     dateWrapper: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -375,4 +376,4 @@ const styles = {
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
     itemLeftMarginPickedup: { backgroundColor: Styles.colors.disabledGrey, },
-}
+});

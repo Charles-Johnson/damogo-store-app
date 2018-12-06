@@ -7,9 +7,6 @@ import {
     Dimensions,
     Image,
     TouchableOpacity,
-    ScrollView,
-    RefreshControl,
-    Alert,
     ActivityIndicator,
 } from 'react-native';
 
@@ -303,4 +300,4 @@ const styles = StyleSheet.create({
     itemTextAddOffer: {
 
     },
-})
+});

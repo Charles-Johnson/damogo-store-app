@@ -1,5 +1,7 @@
 import React from 'react';
 import {
+    StyleSheet,
+    Image,
     StatusBar,
     View,
     Text,
@@ -8,16 +10,18 @@ import {
     Dimensions,
     Alert,
     Modal,
-    StyleSheet,
     AsyncStorage,
     ActivityIndicator
 } from 'react-native'
 
-import Config from './common/Config';
 import firebase from 'react-native-firebase';
+
+import Config from './common/Config';
 import Styles from './common/Styles';
+import LoadingPopup from './common/LoadingPopup';
+
 import ApiConn from './services/ApiConn';
-import { HomeStack } from './HomeStack'
+
 import { StackActions, NavigationActions } from 'react-navigation';
 
 
@@ -25,121 +29,143 @@ export default class StoreLogin extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            currentLogin: "smilingkis@gmail.com",
-            currentPswrd: "qwe123",
-            count: 3,
-            requestLoading: false
+            requestLoading: false,  // Loading spinner.
+            email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
+            pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
-    }
-
-    componentDidMount() {
-
-        var config = {
-            apiKey: "AIzaSyA9umF2ITEM0qL8UQvmVqzffvSRiH4pRlY",
-            authDomain: "damogo-store.firebaseapp.com",
-            databaseURL: "https://damogo-store.firebaseio.com",
-            projectId: "damogo-store",
-            storageBucket: "damogo-store.appspot.com",
-            messagingSenderId: "466819530480"
-        };
     }
 
     onLogin = async () => {
-        // this.props.navigation.navigate('MainDrawer')
-
+        Config.log(3, "Login: onLogin.");
         this.setState({ requestLoading: true })
-        const { currentLogin, currentPswrd } = this.state;
+
         try {
-            var response = await firebase.auth().signInWithEmailAndPassword(currentLogin, currentPswrd);
-            console.log(response);
-            console.log(response.user.uid);
-            // this.state({requestLoading:false});
-            if (response.user.uid === undefined || response.user.uid === null) {
+            var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
+            Config.log(5, "Login: onLogin: userCredential:", userCredential);
+
+            var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+            Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
+
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "Somethingsomethingsomething");
+            Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
+
+            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                Config.setToStorage('sessionToken', sessionReceived.session_id)  // Save the session_id to use later.
+                Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in.
+
+                const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+                    index: 0,
+                    actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+                });
+                this.props.navigation.dispatch(resetAction);
+
+                return;
+            }
+            else {  // User exists, but the login already exists?
                 Alert.alert(
-                    'Wrong password or accoutn name!',
-                    'Please try again or contact customer support',
+                    'Seems like you were registered!',
+                    `Please request DamoGO team for approving your account. \n For Debug: ${sessionReceived.message}`,
                     [
-                        { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+                        // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
                         { text: 'OK', onPress: () => console.log('OK Pressed') },
                     ],
-                    { cancelable: false })
-                this.setState({ requestLoading: false })
+                    { cancelable: false }  // Allow closing by clicking outside the box.
+                );
             }
-            else {
-                var sessionReceived = await ApiConn.loginRequest(response.user.uid, "Device_id TODO ");
-                if (sessionReceived.status === "OK") {
-                    Config.setToStorage('sessionToken', sessionReceived.result.session_id)
-                    const resetAction = StackActions.reset({
-                        index: 0,
-                        actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-                    });
-                    this.props.navigation.dispatch(resetAction);
-                    Config.setToStorage('alreadyLaunched', 'ok')
-                }
-                else {
-                    Alert.alert(
-                        'Seems like you were registered!',
-                        `Please request DamoGO team for approving your account. \n For Debug: ${sessionreceived.message}`,
-                        [
-                            { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-                            { text: 'OK', onPress: () => console.log('OK Pressed') },
-                        ],
-                        { cancelable: false })
-                }
-            }
-
-
-
         }
         catch (err) {
-            Config.log(1, `Login: onLogin: CATCH: err: ${err}`);
-            Alert.alert(
-                'Wrong password or accoutn name!',
-                'Please try again or contact customer support',
-                [
-                    { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-                    { text: 'OK', onPress: () => console.log('OK Pressed') },
-                ],
-                { cancelable: false })
-            this.setState({ requestLoading: false })
+            Config.log(1, "Login: onLogin: CATCH: err:", err);
 
+            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) { this.badLogin(); }
+            else { this.badConnection(); }
         }
+
+        this.setState({ requestLoading: false });  // Always close this box after doing our work.
+    }
+
+    badConnection() {
+        Alert.alert(
+            'Problem logging in!',
+            'Check your internet connection and please try again.',
+            [
+                // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+                { text: 'OK', onPress: () => console.log('OK Pressed') },
+            ],
+            { cancelable: false }  // Allow closing by clicking outside the box.
+        );
+    }
+
+    badLogin() {
+        Alert.alert(
+            'Wrong password or account name!',
+            'Please try again or contact customer support',
+            [
+                // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+                { text: 'OK', onPress: () => console.log('OK Pressed') },
+            ],
+            { cancelable: false }  // Allow closing by clicking outside the box.
+        );
     }
 
 
     render() {
         if (this.state.requestLoading) {
-            return (
-                <View style={styles.container}>
-                    <ActivityIndicator />
-                </View>
-            )
+            return (<LoadingPopup />);
         }
         else {
             return (
-
-                <View style={styles.container}>
-                    <Text style={{ color: 'white', fontSize: 50 }}>
-                        DamoGO
-                    </Text>
-                    <Text style={styles.logoText}>
-                        Save on food. Save on waste
-                    </Text>
-                    <TextInput
-                        style={[styles.textInputs, styles.marginForInput]}
-                        placeholder="ID Here"
-                        onChangeText={(currentLogin) => this.setState({ currentLogin })}
-                        value={this.state.currentLogin} />
-                    <TextInput
-                        style={styles.textInputs}
-                        placeholder="Password"
-                        onChangeText={(currentPswrd) => this.setState({ currentPswrd })}
-                        value={this.state.currentPswrd} />
-                    <TouchableOpacity
-                        style={styles.loginButton}
-                        onPress={() => { this.onLogin() }}>
-                        <Text style={styles.loginButtonText}>Sign In</Text>
-                    </TouchableOpacity>
+                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    <View style={styles.logoBannerWrapper}>
+                        <Image
+                            style={styles.logoImg}
+                            resizeMode='contain'
+                            source={Config.images.damogoLogo} />
+                        <Text style={styles.logoText}>
+                            Save on food. Stop waste.
+                        </Text>
+                    </View>
+                    <View style={styles.loginSection}>
+                        <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
+                            <TextInput
+                                style={[Styles.common.textInput, styles.inputEmail]}
+                                // label="Portion Name"
+                                placeholder="Email"
+                                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                                underlineColorAndroid="transparent"
+                                maxLength={50}
+                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                                onChangeText={(inStr) => { this.setState({ email: inStr }); }}
+                                // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
+                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                                value={this.state.email}
+                            />
+                        </View>
+                        <View style={[Styles.common.textInputWrapper, , { backgroundColor: Styles.colors.backgroundWhite, }]}>
+                            <TextInput
+                                style={[Styles.common.textInput, styles.inputPass]}
+                                // label="Portion Name"
+                                placeholder="Password"
+                                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                                underlineColorAndroid="transparent"
+                                maxLength={36}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                                onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
+                                // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
+                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                                value={this.state.pass}
+                            />
+                        </View>
+                        <TouchableOpacity
+                            style={styles.loginButton}
+                            onPress={() => {
+                                this.onLogin()
+                                    .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
+                            }}>
+                            <Text style={styles.loginButtonText}>Sign in</Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             )
         }
@@ -147,36 +173,60 @@ export default class StoreLogin extends React.Component {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
+    mainContainer: {
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#34495e'
+        backgroundColor: Styles.colors.backgroundWhite,
     },
-    logoText: {
-        color: 'white',
-        fontSize: 15,
-        marginTop: -7
+    logoBannerWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 25,
     },
-    textInputs: {
-        backgroundColor: "white",
+    logoImg: {
+        height: 60,
+        width: 200,
+    },
+    loginSection: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    inputEmail: {
         width: 250,
     },
-    marginForInput: {
-        marginTop: 50
+    inputPass: {
+        width: 250,
     },
+
+
+    // logoText: {
+    //     fontFamily: Styles.fonts.mainFontRegular,
+    //     color: Styles.colors.darkGrey,
+    //     fontSize: 16,
+    // },
+    // loginSection: {
+
+    // },
+    // textInputs: {
+    //     backgroundColor: "white",
+    //     width: 250,
+    // },
+    // marginForInput: {
+    //     marginTop: 50
+    // },
     loginButton: {
         marginTop: 20,
-        width: 300,
+        width: 200,
         height: 40,
-        backgroundColor: "#f8981c",
         justifyContent: "center",
-        borderColor: "black",
-        borderWidth: 1
+        alignItems: 'center',
+        borderRadius: 5,
+        backgroundColor: Styles.colors.buttonBackground,
+        // borderWidth: 1, borderColor: "black",
     },
     loginButtonText: {
-        textAlign: "center",
-        fontSize: 30,
-        fontWeight: "bold"
+        fontFamily: Styles.fonts.mainFontBold,
+        color: Styles.colors.buttonTextColor,
+        fontSize: 24,
     }
-})
+});

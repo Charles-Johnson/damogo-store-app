@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     Image,
     Animated,
@@ -45,7 +46,7 @@ export default class LoadingPopup extends React.Component {
     }
 }
 
-const styles = {
+const styles = StyleSheet.create({
     loadingIconOverlay: {
         position: 'absolute',
         top: 0,
@@ -80,4 +81,4 @@ const styles = {
         textAlignVertical: 'center',
         includeFontPadding: false,
     },
-}
+});

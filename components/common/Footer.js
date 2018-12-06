@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     Text,
     TouchableOpacity,
@@ -79,7 +80,7 @@ class Footer extends React.Component {
 
 export default withNavigation(Footer);
 
-const styles = {
+const styles = StyleSheet.create({
     footerWrapper: {
         position: 'relative',
         bottom: 0,
@@ -129,4 +130,4 @@ const styles = {
         borderRadius: 20,
         borderWidth: 2, borderColor: Styles.colors.backgroundWhite,
     }
-}
+});

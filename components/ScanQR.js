@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     Image,
     Dimensions,
@@ -26,7 +27,7 @@ export default class ScanQR extends React.Component {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
             this.data = evt.data;
 
-        // TODO: Tie in with item. Maybe search, first?
+            // TODO: Tie in with item. Maybe search, first?
         }
     }
 
@@ -76,7 +77,7 @@ export default class ScanQR extends React.Component {
     }
 }
 
-const styles = {
+const styles = StyleSheet.create({
     mainBody: {
         flex: 1,
         // justifyContent: 'center',
@@ -111,7 +112,7 @@ const styles = {
         borderColor: Styles.colors.backgroundBlue,
         backgroundColor: 'transparent',
     },
-}
+});
 
 class SweepingLine extends React.Component {
     state = {

@@ -64,10 +64,10 @@ class ApiConn {
         Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters, "Config.sessionToken:", Config.sessionToken);
         const jsonObj = {
             route: 'get_offers',
-            store_user_id: 0,
-            store_id: 0,
+            // store_user_id: 0,
+            // store_id: 0,
             session_id: Config.sessionToken,
-            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
+            // idToken: Config.sessionToken,
             params: {
                 offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
                 filter: inFilters,
@@ -123,10 +123,10 @@ class ApiConn {
         Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
         const jsonObj = {
             route: 'get_products',
-            store_user_id: 0,
-            store_id: 0,
+            // store_user_id: 0,
+            // store_id: 0,
             session_id: Config.sessionToken,
-            idToken: 'vhqglsOEi6S0d3BrrFSzyaU97XO2',  // TODO: Replace with actual idToken!
+            // idToken: Config.sessionToken,
             params: {
                 limit: limit,
                 offset: offset,
@@ -199,7 +199,7 @@ class ApiConn {
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
         else
-            return this.fetchJson('/damogo_store/profile', 'POST', jsonObj);
+            return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
     };
 
     updateStoreProfile = function (owner_name, store_name, postal_address, phone_number, homepage, open_hours, open_days) {
@@ -225,8 +225,9 @@ class ApiConn {
 
         }
         else
-            return this.fetchJson('/damogo_store/profile', 'POST', jsonObj);
+            return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
     };
+
     getOrderHistory = function (order_date) {
         const jsonObj = {
             route: 'get_supply_list',
@@ -241,19 +242,20 @@ class ApiConn {
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
         else
-            return this.fetchJson('/damogo_store/supply', 'POST', jsonObj);
+            return this.fetchJson('damogo_store/supply', 'POST', jsonObj);
     };
+
     loginRequest = function (idToken, device_id) {
         const jsonObj = {
             idToken: idToken,
             device_id: device_id,
         }
-        console.log("ApiConn idToken on loginRequest: ", idToken)
-        console.log("ApiConn device_id on loginRequest: ", device_id)
+        Config.log(5, "ApiConn: loginRequest: idToken", idToken, " device_id:", device_id)
+
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
         else
-            return this.fetchJson('/damogo_store/login', 'POST', jsonObj);
+            return this.fetchJson('damogo_store/login', 'POST', jsonObj);
     }
 }
 

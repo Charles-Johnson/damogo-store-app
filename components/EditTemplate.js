@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     KeyboardAvoidingView,
     Text,
@@ -387,7 +388,7 @@ class EditTemplate extends React.Component {
 
 export default withNavigation(EditTemplate);
 
-const styles = {
+const styles = StyleSheet.create({
     mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
     mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
     headerText: {},
@@ -494,4 +495,4 @@ const styles = {
         fontSize: 20,
         color: Styles.colors.buttonTextColor,
     }
-}
+});
