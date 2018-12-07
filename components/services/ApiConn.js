@@ -219,6 +219,32 @@ class ApiConn {
         });
     }
 
+    deleteTemplate = function (inTemplateId) {
+        Config.log(3, "ApiConn: deleteTemplate: inObj:", inTemplateId);
+
+        const jsonObj = {
+            route: 'delete_template',
+            session_id: Config.sessionToken,
+            // idToken: Config.sessionToken,
+            params: {
+                product_id: inTemplateId,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/template', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: deleteTemplate: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
 
     getStoreProfile = function () {
         const jsonObj = {

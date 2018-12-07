@@ -17,6 +17,7 @@ import { withNavigation } from 'react-navigation';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
+import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
 
@@ -29,13 +30,13 @@ class EditTemplate extends React.Component {
         this.id = "";
         this.name = "";
         this.image_path = "";
-        this.unit_value = "";
+        this.unit_value = "NONE";
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
         this.pickup_start_time = "18:00";
         this.pickup_end_time = "22:00";
-        this.unit_custom_val = "";
+        // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
         this.originalPriceBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -63,6 +64,8 @@ class EditTemplate extends React.Component {
             sandwiches: "Sandwhich(es)",
             custom: "Custom",
         }
+
+        this.unit_custom_text = React.createRef();
 
         this.state = {
             refreshing: false,  // For spinner while saving template.
@@ -101,7 +104,6 @@ class EditTemplate extends React.Component {
         }
         if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
         if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
-        if (Config.exists('unit_custom_val', thisItem)) this.unit_custom_val = thisItem.unit_custom_val;
 
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
@@ -192,17 +194,30 @@ class EditTemplate extends React.Component {
     deletePressed() {
         Config.log(3, "EditTemplate: deletePressed.");
 
-        Alert.alert("Delete Template", "Are you sure you want to delete this template?");
+        Alert.alert("Delete Template", "Are you sure you want to delete this template?",
+            [
+                { text: 'Cancel', onPress: () => { Config.log(5, "EditTemplate: deletePressed: Cancelled.") }, style: 'cancel' },
+                {
+                    text: 'DELETE', onPress: () => {
+                        Config.log(5, "EditTemplate: deletePressed: Delete selected.");
+
+                        this.setState({ refreshing: true, });
+                        ApiConn.deleteTemplate(this.id)
+                            .then(() => {
+                                this.setState({ refreshing: false, });
+
+                                this.props.navigation.goBack();  // Go back to the template list!
+                                ApiConn.getListOfTemplates();  // Force new list of templates!
+                            })
+                            .catch((error) => {
+                                this.setState({ refreshing: false, });
+                                Config.log(1, "EditTemplate: deletePressed: ERROR:", error);
+                            });
+                    }
+                },
+            ]);
         // TODO: Tie in delete with API.
     }
-
-    // TODO: Submit validation.
-    // checkName(inInput) {
-    //     if (!inStr.match(Config.allowedChars)) {
-    //         this.setState({ nameBackground: { backgroundColor: Styles.colors.textInputInvalid, }, });  // In case nothing was entered before exiting.
-    //         Alert.alert("Input is empty or illegal characters used. Please change.");
-    //     }
-    // }
 
     saveTemplate() {
         Config.log(3, "EditTemplate: saveTemplate.");
@@ -210,7 +225,7 @@ class EditTemplate extends React.Component {
         // Validation -- using hokey and fragile background colors, but does the business for now.
         if (
             this.nameBackground.backgroundColor !== Styles.colors.backgroundWhite
-            || this.unitCustomBackground.backgroundColor !== Styles.colors.backgroundWhite
+            // || this.unitCustomBackground.backgroundColor !== Styles.colors.backgroundWhite
             || this.originalPriceBackground.backgroundColor !== Styles.colors.backgroundWhite
             || this.salePriceBackground.backgroundColor !== Styles.colors.backgroundWhite
             || this.discountBackground.backgroundColor !== Styles.colors.backgroundWhite
@@ -223,7 +238,8 @@ class EditTemplate extends React.Component {
                 product_id: this.id,
                 product_name: this.name,
                 product_type: this.type,
-                product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
+                // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
+                product_unit: this.unit_value,
                 original_price: this.original_price,
                 sale_price: this.sale_price,
                 discount: this.discount,
@@ -236,6 +252,8 @@ class EditTemplate extends React.Component {
             Config.log(5, "EditTemplate: saveTemplate: saveTemplate: tempObj:", tempObj);
             ApiConn.saveTemplate(tempObj)
                 .then(() => {
+                    // TODO: Add picture!
+
                     this.setState({ refreshing: false, });
 
                     this.props.navigation.goBack();  // Go back to the template list!
@@ -271,7 +289,7 @@ class EditTemplate extends React.Component {
 
     renderPickerItems() {
         Config.log(3, "EditTemplate: renderPickerItems. this.unitOptions:", this.unitOptions);
-        if (this.unit_value === "" || (this.unit_value !== "custom" && this.unitOptions.hasOwnProperty(this.unit_value))) {
+        if (this.unit_value === "NONE" || (this.unit_value !== "custom" && this.unitOptions.hasOwnProperty(this.unit_value))) {
             let allUnits = [];
             for (thisKey in this.unitOptions) { allUnits.push(<Picker.Item label={this.unitOptions[thisKey]} value={thisKey} key={thisKey} />) }
 
@@ -279,27 +297,35 @@ class EditTemplate extends React.Component {
                 <Picker
                     selectedValue={this.unit_value}
                     style={styles.inputPicker}
-                    onValueChange={(itemValue, itemIndex) => { this.unit_value = itemValue; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}>
+                    onValueChange={(itemValue, itemIndex) => {
+                        this.unit_value = itemValue;
+                        this.setState({ refreshToggle: !this.state.refreshToggle, });
+                    }}>
                     {allUnits}
                 </Picker>
             );
         }
         else {
-            if (this.unit_value === "custom") this.unit_value = "";  // Reset, for when choosing 'custom' or typing in 'custom'.
+            let openedByPicker = false;  // To control the autoFocus of this textinput.
+            if (this.unit_value === "custom") openedByPicker = true;
+
+            if (this.unit_value === "NONE" || this.unit_value === "custom") this.unit_value = "";  // Reset, for when choosing 'custom' or typing in 'custom'.
 
             return (
                 // <View style={[Styles.common.textInputWrapper, this.unitCustomBackground]}>
                 <TextInput
+                    ref={this.unit_custom_text}
                     style={[Styles.common.textInput, styles.inputName]}
                     // label="Portion Name"
                     placeholder="Please enter custom unit."
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
-                    // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                    onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
-                    onEndEditing={(evt) => this.unit_value = evt.nativeEvent.text}
+                    // onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
+                    onChangeText={(inStr) => { this.unit_value = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                    onEndEditing={(evt) => { this.unit_value = evt.nativeEvent.text; if (this.unit_value === "") this.unit_value = "NONE"; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                     // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                     value={this.unit_value}
+                    autoFocus={openedByPicker}
                 />
                 // </View>
             );
@@ -313,10 +339,15 @@ class EditTemplate extends React.Component {
         let unitComponent = null;
         if (this.type === 'P') {
             unitComponent = (
-                <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper]}>
+                <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper, , this.unitCustomBackground]}>
                     {this.renderPickerItems()}
                 </View>
             )
+        }
+
+        let loadingIcon = null;
+        if (this.state.refreshing) {
+            loadingIcon = (<LoadingPopup />);
         }
 
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
@@ -331,7 +362,7 @@ class EditTemplate extends React.Component {
                         title={((this.name === "") ? "New " : "Edit ") + ((this.type === 'P') ? "Portion" : "Item")}
                         right={{
                             icon: '\uf2ed',
-                            onPress: this.deletePressed,
+                            onPress: () => this.deletePressed(),
                         }}
                     />
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
@@ -422,6 +453,7 @@ class EditTemplate extends React.Component {
                         </TouchableOpacity>
                     </View>
                 </View>
+                {loadingIcon}
             </KeyboardAvoidingView>
         )
     }
