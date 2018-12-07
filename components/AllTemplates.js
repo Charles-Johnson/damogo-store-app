@@ -143,7 +143,7 @@ class AllTemplates extends React.Component {
                         <Image style={Styles.common.itemPic}
                             source={Config.exists('image_uuid', thisItem.item) ? thisItem.item.image_uuid : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
-                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
+                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
                             <View style={styles.itemTextPrices}>
                                 <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
                                 <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}{Config.currencySymbol}</Text>
@@ -193,10 +193,10 @@ class AllTemplates extends React.Component {
                 item={this.numModalItem}
             />);
 
-        let loadingIcon = null;
-        if (this.state.refreshing) {
-            loadingIcon = (<LoadingPopup />);
-        }
+        // let loadingIcon = null;
+        // if (this.state.refreshing) {
+        //     loadingIcon = (<LoadingPopup />);
+        // }
 
         return (
             <View style={Styles.common.mainContainer}>
@@ -210,19 +210,19 @@ class AllTemplates extends React.Component {
                                 renderItem={(item) => this.renderListItem(item)}
                                 keyExtractor={(item, index) => index.toString()}
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                // onRefresh={() => { this.refreshList(); }}
-                                // refreshing={this.state.refreshing}
-                                refreshControl={
-                                    <RefreshControl
-                                        refreshing={this.state.refreshing}
-                                        // refreshing={false}
-                                        // all properties must be transparent
-                                        tintColor="transparent"
-                                        colors={['transparent']}
-                                        style={{ backgroundColor: 'transparent' }}
-                                        progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
-                                        onRefresh={() => this.refreshList()}
-                                    />}
+                                onRefresh={() => { this.refreshList(); }}
+                                refreshing={this.state.refreshing}
+                                // refreshControl={
+                                //     <RefreshControl
+                                //         refreshing={this.state.refreshing}
+                                //         // refreshing={false}
+                                //         // all properties must be transparent
+                                //         tintColor="transparent"
+                                //         colors={['transparent']}
+                                //         style={{ backgroundColor: 'transparent' }}
+                                //         progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
+                                //         onRefresh={() => this.refreshList()}
+                                //     />}
                                 // onEndReached={() => { this.refreshList(); }}
                                 // onEndReachedThreshold={0.1}
                                 // ListFooterComponent={() => this.renderLoadingFooter()}
@@ -233,7 +233,7 @@ class AllTemplates extends React.Component {
                 </View>
                 <Footer active="templates" />
                 {numItemsModal}
-                {loadingIcon}
+                {/* {loadingIcon} */}
             </View >
         );
     }

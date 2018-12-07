@@ -284,10 +284,10 @@ class AllOffers extends React.Component {
                 item={this.numModalItem}
             />);
 
-        let loadingIcon = null;
-        if (this.state.refreshing) {
-            loadingIcon = (<LoadingPopup />);
-        }
+        // let loadingIcon = null;
+        // if (this.state.refreshing) {
+        //     loadingIcon = (<LoadingPopup />);
+        // }
 
         return (
             <View style={Styles.common.mainContainer}>
@@ -304,19 +304,19 @@ class AllOffers extends React.Component {
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}
-                    // refreshControl={<RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>}
-                    refreshControl={
-                        <RefreshControl
-                            refreshing={this.state.refreshing}
-                            // refreshing={false}
-                            // all properties must be transparent
-                            tintColor="transparent"
-                            colors={['transparent']}
-                            style={{ backgroundColor: 'transparent' }}
-                            progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
-                            onRefresh={() => this.refreshList()}
-                        />
-                    }
+                    refreshControl={<RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>}
+                // refreshControl={
+                //     <RefreshControl
+                //         refreshing={this.state.refreshing}
+                //         // refreshing={false}
+                //         // all properties must be transparent
+                //         tintColor="transparent"
+                //         colors={['transparent']}
+                //         style={{ backgroundColor: 'transparent' }}
+                //         progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
+                //         onRefresh={() => this.refreshList()}
+                //     />
+                // }
                 // onRefresh={() => { this.refreshList(); }}
                 // refreshing={this.state.refreshing}
                 >
@@ -329,7 +329,7 @@ class AllOffers extends React.Component {
                 </ScrollView>
                 <Footer active="offers" />
                 {numItemsModal}
-                {loadingIcon}
+                {/* {loadingIcon} */}
             </View >
         )
     }
