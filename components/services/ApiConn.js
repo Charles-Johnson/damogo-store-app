@@ -9,7 +9,7 @@ class ApiConn {
     // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
     // Returns a Promise from the JS fetch.
     fetchJson = function (address, type, bodyObj) {
-        Config.log(3, "ApiService: fetchJson: address:", address);
+        Config.log(3, "ApiConn: fetchJson: address:", address);
 
         return new Promise((resolve, reject) => {
             fetch(
@@ -24,11 +24,11 @@ class ApiConn {
                 }
             )
                 .then((response) => {
-                    Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response:", response);
+                    Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response:", response);
                     if (response.status === 200) {
                         response.text()
                             .then((bodyText) => {
-                                Config.log(5, "ApiService: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
                                 if (bodyText !== null && bodyText !== "") {
                                     try {
                                         let bodyObj = JSON.parse(bodyText);
@@ -36,7 +36,7 @@ class ApiConn {
                                         else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
                                     }
                                     catch (err) {
-                                        Config.log(1, "ApiService: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
+                                        Config.log(1, "ApiConn: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
                                         reject("Data Error: Bad format.");
                                     }
                                 }
@@ -44,12 +44,12 @@ class ApiConn {
                             });
                     }
                     else {
-                        Config.log(1, "ApiService: fetchJson: fetch: BAD RESPONSE: address:", address, "response:", response);
+                        Config.log(1, "ApiConn: fetchJson: fetch: BAD RESPONSE: address:", address, "response:", response);
                         reject("Server Error: Bad response.");
                     }
                 })
                 .catch((err) => {
-                    Config.log(1, "ApiService: fetchJson: fetch: CATCH: address:", address, "err:", err);
+                    Config.log(1, "ApiConn: fetchJson: fetch: CATCH: address:", address, "err:", err);
                     reject("Server Error: Unable to complete request.");
                 })
         });
@@ -191,7 +191,6 @@ class ApiConn {
         const jsonObj = {
             route: 'save_template',
             session_id: Config.sessionToken,
-            // idToken: Config.sessionToken,
             params: {
                 product_id: Config.exists('product_id', inObj) ? inObj.product_id : '',
                 product_name: Config.exists('product_name', inObj) ? inObj.product_name : '',
@@ -225,7 +224,6 @@ class ApiConn {
         const jsonObj = {
             route: 'delete_template',
             session_id: Config.sessionToken,
-            // idToken: Config.sessionToken,
             params: {
                 product_id: inTemplateId,
             }
@@ -245,6 +243,31 @@ class ApiConn {
         });
     }
 
+    addOffers = function (inProductId, inQty) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty);
+
+        const jsonObj = {
+            route: 'add_offers',
+            session_id: Config.sessionToken,
+            params: {
+                product_id: inProductId,
+                offer_qty: inQty,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: addOffers: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
     getStoreProfile = function () {
         const jsonObj = {

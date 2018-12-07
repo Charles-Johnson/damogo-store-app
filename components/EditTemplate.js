@@ -204,6 +204,8 @@ class EditTemplate extends React.Component {
                         this.setState({ refreshing: true, });
                         ApiConn.deleteTemplate(this.id)
                             .then(() => {
+                                Config.log(5, "EditTemplate: deletePressed: SUCCESS.");
+
                                 this.setState({ refreshing: false, });
 
                                 this.props.navigation.goBack();  // Go back to the template list!
@@ -253,6 +255,8 @@ class EditTemplate extends React.Component {
             ApiConn.saveTemplate(tempObj)
                 .then(() => {
                     // TODO: Add picture!
+
+                    Config.log(5, "EditTemplate: saveTemplate: SUCCESS.");
 
                     this.setState({ refreshing: false, });
 

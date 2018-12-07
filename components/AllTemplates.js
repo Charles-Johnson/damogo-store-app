@@ -9,6 +9,7 @@ import {
     TouchableOpacity,
     ActivityIndicator,
     RefreshControl,
+    Alert,
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
@@ -105,7 +106,33 @@ class AllTemplates extends React.Component {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem);
 
         this.closeModal();
-        // TODO: Attach to API.
+
+        Alert.alert("Confirm", "Are you sure you want to add " + inItem.offer_qty + " offers for " + inItem.product_name + "?",
+            [
+                { text: 'Cancel', onPress: () => { Config.log(5, "EditTemplate: deletePressed: Cancelled.") }, style: 'cancel' },
+                {
+                    text: 'SUBMIT', onPress: () => {
+                        this.setState({ refreshing: true, });
+
+                        ApiConn.addOffers(inItem.product_id, inItem.offer_qty)
+                            .then(() => {
+                                Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
+                                Alert.alert("SUCCESS", "Your new offers have been added to the list.");
+
+                                this.setState({ refreshing: false, });
+
+                                // TODO: Force refresh of Offers page?
+
+                                // this.props.navigation.goBack();  // Go back to the template list!
+                                // ApiConn.getListOfOffers();  // Force new list of templates!
+                            })
+                            .catch((error) => {
+                                this.setState({ refreshing: false, });
+                                Config.log(1, "AllTemplates: submitOffer: ERROR:", error);
+                            });
+                    }
+                },
+            ]);
     }
 
     closeModal() {
