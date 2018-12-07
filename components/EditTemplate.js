@@ -18,6 +18,8 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
 
+import ApiConn from './services/ApiConn';
+
 class EditTemplate extends React.Component {
     constructor() {
         // Config.log(3, "EditTemplate: constructor.");
@@ -31,8 +33,8 @@ class EditTemplate extends React.Component {
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
-        this.pickup_time_start = "18:00";
-        this.pickup_time_end = "22:00";
+        this.pickup_start_time = "18:00";
+        this.pickup_end_time = "22:00";
         this.unit_custom_val = "";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -63,6 +65,7 @@ class EditTemplate extends React.Component {
         }
 
         this.state = {
+            refreshing: false,  // For spinner while saving template.
             refreshToggle: true,
             imageUri: "",
         }
@@ -96,8 +99,8 @@ class EditTemplate extends React.Component {
             this.discount = thisItem.discount;
             if (this.discount !== "") this.discountBackground = { backgroundColor: Styles.colors.backgroundWhite, };
         }
-        if (Config.exists('pickup_start_time', thisItem)) this.pickup_time_start = thisItem.pickup_start_time;
-        if (Config.exists('pickup_end_time', thisItem)) this.pickup_time_end = thisItem.pickup_end_time;
+        if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
+        if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
         if (Config.exists('unit_custom_val', thisItem)) this.unit_custom_val = thisItem.unit_custom_val;
 
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
@@ -138,7 +141,7 @@ class EditTemplate extends React.Component {
                             this.discount = 0;
                             console.log("currOrig:", currOrig, "this.sale_price:", this.sale_price);
                             if (!isNaN(currOrig) && !isNaN(this.sale_price) && currOrig > 0) {
-                                this.discount = Math.round((1 - (this.sale_price / currOrig)) * 100);  // Set the discount price.
+                                this.discount = "" + Math.round((1 - (this.sale_price / currOrig)) * 100);  // Set the discount price.
                             }
                             // this.discountValue = this.discount;
                         }
@@ -147,7 +150,7 @@ class EditTemplate extends React.Component {
                             this.discount = parseInt(inStr);
                             this.sale_price = 0;
                             if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
-                                this.sale_price = Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
+                                this.sale_price = "" + Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
                             }
                             // this.saleValue = this.sale_price;
                         }
@@ -156,7 +159,7 @@ class EditTemplate extends React.Component {
                                 // this.discount = parseInt(inStr);
                                 this.sale_price = 0;
                                 if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
-                                    this.sale_price = Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
+                                    this.sale_price = "" + Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
                                 }
                             }
                         }
@@ -201,10 +204,48 @@ class EditTemplate extends React.Component {
     //     }
     // }
 
-    editTemplate() {
-        Config.log(3, "EditTemplate: editTemplate.");
+    saveTemplate() {
+        Config.log(3, "EditTemplate: saveTemplate.");
 
-        // Validation
+        // Validation -- using hokey and fragile background colors, but does the business for now.
+        if (
+            this.nameBackground.backgroundColor !== Styles.colors.backgroundWhite
+            || this.unitCustomBackground.backgroundColor !== Styles.colors.backgroundWhite
+            || this.originalPriceBackground.backgroundColor !== Styles.colors.backgroundWhite
+            || this.salePriceBackground.backgroundColor !== Styles.colors.backgroundWhite
+            || this.discountBackground.backgroundColor !== Styles.colors.backgroundWhite
+        ) {
+            Config.log(5, "EditTemplate: saveTemplate: Bad inputs.");
+            Alert.alert("Please check inputs.", "Please check your inputs and try again.");
+        }
+        else {
+            let tempObj = {
+                product_id: this.id,
+                product_name: this.name,
+                product_type: this.type,
+                product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
+                original_price: this.original_price,
+                sale_price: this.sale_price,
+                discount: this.discount,
+                pickup_start_time: this.pickup_start_time,
+                pickup_end_time: this.pickup_end_time,
+            }
+
+            this.setState({ refreshing: true, });
+
+            Config.log(5, "EditTemplate: saveTemplate: saveTemplate: tempObj:", tempObj);
+            ApiConn.saveTemplate(tempObj)
+                .then(() => {
+                    this.setState({ refreshing: false, });
+
+                    this.props.navigation.goBack();  // Go back to the template list!
+                    ApiConn.getListOfTemplates();  // Force new list of templates!
+                })
+                .catch((error) => {
+                    this.setState({ refreshing: false, });
+                    Config.log(1, "EditTemplate: saveTemplate: ERROR:", error);
+                });
+        }
 
         // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
         // TODO: Tie in add/edit with API.
@@ -366,17 +407,17 @@ class EditTemplate extends React.Component {
                             <Text style={styles.inputTimeTitle}>Pickup Times</Text>
                         </View>
                         <View style={styles.inputTimeWrapper}>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_time_start')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_time_start}</Text>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_start_time')}>
+                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_start_time}</Text>
                             </TouchableOpacity>
                             <Text style={styles.inputTimeDivider}> - </Text>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_time_end')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_time_end}</Text>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_end_time')}>
+                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_end_time}</Text>
                             </TouchableOpacity>
                         </View>
                         <TouchableOpacity
                             style={styles.submitButton}
-                            onPress={() => this.editTemplate()}>
+                            onPress={() => this.saveTemplate()}>
                             <Text style={styles.submitButtonText}>Save</Text>
                         </TouchableOpacity>
                     </View>

@@ -179,6 +179,7 @@ class Styles {
         itemPic: {
             marginTop: 1,
             height: 65,
+            width: 100,
         },
         separator: {
             borderBottomWidth: 1,

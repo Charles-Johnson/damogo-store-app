@@ -7,8 +7,8 @@ class Config {
     storeName = "";
     storeId = "";
     LOG_LEVEL = 5;
-    STUB_DATA = true;
-    // STUB_DATA = false;
+    // STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 

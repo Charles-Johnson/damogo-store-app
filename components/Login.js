@@ -43,7 +43,8 @@ export default class StoreLogin extends React.Component {
             var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
             Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
-            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "Somethingsomethingsomething");
+            // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "");
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
             if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.

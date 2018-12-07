@@ -4,10 +4,11 @@ import {
     Text,
     View,
     FlatList,
-    Dimensions,
+    // Dimensions,
     Image,
     TouchableOpacity,
     ActivityIndicator,
+    RefreshControl,
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
@@ -32,7 +33,7 @@ class AllTemplates extends React.Component {
             viewingPortions: true,
         }
 
-        this.currentOffset = 0;  // For lazy-loading.
+        // this.currentOffset = 0;  // For lazy-loading.  REMOVED. Filtering/pagination is not compatible with lazy loading.
         this.numModalItem = null;
     }
 
@@ -40,9 +41,9 @@ class AllTemplates extends React.Component {
         Config.log(3, "AllTemplates: componentDidMount.");
 
         // Event Listener for orientation changes, for the Scrollview crappiness.
-        Dimensions.addEventListener('change', () => {
-            this.setState({ refreshToggle: !this.state.refreshToggle, });
-        });
+        // Dimensions.addEventListener('change', () => {
+        //     this.setState({ refreshToggle: !this.state.refreshToggle, });
+        // });
 
         // Listen for any changes in the templates list.
         Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
@@ -60,7 +61,7 @@ class AllTemplates extends React.Component {
     templatesUpdatedHandler = () => {
         Config.log(5, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
 
-        this.currentOffset = Config.allPortions.length + Config.allSingles.length;
+        // this.currentOffset = Config.allPortions.length + Config.allSingles.length;
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
@@ -69,7 +70,8 @@ class AllTemplates extends React.Component {
         Config.log(3, "AllTemplates: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
-        ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+        ApiConn.getListOfTemplates();  // Get new list of uploads from the API server!
     }
 
     filterItemPressed(inValue) {
@@ -139,7 +141,7 @@ class AllTemplates extends React.Component {
                 <View style={Styles.common.itemInnerView}>
                     <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => this.editTemplate(thisItem.item)}>
                         <Image style={Styles.common.itemPic}
-                            source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
+                            source={Config.exists('image_uuid', thisItem.item) ? thisItem.item.image_uuid : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name} ({thisItem.item.unit})</Text>
                             <View style={styles.itemTextPrices}>
@@ -180,7 +182,7 @@ class AllTemplates extends React.Component {
         Config.log(3, "AllTemplates: render.");
 
         // Need to use Dimensions for the ScrollView crappiness.
-        const fullWidth = Dimensions.get('window').width;
+        // const fullWidth = Dimensions.get('window').width;
 
         let numItemsModal = null;
         if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
@@ -210,8 +212,19 @@ class AllTemplates extends React.Component {
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 // onRefresh={() => { this.refreshList(); }}
                                 // refreshing={this.state.refreshing}
-                                onEndReached={() => { this.refreshList(); }}
-                                onEndReachedThreshold={0.1}
+                                refreshControl={
+                                    <RefreshControl
+                                        refreshing={this.state.refreshing}
+                                        // refreshing={false}
+                                        // all properties must be transparent
+                                        tintColor="transparent"
+                                        colors={['transparent']}
+                                        style={{ backgroundColor: 'transparent' }}
+                                        progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
+                                        onRefresh={() => this.refreshList()}
+                                    />}
+                                // onEndReached={() => { this.refreshList(); }}
+                                // onEndReachedThreshold={0.1}
                                 // ListFooterComponent={() => this.renderLoadingFooter()}
                                 ItemSeparatorComponent={({ highlighted }) => (<View style={[Styles.common.separator, highlighted && { marginLeft: 0 }]} />)}
                             />
@@ -261,15 +274,15 @@ const styles = StyleSheet.create({
     filterToggleButton: {
         width: 150,
     },
-    addTemplateOpacity: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        width: Dimensions.get('window').width - 20,
-        justifyContent: 'space-around',
-        backgroundColor: 'rgb(0, 117, 191)',
-        height: 50,
-        borderRadius: 10
-    },
+    // addTemplateOpacity: {
+    //     flexDirection: 'row',
+    //     alignItems: 'center',
+    //     width: Dimensions.get('window').width - 20,
+    //     justifyContent: 'space-around',
+    //     backgroundColor: 'rgb(0, 117, 191)',
+    //     height: 50,
+    //     borderRadius: 10
+    // },
     itemTextTitle: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,

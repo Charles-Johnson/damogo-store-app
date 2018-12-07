@@ -64,10 +64,7 @@ class ApiConn {
         Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters, "Config.sessionToken:", Config.sessionToken);
         const jsonObj = {
             route: 'get_offers',
-            // store_user_id: 0,
-            // store_id: 0,
             session_id: Config.sessionToken,
-            // idToken: Config.sessionToken,
             params: {
                 offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
                 filter: inFilters,
@@ -119,17 +116,15 @@ class ApiConn {
 
 
     // Used on the AllTemplates component to get a list of templates.
-    getListOfTemplates = function (limit, offset) {
-        Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
+    // getListOfTemplates = function (limit, offset) {
+    //     Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
+    getListOfTemplates = function () {
         const jsonObj = {
-            route: 'get_products',
-            // store_user_id: 0,
-            // store_id: 0,
+            route: 'get_templates',
             session_id: Config.sessionToken,
-            // idToken: Config.sessionToken,
             params: {
-                limit: limit,
-                offset: offset,
+                // limit: limit,
+                // offset: offset,
             }
         }
 
@@ -139,15 +134,17 @@ class ApiConn {
             // this._newTemplatesReceived(Config.testData.get_templates, true);
 
             // Lazy-loading!
-            let returnArr = [];
-            for (var i = 0; i < limit && Config.testData.get_templates.length > (offset + i); i++) {  // Used var i to use after the loop.
-                returnArr.push(Config.testData.get_templates[offset + i]);
-            }
+            // let returnArr = [];
+            // for (var i = 0; i < limit && Config.testData.get_templates.length > (offset + i); i++) {  // Used var i to use after the loop.
+            //     returnArr.push(Config.testData.get_templates[offset + i]);
+            // }
 
-            this._newTemplatesReceived(returnArr, (offset === 0));
+            // this._newTemplatesReceived(returnArr, (offset === 0));
+
+            this._newTemplatesReceived(Config.testData.get_templates);
         }
         else {
-            this.fetchJson('damogo_store/product', 'POST', jsonObj)
+            this.fetchJson('damogo_store/template', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfTemplates: result:", result);
                     // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
@@ -159,21 +156,23 @@ class ApiConn {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
 
-                    this._newTemplatesReceived(null, false);
+                    // this._newTemplatesReceived(null, false);
+                    this._newTemplatesReceived(null);
                 });
         }
     };
 
-    _newTemplatesReceived = function (inTemplates, listShouldReset) {
+    // _newTemplatesReceived = function (inTemplates, listShouldReset) {
+    _newTemplatesReceived = function (inTemplates) {
         Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
 
         if (typeof inTemplates === 'undefined' || inTemplates === null) inTemplates = [];  // Check that inTemplates has a value.
 
         // First, empty out the existing lists.
-        if (listShouldReset) {
-            Config.allPortions = [];
-            Config.allSingles = [];
-        }
+        // if (listShouldReset) {
+        Config.allPortions = [];
+        Config.allSingles = [];
+        // }
 
         // Then, fill in the various lists.
         for (let i = 0; i < inTemplates.length; i++) {
@@ -186,11 +185,44 @@ class ApiConn {
     }
 
 
+    saveTemplate = function (inObj) {
+        Config.log(3, "ApiConn: saveTemplate: inObj:", inObj);
+
+        const jsonObj = {
+            route: 'save_template',
+            session_id: Config.sessionToken,
+            // idToken: Config.sessionToken,
+            params: {
+                product_id: Config.exists('product_id', inObj) ? inObj.product_id : '',
+                product_name: Config.exists('product_name', inObj) ? inObj.product_name : '',
+                product_type: Config.exists('product_type', inObj) ? inObj.product_type : '',
+                product_unit: Config.exists('product_unit', inObj) ? inObj.product_unit : '',
+                original_price: Config.exists('original_price', inObj) ? inObj.original_price : '',
+                sale_price: Config.exists('sale_price', inObj) ? inObj.sale_price : '',
+                discount: Config.exists('discount', inObj) ? inObj.discount : '',
+                pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
+                pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/template', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: saveTemplate: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+
     getStoreProfile = function () {
         const jsonObj = {
             route: 'get_store_profile',
-            store_user_id: 0,
-            store_id: 0,
             session_id: Config.sessionToken,
             params: {
             }
@@ -205,8 +237,6 @@ class ApiConn {
     updateStoreProfile = function (owner_name, store_name, postal_address, phone_number, homepage, open_hours, open_days) {
         const jsonObj = {
             route: 'udpate_store_profile',
-            store_user_id: 0,
-            store_id: 0,
             session_id: Config.sessionToken,
             params: {
                 owner_name,
@@ -231,8 +261,6 @@ class ApiConn {
     getOrderHistory = function (order_date) {
         const jsonObj = {
             route: 'get_supply_list',
-            store_user_id: 0,
-            store_id: 0,
             session_id: Config.sessionToken,
             params: {
                 order_date
@@ -245,14 +273,18 @@ class ApiConn {
             return this.fetchJson('damogo_store/supply', 'POST', jsonObj);
     };
 
-    loginRequest = function (idToken, device_id) {
+    // Use to do the login. Only requires an id_token.
+    loginRequest = function (id_token, device_id) {
+        Config.log(3, "ApiConn: loginRequest: id_token:", id_token, " device_id", device_id);
+
+        if (!Config.exists(device_id)) device_id = "";  // In case the device_id was not sent or null.
         const jsonObj = {
-            idToken: idToken,
+            id_token: id_token,
             device_id: device_id,
         }
-        Config.log(5, "ApiConn: loginRequest: idToken", idToken, " device_id:", device_id)
 
         if (Config.STUB_DATA)
+            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
             return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
         else
             return this.fetchJson('damogo_store/login', 'POST', jsonObj);
