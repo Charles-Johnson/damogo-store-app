@@ -48,16 +48,26 @@ export default class StoreLogin extends React.Component {
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
             if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
-                Config.setToStorage('sessionToken', sessionReceived.session_id)  // Save the session_id to use later.
-                Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in.
+                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                const resetAction = StackActions.reset({  // Redirect to MainDrawer.
-                    index: 0,
-                    actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-                });
-                this.props.navigation.dispatch(resetAction);
+                var profileData = await ApiConn.getStoreProfile();
+                if (Config.exists('store_name', profileData) && profileData.store_name !== "") {
+                    Config.log(5, "Login: onLogin: profileData.store_name:", profileData.store_name);
 
-                return;
+                    await Config.setToStorage('storeName', profileData.store_name);
+
+                    const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+                        index: 0,
+                        actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+                    });
+                    this.props.navigation.dispatch(resetAction);
+
+                    return;
+                }
+                else {
+                    throw new RuntimeException("Could not determine store name.");
+                }
             }
             else {  // User exists, but the login already exists?
                 Alert.alert(

@@ -5,7 +5,8 @@ class Config {
     asyncKey = '@damogo-store:';  // Check to see if this is still required to avoid name clash.
     sessionToken = "";
     storeName = "";
-    storeId = "";
+    // alreadyLaunched = false;
+
     LOG_LEVEL = 5;
     // STUB_DATA = true;
     STUB_DATA = false;
@@ -26,20 +27,22 @@ class Config {
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
-    // apiUrl = "https://damogoapi.wcoding.com:8844/";
-    apiUrl = "http://192.168.1.102/";
+    apiUrl = "https://damogoapi.wcoding.com:8844/";
+    // apiUrl = "http://192.168.1.102/";
 
 
     // Saving Navigation container to navigate in certain navigation
     // reason is, there are a lot of different stack navs and need to navigate within one that is
     // deeper and cannot be reached by calling this.props.navigate
-    navigatorContainer
-    setNavigatorContainer = (container) => {
-        this.navigatorContainer = container;
-    }
-    navigate = (nameOfScreen, moreProps) => {
-        this.navigatorContainer.navigate(nameOfScreen, moreProps);
-    }
+    // navigatorContainer
+    // setNavigatorContainer = (container) => {
+    //     this.navigatorContainer = container;
+    // }
+    // navigate = (nameOfScreen, moreProps) => {
+    //     this.navigatorContainer.navigate(nameOfScreen, moreProps);
+    // }
+
+    mainNavigation = null;
 
     // Simple existence checking for a property inside an object, and the property is not null.
     exists(inProp, inObj) {
@@ -154,9 +157,9 @@ class Config {
 
 
     images = {
-        generalFirstLaunch1: require('../../assets/images/Placeholder.png'),
-        generalFirstLaunch2: require('../../assets/images/Placeholder.png'),
-        genaralFirstLaunch3: require('../../assets/images/Placeholder.png'),
+        generalSlideShow1: require('../../assets/images/Placeholder.png'),
+        generalSlideShow2: require('../../assets/images/Placeholder.png'),
+        genaralSlideShow3: require('../../assets/images/Placeholder.png'),
         placeholderPic: require('../../assets/images/Placeholder.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
@@ -167,41 +170,39 @@ class Config {
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
+        this.log(3, "Config: initializeConfig.");
+
         return new Promise(async (resolve, reject) => {
             // async function () {
             // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-            this.log(3, "Config: initializeConfig.");
+
             try {
+                // Because I'm curious. Not needed in production.
+                // await AsyncStorage.removeItem(this.asyncKey + "store_name");  // Removing random keys.
+                const allKeys = await AsyncStorage.getAllKeys();
+                this.log(5, "Config: initializeConfig: allKeys:", allKeys);
+
                 // Using await, since it makes sense to block while loading this stuff.
                 const results = await AsyncStorage.multiGet(
                     [
                         `${this.asyncKey}sessionToken`
                         , `${this.asyncKey}storeName`
-                        , `${this.asyncKey}storeId`
-                        , `${this.asyncKey}LOGLEVEL`
-                        , `${this.asyncKey}alreadyLaunched`
+                        // , `${this.asyncKey}alreadyLaunched`
                     ]
                 );
 
                 this.log(5, "Config: initializeConfig: results:", results);
                 this.sessionToken = results[0][1];
                 this.storeName = results[1][1];
-                this.storeId = results[2][1];
-                this.LOGLEVEL = results[3][1];
-                this.alreadyLaunched = results[4][1]
+                // this.alreadyLaunched = results[2][1] === "true";
 
-                // If the first time running, or the sessionToken is blank, send the user back to the login screen.
-                // TODO: Also check the validity of the token and the expiration, against Google.
-                if (this.sessionToken === '') {
-                    this.log(5, "Config: initializeConfig: No sessionToken. Sending back to Login.");
-                    const resetAction = NavigationActions.reset({
-                        index: 0,
-                        actions: [NavigationActions.navigate({ routeName: 'Login' })]
-                    });
-                    this.props.navigation.dispatch(resetAction);
-                }
-                console.log("INITIALIZED CONFIG IS NOW:\n sessionToken: ", this.sessionToken, "\n storeName: ", this.storeName, "\n storeId: ", this.storeId, "\n alreadyLaunched: ", this.alreadyLaunched)
-                resolve();
+                this.log(5, "Config: initializeConfig:",
+                    "\n sessionToken: ", this.sessionToken,
+                    "\n storeName: ", this.storeName,
+                    // "\n alreadyLaunched: ", this.alreadyLaunched
+                );
+
+                resolve(this.sessionToken);
             } catch (e) {
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
                 reject();
@@ -210,23 +211,26 @@ class Config {
     }
 
     // Promise that resolves with value of getItem(key)/this[key]
-    // Returns true if exist
-    // await because was returning undefined for the next step after the function
-    // promise doesnd work and return undefined which is weird
     checkStorage = function (key) {
-        // return AsyncStorage.getItem(key)
+        this.log(3, "Config: initializeConfig.");
 
         return new Promise((resolve, reject) => {
-            if (this[key] !== "" && this[key] !== null && this[key] !== undefined) {
+            // if (this[key] !== "" && this[key] !== null && this[key] !== undefined) {
+            if (this.exists('key', this) && this[key] !== "") {  // If the key exists in Config already and has a value.
+                this.log(5, "Config: checkStorage: found in Config.");
                 resolve(this[key]);
             }
             else {
+                this.log(5, "Config: checkStorage: not found in Config. Looking in AsyncStorage.");
                 AsyncStorage.getItem(`${this.asyncKey}${key}`)
                     .then(response => {
-                        resolve(response)
+                        this.log(5, "Config: checkStorage: getItem: then: response:", response);
+                        this[key] = response;  // Add key to the Config.
+                        resolve(response);  // Return a copy to the caller.
                     })
-                    .catch(err => {
-                        reject(err)
+                    .catch((error) => {
+                        this.log(1, "Config: checkStorage: getItem: CATCH: error:", error);
+                        reject(error);
                     })
             }
         });
@@ -235,10 +239,19 @@ class Config {
 
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate, valToUpdate) {
-        this.log(3, "Config: setToStorage: setted to storage: ", keyToUpdate, valToUpdate);
-        AsyncStorage.setItem(`${this.asyncKey}${keyToUpdate}`, valToUpdate)
-            .then(() => { this[keyToUpdate] = valToUpdate })
-            .catch((error) => { this.log(1, "Config: setToStorage: setItem: error:", error); });
+        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
+
+        return new Promise((resolve, reject) => {
+            AsyncStorage.setItem(`${this.asyncKey}${keyToUpdate}`, valToUpdate)
+                .then(() => {
+                    this[keyToUpdate] = valToUpdate;
+                    this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
+                    resolve();
+                })
+                .catch((error) => {
+                    this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
+                });
+        });
     };
 
     // Considating all logging here to allow for custom handling of logging.
@@ -247,22 +260,20 @@ class Config {
         if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
     };
 
-    LogOut = async function () {
-        // TODO: Promise or Async
-        try {
-            await AsyncStorage.removeItem(`${this.asyncKey}alreadyLaunched`);
-            await AsyncStorage.removeItem(`${this.asyncKey}sessionToken`);
+    logOut = function () {
+        this.log(3, "Config: logOut.");
 
-        }
-        catch (err) {
-
-        }
-        // testing first launch functionality
-
-
-        //removing from config and asyncstorage
-
-        this.results = null
+        return new Promise((resolve, reject) => {
+            // await AsyncStorage.removeItem(`${this.asyncKey}alreadyLaunched`);
+            AsyncStorage.removeItem(`${this.asyncKey}sessionToken`)
+                .then(() => {
+                    this.log(5, "Config: logOut: removeItem: then: SUCCESS.");
+                    resolve();
+                })
+                .catch((error) => {
+                    this.log(1, "Config: logOut: removeItem: CATCH: error:", error);
+                });
+        })
     };
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.

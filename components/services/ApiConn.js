@@ -9,7 +9,7 @@ class ApiConn {
     // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
     // Returns a Promise from the JS fetch.
     fetchJson = function (address, type, bodyObj) {
-        Config.log(3, "ApiConn: fetchJson: address:", address);
+        Config.log(3, "ApiConn: fetchJson: address:", address, "bodyObj:", bodyObj);
 
         return new Promise((resolve, reject) => {
             fetch(
@@ -269,12 +269,14 @@ class ApiConn {
         });
     }
 
+    // To get the store profile data. Only requires the sessionToken.
     getStoreProfile = function () {
+        Config.log(3, "ApiConn: getStoreProfile.");
+
         const jsonObj = {
             route: 'get_store_profile',
             session_id: Config.sessionToken,
-            params: {
-            }
+            params: {}
         }
 
         if (Config.STUB_DATA)
