@@ -265,7 +265,10 @@ class Config {
 
         return new Promise((resolve, reject) => {
             // await AsyncStorage.removeItem(`${this.asyncKey}alreadyLaunched`);
-            AsyncStorage.removeItem(`${this.asyncKey}sessionToken`)
+            AsyncStorage.multiRemove([
+                `${this.asyncKey}sessionToken`
+                , `${this.asyncKey}storeName`
+            ])
                 .then(() => {
                     this.log(5, "Config: logOut: removeItem: then: SUCCESS.");
                     resolve();

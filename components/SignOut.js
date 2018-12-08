@@ -6,12 +6,27 @@ import {
 } from 'react-native'
 
 import { NavigationActions, StackActions } from 'react-navigation';
+
 import Config from './common/Config';
+import Styles from './common/Styles';
+
+import LoadingPopup from './common/LoadingPopup';
 
 export default class SignOut extends React.Component {
+    constructor() {
+        super();
+
+        this.state = {
+            refreshing: false,  // For spinner while logging out. 
+        }
+    }
     async componentDidMount() {
         try {
+            this.setState({ refreshing: true, });
+
             await Config.logOut();
+
+            this.setState({ refreshing: false, });
 
             // Config.log(5, "SignOut: componentDidMount: Config.mainNavigation:", Config.mainNavigation)
 
@@ -28,11 +43,17 @@ export default class SignOut extends React.Component {
         catch (e) {
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
         }
+
     }
 
     render() {
+        let loadingIcon = null;
+        if (this.state.refreshing) {
+            loadingIcon = (<LoadingPopup />);
+        }
+
         return (
-            <View style={{ flex: 1, paddingTop: 100, alignItems: 'center', backgroundColor: '#34495e' }}>
+            <View style={{ flex: 1, paddingTop: 100, alignItems: 'center', backgroundColor: Styles.colors.backgroundWhite, }}>
                 {/* <Button
                     onPress={() => {
                         Config.LogOut();
@@ -42,6 +63,7 @@ export default class SignOut extends React.Component {
                         });
                         this.props.navigation.dispatch(resetAction);
                     }} title={"Sign Out"} /> */}
+                {loadingIcon}
             </View>
         )
     }
