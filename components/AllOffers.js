@@ -84,7 +84,7 @@ class AllOffers extends React.Component {
     }
 
     // Should be refreshed on load, when hitting the refresh button or swipe up, or when notification comes in.
-    refreshList() {
+    refreshList = () => {
         Config.log(3, "AllOffers: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
@@ -115,8 +115,6 @@ class AllOffers extends React.Component {
         // Ilya's pathetic try
         // if (idxStatus !== -1) { this.setState({showingItems:this.state.showingItems.filter((item)=>item!==thisKey)}); }
         // else { this.setState({showingItems:this.state.showingItems.push(thisKey)}); }
-
-
 
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
@@ -154,21 +152,72 @@ class AllOffers extends React.Component {
         this.setState({ numModalVisible: true, });
     }
 
-    showReceipt(inItem) {
-        Config.log(3, "AllOffers: showReceipt: inItem:", inItem);
+    showDetail(inItem) {
+        Config.log(3, "AllOffers: showDetail: inItem:", inItem);
         // TODO: Fill out! Show order details dialog/page.
     }
 
-    submitOfferNum(inItem) {
-        Config.log(3, "AllTemplates: submitOfferNum: inItem:", inItem);
+    submitOfferNum = (inItem, inNewNum) => {
+        Config.log(3, "AllOffers: submitOfferNum: inItem:", inItem, "inNewNum:", inNewNum);
 
         this.closeOfferNumModal();
+
+        Alert.alert("Confirm", "Are you sure you want to change quantity to " + inNewNum + " offers for " + inItem.product_name + "?",
+            [
+                { text: 'Cancel', onPress: () => { Config.log(5, "AllOffers: deletePressed: Cancelled.") }, style: 'cancel' },
+                {
+                    text: 'SUBMIT', onPress: () => {
+                        this.setState({ refreshing: true, });
+
+                        ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date)
+                            .then(() => {
+                                Config.log(5, "AllOffers: submitOffer: SUCCESS.");
+                                Alert.alert("SUCCESS", "Quantity has been updated!");
+
+                                inItem.offer_qty = inNewNum;  // Update the item for updating UI.
+                                this.setState({ refreshing: false, });
+
+                                if (inNewNum === 0) this.refreshList();  // Refresh if 0, so that the item is removed from the list, instead of just number update.
+                            })
+                            .catch((error) => {
+                                this.setState({ refreshing: false, });
+                                Config.log(1, "AllOffers: submitOffer: ERROR:", error);
+                            });
+                    }
+                },
+            ]);
     }
 
     closeOfferNumModal() {
         Config.log(3, "AllTemplates: closeOfferNumModal.");
         this.setState({ numModalVisible: false, });
     }
+
+    closeAllOffers = () => {
+        Config.log(3, "Config: closeAllOffers.");
+
+        Alert.alert("Confirm", "Are you sure you want to remove ALL Unsold and Sold offers?",
+            [
+                { text: 'Cancel', onPress: () => { Config.log(5, "Config: closeAllOffers: Cancelled.") }, style: 'cancel' },
+                {
+                    text: 'SUBMIT', onPress: () => {
+                        this.setState({ refreshing: true, });
+
+                        ApiConn.closeAllOffers(Config.formatISODate())  // Just use 'today' for now. Might have to use something else, if stores are open after midnight.
+                            .then(() => {
+                                Config.log(5, "Config: closeAllOffers: SUCCESS.");
+                                ApiConn.getListOfOffers(new Date(), []);
+                                Alert.alert("SUCCESS", "All offers removed from sale!");
+                            })
+                            .catch((error) => {
+                                this.setState({ refreshing: false, });
+                                Config.log(1, "Config: closeAllOffers: ERROR:", error);
+                            });
+                    }
+                },
+            ]);
+    }
+
 
     renderUnderHeader() {
         Config.log(3, "AllOffers: renderUnderHeader.");
@@ -229,7 +278,7 @@ class AllOffers extends React.Component {
         // Set the color of the left band on the item.
         let itemStateStyle = styles.itemLeftMarginPickedup;
         let itemRightIcon = '\uf571';
-        let itemRightHandler = () => this.showReceipt(thisItem.item);
+        let itemRightHandler = () => this.showDetail(thisItem.item);
         let itemRightIconStyle = null;
 
         if (thisItem.item.offer_state === 'S') {
@@ -237,7 +286,8 @@ class AllOffers extends React.Component {
         }
         else if (thisItem.item.offer_state === 'U') {
             itemStateStyle = styles.itemLeftMarginUnsold;
-            itemRightIcon = '\uf044';
+            // itemRightIcon = '\uf044';
+            itemRightIcon = thisItem.item.offer_qty;
             itemRightHandler = () => this.editAvailable(thisItem.item);
             itemRightIconStyle = { fontSize: 18, };
         }
@@ -246,20 +296,21 @@ class AllOffers extends React.Component {
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
                 <View style={Styles.common.itemInnerView}>
-                    <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => { }}>
+                    <TouchableOpacity style={Styles.common.itemTextLeft} onPress={itemRightHandler}>
                         {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
                         <Image style={Styles.common.itemPic}
                             source={Config.exists('image_path', thisItem.item) ? thisItem.item.image_path : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
-                            <Text style={styles.itemText}>
-                                {thisItem.item.product_name}
-                            </Text>
-                            <Text style={styles.itemText}>
-                                {thisItem.item.offer_qty}
-                            </Text>
+                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
+                            <View style={styles.itemTextPrices}>
+                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
+                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}{Config.currencySymbol}</Text>
+                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
+                            </View>
+                            <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.itemTextRight} onPress={() => itemRightHandler(thisItem.item)}>
+                    <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
                         <Text style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</Text>
                     </TouchableOpacity>
                 </View>
@@ -280,8 +331,9 @@ class AllOffers extends React.Component {
             <NumberModal
                 visible={this.state.numModalVisible}
                 close={() => this.closeOfferNumModal()}
-                submit={(thisItem) => this.submitOfferNum(thisItem)}
+                submit={this.submitOfferNum}
                 item={this.numModalItem}
+                text={"How many TOTAL " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " to offer? (1-99)"}
             />);
 
         // let loadingIcon = null;
@@ -304,7 +356,7 @@ class AllOffers extends React.Component {
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}
-                    refreshControl={<RefreshControl refreshing={this.state.refreshing} onRefresh={() => this.refreshList()}></RefreshControl>}
+                    refreshControl={<RefreshControl refreshing={this.state.refreshing} onRefresh={this.refreshList}></RefreshControl>}
                 // refreshControl={
                 //     <RefreshControl
                 //         refreshing={this.state.refreshing}
@@ -327,7 +379,10 @@ class AllOffers extends React.Component {
                         {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
                     </View>
                 </ScrollView>
-                <Footer active="offers" />
+                <Footer
+                    active="offers"
+                    onCloseAll={this.closeAllOffers}
+                />
                 {numItemsModal}
                 {/* {loadingIcon} */}
             </View >
@@ -376,4 +431,34 @@ const styles = StyleSheet.create({
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
     itemLeftMarginPickedup: { backgroundColor: Styles.colors.disabledGrey, },
+    itemTextTitle: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 18,
+    },
+    itemTextPrices: {
+        flexDirection: 'row',
+    },
+    itemTextOriginalPrice: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        textDecorationColor: 'red',
+    },
+    itemTextSalePrice: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        marginHorizontal: 10,
+    },
+    itemTextDiscount: {
+        fontFamily: Styles.fonts.mainFontRegular,
+    },
+    itemTextAvailableTimes: {
+        fontFamily: Styles.fonts.mainFontRegular,
+    },
+    itemTextRight: {
+        justifyContent: 'center',
+        paddingRight: 5,
+    },
+    itemTextAddOffer: {
+
+    },
 });

@@ -177,7 +177,7 @@ class Styles {
             fontSize: 22,
         },
         itemPic: {
-            marginTop: 1,
+            // marginTop: 1,
             height: 65,
             width: 100,
         },

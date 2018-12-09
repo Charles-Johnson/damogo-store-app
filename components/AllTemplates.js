@@ -102,37 +102,44 @@ class AllTemplates extends React.Component {
         this.setState({ numModalVisible: true, });
     }
 
-    submitOffer(inItem) {
-        Config.log(3, "AllTemplates: submitOffer: inItem:", inItem);
+    submitOffer = (inItem, inNewNum) => {
+        Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
 
         this.closeModal();
 
-        Alert.alert("Confirm", "Are you sure you want to add " + inItem.offer_qty + " offers for " + inItem.product_name + "?",
-            [
-                { text: 'Cancel', onPress: () => { Config.log(5, "EditTemplate: deletePressed: Cancelled.") }, style: 'cancel' },
-                {
-                    text: 'SUBMIT', onPress: () => {
-                        this.setState({ refreshing: true, });
+        if (inNewNum > 0) {
+            Alert.alert("Confirm", "Are you sure you want to add " + inNewNum + " offers for " + inItem.product_name + "?",
+                [
+                    { text: 'Cancel', onPress: () => { Config.log(5, "AllTemplates: deletePressed: Cancelled.") }, style: 'cancel' },
+                    {
+                        text: 'SUBMIT', onPress: () => {
+                            this.setState({ refreshing: true, });
 
-                        ApiConn.addOffers(inItem.product_id, inItem.offer_qty)
-                            .then(() => {
-                                Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
-                                Alert.alert("SUCCESS", "Your new offers have been added to the list.");
+                            ApiConn.addOffers(inItem.product_id, inNewNum)
+                                .then(() => {
+                                    Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
+                                    Alert.alert("SUCCESS", "Your new offers have been added to the list.");
 
-                                this.setState({ refreshing: false, });
+                                    inItem.offer_qty = inNewNum;  // Update the item for updating UI.
+                                    this.setState({ refreshing: false, });
 
-                                // TODO: Force refresh of Offers page?
+                                    // TODO: Force refresh of Offers page?
 
-                                // this.props.navigation.goBack();  // Go back to the template list!
-                                // ApiConn.getListOfOffers();  // Force new list of templates!
-                            })
-                            .catch((error) => {
-                                this.setState({ refreshing: false, });
-                                Config.log(1, "AllTemplates: submitOffer: ERROR:", error);
-                            });
-                    }
-                },
-            ]);
+                                    // this.props.navigation.goBack();  // Go back to the template list!
+                                    ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
+                                })
+                                .catch((error) => {
+                                    this.setState({ refreshing: false, });
+                                    Config.log(1, "AllTemplates: submitOffer: ERROR:", error);
+                                });
+                        }
+                    },
+                ]);
+        }
+        else {
+            Alert.alert("Confirm", "No new offers added.");
+        }
+
     }
 
     closeModal() {
@@ -216,8 +223,9 @@ class AllTemplates extends React.Component {
             <NumberModal
                 visible={this.state.numModalVisible}
                 close={() => this.closeModal()}
-                submit={(thisItem) => this.submitOffer(thisItem)}
+                submit={this.submitOffer}
                 item={this.numModalItem}
+                text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
             />);
 
         // let loadingIcon = null;

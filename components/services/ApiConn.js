@@ -269,6 +269,84 @@ class ApiConn {
         });
     }
 
+    editOfferNum = function (inProductId, inQty, inDate) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate);
+
+        const jsonObj = {
+            route: 'change_offer_qty',
+            session_id: Config.sessionToken,
+            params: {
+                product_id: inProductId,
+                offer_qty: inQty,
+                offer_date: inDate
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: addOffers: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    closeOffer = function (inProductId, inDate) {
+        Config.log(3, "ApiConn: closeOffer: inDate:", inDate);
+
+        const jsonObj = {
+            route: 'cancel_all_offers',
+            session_id: Config.sessionToken,
+            params: {
+                product_id: inProductId,
+                offer_date: inDate
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: closeOffer: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    closeAllOffers = function (inDate) {
+        Config.log(3, "ApiConn: closeAllOffers.");
+
+        const jsonObj = {
+            route: 'cancel_all_offers',
+            session_id: Config.sessionToken,
+            params: {
+                offer_date: inDate
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: closeAllOffers: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
     // To get the store profile data. Only requires the sessionToken.
     getStoreProfile = function () {
         Config.log(3, "ApiConn: getStoreProfile.");

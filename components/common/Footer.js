@@ -39,7 +39,8 @@ class Footer extends React.Component {
 
     pressedClose() {
         Config.log(3, "Footer: pressedClose.");
-        // TODO: Tie in with closing API.
+
+        this.props.onCloseAll();  // Call the provided function!
     }
 
     pressedOffers() {
@@ -61,11 +62,18 @@ class Footer extends React.Component {
             numSoldBadge = (<Text style={styles.numSoldText}>{this.state.numSold}</Text>);
         }
 
-        return (
-            <View style={styles.footerWrapper}>
+        let closeButton = null;
+        if (Config.exists('onCloseAll', this.props)) {
+            closeButton = (
                 <TouchableOpacity style={styles.iconTextWrapper} onPress={() => this.pressedClose()}>
                     <Text style={[styles.iconText, (this.props.active === 'close') ? styles.iconTextEnabled : null]}>{'\uf52a'}</Text>
                 </TouchableOpacity>
+            );
+        }
+
+        return (
+            <View style={styles.footerWrapper}>
+                {closeButton}
                 <TouchableOpacity style={styles.iconTextWrapper} onPress={() => this.pressedOffers()}>
                     <Text style={[styles.iconText, (this.props.active === 'offers') ? styles.iconTextEnabled : null]}>{'\uf015'}</Text>
                     {numSoldBadge}

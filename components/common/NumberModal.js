@@ -46,7 +46,7 @@ export default class NumberModal extends React.Component {
     decrementNum() {
         Config.log(3, "NumberModal: decrementNum.");
         let intNum = parseInt(this.numItems);
-        if (!isNaN(intNum) && --intNum > 0) {  // Predecrement, before testing > 0.
+        if (!isNaN(intNum) && --intNum >= 0) {  // Predecrement, before testing > 0.
             this.numItems = "" + intNum;
             this.validateInputString(this.numItems);
         }
@@ -59,7 +59,7 @@ export default class NumberModal extends React.Component {
                 // All things going peachy if we got in here...
                 if (!isNaN(inStr)) {
                     const intNum = parseInt(inStr);  // Turn into number for range check.
-                    if (intNum > 0 && intNum < 100) {
+                    if (intNum >= 0 && intNum < 100) {
                         this.inputBackground = { backgroundColor: Styles.colors.backgroundWhite, };  // All good. Change background.
                         // this.numItems = "" + intNum;
                     }
@@ -77,8 +77,9 @@ export default class NumberModal extends React.Component {
     okButtonPressed() {
         Config.log(3, "NumberModal: okButtonPressed.");
         if (this.inputBackground.backgroundColor === Styles.colors.backgroundWhite) {  // Kind of a hokey check for validation...
-            this.item.offer_qty = parseInt(this.numItems);  // Update the number of items.
-            this.props.submit(this.item);  // Send it back to the parent!
+            // this.item.offer_qty = parseInt(this.numItems);  // Update the number of items. EDIT: Updating should be done by caller.
+            // Config.log(5, "NumberModal: okButtonPressed: this.numItems:", this.numItems);
+            this.props.submit(this.item, parseInt(this.numItems));  // Send it back to the parent!
         }
         else {
             Alert.alert("Bad Input", "Please check the number and try again.");
@@ -98,7 +99,7 @@ export default class NumberModal extends React.Component {
                 <View style={styles.modalOpacity}>
                     <View style={styles.modalView}>
                         <View style={styles.directionsTextWrapper}>
-                            <Text style={styles.directionsText}>How many {(this.item !== null) ? this.item.product_name : "items"} to offer? (1-99)</Text>
+                            <Text style={styles.directionsText}>{this.props.text}</Text>
                         </View>
                         <View style={styles.numberAreaWrapper}>
                             <TouchableOpacity style={styles.adjustButton} onPress={() => this.decrementNum()}>

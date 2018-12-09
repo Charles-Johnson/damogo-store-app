@@ -1,4 +1,7 @@
-import { AsyncStorage } from 'react-native'
+import {
+    AsyncStorage,
+    Alert,
+} from 'react-native'
 
 class Config {
     // Root name to differentiate from other stuff stored in Async.
@@ -27,8 +30,9 @@ class Config {
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
-    apiUrl = "https://damogoapi.wcoding.com:8844/";
+    // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.102/";
+    apiUrl = "http://10.0.0.115/";
 
 
     // Saving Navigation container to navigate in certain navigation
@@ -155,6 +159,22 @@ class Config {
         }
     };
 
+
+    // Just returns a date in the ISO (YYYY-MM-DD) format.
+    formatISODate(inDate) {
+        if (typeof inDate === "undefined") { inDate = new Date(); }
+        const d = new Date(inDate);
+
+        let month = '' + (d.getMonth() + 1);
+        if (month.length < 2) month = '0' + month;
+
+        let day = '' + d.getDate();
+        if (day.length < 2) day = '0' + day;
+
+        const year = d.getFullYear();
+
+        return [year, month, day].join('-');
+    }
 
     images = {
         generalSlideShow1: require('../../assets/images/Placeholder.png'),
