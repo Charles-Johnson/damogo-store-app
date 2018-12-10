@@ -33,7 +33,8 @@ class ApiConn {
                                     try {
                                         let bodyObj = JSON.parse(bodyText);
                                         if (bodyObj.status === "OK") { resolve(bodyObj.result); }
-                                        else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
+                                        // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
+                                        else reject(bodyText);
                                     }
                                     catch (err) {
                                         Config.log(1, "ApiConn: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
