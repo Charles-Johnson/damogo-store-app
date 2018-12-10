@@ -3,6 +3,7 @@ import {
     View,
     Text,
     Image,
+    Alert,
 } from 'react-native'
 
 import Config from './common/Config';
@@ -42,8 +43,17 @@ class SplashScreen extends React.Component {
             }
         }
         catch (err) {
-            Config.log(1, "SplashScreen: componentDidMount: INIT ERROR:", err);
-            this.waitAndMoveTo("Login");
+            Config.log(1, "SplashScreen: componentDidMount: CATCH: err:", err);
+            try {
+                const jsonObj = JSON.parse(err);
+                if (jsonObj !== null && jsonObj.status == "ERR_05") {
+                    Alert.alert("Session Problem", "Looks like a problem with your session or login. Please login, again.");
+                    this.waitAndMoveTo("Login");
+                }
+            }
+            catch (err) {
+                Config.log(1, "SplashScreen: componentDidMount: CATCH: JSON.parse: CATCH: err:", err);
+            }
         }
 
         this.waitAndMoveTo("SlideShow");  // All is good -- probably first launch.
