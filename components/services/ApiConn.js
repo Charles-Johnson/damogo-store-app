@@ -202,6 +202,7 @@ class ApiConn {
                 discount: Config.exists('discount', inObj) ? inObj.discount : '',
                 pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
                 pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
+                image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
         }
 
@@ -492,6 +493,72 @@ class ApiConn {
             return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
         else
             return this.fetchJson('damogo_store/login', 'POST', jsonObj);
+    }
+
+    // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
+    sendPic = function (inPic) {
+        Config.log(3, "ApiConn: sendPic: inPicUri:", inPic);
+
+        const formData = new FormData();
+        formData.append('route', 'upload_pic');
+        formData.append('session_id', Config.sessionToken);
+        formData.append('params', {
+            uri: inPic.uri,
+            type: 'image/jpeg', // or photo.type
+            name: inPic.fileName,
+        });
+
+        const address = 'damogo_store/pic';
+        // formData.append('name', inPic.fileName);
+        // formData.append('data', {
+        //     route: 'upload_pic',
+        //     session_id: Config.sessionToken,
+        //     params: {
+        //         uri: inPic.uri,
+        //         type: 'image/jpeg', // or photo.type
+        //         name: inPic.fileName
+        //     }
+        // });
+
+        return new Promise((resolve, reject) => {
+            fetch(
+                Config.apiUrl + address,
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            )
+                .then((response) => {
+                    Config.log(5, "ApiConn: sendPic: fetch: address:", address, "response:", response);
+                    if (response.status === 200) {
+                        response.text()
+                            .then((bodyText) => {
+                                Config.log(5, "ApiConn: sendPic: fetch: address:", address, "response: bodyText:", bodyText);
+                                if (bodyText !== null && bodyText !== "") {
+                                    try {
+                                        let bodyObj = JSON.parse(bodyText);
+                                        if (bodyObj.status === "OK") { resolve(bodyObj.result); }
+                                        // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
+                                        else reject(bodyText);
+                                    }
+                                    catch (err) {
+                                        Config.log(1, "ApiConn: sendPic: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
+                                        reject("Data Error: Bad format.");
+                                    }
+                                }
+                                else reject("Data Error: Server has problems. No body!");
+                            });
+                    }
+                    else {
+                        Config.log(1, "ApiConn: sendPic: fetch: BAD RESPONSE: address:", address, "response:", response);
+                        reject("Server Error: Bad response.");
+                    }
+                })
+                .catch((err) => {
+                    Config.log(1, "ApiConn: sendPic: fetch: CATCH: address:", address, "err:", err);
+                    reject("Server Error: Unable to complete request.");
+                });
+        });
     }
 }
 

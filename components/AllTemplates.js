@@ -173,7 +173,7 @@ export default class AllTemplates extends React.Component {
                 <View style={Styles.common.itemInnerView}>
                     <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => this.editTemplate(thisItem.item)}>
                         <Image style={Styles.common.itemPic}
-                            source={Config.exists('image_uuid', thisItem.item) ? thisItem.item.image_uuid : Config.images.defaultFoodPicSmall} />
+                            source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path, } : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
                             <View style={styles.itemTextPrices}>

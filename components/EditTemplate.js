@@ -12,6 +12,8 @@ import {
     Picker,
 } from 'react-native';
 
+import ImagePicker from 'react-native-image-picker';
+
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
@@ -110,7 +112,52 @@ export default class EditTemplate extends React.Component {
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
 
-        this.props.navigation.navigate("CameraPic", { uriPicHandler: (inUri) => this.uriPicHandler(inUri), });  // Go take a picture!
+        // this.props.navigation.navigate("CameraPic", { uriPicHandler: (inUri) => this.uriPicHandler(inUri), });  // Go take a picture!
+
+        const options = {
+            title: 'Select Image',
+            // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
+            storageOptions: { skipBackup: true, path: 'damogo', },
+            maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
+            maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
+            quality: Config.UPLOAD_IMAGE_QUALITY,
+            noData: true,
+        };
+
+        ImagePicker.showImagePicker(options, (response) => {
+            // ImagePicker.launchImageLibrary(options, (response) => {
+            Config.log(3, "EditTemplate: changeImage: showImagePicker: response:", response);
+
+            if (response.didCancel) {
+                Config.log(3, "EditTemplate: changeImage: showImagePicker: cancelled.");
+            }
+            else if (response.error) {
+                Config.log(3, "EditTemplate: changeImage: showImagePicker: Error: ", response.error);
+            }
+            else {
+                // All went well -- the user chose or took a pic
+                // const source = { uri: response.uri };
+
+                // You can also display the image using data:
+                // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+                ApiConn.sendPic(response)
+                    .then((results) => {
+                        Config.log(5, "EditTemplate: changeImage: SUCCESS. New image URL: ", results[0]);
+
+                        this.setState({
+                            refreshing: false,
+                            imageUri: results[0],
+                        });
+
+                        // this.props.navigation.goBack();  // Go back to the template list!
+                        // ApiConn.getListOfTemplates();  // Force new list of templates!
+                    })
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "EditTemplate: changeImage: ERROR:", error);
+                    });
+            }
+        });
     }
 
     // Callback from the CameraPic.
@@ -254,6 +301,7 @@ export default class EditTemplate extends React.Component {
                 discount: this.discount,
                 pickup_start_time: this.pickup_start_time,
                 pickup_end_time: this.pickup_end_time,
+                image_path: this.state.imageUri,
             }
 
             this.setState({ refreshing: true, });
@@ -416,7 +464,7 @@ export default class EditTemplate extends React.Component {
                             <Image style={styles.portionPic}
                                 resizeMode='contain'
                                 // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                                source={(this.state.imageUri !== "") ? { uri: this.state.imageUri } : Config.images.noFoodPic} />
+                                source={(this.state.imageUri !== "") ? { uri: Config.apiUrl + this.state.imageUri } : Config.images.noFoodPic} />
                             <View style={styles.portionPicEditWrapper}>
                                 <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
                             </View>

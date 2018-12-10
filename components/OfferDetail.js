@@ -27,7 +27,7 @@ export default class OfferDetail extends React.Component {
         this.product_type = "";
         this.product_id = "";
         this.product_name = "";
-        this.image_uuid = "";
+        this.image_path = "";
         this.unit = "";
         this.original_price = "";
         this.sale_price = "";
@@ -64,7 +64,7 @@ export default class OfferDetail extends React.Component {
         if (Config.exists('product_type', thisItem)) this.product_type = thisItem.product_type;
         if (Config.exists('product_id', thisItem)) this.product_id = thisItem.product_id;
         if (Config.exists('product_name', thisItem)) this.product_name = thisItem.product_name;
-        if (Config.exists('image_uuid', thisItem)) this.image_uuid = thisItem.image_uuid;
+        if (Config.exists('image_path', thisItem)) this.image_path = thisItem.image_path;
         if (Config.exists('unit', thisItem)) this.unit = thisItem.unit;
         if (Config.exists('original_price', thisItem)) this.original_price = thisItem.original_price;
         if (Config.exists('sale_price', thisItem)) this.sale_price = thisItem.sale_price;
@@ -231,7 +231,7 @@ export default class OfferDetail extends React.Component {
                         <Image style={styles.itemImage}
                             resizeMode='contain'
                             // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                            source={(this.image_uuid !== "") ? { uri: this.image_uuid } : Config.images.defaultFoodPic} />
+                            source={(this.image_path !== "") ? { uri: Config.apiUrl + this.image_path } : Config.images.defaultFoodPic} />
                     </View>
                     <View style={styles.itemInfoWrapper}>
                         <View style={styles.itemSectionWrapper}>

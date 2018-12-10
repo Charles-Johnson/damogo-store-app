@@ -18,8 +18,10 @@ class Config {
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
-    RESIZED_HEIGHT = 400;
-    RESIZED_WIDTH = 300;
+    // These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
+    UPLOAD_IMAGE_MAX_HEIGHT = 1200;
+    UPLOAD_IMAGE_MAX_WIDTH = 1200;
+    UPLOAD_IMAGE_QUALITY = 0.8;  // From 0 to 1.
 
     // Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
