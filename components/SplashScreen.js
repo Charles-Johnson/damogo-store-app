@@ -15,8 +15,19 @@ class SplashScreen extends React.Component {
     async componentDidMount() {
         Config.log(3, "SplashScreen: componentDidMount.");
 
+        let sessionToken = "";
+
+        // Just catching Config errors -- go to SlideShow on errors.
         try {
-            const sessionToken = await Config.initializeConfig();  // Let the app start getting stuff...
+            sessionToken = await Config.initializeConfig();  // Let the app start getting stuff...
+        }
+        catch (err) {
+            Config.log(1, "SplashScreen: componentDidMount: INIT ERROR:", err);
+            this.waitAndMoveTo("Login");
+        }
+
+        // If user has a session_token, but the getStoreProfile failed, it's probably a token problem. Go back to login.
+        try {
             if (sessionToken !== null && sessionToken !== "") {  // See if there's already a sessionToken.
                 Config.log(5, "SplashScreen: componentDidMount: sessionToken:", sessionToken);
 
@@ -29,22 +40,28 @@ class SplashScreen extends React.Component {
                     return;  // Short-circuit return.
                 }
             }
-
-            setTimeout(() => {
-                // Config.log(5, "SplashScreen: componentDidMount: this.props.navigation:", this.props.navigation);
-                // Config.log(5, "SplashScreen: componentDidMount: Config.mainNavigation:", Config.mainNavigation);
-
-                // Go to the next page. However, don't make it possible to come back to the splash screen.
-                const resetAction = StackActions.reset({
-                    index: 0,
-                    actions: [NavigationActions.navigate({ routeName: 'SlideShow' })],
-                });
-                this.props.navigation.dispatch(resetAction);
-            }, 500);
         }
         catch (err) {
             Config.log(1, "SplashScreen: componentDidMount: INIT ERROR:", err);
+            this.waitAndMoveTo("Login");
         }
+
+        this.waitAndMoveTo("SlideShow");  // All is good -- probably first launch.
+    }
+
+    waitAndMoveTo(nextScreen) {
+        Config.log(3, "SplashScreen: waitAndMoveTo: nextScreen:", nextScreen);
+        setTimeout(() => {
+            // Config.log(5, "SplashScreen: componentDidMount: this.props.navigation:", this.props.navigation);
+            // Config.log(5, "SplashScreen: componentDidMount: Config.mainNavigation:", Config.mainNavigation);
+
+            // Go to the next page. However, don't make it possible to come back to the splash screen.
+            const resetAction = StackActions.reset({
+                index: 0,
+                actions: [NavigationActions.navigate({ routeName: nextScreen })],
+            });
+            this.props.navigation.dispatch(resetAction);
+        }, 500);
     }
 
     render() {
