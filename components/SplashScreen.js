@@ -49,6 +49,7 @@ class SplashScreen extends React.Component {
                 if (jsonObj !== null && jsonObj.status == "ERR_05") {
                     Alert.alert("Session Problem", "Looks like a problem with your session or login. Please login, again.");
                     this.waitAndMoveTo("Login");
+                    return;  // Short-circuit return.
                 }
             }
             catch (err) {
