@@ -33,9 +33,9 @@ class Config {
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
-    // apiUrl = "https://damogoapi.wcoding.com:8844/";
+    apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.102/";
-    apiUrl = "http://10.0.0.115/";
+    // apiUrl = "http://10.0.0.115/";
 
 
     // Saving Navigation container to navigate in certain navigation
