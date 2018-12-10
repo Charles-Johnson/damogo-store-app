@@ -93,7 +93,7 @@ export default class NumberModal extends React.Component {
             <Modal
                 transparent={true}
                 // visible={this.state.modalVisible}
-                onRequestClose={() => { }}
+                onRequestClose={this.props.close}
                 visible={this.props.visible}
             >
                 <View style={styles.modalOpacity}>
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        backgroundColor: Styles.colors.modalBackground,
     },
     modalView: {
         width: 250,

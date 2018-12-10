@@ -12,8 +12,6 @@ import {
     Alert,
 } from 'react-native';
 
-import { withNavigation } from 'react-navigation';
-
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
@@ -24,7 +22,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
-class AllTemplates extends React.Component {
+export default class AllTemplates extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -179,9 +177,9 @@ class AllTemplates extends React.Component {
                         <View style={Styles.common.itemTextWrapper}>
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
                             <View style={styles.itemTextPrices}>
-                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
-                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}{Config.currencySymbol}</Text>
-                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
+                                <Text style={styles.itemTextOriginalPrice}>{Config.currencySymbolPostfix}{thisItem.item.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
+                                <Text style={styles.itemTextSalePrice}>{Config.currencySymbolPostfix}{thisItem.item.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
+                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount} % )</Text>
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
                         </View>
@@ -235,7 +233,7 @@ class AllTemplates extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()} navigation={this.props.navigation}></Header>
+                <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()}></Header>
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     <View style={Styles.common.outerListWrapper}>
                         <View style={Styles.common.itemsListWrapper}>
@@ -273,8 +271,6 @@ class AllTemplates extends React.Component {
         );
     }
 }
-
-export default withNavigation(AllTemplates);
 
 const styles = StyleSheet.create({
     mainBody: {

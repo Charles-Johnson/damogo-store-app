@@ -13,12 +13,6 @@ import {
     Dimensions,
 } from 'react-native';
 
-import { withNavigation } from 'react-navigation';
-// import { NavigationActions, StackActions } from 'react-navigation';
-
-// import { DrawerNavigator } from 'react-navigation'
-// import SettingsScreen from './SettingsScreen'
-// import {hamburgerIcon} from './../App'
 import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
@@ -31,13 +25,7 @@ import ApiConn from './services/ApiConn';
 
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-class AllOffers extends React.Component {
-
-
-    static navigationOptions = {
-        header: null
-    }
-
+export default class AllOffers extends React.Component {
 
     constructor() {
         super();
@@ -50,7 +38,7 @@ class AllOffers extends React.Component {
             numModalVisible: false,
         }
 
-        this.numModalItem = null;
+        this.modalItem = null;
     }
 
     componentDidMount() {
@@ -144,17 +132,23 @@ class AllOffers extends React.Component {
         if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
     }
 
-    editAvailable(inItem) {
-        Config.log(3, "AllOffers: editAvailable: inItem:", inItem);
-        // TODO: Fill out! Show amounts dialog.
+    openOfferNumModal(inItem) {
+        Config.log(3, "AllOffers: openOfferNumModal: inItem:", inItem);
 
-        this.numModalItem = inItem;
+        this.modalItem = inItem;
         this.setState({ numModalVisible: true, });
     }
 
-    showDetail(inItem) {
-        Config.log(3, "AllOffers: showDetail: inItem:", inItem);
-        // TODO: Fill out! Show order details dialog/page.
+    closeOfferNumModal() {
+        Config.log(3, "AllTemplates: closeOfferNumModal.");
+
+        this.setState({ numModalVisible: false, });
+    }
+
+    openDetail(inItem) {
+        Config.log(3, "AllOffers: openDetail: inItem:", inItem);
+
+        if (Config.exists('navigation', this.props)) this.props.navigation.navigate("OfferDetail", { item: inItem, });
     }
 
     submitOfferNum = (inItem, inNewNum) => {
@@ -186,11 +180,6 @@ class AllOffers extends React.Component {
                     }
                 },
             ]);
-    }
-
-    closeOfferNumModal() {
-        Config.log(3, "AllTemplates: closeOfferNumModal.");
-        this.setState({ numModalVisible: false, });
     }
 
     closeAllOffers = () => {
@@ -277,9 +266,11 @@ class AllOffers extends React.Component {
 
         // Set the color of the left band on the item.
         let itemStateStyle = styles.itemLeftMarginPickedup;
-        let itemRightIcon = '\uf571';
-        let itemRightHandler = () => this.showDetail(thisItem.item);
-        let itemRightIconStyle = null;
+        let itemRightIcon = thisItem.item.offer_qty;
+        let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
+        // let itemRightIcon = '\uf571';
+        // let itemRightIconStyle = null;
+        let itemRightHandler = () => this.openDetail(thisItem.item);
 
         if (thisItem.item.offer_state === 'S') {
             itemStateStyle = styles.itemLeftMarginSold;
@@ -287,15 +278,14 @@ class AllOffers extends React.Component {
         else if (thisItem.item.offer_state === 'U') {
             itemStateStyle = styles.itemLeftMarginUnsold;
             // itemRightIcon = '\uf044';
-            itemRightIcon = thisItem.item.offer_qty;
-            itemRightHandler = () => this.editAvailable(thisItem.item);
-            itemRightIconStyle = { fontSize: 18, };
+            // itemRightIcon = thisItem.item.offer_qty;
+            itemRightHandler = () => this.openOfferNumModal(thisItem.item);
         }
 
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
-                <View style={Styles.common.itemInnerView}>
+                <View style={[Styles.common.itemInnerView, styles.itemInnerView]}>
                     <TouchableOpacity style={Styles.common.itemTextLeft} onPress={itemRightHandler}>
                         {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
                         <Image style={Styles.common.itemPic}
@@ -303,9 +293,9 @@ class AllOffers extends React.Component {
                         <View style={Styles.common.itemTextWrapper}>
                             <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
                             <View style={styles.itemTextPrices}>
-                                <Text style={styles.itemTextOriginalPrice}>{thisItem.item.original_price}{Config.currencySymbol}</Text>
-                                <Text style={styles.itemTextSalePrice}>{thisItem.item.sale_price}{Config.currencySymbol}</Text>
-                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount}% )</Text>
+                                <Text style={styles.itemTextOriginalPrice}>{Config.currencySymbolPostfix}{thisItem.item.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
+                                <Text style={styles.itemTextSalePrice}>{Config.currencySymbolPostfix}{thisItem.item.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
+                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount} % )</Text>
                             </View>
                             <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
                         </View>
@@ -314,7 +304,7 @@ class AllOffers extends React.Component {
                         <Text style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</Text>
                     </TouchableOpacity>
                 </View>
-                <View style={Styles.common.itemSideMargin}></View>
+                {/* <View style={Styles.common.itemSideMargin}></View> */}
             </View>
         );
     }
@@ -332,8 +322,8 @@ class AllOffers extends React.Component {
                 visible={this.state.numModalVisible}
                 close={() => this.closeOfferNumModal()}
                 submit={this.submitOfferNum}
-                item={this.numModalItem}
-                text={"How many TOTAL " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " to offer? (1-99)"}
+                item={this.modalItem}
+                text={"How many TOTAL " + ((this.modalItem !== null) ? this.modalItem.product_name : "items") + " to offer? (1-99)"}
             />);
 
         // let loadingIcon = null;
@@ -390,8 +380,6 @@ class AllOffers extends React.Component {
     }
 }
 
-export default withNavigation(AllOffers);
-
 const styles = StyleSheet.create({
     dateWrapper: {
         flexDirection: 'row',
@@ -417,6 +405,10 @@ const styles = StyleSheet.create({
         // height: 30,
         // backgroundColor: 'green',
     },
+    itemInnerView: {
+        paddingHorizontal: 0,
+        paddingLeft: 10,
+    },
     itemText: {
         fontWeight: 'bold',
         // borderWidth: 1, borderColor: 'red',
@@ -427,6 +419,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         height: '100%',
         // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'red',
     },
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
@@ -453,10 +446,6 @@ const styles = StyleSheet.create({
     },
     itemTextAvailableTimes: {
         fontFamily: Styles.fonts.mainFontRegular,
-    },
-    itemTextRight: {
-        justifyContent: 'center',
-        paddingRight: 5,
     },
     itemTextAddOffer: {
 

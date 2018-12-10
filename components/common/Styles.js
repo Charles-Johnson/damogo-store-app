@@ -41,6 +41,7 @@ const colors = {
     textInputBorder: "rgb(196, 196, 196)",
     textInputPlaceholder: "rgb(169, 169, 169)",
     textInputInvalid: "rgba(255, 52, 52, 0.3)",
+    modalBackground: "rgba(0, 0, 0, 0.8)",
 }
 
 // Shared styles.
@@ -120,7 +121,7 @@ class Styles {
             // flex: 1,
             // marginTop: 10,
             // marginBottom: 10,
-            paddingHorizontal: 10,
+            paddingHorizontal: 3,
             width: '100%',
             // borderWidth: 1, borderColor: 'blue',
         },
@@ -175,11 +176,13 @@ class Styles {
         itemTextRightIcon: {
             fontFamily: fonts.awesomeSolid,
             fontSize: 22,
+            color: colors.textBlue,
         },
         itemPic: {
             // marginTop: 1,
             height: 65,
             width: 100,
+            alignSelf: 'center',
         },
         separator: {
             borderBottomWidth: 1,

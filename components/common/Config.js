@@ -8,6 +8,8 @@ class Config {
     asyncKey = '@damogo-store:';  // Check to see if this is still required to avoid name clash.
     sessionToken = "";
     storeName = "";
+    pickupStartTime = "";
+    pickupEndTime = "";
     // alreadyLaunched = false;
 
     LOG_LEVEL = 5;
@@ -22,7 +24,8 @@ class Config {
     // Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
-    currencySymbol = "₩";
+    currencySymbolPrefix = "";
+    currencySymbolPostfix = "₩";
     pageSize = 10;
 
     // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
@@ -207,6 +210,8 @@ class Config {
                     [
                         `${this.asyncKey}sessionToken`
                         , `${this.asyncKey}storeName`
+                        , `${this.asyncKey}pickupStartTime`
+                        , `${this.asyncKey}pickupEndTime`
                         // , `${this.asyncKey}alreadyLaunched`
                     ]
                 );
@@ -214,6 +219,8 @@ class Config {
                 this.log(5, "Config: initializeConfig: results:", results);
                 this.sessionToken = results[0][1];
                 this.storeName = results[1][1];
+                this.pickupStartTime = results[2][1];
+                this.pickupEndTime = results[3][1];
                 // this.alreadyLaunched = results[2][1] === "true";
 
                 this.log(5, "Config: initializeConfig:",

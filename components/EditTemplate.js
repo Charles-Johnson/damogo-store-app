@@ -12,8 +12,6 @@ import {
     Picker,
 } from 'react-native';
 
-import { withNavigation } from 'react-navigation';
-
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
@@ -21,7 +19,7 @@ import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
 
-class EditTemplate extends React.Component {
+export default class EditTemplate extends React.Component {
     constructor() {
         // Config.log(3, "EditTemplate: constructor.");
         super();
@@ -34,8 +32,8 @@ class EditTemplate extends React.Component {
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
-        this.pickup_start_time = "18:00";
-        this.pickup_end_time = "22:00";
+        this.pickup_start_time = (Config.pickupStartTime !== "") ? Config.pickupStartTime : "18:00";
+        this.pickup_end_time = (Config.pickupEndTime !== "") ? Config.pickupEndTime : "22:00";
         // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -221,8 +219,17 @@ class EditTemplate extends React.Component {
         // TODO: Tie in delete with API.
     }
 
-    saveTemplate() {
+    async saveTemplate() {
         Config.log(3, "EditTemplate: saveTemplate.");
+
+        if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
+            try {
+                await this.promptNewPickupTimes();
+            }
+            catch (err) {
+                Config.log(5, "EditTemplate: saveTemplate: ERROR: ", err);
+            }
+        }
 
         // Validation -- using hokey and fragile background colors, but does the business for now.
         if (
@@ -241,7 +248,7 @@ class EditTemplate extends React.Component {
                 product_name: this.name,
                 product_type: this.type,
                 // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
-                product_unit: this.unit_value,
+                product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
                 original_price: this.original_price,
                 sale_price: this.sale_price,
                 discount: this.discount,
@@ -271,6 +278,41 @@ class EditTemplate extends React.Component {
 
         // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
         // TODO: Tie in add/edit with API.
+    }
+
+    promptNewPickupTimes() {
+        Config.log(3, "EditTemplate: promptNewPickupTimes.");
+        return new Promise((resolve, reject) => {
+            Alert.alert("Pickup Times", "Looks like this is the first time you've entered pickup times. Would you like to save these times and use them as default values in future templates?",
+                [
+                    {
+                        text: 'Cancel', onPress: () => {
+                            Config.log(5, "EditTemplate: saveTemplate: save pickup times: Cancelled.");
+                            resolve();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: 'SUBMIT', onPress: () => {
+                            Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
+
+                            Config.setToStorage("pickupStartTime", this.pickup_start_time)  // Write to Config/Async one at a time...
+                                .then(() => {
+                                    Config.setToStorage("pickupEndTime", this.pickup_end_time)
+                                        .then(() => { resolve(); })
+                                        .catch((error) => {
+                                            Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: saving pickupEndTime: ERROR:", error);
+                                            reject(error);
+                                        });
+                                })
+                                .catch((error) => {
+                                    Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: saving pickupStartTime: ERROR:", error);
+                                    reject(error);
+                                });
+                        }
+                    },
+                ]);
+        });
     }
 
     async timePressed(inTime) {
@@ -395,7 +437,7 @@ class EditTemplate extends React.Component {
                         </View>
                         {unitComponent}
                         <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
-                            <Text style={styles.inputLeftMargin}>{Config.currencySymbol}</Text>
+                            <Text style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</Text>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPrice]}
                                 // label="Portion Name"
@@ -407,10 +449,11 @@ class EditTemplate extends React.Component {
                                 keyboardType="numeric"
                                 value={"" + this.original_price}
                             />
+                            <Text style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</Text>
                         </View>
                         <View style={styles.inputPriceWrapper}>
                             <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
-                                <Text style={styles.inputLeftMargin}>{Config.currencySymbol}</Text>
+                                <Text style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</Text>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
@@ -422,6 +465,7 @@ class EditTemplate extends React.Component {
                                     keyboardType="numeric"
                                     value={"" + this.sale_price}
                                 />
+                                <Text style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</Text>
                             </View>
                             <View style={[Styles.common.textInputWrapper, this.discountBackground]}>
                                 <TextInput
@@ -462,8 +506,6 @@ class EditTemplate extends React.Component {
         )
     }
 }
-
-export default withNavigation(EditTemplate);
 
 const styles = StyleSheet.create({
     mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.

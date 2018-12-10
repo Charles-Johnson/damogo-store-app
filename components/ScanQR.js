@@ -13,6 +13,7 @@ import Styles from './common/Styles';
 import Header from './common/Header';
 
 import { RNCamera as Camera } from 'react-native-camera';
+import ApiConn from './services/ApiConn';
 
 export default class ScanQR extends React.Component {
     constructor() {
@@ -27,7 +28,18 @@ export default class ScanQR extends React.Component {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
             this.data = evt.data;
 
-            // TODO: Tie in with item. Maybe search, first?
+            jsonObj = JSON.parse(this.data);
+
+            ApiConn.getOfferByReceipt(jsonObj.receipt_code)
+                .then((item) => {
+                    Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
+
+                    this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
+                })
+                .catch((error) => {
+                    this.setState({ refreshing: false, });
+                    Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
+                });
         }
     }
 

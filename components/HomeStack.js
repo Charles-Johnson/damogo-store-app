@@ -5,6 +5,7 @@ import AllTemplates from './AllTemplates';
 import EditTemplate from './EditTemplate';
 import ScanQR from './ScanQR';
 import CameraPic from './CameraPic';
+import OfferDetail from './OfferDetail';
 
 const HomeStack = createStackNavigator({
     AllOffers,
@@ -12,6 +13,7 @@ const HomeStack = createStackNavigator({
     EditTemplate,
     ScanQR,
     CameraPic,
+    OfferDetail,
 }, {
         initialRouteName: 'AllOffers',
         // initialRouteName: 'CameraPic',

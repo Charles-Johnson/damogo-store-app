@@ -243,6 +243,31 @@ class ApiConn {
         });
     }
 
+    getOfferByReceipt = function (inReceipt) {
+        Config.log(3, "ApiConn: getOfferByReceipt: inReceipt:", inReceipt);
+
+        const jsonObj = {
+            route: 'get_offer_by_receipt',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceipt,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getOfferByReceipt: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
     addOffers = function (inProductId, inQty) {
         Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty);
 
@@ -296,22 +321,71 @@ class ApiConn {
         });
     }
 
-    closeOffer = function (inProductId, inDate) {
-        Config.log(3, "ApiConn: closeOffer: inDate:", inDate);
+    cancelOffer = function (inOfferId) {
+        Config.log(3, "ApiConn: cancelOffer: inOfferId:", inOfferId);
 
         const jsonObj = {
-            route: 'cancel_all_offers',
+            route: 'cancel_one_offer',
             session_id: Config.sessionToken,
             params: {
-                product_id: inProductId,
-                offer_date: inDate
+                offer_id: inOfferId,
             }
         }
 
         return new Promise((resolve, reject) => {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: closeOffer: result:", result);
+                    Config.log(5, "ApiConn: cancelOffer: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    soldOffer = function (inOfferId) {
+        Config.log(3, "ApiConn: soldOffer: inOfferId:", inOfferId);
+
+        const jsonObj = {
+            route: 'sold_one_offer',
+            session_id: Config.sessionToken,
+            params: {
+                offer_id: inOfferId,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: soldOffer: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    pickupOffer = function (inOfferId) {
+        Config.log(3, "ApiConn: pickupOffer: inOfferId:", inOfferId);
+
+        const jsonObj = {
+            route: 'pickedup_one_offer',
+            session_id: Config.sessionToken,
+            params: {
+                offer_id: inOfferId,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: pickupOffer: result:", result);
                     resolve();
                 })
                 .catch((error) => {
