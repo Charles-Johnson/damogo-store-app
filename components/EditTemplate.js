@@ -444,6 +444,10 @@ export default class EditTemplate extends React.Component {
             loadingIcon = (<LoadingPopup />);
         }
 
+        let templatePic = Config.images.noFoodPic;
+        if (this.state.imageUri !== "") templatePic = { uri: Config.apiUrl + this.state.imageUri };
+        else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
+
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
@@ -462,9 +466,10 @@ export default class EditTemplate extends React.Component {
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
                         <TouchableOpacity style={styles.portionPicWrapper} onPress={() => this.changeImage()}>
                             <Image style={styles.portionPic}
-                                resizeMode='contain'
+                                resizeMode='cover'
+                                // resizeMode='contain'
                                 // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                                source={(this.state.imageUri !== "") ? { uri: Config.apiUrl + this.state.imageUri } : Config.images.noFoodPic} />
+                                source={templatePic} />
                             <View style={styles.portionPicEditWrapper}>
                                 <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
                             </View>

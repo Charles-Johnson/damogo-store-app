@@ -1,43 +1,65 @@
 import React from 'react';
 import {
     View,
+    ScrollView,
     Text,
-    StyleSheet
+    TouchableOpacity,
+    Linking,
+    StyleSheet,
 } from 'react-native'
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
-import Header from './common/Header';
 
+import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/ApiConn';
-class CustomerSupport extends React.Component {
 
-    static navigationOptions = {
-        drawerLabel:"Customer Support",
-        header:null
+export default class CustomerSupport extends React.Component {
+    static navigationOptions = { header: null, }
+
+    mailPressed = () => {
+        Config.log(5, "CustomerSupport: mailPressed.");
+        Linking.openURL(`mailto:${Config.customerServiceEmail}?subject=Store App - Support Request`);
     }
 
     render() {
-        return(
-            <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Customer Support" left={"back"} />
-                <View style={styles.container}>
-                    <Text style={{ color: Styles.colors.textBlue, fontSize:15}}>The standard Lorem Ipsum passage, used since the 1500s"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</Text>
-                </View>
-            </View>
+        Config.log(3, "CustomerSupport: render.");
+        // Config.log(5, "CustomerSupport: render: this.props:", this.props);
 
+        // const thisName = "Customer Support";
+        const thisName = this.props.navigation.state.params.name;
+
+        return (
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title={thisName} left="back" />
+                <ScrollView>
+                    <View style={styles.body}>
+                        <Text style={styles.text}>
+                            For any assistance, please don't hesitate to contact us at:
+                        </Text>
+                        <TouchableOpacity style={styles.mailLink} onPress={this.mailPressed}>
+                            <Text style={styles.mailText}>{Config.customerServiceEmail}!</Text>
+                        </TouchableOpacity>
+                    </View>
+                </ScrollView>
+            </View>
         )
     }
 }
 
-export const CustomerSupportStackNav = createStackNavigator({
-    CustomerSupport: CustomerSupport,
-})
-
 const styles = StyleSheet.create({
-    container:{
-        flex:1,
-        paddingTop:40,
-        alignItems: 'center',
-    }
-})
+    body: {
+        margin: 20,
+    },
+    text: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 20,
+    },
+    mailLink: {
+        margin: 20,
+    },
+    mailText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 24,
+        color: Styles.colors.textBlue,
+        textAlign: 'center',
+    },
+});

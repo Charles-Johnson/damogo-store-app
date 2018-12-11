@@ -57,6 +57,8 @@ export default class StoreLogin extends React.Component {
 
                     await Config.setToStorage('storeName', profileData.store_name);
 
+                    Config.setNonAsyncKeys(profileData);  // Set the store data into Config.
+
                     const resetAction = StackActions.reset({  // Redirect to MainDrawer.
                         index: 0,
                         actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
@@ -148,7 +150,7 @@ export default class StoreLogin extends React.Component {
                                 value={this.state.email}
                             />
                         </View>
-                        <View style={[Styles.common.textInputWrapper, , { backgroundColor: Styles.colors.backgroundWhite, }]}>
+                        <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPass]}
                                 // label="Portion Name"

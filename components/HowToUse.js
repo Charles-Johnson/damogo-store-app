@@ -1,43 +1,44 @@
 import React from 'react';
 import {
     View,
+    ScrollView,
     Text,
     StyleSheet
 } from 'react-native'
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
-import Header from './common/Header';
 
+import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/ApiConn';
-export default class HowToUse extends React.Component {
-    static navigationOptions = {
-        title:"How To Use",
-        header:null
-    }
 
+export default class HowToUse extends React.Component {
+    static navigationOptions = { header: null, }
 
     render() {
-        return(
-            <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="How To Use" left={"back"} />
+        Config.log(3, "HowToUse: render.");
+        // Config.log(5, "HowToUse: render: this.props:", this.props);
 
-                <Text style={{ color: Styles.colors.textBlue, fontSize:15}}>How To Use TBD</Text>
+        // const thisName = "How to Use";
+        const thisName = this.props.navigation.state.params.name;
+
+        return (
+            <View style={Styles.common.mainContainer}>
+                <Header style={styles.headerText} title={thisName} left="back" />
+                <ScrollView>
+                    <View style={styles.body}>
+                        <Text style={styles.text}>How To Use TBD</Text>
+                    </View>
+                </ScrollView>
             </View>
         )
     }
 }
 
-
-export const HowToUseStackNav = createStackNavigator({
-    HowToUse: HowToUse,
-})
-
 const styles = StyleSheet.create({
-    container:{
-        flex:1,
-        paddingTop:100,
-        alignItems: 'center',
-        backgroundColor:'#34495e'
+    body: {
+        margin: 20,
+    },
+    text: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 15
     }
-})
+});

@@ -37,6 +37,8 @@ class SplashScreen extends React.Component {
 
                 Config.log(5, "SplashScreen: componentDidMount: storeData.store_name:", storeData.store_name, "Config.storeName", Config.storeName);
                 if (storeData.store_name === Config.storeName) {
+                    Config.setNonAsyncKeys(storeData);  // Set the store data into Config.
+
                     this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
                     return;  // Short-circuit return.
                 }
