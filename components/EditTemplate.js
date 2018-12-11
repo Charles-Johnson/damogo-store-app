@@ -112,8 +112,6 @@ export default class EditTemplate extends React.Component {
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
 
-        // this.props.navigation.navigate("CameraPic", { uriPicHandler: (inUri) => this.uriPicHandler(inUri), });  // Go take a picture!
-
         const options = {
             title: 'Select Image',
             // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
@@ -158,14 +156,6 @@ export default class EditTemplate extends React.Component {
                     });
             }
         });
-    }
-
-    // Callback from the CameraPic.
-    uriPicHandler(inUri) {
-        Config.log(3, "EditTemplate: uriPicHandler: inUri:", inUri);
-
-        this.setState({ imageUri: inUri, });
-        //TODO: Send via API!
     }
 
     // Change background color, depending on the status of the input.

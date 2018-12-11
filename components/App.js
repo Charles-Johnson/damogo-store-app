@@ -32,7 +32,6 @@ import AllOffers from './AllOffers';
 import AllTemplates from './AllTemplates';
 import EditTemplate from './EditTemplate';
 import ScanQR from './ScanQR';
-import CameraPic from './CameraPic';
 import OfferDetail from './OfferDetail';
 
 YellowBox.ignoreWarnings([
@@ -108,7 +107,6 @@ const HomeStack = createStackNavigator(
         AllTemplates,
         EditTemplate,
         ScanQR,
-        CameraPic,
         OfferDetail,
     }, {
         initialRouteName: 'AllOffers',
