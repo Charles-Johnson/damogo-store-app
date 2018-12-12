@@ -4,13 +4,13 @@ import {
 } from 'react-native'
 
 class Config {
-    // Root name to differentiate from other stuff stored in Async.
-    asyncKey = '@damogo-store:';  // Check to see if this is still required to avoid name clash.
-    sessionToken = "";
-    storeName = "";
-    pickupStartTime = "";
-    pickupEndTime = "";
-    // alreadyLaunched = false;
+    // Used by the ApiConn to point to the API server.
+    // apiUrl = "http://damogoapi.wcoding.com:8880/";
+    // apiUrl = "https://damogoapi.wcoding.com:8844/";
+    // apiUrl = "http://192.168.1.102/";
+    apiUrl = "http://10.0.0.115/";
+
+    customerServiceEmail = "cs@damogo.com";
 
     LOG_LEVEL = 5;
     // STUB_DATA = true;
@@ -18,18 +18,20 @@ class Config {
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
-    RESIZED_HEIGHT = 400;
-    RESIZED_WIDTH = 300;
+    // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
+    UPLOAD_IMAGE_MAX_HEIGHT = 1200;
+    UPLOAD_IMAGE_MAX_WIDTH = 1200;
+    UPLOAD_IMAGE_QUALITY = 0.8;  // From 0 to 1.
 
-    // Make sure the input values only contains numbers, letters, and choice extras.
+    // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
     currencySymbolPrefix = "";
     currencySymbolPostfix = "₩";
     pageSize = 10;
 
-    // Drawer navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-    // drawerNavigator = null;
+    // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
+    mainNavigation = null;
 
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
@@ -37,34 +39,134 @@ class Config {
     // apiUrl = "http://192.168.1.102/";
     apiUrl = "http://192.168.1.110/";
     // apiUrl = "http://10.0.0.115/";
+    // Default images.
+    images = {
+        generalSlideShow1: require('../../assets/images/Placeholder.png'),
+        generalSlideShow2: require('../../assets/images/Placeholder.png'),
+        genaralSlideShow3: require('../../assets/images/Placeholder.png'),
+        placeholderPic: require('../../assets/images/Placeholder.png'),
+        damogoLogo: require('../../assets/images/logo.png'),
+        defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
+        defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
+        noFoodPic: require('../../assets/images/logogrey.png'),
+        bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
+    };
 
+    // Set by Login. Used by SplashScreen to verify session. The initialize function will also put these into the Config.
+    allAsyncKeys = [
+        "sessionToken",
+        "storeName",
+        "pickupStartTime",  // Used by EditTemplate as default values for new templates.
+        "pickupEndTime",  // Used by EditTemplate as default values for new templates.
+    ];
 
-    // Saving Navigation container to navigate in certain navigation
-    // reason is, there are a lot of different stack navs and need to navigate within one that is
-    // deeper and cannot be reached by calling this.props.navigate
-    // navigatorContainer
-    // setNavigatorContainer = (container) => {
-    //     this.navigatorContainer = container;
-    // }
-    // navigate = (nameOfScreen, moreProps) => {
-    //     this.navigatorContainer.navigate(nameOfScreen, moreProps);
-    // }
+    // Set by Login and SplashScreen, after reading from Profile API.
+    // We're not writing these into Async so that we don't have to keep this data in sync with the API.
+    // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
+    // Instead, we just write to the API, then navigate the app back to SplashScreen, which reloads these into Config.
+    nonAsyncKeys = [
+        "owner_name",
+        "postal_address",
+        "lat",
+        "long",
+        "phone_num",
+        "homepage",
+        "open_hours",
+        "open_days",
+        "image_path",
+    ];
 
-    mainNavigation = null;
+    // =======================================================================
+    // INIT AND LOGOUT
+    // =======================================================================
 
-    // Simple existence checking for a property inside an object, and the property is not null.
-    exists(inProp, inObj) {
-        // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
-        if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
-            // Special check for strings -- make sure they have a non-blank value!
-            if (typeof inObj[inProp] === 'string') {
-                if (inObj[inProp] !== "") return true;
+    // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
+    initializeConfig = function () {
+        this.log(3, "Config: initializeConfig.");
+
+        return new Promise(async (resolve, reject) => {
+            // async function () {
+            // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
+
+            try {
+                // Because I'm curious. Not needed in production.
+                await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
+                await AsyncStorage.removeItem("@damogo-store:storeName");  // Removing old keys.
+                const allKeys = await AsyncStorage.getAllKeys();
+                this.log(5, "Config: initializeConfig: allKeys:", allKeys);
+
+                // Using await, since it makes sense to block while loading this stuff.
+                const results = await AsyncStorage.multiGet(this.allAsyncKeys);
+
+                this.log(5, "Config: initializeConfig: results:", results);
+                for (let i = 0; i < this.allAsyncKeys.length; i++) {
+                    this.log(5, "Config: initializeConfig: loading AsyncStorage key[" + this.allAsyncKeys[i] + "] value[" + results[i][1] + "]");
+                    if (results[i][1] !== null) {
+                        this[this.allAsyncKeys[i]] = results[i][1];
+                    }
+                    else {
+                        this[this.allAsyncKeys[i]] = "";
+                    }
+                }
+
+                resolve(this['sessionToken']);
+            } catch (e) {
+                this.log(1, "Config: initializeConfig: CATCH: e:", e);
+                reject();
             }
-            else return true;
-        }
+        });
+    }
 
-        // Any other case...
-        return false;
+    logOut = function () {
+        this.log(3, "Config: logOut.");
+
+        return new Promise((resolve, reject) => {
+            AsyncStorage.multiRemove(this.allAsyncKeys)
+                .then(() => {
+                    this.log(5, "Config: logOut: removeItem: then: SUCCESS.");
+                    resolve();
+                })
+                .catch((error) => {
+                    this.log(1, "Config: logOut: removeItem: CATCH: error:", error);
+                });
+        })
+    };
+
+
+    // =======================================================================
+    // CONFIG STATE
+    // =======================================================================
+
+    //Setting to AsyncStorage regardless of its existence
+    setToStorage = function (keyToUpdate, valToUpdate) {
+        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
+
+        return new Promise((resolve, reject) => {
+            AsyncStorage.setItem(keyToUpdate, valToUpdate)
+                .then(() => {
+                    this[keyToUpdate] = valToUpdate;
+                    this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
+                    resolve();
+                })
+                .catch((error) => {
+                    this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
+                });
+        });
+    };
+
+    // Using the API supplied profile data, set the Config properties.
+    setNonAsyncKeys(inProfile) {
+        for (let i = 0; i < this.nonAsyncKeys.length; i++) {
+            let thisProfileKey = this.nonAsyncKeys[i];
+
+            if (inProfile[thisProfileKey] !== null && inProfile[thisProfileKey] !== "") {
+                this[thisProfileKey] = inProfile[thisProfileKey];  // Write the profile data into Config.
+            }
+            else {
+                this[thisProfileKey] = "";
+            }
+            this.log(5, "Config: setNonAsyncKeys: Config[" + thisProfileKey + "] set to [" + this[thisProfileKey] + "]");
+        }
     }
 
 
@@ -164,6 +266,31 @@ class Config {
     };
 
 
+    // =======================================================================
+    // UTILITY
+    // =======================================================================
+
+    // Considating all logging here to allow for custom handling of logging.
+    // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
+    log = function (inLevel, ...inMessage) {
+        if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
+    };
+
+    // Simple existence checking for a property inside an object, and the property is not null.
+    exists(inProp, inObj) {
+        // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
+        if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
+            // Special check for strings -- make sure they have a non-blank value!
+            if (typeof inObj[inProp] === 'string') {
+                if (inObj[inProp] !== "") return true;
+            }
+            else return true;
+        }
+
+        // Any other case...
+        return false;
+    }
+
     // Just returns a date in the ISO (YYYY-MM-DD) format.
     formatISODate(inDate) {
         if (typeof inDate === "undefined") { inDate = new Date(); }
@@ -180,132 +307,10 @@ class Config {
         return [year, month, day].join('-');
     }
 
-    images = {
-        generalSlideShow1: require('../../assets/images/Placeholder.png'),
-        generalSlideShow2: require('../../assets/images/Placeholder.png'),
-        genaralSlideShow3: require('../../assets/images/Placeholder.png'),
-        placeholderPic: require('../../assets/images/Placeholder.png'),
-        damogoLogo: require('../../assets/images/logo.png'),
-        defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
-        defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
-        noFoodPic: require('../../assets/images/logogrey.png'),
-        bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
-    };
 
-    // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-    initializeConfig = function () {
-        this.log(3, "Config: initializeConfig.");
-
-        return new Promise(async (resolve, reject) => {
-            // async function () {
-            // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-
-            try {
-                // Because I'm curious. Not needed in production.
-                // await AsyncStorage.removeItem(this.asyncKey + "store_name");  // Removing random keys.
-                const allKeys = await AsyncStorage.getAllKeys();
-                this.log(5, "Config: initializeConfig: allKeys:", allKeys);
-
-                // Using await, since it makes sense to block while loading this stuff.
-                const results = await AsyncStorage.multiGet(
-                    [
-                        `${this.asyncKey}sessionToken`
-                        , `${this.asyncKey}storeName`
-                        , `${this.asyncKey}pickupStartTime`
-                        , `${this.asyncKey}pickupEndTime`
-                        // , `${this.asyncKey}alreadyLaunched`
-                    ]
-                );
-
-                this.log(5, "Config: initializeConfig: results:", results);
-                this.sessionToken = results[0][1];
-                this.storeName = results[1][1];
-                this.pickupStartTime = results[2][1];
-                this.pickupEndTime = results[3][1];
-                // this.alreadyLaunched = results[2][1] === "true";
-
-                this.log(5, "Config: initializeConfig:",
-                    "\n sessionToken: ", this.sessionToken,
-                    "\n storeName: ", this.storeName,
-                    // "\n alreadyLaunched: ", this.alreadyLaunched
-                );
-
-                resolve(this.sessionToken);
-            } catch (e) {
-                this.log(1, "Config: initializeConfig: CATCH: e:", e);
-                reject();
-            }
-        });
-    }
-
-    // Promise that resolves with value of getItem(key)/this[key]
-    checkStorage = function (key) {
-        this.log(3, "Config: initializeConfig.");
-
-        return new Promise((resolve, reject) => {
-            // if (this[key] !== "" && this[key] !== null && this[key] !== undefined) {
-            if (this.exists('key', this) && this[key] !== "") {  // If the key exists in Config already and has a value.
-                this.log(5, "Config: checkStorage: found in Config.");
-                resolve(this[key]);
-            }
-            else {
-                this.log(5, "Config: checkStorage: not found in Config. Looking in AsyncStorage.");
-                AsyncStorage.getItem(`${this.asyncKey}${key}`)
-                    .then(response => {
-                        this.log(5, "Config: checkStorage: getItem: then: response:", response);
-                        this[key] = response;  // Add key to the Config.
-                        resolve(response);  // Return a copy to the caller.
-                    })
-                    .catch((error) => {
-                        this.log(1, "Config: checkStorage: getItem: CATCH: error:", error);
-                        reject(error);
-                    })
-            }
-        });
-    }
-
-
-    //Setting to AsyncStorage regardless of its existence
-    setToStorage = function (keyToUpdate, valToUpdate) {
-        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
-
-        return new Promise((resolve, reject) => {
-            AsyncStorage.setItem(`${this.asyncKey}${keyToUpdate}`, valToUpdate)
-                .then(() => {
-                    this[keyToUpdate] = valToUpdate;
-                    this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
-                    resolve();
-                })
-                .catch((error) => {
-                    this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
-                });
-        });
-    };
-
-    // Considating all logging here to allow for custom handling of logging.
-    // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
-    log = function (inLevel, ...inMessage) {
-        if (inLevel <= this.LOG_LEVEL) { console.log(...inMessage); }
-    };
-
-    logOut = function () {
-        this.log(3, "Config: logOut.");
-
-        return new Promise((resolve, reject) => {
-            // await AsyncStorage.removeItem(`${this.asyncKey}alreadyLaunched`);
-            AsyncStorage.multiRemove([
-                `${this.asyncKey}sessionToken`
-                , `${this.asyncKey}storeName`
-            ])
-                .then(() => {
-                    this.log(5, "Config: logOut: removeItem: then: SUCCESS.");
-                    resolve();
-                })
-                .catch((error) => {
-                    this.log(1, "Config: logOut: removeItem: CATCH: error:", error);
-                });
-        })
-    };
+    // =======================================================================
+    // STUB DATA
+    // =======================================================================
 
     // Dummy data for when STUB_DATA === true. This is used to bypass the API calls.
     testData = {

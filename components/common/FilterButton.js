@@ -8,9 +8,9 @@ import Styles from './Styles';
 import Config from './Config';
 
 // Display component for generating filter toggle buttons.
-export default class FireButton extends React.Component {
+export default class FilterButton extends React.Component {
     render() {
-        // Config.log(3, "FireButton: render.", this.props.custStyle);
+        // Config.log(3, "FilterButton: render.", this.props.custStyle);
         // Defaults.
         let enabledFilter = null;
         let enabledFilterClose = null;

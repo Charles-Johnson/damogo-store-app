@@ -12,6 +12,8 @@ import {
     Picker,
 } from 'react-native';
 
+import ImagePicker from 'react-native-image-picker';
+
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
@@ -110,15 +112,50 @@ export default class EditTemplate extends React.Component {
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
 
-        this.props.navigation.navigate("CameraPic", { uriPicHandler: (inUri) => this.uriPicHandler(inUri), });  // Go take a picture!
-    }
+        const options = {
+            title: 'Select Image',
+            // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
+            storageOptions: { skipBackup: true, path: 'damogo', },
+            maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
+            maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
+            quality: Config.UPLOAD_IMAGE_QUALITY,
+            noData: true,
+        };
 
-    // Callback from the CameraPic.
-    uriPicHandler(inUri) {
-        Config.log(3, "EditTemplate: uriPicHandler: inUri:", inUri);
+        ImagePicker.showImagePicker(options, (response) => {
+            // ImagePicker.launchImageLibrary(options, (response) => {
+            Config.log(3, "EditTemplate: changeImage: showImagePicker: response:", response);
 
-        this.setState({ imageUri: inUri, });
-        //TODO: Send via API!
+            if (response.didCancel) {
+                Config.log(3, "EditTemplate: changeImage: showImagePicker: cancelled.");
+            }
+            else if (response.error) {
+                Config.log(3, "EditTemplate: changeImage: showImagePicker: Error: ", response.error);
+            }
+            else {
+                // All went well -- the user chose or took a pic
+                // const source = { uri: response.uri };
+
+                // You can also display the image using data:
+                // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+                ApiConn.sendPic(response)
+                    .then((results) => {
+                        Config.log(5, "EditTemplate: changeImage: SUCCESS. New image URL: ", results[0]);
+
+                        this.setState({
+                            refreshing: false,
+                            imageUri: results[0],
+                        });
+
+                        // this.props.navigation.goBack();  // Go back to the template list!
+                        // ApiConn.getListOfTemplates();  // Force new list of templates!
+                    })
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "EditTemplate: changeImage: ERROR:", error);
+                    });
+            }
+        });
     }
 
     // Change background color, depending on the status of the input.
@@ -254,6 +291,7 @@ export default class EditTemplate extends React.Component {
                 discount: this.discount,
                 pickup_start_time: this.pickup_start_time,
                 pickup_end_time: this.pickup_end_time,
+                image_path: this.state.imageUri,
             }
 
             this.setState({ refreshing: true, });
@@ -396,6 +434,10 @@ export default class EditTemplate extends React.Component {
             loadingIcon = (<LoadingPopup />);
         }
 
+        let templatePic = Config.images.noFoodPic;
+        if (this.state.imageUri !== "") templatePic = { uri: Config.apiUrl + this.state.imageUri };
+        else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
+
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
@@ -414,9 +456,10 @@ export default class EditTemplate extends React.Component {
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
                         <TouchableOpacity style={styles.portionPicWrapper} onPress={() => this.changeImage()}>
                             <Image style={styles.portionPic}
-                                resizeMode='contain'
+                                resizeMode='cover'
+                                // resizeMode='contain'
                                 // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                                source={(this.state.imageUri !== "") ? { uri: this.state.imageUri } : Config.images.noFoodPic} />
+                                source={templatePic} />
                             <View style={styles.portionPicEditWrapper}>
                                 <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
                             </View>
@@ -497,7 +540,7 @@ export default class EditTemplate extends React.Component {
                         <TouchableOpacity
                             style={styles.submitButton}
                             onPress={() => this.saveTemplate()}>
-                            <Text style={styles.submitButtonText}>Save</Text>
+                            <Text style={styles.submitButtonText}>SAVE TEMPLATE</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -611,7 +654,7 @@ const styles = StyleSheet.create({
     },
     submitButtonText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        fontSize: 14,
         color: Styles.colors.buttonTextColor,
     }
 });

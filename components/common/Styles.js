@@ -12,7 +12,7 @@ const fonts = {
 const colors = {
     // Color palette from designer.
     lightBlue1: "rgb(123, 202, 239)",
-    lightBlue2: "rbg(68, 178, 232)",
+    lightBlue2: "rgb(68, 178, 232)",
     medBlue1: "rgb(0, 147, 215)",
     medBlue2: "rgb(0, 117, 191)",
     darkBlue1: "rgb(0, 109, 182)",
@@ -42,6 +42,7 @@ const colors = {
     textInputPlaceholder: "rgb(169, 169, 169)",
     textInputInvalid: "rgba(255, 52, 52, 0.3)",
     modalBackground: "rgba(0, 0, 0, 0.8)",
+    profileOverlay: "rgba(0, 147, 215, 0.75)",
 }
 
 // Shared styles.
