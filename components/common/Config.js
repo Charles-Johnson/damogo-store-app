@@ -35,7 +35,7 @@ class Config {
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.102/";
-    apiUrl = "http://192.168.1.110/damogo-back/";
+    apiUrl = "http://192.168.1.110/";
     // apiUrl = "http://10.0.0.115/";
 
 
