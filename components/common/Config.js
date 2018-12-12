@@ -67,7 +67,7 @@ class Config {
         "homepage",
         "open_hours",
         "open_days",
-        "image_path"
+        "image_path",
     ];
 
     // =======================================================================
@@ -95,7 +95,12 @@ class Config {
                 this.log(5, "Config: initializeConfig: results:", results);
                 for (let i = 0; i < this.allAsyncKeys.length; i++) {
                     this.log(5, "Config: initializeConfig: loading AsyncStorage key[" + this.allAsyncKeys[i] + "] value[" + results[i][1] + "]");
-                    this[this.allAsyncKeys[i]] = results[i][1];
+                    if (results[i][1] !== null) {
+                        this[this.allAsyncKeys[i]] = results[i][1];
+                    }
+                    else {
+                        this[this.allAsyncKeys[i]] = "";
+                    }
                 }
 
                 resolve(this['sessionToken']);

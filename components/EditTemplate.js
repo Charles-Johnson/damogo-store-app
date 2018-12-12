@@ -540,7 +540,7 @@ export default class EditTemplate extends React.Component {
                         <TouchableOpacity
                             style={styles.submitButton}
                             onPress={() => this.saveTemplate()}>
-                            <Text style={styles.submitButtonText}>Save</Text>
+                            <Text style={styles.submitButtonText}>SAVE TEMPLATE</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
     },
     submitButtonText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        fontSize: 14,
         color: Styles.colors.buttonTextColor,
     }
 });

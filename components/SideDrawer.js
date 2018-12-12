@@ -79,14 +79,12 @@ export default class SideDrawer extends React.Component {
     render() {
         Config.log(5, "SideDrawer: render: this.props:", this.props);
 
-        let drawerItems = null;
-
         let profilePic = Config.images.noFoodPic;
-        // if (Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
+        if (Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
 
         return (
             <View style={styles.mainWrapper}>
-                <TouchableOpacity style={styles.profileWrapper} onPress={() => this.gotoDrawerRoute("ProfileSettings", { name: "Profile", })}>
+                <TouchableOpacity style={styles.profileWrapper} onPress={() => this.gotoDrawerRoute("ProfileSettings", "Profile")}>
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>

@@ -435,32 +435,58 @@ class ApiConn {
 
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
-        else
-            return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_store/profile', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: getStoreProfile: result:", result);
+                        resolve(result);
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
     };
 
-    updateStoreProfile = function (owner_name, store_name, postal_address, phone_number, homepage, open_hours, open_days) {
+    updateStoreProfile = function (inObj) {
+        Config.log(3, "ApiConn: updateStoreProfile.");
+
         const jsonObj = {
-            route: 'udpate_store_profile',
+            route: 'update_store_profile',
             session_id: Config.sessionToken,
             params: {
-                owner_name,
-                store_name,
-                postal_address,
-                phone_number,
-                homepage,
-                open_hours,
-                open_days
+                // store_name: Config.exists('store_name', inObj) ? inObj.store_name : '',
+                owner_name: Config.exists('owner_name', inObj) ? inObj.owner_name : '',
+                postal_address: Config.exists('postal_address', inObj) ? inObj.postal_address : '',
+                phone_num: Config.exists('phone_num', inObj) ? inObj.phone_num : '',
+                homepage: Config.exists('homepage', inObj) ? inObj.homepage : '',
+                open_hours: Config.exists('open_hours', inObj) ? inObj.open_hours : '',
+                open_days: Config.exists('open_days', inObj) ? inObj.open_days : '',
+                image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
         }
 
         if (Config.STUB_DATA) {
-            Config.testData.get_storeProfile = jsonObj.params;
-            return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
-
+            // Config.testData.get_storeProfile = jsonObj.params;
+            return new Promise((resolve, reject) => { resolve(); });
         }
-        else
-            return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_store/profile', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: updateStoreProfile: result:", result);
+                        resolve();
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
     };
 
     getOrderHistory = function (order_date) {

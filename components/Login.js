@@ -173,7 +173,7 @@ export default class StoreLogin extends React.Component {
                                 this.onLogin()
                                     .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
                             }}>
-                            <Text style={styles.loginButtonText}>Sign in</Text>
+                            <Text style={styles.loginButtonText}>SIGN IN</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -237,6 +237,6 @@ const styles = StyleSheet.create({
     loginButtonText: {
         fontFamily: Styles.fonts.mainFontBold,
         color: Styles.colors.buttonTextColor,
-        fontSize: 24,
+        fontSize: 16,
     }
 });

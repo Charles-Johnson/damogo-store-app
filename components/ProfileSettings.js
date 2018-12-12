@@ -1,214 +1,274 @@
 import React from 'react';
 import {
-    View,
-    Text,
-    Image,
-    TextInput,
-    TouchableOpacity,
     StyleSheet,
-    ActivityIndicator
+    KeyboardAvoidingView,
+    View,
+    ScrollView,
+    Text,
+    TextInput,
+    Image,
+    TouchableOpacity,
+    Dimensions,
+    Alert,
 } from 'react-native'
-import Header from './common/Header';
+
+import { NavigationActions } from 'react-navigation';
+import ImagePicker from 'react-native-image-picker';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
+import Header from './common/Header';
+import LoadingPopup from './common/LoadingPopup';
+
 import ApiConn from './services/ApiConn';
 
-// TODO
-// upload photo
-// photo from library
-// API connect
 export default class ProfileSettings extends React.Component {
-
-    static navigationOptions = {
-        header: null,
-        title: 'Profile Settings'
-    }
+    static navigationOptions = { header: null, }
 
     constructor(props) {
         super(props);
-        this.state = {
-            currentOwner: "",
-            currentStoreName: "",
-            currentAddress: "",
-            currentPhoneNumber: "",
-            currentHomePage: "",
-            currentOpenHours: "",
-            currentOpenDays: "",
-            isLoading: true,
 
+        this.state = {
+            // Fill with values from Config.
+            store_name: Config.storeName,
+            owner_name: Config.owner_name,
+            postal_address: Config.postal_address,
+            phone_num: Config.phone_num,
+            homepage: Config.homepage,
+            open_hours: Config.open_hours,
+            open_days: Config.open_days,
+            image_path: Config.image_path,
+
+            refreshing: false,  // For spinner while saving template.
         }
     }
-    async componentDidMount() {
 
-        this.refreshList();
+    // When the user clicks on the image to change it.
+    changeImage() {
+        Config.log(3, "ProfileSettings: changeImage.");
 
-        await setTimeout(() => {
-            if (true) {
-                this.setState({
-                    isLoading: false
-                })
+        const options = {
+            title: 'Select Image',
+            // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
+            storageOptions: { skipBackup: true, path: 'damogo', },
+            maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
+            maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
+            quality: Config.UPLOAD_IMAGE_QUALITY,
+            noData: true,
+        };
+
+        ImagePicker.showImagePicker(options, (response) => {
+            // ImagePicker.launchImageLibrary(options, (response) => {
+            Config.log(3, "ProfileSettings: changeImage: showImagePicker: response:", response);
+
+            if (response.didCancel) {
+                Config.log(3, "ProfileSettings: changeImage: showImagePicker: cancelled.");
             }
-        }, 1000);
+            else if (response.error) {
+                Config.log(3, "ProfileSettings: changeImage: showImagePicker: Error: ", response.error);
+            }
+            else {
+                // All went well -- the user chose or took a pic
+                // const source = { uri: response.uri };
+
+                // You can also display the image using data:
+                // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+                ApiConn.sendPic(response)
+                    .then((results) => {
+                        Config.log(5, "ProfileSettings: changeImage: SUCCESS. New image URL: ", results[0]);
+
+                        this.setState({
+                            refreshing: false,
+                            image_path: results[0],
+                        });
+
+                        // this.props.navigation.goBack();  // Go back to the template list!
+                        // ApiConn.getListOfTemplates();  // Force new list of templates!
+                    })
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "ProfileSettings: changeImage: ERROR:", error);
+                    });
+            }
+        });
     }
 
-    refreshList = () => {
+    saveProfilePressed = () => {
+        Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
 
-        this.setState({ refreshing: true, });
+        this.setState({ refreshing: true, });  // Start the spinner!
 
-        ApiConn.getStoreProfile().then((result) => {
-            this.setState({
-                currentOwner: result.owner_name,
-                currentStoreName: result.store_name,
-                currentAddress: result.postal_address,
-                currentPhoneNumber: result.phone_number,
-                currentHomepage: result.homepage,
-                currentOpenHours: result.open_hours,
-                currentOpenDays: result.open_days,
-                refreshing: false
+        ApiConn.updateStoreProfile(this.state)
+            .then(() => {
+                this.setState({ refreshing: false, });  // Stop the spinner!
+
+                Alert.alert("Profile Saved", "Your data has been successfully saved!");
+                // this.props.navigation.navigate("SplashScreen");
+                Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
-        })
+            .catch((error) => {
+                Config.log(5, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+            });
     }
 
-    saveFunction = () => {
-        ApiConn.updateStoreProfile(
-            this.state.currentOwner,
-            this.state.currentStoreName,
-            this.state.currentAddress,
-            this.state.currentPhoneNumber,
-            this.state.currentHomepage,
-            this.state.currentOpenHours,
-            this.state.currentOpenDays).then((result) => {
-                this.refreshList()
-            })
+    renderStandardInput(inLabel, inStateName, editable) {
+        Config.log(5, "ProfileSettings: renderStandardInput: inLabel:", inLabel, "inStateName:", inStateName, "editable:", editable);
+
+        if (typeof editable === "undefined" || editable === "") editable = true;
+
+        let editableBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        if (!editable) editableBackground = { backgroundColor: Styles.colors.lightGrey, };
+
+        return (
+            <View style={styles.inputRowWrapper}>
+                <View style={styles.inputLabelWrapper}>
+                    <Text style={styles.inputLabel}>{inLabel}</Text>
+                </View>
+                <View style={[Styles.common.textInputWrapper, editableBackground]}>
+                    <TextInput
+                        style={[Styles.common.textInput, styles.inputText]}
+                        placeholder={"Enter " + inLabel}
+                        placeholderTextColor={Styles.colors.textInputPlaceholder}
+                        underlineColorAndroid="transparent"
+                        onChangeText={(inStr) => {
+                            let newState = {};
+                            newState[inStateName] = inStr;
+                            this.setState(newState);
+                        }}
+                        value={this.state[inStateName]}
+                        editable={editable}
+                    />
+                </View>
+            </View>
+        );
     }
 
     render() {
-        if (this.state.isLoading) {
-            return (
-                <View style={styles.container}>
-                    <ActivityIndicator />
-                </View>
-            )
+        Config.log(5, "ProfileSettings: render: Config:", Config, "this.state:", this.state);
+
+        let loadingIcon = null;
+        if (this.state.refreshing) {
+            loadingIcon = (<LoadingPopup />);
         }
 
+        const thisName = this.props.navigation.state.params.name;
+        Config.log(5, "ProfileSettings: render: thisName:", thisName);
+
+        let thisPic = Config.images.noFoodPic;
+        if (this.state.image_path !== "") thisPic = { uri: Config.apiUrl + this.state.image_path, };
+        else if (Config.image_path !== null && Config.image_path !== "") thisPic = { uri: Config.apiUrl + Config.image_path };
+        Config.log(5, "ProfileSettings: render: thisPic:", thisPic);
+
+        // Need to use Dimensions for the ScrollView crappiness.
+        const fullWidth = Dimensions.get('window').width; //full width
+
         return (
-            <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} title="Profile Settings" left={"back"} />
-
-                <View style={styles.container}>
-                    <View style={styles.lineView}>
-                        <Image
-                            source={Config.images.placeholderPic}
-                            style={styles.imageStyle} />
-                        <Text style={{ fontSize: 180 }}>
-                            +
-                        </Text>
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>Owner</Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentOwner) => this.setState({ currentOwner })}
-                            value={this.state.currentOwner} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Store Name
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentStoreName) => this.setState({ currentStoreName })}
-                            value={this.state.currentStoreName} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Address
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentAddress) => this.setState({ currentAddress })}
-                            value={this.state.currentAddress} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Phone Number
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentPhoneNumber) => this.setState({ currentPhoneNumber })}
-                            value={this.state.currentPhoneNumber} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Home Page
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentHomepage) => this.setState({ currentHomepage })}
-                            value={this.state.currentHomepage} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Store Open Hours
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentOpenHours) => this.setState({ currentOpenHours })}
-                            value={this.state.currentOpenHours} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <Text>
-                            Store Open Days
-                        </Text>
-                        <TextInput
-                            style={styles.inputElem}
-                            onChangeText={(currentOpenDays) => this.setState({ currentOpenDays })}
-                            value={this.state.currentOpenDays} />
-                    </View>
-                    <View style={styles.lineView}>
-                        <TouchableOpacity
-                            style={styles.saveButton}
-                            onPress={() => this.saveFunction()}>
-                            <Text>
-                                SAVE
-                                </Text>
+            // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
+            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                <Header style={styles.headerText} title={thisName} left="back" />
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
+                    <View style={[Styles.common.mainBody, styles.mainBody]}>
+                        <TouchableOpacity style={styles.profilePicWrapper} onPress={() => this.changeImage()}>
+                            <Image style={styles.profilePic} resizeMode='cover' source={thisPic} />
+                            <View style={styles.profilePicEditWrapper}>
+                                <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
+                            </View>
                         </TouchableOpacity>
+                        <View style={styles.twoColumnInputs}>
+                            {this.renderStandardInput("Store", "store_name", false)}
+                            {this.renderStandardInput("Owner", "owner_name")}
+                            {this.renderStandardInput("Address", "postal_address")}
+                            {this.renderStandardInput("Phone", "phone_num")}
+                            {this.renderStandardInput("Web", "homepage")}
+                            {this.renderStandardInput("Days", "open_days")}
+                            {this.renderStandardInput("Hours", "open_hours")}
+                            <TouchableOpacity
+                                style={styles.buttonWrapper}
+                                onPress={this.saveProfilePressed}>
+                                <Text style={styles.buttonText}>SAVE PROFILE</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
-                </View>
+                </ScrollView>
+                {loadingIcon}
             </View>
-
-        )
+            //</KeyboardAvoidingView>
+        );
     }
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        paddingTop: 10,
-        alignItems: 'center',
-    },
-    lineView: {
-        flexDirection: 'row',
-        alignItems: 'center'
-    },
-    imageStyle: {
+    // mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
+    // mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
+    profilePicWrapper: {
+        marginTop: 20,
+        marginBottom: 10,
         width: 150,
         height: 150,
-        resizeMode: "contain"
+        borderRadius: 5,
+        borderWidth: 3, borderColor: Styles.colors.medBlue1,
+        overflow: 'hidden',
+        position: 'relative',
     },
-    inputElem: {
-        backgroundColor: "white",
+    profilePic: {
+        width: 150,
+        height: 150,
+        // borderRadius: 5,
+        // borderWidth: 2, borderColor: Styles.colors.darkGrey,
+    },
+    profilePicEditWrapper: {
+        position: 'absolute',
+        justifyContent: 'center',
+        alignItems: 'center',
+        right: 0,
+        bottom: 0,
+        borderTopLeftRadius: 5,
+        paddingTop: 8,
+        paddingRight: 5,
+        paddingBottom: 7,
+        paddingLeft: 10,
+        backgroundColor: Styles.colors.medBlue1,
+    },
+    profilePicEdit: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 18,
+        color: Styles.colors.textWhite,
+    },
+    twoColumnInputs: {
+        width: '100%',
+        paddingHorizontal: 20,
+    },
+    inputRowWrapper: {
+        flexDirection: 'row',
+        width: '100%',
+        justifyContent: 'space-between',
+        // borderWidth: 1, borderColor: 'blue',
+    },
+    inputLabelWrapper: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'flex-end',
+        // borderWidth: 1, borderColor: 'red',
+    },
+    inputLabel: {
+    },
+    inputText: {
         width: 250,
     },
-    saveButton: {
-        marginTop: 20,
-        width: 300,
+    buttonWrapper: {
+        marginTop: 10,
+        width: 200,
         height: 40,
-        backgroundColor: "#f8981c",
         justifyContent: "center",
-        borderColor: "black",
-        borderWidth: 1
+        alignItems: 'center',
+        alignSelf: 'center',
+        borderRadius: 5,
+        backgroundColor: Styles.colors.buttonBackground,
+        // borderWidth: 1, borderColor: "black",
+    },
+    buttonText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        color: Styles.colors.buttonTextColor,
+        fontSize: 14,
     }
-
 })
