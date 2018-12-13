@@ -84,8 +84,8 @@ class Config {
 
             try {
                 // Because I'm curious. Not needed in production.
-                await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
-                await AsyncStorage.removeItem("@damogo-store:storeName");  // Removing old keys.
+                // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
+                // await AsyncStorage.removeItem("@damogo-store:storeName");  // Removing old keys.
                 const allKeys = await AsyncStorage.getAllKeys();
                 this.log(5, "Config: initializeConfig: allKeys:", allKeys);
 
@@ -125,6 +125,31 @@ class Config {
                 });
         })
     };
+
+
+    // =======================================================================
+    // LANG
+    // =======================================================================
+
+    i18n = function (inKey, inParams) {
+        if (Config.user_lang === "") Config.user_lang = "en";  // Set a default language.
+
+        if (Config.exists(user_lang, Lang) && Config.exists(inKey, Lang[Config.user_lang])) {
+            let currString = Lang[Config.user_lang][inKey];
+
+            if (typeof inParams !== "undefined" && Array.isArray(inParams)) {
+                for (let i = 0; i < inParams.length; i++) {
+                    currString = currString.replace("{{" + i + "}}", inParams[i]);
+                }
+            }
+
+            return currString;
+        }
+        else {
+            this.log(5, "Config.i18n: STRING KEY NOT FOUND: inKey", inKey);
+            return "";
+        }
+    }
 
 
     // =======================================================================
