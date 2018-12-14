@@ -488,20 +488,57 @@ class ApiConn {
             });
         }
     };
+    submitOrderSupply = function (listObj) {
+        Config.log(3, "ApiConn: submitOrderSupply.");
 
-    getOrderHistory = function (order_date) {
+        const jsonObj = {
+            route: 'create_supply_reorder',
+            session_id: Config.sessionToken,
+            params: {
+                supply_orders: listObj
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/supply', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: submitOrderSupply: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+    getOrderHistory = function (filters) {
         const jsonObj = {
             route: 'get_supply_list',
             session_id: Config.sessionToken,
             params: {
-                order_date
+                filters: {
+                    order_date: filters.order_date.getFullYear() + "-" + (filters.order_date.getMonth() + 1) + "-" + filters.order_date.getDate()
+                }
             }
         }
 
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
-        else
-            return this.fetchJson('damogo_store/supply', 'POST', jsonObj);
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_store/supply', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: getOrderHistory: result:", result);
+                        resolve(result);
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
     };
 
     // Use to do the login. Only requires an id_token.

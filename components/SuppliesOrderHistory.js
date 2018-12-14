@@ -36,7 +36,7 @@ class SuppliesOrderHistory extends React.Component {
             isLoading: true,
             refreshToggle: true,
             refreshing: false,
-            filters: {},
+            filters: { order_date: new Date() },
             modalVisible: false,
             viewingRecent: true
         }
@@ -60,28 +60,19 @@ class SuppliesOrderHistory extends React.Component {
 
         this.setState({ refreshing: true, });
 
-        ApiConn.getOrderHistory("filters").then((result) => {
-            // no need to keep whole list in the state cuz
-            // its static refreshs only onRefresh gesture
-            this.historyList = result,
+        ApiConn.getOrderHistory(this.state.filters)
+            .then((result) => {
+                this.historyList = result,
+                    this.setState({
+                        refreshing: false
+                    })
+            })
+            .catch((err) => {
+                Config.log(3, "SuppliesOrderHistory: getOrderHistory: CATCH: ERR: " + err);
                 this.setState({
                     refreshing: false
                 })
-        })
-    }
-
-    filterFunction = (value) => {
-        this.setState({
-            filterRecent: value
-        })
-
-    }
-
-    applyFilter = () => {
-        // TODO logic for filters manipulate data
-        this.mode = "ORDER"
-        this.order = ['Forks', 'Spoons', 'Chopsticks', 'Food Containers', 'Bags', 'Soup Bowls']
-
+            })
     }
 
     filterItemPressed(inValue) {
@@ -123,6 +114,7 @@ class SuppliesOrderHistory extends React.Component {
     }
 
     renderRecent = () => {
+
         return (
             <View>
                 <TouchableOpacity>
@@ -143,11 +135,23 @@ class SuppliesOrderHistory extends React.Component {
         )
     }
 
-    // renderOrder=()=>{
-    //     return (
+    renderOrder = () => {
 
-    //     )
-    // }
+        return (
+            <View>
+                <TouchableOpacity>
+                    <Text>
+                        DADADADADAD
+                    </Text>
+                </TouchableOpacity>
+                <TouchableOpacity>
+                    <Text>
+                        DADADADA
+                    </Text>
+                </TouchableOpacity>
+            </View>
+        )
+    }
     render() {
 
         const fullWidth = Dimensions.get('window').width
@@ -166,10 +170,13 @@ class SuppliesOrderHistory extends React.Component {
                         <TouchableWithoutFeedback
                             style={styles.modalView}>
                             <View
-                                style={styles.modalView}>
-                                <FilterButton custStyle={custStyle} value='RECENT' enabled={(this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                                <FilterButton custStyle={custStyle} value='ORDER' enabled={(!this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                                {this.state.viewingRecent ? this.renderRecent : this.renderOrder}
+                                style={styles.modalMain}>
+                                <View
+                                    style={styles.modalView}>
+                                    <FilterButton custStyle={custStyle} value='RECENT' enabled={(this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                                    <FilterButton custStyle={custStyle} value='ORDER' enabled={(!this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                                </View>
+                                {(this.state.viewingRecent) ? this.renderRecent() : this.renderOrder()}
                             </View>
                         </TouchableWithoutFeedback>
                     </TouchableOpacity>
@@ -222,9 +229,20 @@ const styles = StyleSheet.create({
         height: 300,
         backgroundColor: Styles.colors.backgroundWhite,
         justifyContent: 'center',
-        alignItems: 'center',
+        // alignItems: 'center',
         borderRadius: 5,
         padding: 30,
+        flexDirection: 'row'
+    },
+    modalMain: {
+        width: 250,
+        height: 300,
+        backgroundColor: Styles.colors.backgroundWhite,
+        justifyContent: 'center',
+        // alignItems: 'center',
+        borderRadius: 5,
+        padding: 30,
+        flexDirection: 'column'
     },
     submitArea: {
         width: '100%',
