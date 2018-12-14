@@ -14,9 +14,9 @@ import Styles from './common/Styles';
 import SplashScreen from './SplashScreen';
 import StoreLogin from './Login';
 import SlideShow from './_Carousel';
-import SignOut from './SignOut';
+import SideDrawer from './SideDrawer';
 
-// For Main Drawer
+// For SideDrawer
 import ProfileSettings from './ProfileSettings'
 import { ReorderSuppliesStackNav } from './ReorderSupplies';
 import { SuppliesOrderHistoryStackNav } from './SuppliesOrderHistory';
@@ -25,7 +25,7 @@ import CustomerSupport from './CustomerSupport';
 import HowToUse from './HowToUse';
 import Faq from './Faq';
 import TermsConditions from './TermsConditions';
-import SideDrawer from './SideDrawer';
+import SignOut from './SignOut';
 
 // For HomeStack
 import AllOffers from './AllOffers';
@@ -40,48 +40,7 @@ YellowBox.ignoreWarnings([
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
-// TODO
-// all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
-    constructor() {
-        super();
-        this.state = {
-            SlideShow: true,
-            loggedIn: false,
-            dataLoaded: false,
-        }
-
-        this.offersReturned = false;
-        this.templatesReturned = false;
-        this.offersListener = 0;
-        this.templatesListener = 0;
-    }
-
-    // This is async to make this function wait until intitializeConfig completes reading and loading variables.
-    // This keeps other Components and screens that are using Config sure that the Config variables are properly set.
-    async componentDidMount() {
-        Config.log(3, "App: componentDidMount.");
-
-        // Promise Warning Tracking
-        // if (__DEV__) {
-        //     const old87 = Promise._87
-        //     const new87 = (promise, err) => {
-        //         // console.tron.reportError(err)
-        //         console.log("ERRRRRRRRRROOORRRR:", promise, err);
-        //         old87(promise, err)
-        //     }
-        //     Promise._87 = new87
-        // }
-    }
-
-    // After all the data has loaded for the app.
-    allDataComplete() {
-        Config.log(3, "App: allDataComplete.");
-
-        // this.setState({ view: "AllOffers", });  // Redirect the app to AllOffers.
-        setTimeout(() => { this.setState({ dataLoaded: true, }); }, 500);
-    }
-
     // Trying to catch errors... not sure if this works?
     componentDidCatch(error, info) {
         Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
@@ -179,10 +138,6 @@ const MainDrawer = createDrawerNavigator(
             }
         },
     }, {
-        // initialRouteName: 'OffersTabs',
-        // order: ['OffersTabs', 'Settings', 'ReorderSupplies', 'SuppliesOrderHistory', 'CustomerSupport', 'HowToUse', 'Faq', 'TermsConditions', 'SignOut'],
-        // drawerToggleRoute: 'DrawerToggle',
-        // contentOptions: { activeTintColor: Styles.colors.textBlue },
         contentComponent: SideDrawer,
     }
 );
