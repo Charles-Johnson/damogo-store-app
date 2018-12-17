@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     },
     drawerItemIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 20,
+        fontSize: 15,
         color: Styles.colors.textWhite,
     },
     drawerItemText: {

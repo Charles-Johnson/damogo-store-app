@@ -43,6 +43,11 @@ const colors = {
     textInputInvalid: "rgba(255, 52, 52, 0.3)",
     modalBackground: "rgba(0, 0, 0, 0.8)",
     profileOverlay: "rgba(0, 147, 215, 0.75)",
+    whiteOverlay: "rgba(250, 250, 250, 0.75)",
+    carouselSlide1Background: "rgb(0, 147, 215)",
+    carouselSlide2Background: "rgb(0, 147, 215)",
+    carouselSlide3Background: "rgb(0, 147, 215)",
+    carouselSlide4Background: "rgb(0, 147, 215)",
 }
 
 // Shared styles.

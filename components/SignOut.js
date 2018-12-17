@@ -1,8 +1,7 @@
 import React from 'react';
 import {
     View,
-    Text,
-    Button
+    Alert,
 } from 'react-native'
 
 import { NavigationActions, StackActions } from 'react-navigation';
@@ -11,6 +10,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 
 import LoadingPopup from './common/LoadingPopup';
+import ApiConn from './services/ApiConn';
 
 export default class SignOut extends React.Component {
     constructor() {
@@ -40,7 +40,13 @@ export default class SignOut extends React.Component {
 
                             this.setState({ refreshing: true, });
 
-                            await Config.logOut();
+                            try {
+                                await Config.logout();
+                                await ApiConn.logout();
+                            }
+                            catch (error) {
+                                Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
+                            }
 
                             this.setState({ refreshing: false, });
 
@@ -54,7 +60,7 @@ export default class SignOut extends React.Component {
                             // Config.mainNavigation.dispatch(resetAction);
 
                             // This one works.
-                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
+                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
                         }
                     },
                 ]);
@@ -72,15 +78,6 @@ export default class SignOut extends React.Component {
 
         return (
             <View style={{ flex: 1, paddingTop: 100, alignItems: 'center', backgroundColor: Styles.colors.backgroundWhite, }}>
-                {/* <Button
-                    onPress={() => {
-                        Config.LogOut();
-                        const resetAction = StackActions.reset({
-                            index: 0,
-                            actions: [NavigationActions.navigate({ routeName: 'Login' })],
-                        });
-                        this.props.navigation.dispatch(resetAction);
-                    }} title={"Sign Out"} /> */}
                 {loadingIcon}
             </View>
         )

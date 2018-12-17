@@ -521,6 +521,23 @@ class ApiConn {
             return this.fetchJson('damogo_store/loginStore', 'POST', jsonObj);
     }
 
+    // Use to do the login. Only requires an id_token.
+    logout = function () {
+        Config.log(3, "ApiConn: logout: Config.sessionToken:", Config.sessionToken);
+
+        if (Config.exists("sessionToken")) {  // Assuming there is a session to logout of...
+            const jsonObj = {
+                id_token: Config.sessionToken,
+            }
+
+            if (Config.STUB_DATA)
+                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+                return new Promise((resolve, reject) => { resolve(); });
+            else
+                return this.fetchJson('damogo_store/logoutStore', 'POST', jsonObj);
+        }
+    }
+
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
     sendPic = function (inPic) {
         Config.log(3, "ApiConn: sendPic: inPicUri:", inPic);
