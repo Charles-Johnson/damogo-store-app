@@ -20,6 +20,7 @@ import LoadingPopup from './common/LoadingPopup';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
+import DGText from './common/DGText';
 
 export default class AllTemplates extends React.Component {
     constructor(props) {
@@ -98,17 +99,17 @@ export default class AllTemplates extends React.Component {
         this.closeModal();
 
         if (inNewNum > 0) {
-            Alert.alert("Confirm", "Are you sure you want to add " + inNewNum + " offers for " + inItem.product_name + "?",
+            Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", inNewNum, inItem.product_namei),
                 [
-                    { text: 'Cancel', onPress: () => { Config.log(5, "AllTemplates: deletePressed: Cancelled.") }, style: 'cancel' },
+                    { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllTemplates: deletePressed: Cancelled.") }, style: 'cancel' },
                     {
-                        text: 'SUBMIT', onPress: () => {
+                        text: Config.i18n("alertSubmit"), onPress: () => {
                             this.setState({ refreshing: true, });
 
                             ApiConn.addOffers(inItem.product_id, inNewNum)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
-                                    Alert.alert("SUCCESS", "Your new offers have been added to the list.");
+                                    Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));
 
                                     inItem.offer_qty = inNewNum;  // Update the item for updating UI.
                                     this.setState({ refreshing: false, });
@@ -146,12 +147,12 @@ export default class AllTemplates extends React.Component {
             <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
                 <TouchableOpacity style={styles.addTemplateWrapper} onPress={() => this.editTemplate({ product_type: (this.state.viewingPortions) ? 'P' : 'S', })}>
-                    <Text style={styles.addTemplateText}>New Template</Text>
-                    <Text style={styles.addTemplateTextEditIcon}></Text>
+                    <DGText style={styles.addTemplateText}>New Template</DGText>
+                    <DGText style={styles.addTemplateTextEditIcon}></DGText>
                 </TouchableOpacity>
                 <View style={Styles.common.filterToggleWrapper}>
-                    <FilterButton custStyle={custStyle} value='PORTION' enabled={(this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                    <FilterButton custStyle={custStyle} value='ITEM' enabled={(!this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                    <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesPortion")} enabled={(this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                    <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesItem")} enabled={(!this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
                 </View>
             </View>
         );
@@ -167,17 +168,20 @@ export default class AllTemplates extends React.Component {
                         <Image style={Styles.common.itemPic}
                             source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path, } : Config.images.defaultFoodPicSmall} />
                         <View style={Styles.common.itemTextWrapper}>
-                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
+                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</DGText>
                             <View style={styles.itemTextPrices}>
-                                <Text style={styles.itemTextOriginalPrice}>{Config.currencySymbolPostfix}{thisItem.item.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                                <Text style={styles.itemTextSalePrice}>{Config.currencySymbolPostfix}{thisItem.item.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount} % )</Text>
+                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencySymbolPrefix")}{thisItem.item.original_price.toLocaleString()}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencySymbolPrefix")}{thisItem.item.sale_price.toLocaleString()}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
                             </View>
-                            <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
+                            <View style={styles.itemTextAvailableTimesWrapper}>
+                                <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
+                                <DGText style={styles.itemTextAvailableTimesText}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</DGText>
+                            </View>
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.itemTextRight} onPress={() => this.addOffer(thisItem.item)}>
-                        <Text style={Styles.common.itemTextRightIcon}>{'\uf067'}</Text>
+                        <DGText style={Styles.common.itemTextRightIcon}>{'\uf067'}</DGText>
                     </TouchableOpacity>
                 </View>
                 <View style={Styles.common.itemSideMargin}></View>
@@ -185,22 +189,22 @@ export default class AllTemplates extends React.Component {
         );
     }
 
-    renderLoadingFooter() {
-        if (this.state.refreshing) {
-            return (
-                <View
-                    style={{
-                        paddingVertical: 20,
-                        borderTopWidth: 1,
-                        borderColor: "#CED0CE"
-                    }}
-                >
-                    <ActivityIndicator animating size="large" />
-                </View>
-            )
-        }
-        else return null;
-    }
+    // renderLoadingFooter() {
+    //     if (this.state.refreshing) {
+    //         return (
+    //             <View
+    //                 style={{
+    //                     paddingVertical: 20,
+    //                     borderTopWidth: 1,
+    //                     borderColor: "#CED0CE"
+    //                 }}
+    //             >
+    //                 <ActivityIndicator animating size="large" />
+    //             </View>
+    //         )
+    //     }
+    //     else return null;
+    // }
 
     render() {
         Config.log(3, "AllTemplates: render.");
@@ -222,7 +226,7 @@ export default class AllTemplates extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} left="drawer" title="Product Setup" addUnderHeader={this.renderUnderHeader()}></Header>
+                <Header style={styles.headerText} left="drawer" title={Config.i18n("allTemplatesTitle")} addUnderHeader={this.renderUnderHeader()}></Header>
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     <View style={Styles.common.outerListWrapper}>
                         <View style={Styles.common.itemsListWrapper}>
@@ -276,9 +280,8 @@ const styles = StyleSheet.create({
         // backgroundColor: 'yellow',
     },
     addTemplateText: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 20,
-        color: Styles.colors.textBlue,
+        color: Styles.colors.textWhite,
         // height: 30,
         // backgroundColor: 'blue',
     },
@@ -287,7 +290,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 10,
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 20,
-        color: Styles.colors.textBlue,
+        color: Styles.colors.textWhite,
         // height: 30,
         // backgroundColor: 'green',
     },
@@ -305,26 +308,37 @@ const styles = StyleSheet.create({
     // },
     itemTextTitle: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 18,
+        fontSize: 16,
     },
     itemTextPrices: {
         flexDirection: 'row',
     },
     itemTextOriginalPrice: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 12,
         textDecorationLine: 'line-through',
         textDecorationStyle: 'solid',
         textDecorationColor: 'red',
     },
     itemTextSalePrice: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
         marginHorizontal: 10,
+        color: Styles.colors.textBlue,
     },
     itemTextDiscount: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 14,
     },
-    itemTextAvailableTimes: {
-        fontFamily: Styles.fonts.mainFontRegular,
+    itemTextAvailableTimesWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    itemTextAvailableTimesIcon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 14,
+        marginRight: 5,
+    },
+    itemTextAvailableTimesText: {
+        fontSize: 14,
     },
     itemTextRight: {
         justifyContent: 'center',

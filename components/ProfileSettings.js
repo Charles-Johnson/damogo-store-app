@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet,
-    KeyboardAvoidingView,
+    // KeyboardAvoidingView,
     View,
     ScrollView,
     Text,
@@ -10,6 +10,7 @@ import {
     TouchableOpacity,
     Dimensions,
     Alert,
+    BackHandler,
 } from 'react-native'
 
 import { NavigationActions } from 'react-navigation';
@@ -41,6 +42,16 @@ export default class ProfileSettings extends React.Component {
 
             refreshing: false,  // For spinner while saving template.
         }
+
+        this.changesMade = false;
+    }
+
+    componentDidMount() {
+        BackHandler.addEventListener('hardwareBackPress', () => this.handleBackPress());
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', () => this.handleBackPress());
     }
 
     // When the user clicks on the image to change it.
@@ -48,7 +59,7 @@ export default class ProfileSettings extends React.Component {
         Config.log(3, "ProfileSettings: changeImage.");
 
         const options = {
-            title: 'Select Image',
+            title: Config.i18n("selectImage"),
             // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
             storageOptions: { skipBackup: true, path: 'damogo', },
             maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
@@ -59,10 +70,10 @@ export default class ProfileSettings extends React.Component {
 
         ImagePicker.showImagePicker(options, (response) => {
             // ImagePicker.launchImageLibrary(options, (response) => {
-            Config.log(3, "ProfileSettings: changeImage: showImagePicker: response:", response);
+            Config.log(5, "ProfileSettings: changeImage: showImagePicker: response:", response);
 
             if (response.didCancel) {
-                Config.log(3, "ProfileSettings: changeImage: showImagePicker: cancelled.");
+                Config.log(5, "ProfileSettings: changeImage: showImagePicker: cancelled.");
             }
             else if (response.error) {
                 Config.log(3, "ProfileSettings: changeImage: showImagePicker: Error: ", response.error);
@@ -73,6 +84,8 @@ export default class ProfileSettings extends React.Component {
 
                 // You can also display the image using data:
                 // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+                this.changesMade = true;
+
                 ApiConn.sendPic(response)
                     .then((results) => {
                         Config.log(5, "ProfileSettings: changeImage: SUCCESS. New image URL: ", results[0]);
@@ -93,7 +106,7 @@ export default class ProfileSettings extends React.Component {
         });
     }
 
-    saveProfilePressed = () => {
+    saveProfilePressed() {
         Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
 
         this.setState({ refreshing: true, });  // Start the spinner!
@@ -102,7 +115,7 @@ export default class ProfileSettings extends React.Component {
             .then(() => {
                 this.setState({ refreshing: false, });  // Stop the spinner!
 
-                Alert.alert("Profile Saved", "Your data has been successfully saved!");
+                Alert.alert(Config.i18n("alertProfileSavedTitle"), Config.i18n("alertProfileSavedText"));
                 // this.props.navigation.navigate("SplashScreen");
                 Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
@@ -111,7 +124,38 @@ export default class ProfileSettings extends React.Component {
             });
     }
 
-    renderStandardInput(inLabel, inStateName, editable) {
+    handleBackPress() {
+        Config.log(3, "ProfileSettings: backPressed.");
+
+        Config.log(5, "ProfileSettings: backPressed: this.changesMade:", this.changesMade);
+        if (this.changesMade) {
+            Alert.alert(
+                Config.i18n("alertChangesMadeTitle"),
+                Config.i18n("alertChangesMadeText"),
+                [
+                    {
+                        text: Config.i18n("alertDiscard"), onPress: () => {
+                            Config.log(5, "ProfileSettings: handleBackPress: Cancelled.");
+                            this.props.navigation.goBack();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: Config.i18n("alertSave"), onPress: async () => {
+                            Config.log(5, "SignOut: handleBackPress: Saving!");
+                            this.saveProfilePressed();
+                        }
+                    },
+                ]);
+        }
+        else {
+            this.props.navigation.goBack();
+        }
+
+        return true;  // Need this for the BackHandler to not propagate.
+    }
+
+    renderStandardInput(inLabel, inPlaceholder, inStateName, editable) {
         Config.log(5, "ProfileSettings: renderStandardInput: inLabel:", inLabel, "inStateName:", inStateName, "editable:", editable);
 
         if (typeof editable === "undefined" || editable === "") editable = true;
@@ -127,11 +171,12 @@ export default class ProfileSettings extends React.Component {
                 <View style={[Styles.common.textInputWrapper, editableBackground]}>
                     <TextInput
                         style={[Styles.common.textInput, styles.inputText]}
-                        placeholder={"Enter " + inLabel}
+                        placeholder={inPlaceholder}
                         placeholderTextColor={Styles.colors.textInputPlaceholder}
                         underlineColorAndroid="transparent"
                         onChangeText={(inStr) => {
-                            let newState = {};
+                            this.changesMade = true;
+                            let newState = {};  // Awkward, but to make the assignment dynamic.
                             newState[inStateName] = inStr;
                             this.setState(newState);
                         }}
@@ -165,7 +210,11 @@ export default class ProfileSettings extends React.Component {
         return (
             // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText} title={thisName} left="back" />
+                <Header
+                    style={styles.headerText}
+                    title={thisName}
+                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
+                />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
                         <TouchableOpacity style={styles.profilePicWrapper} onPress={() => this.changeImage()}>
@@ -175,17 +224,17 @@ export default class ProfileSettings extends React.Component {
                             </View>
                         </TouchableOpacity>
                         <View style={styles.twoColumnInputs}>
-                            {this.renderStandardInput("Store", "store_name", false)}
-                            {this.renderStandardInput("Owner", "owner_name")}
-                            {this.renderStandardInput("Address", "postal_address")}
-                            {this.renderStandardInput("Phone", "phone_num")}
-                            {this.renderStandardInput("Web", "homepage")}
-                            {this.renderStandardInput("Days", "open_days")}
-                            {this.renderStandardInput("Hours", "open_hours")}
+                            {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
+                            {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name")}
+                            {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address")}
+                            {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num")}
+                            {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage")}
+                            {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days")}
+                            {this.renderStandardInput(Config.i18n("profileOpenHours"), Config.i18n("profileOpenHoursPlaceholder"), "open_hours")}
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
-                                onPress={this.saveProfilePressed}>
-                                <Text style={styles.buttonText}>SAVE PROFILE</Text>
+                                onPress={() => this.saveProfilePressed()}>
+                                <Text style={styles.buttonText}>{Config.i18n("buttonSaveProfile")}</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -241,7 +290,7 @@ const styles = StyleSheet.create({
     inputRowWrapper: {
         flexDirection: 'row',
         width: '100%',
-        justifyContent: 'space-between',
+        // justifyContent: 'space-between',
         // borderWidth: 1, borderColor: 'blue',
     },
     inputLabelWrapper: {

@@ -2,7 +2,6 @@ import React from 'react';
 import {
     StyleSheet,
     View,
-    Text,
     TouchableOpacity,
 } from 'react-native';
 
@@ -10,6 +9,7 @@ import { withNavigation } from 'react-navigation';
 
 import Config from './Config';
 import Styles from './Styles';
+import DGText from './DGText';
 
 class Footer extends React.Component {
     state = {
@@ -59,14 +59,14 @@ class Footer extends React.Component {
         // Only show number sold badge, if more than 0.
         let numSoldBadge = null;
         if (this.state.numSold > 0) {
-            numSoldBadge = (<Text style={styles.numSoldText}>{this.state.numSold}</Text>);
+            numSoldBadge = (<DGText style={styles.numSoldText}>{this.state.numSold}</DGText>);
         }
 
         let closeButton = null;
         if (Config.exists('onCloseAll', this.props)) {
             closeButton = (
                 <TouchableOpacity style={styles.iconTextWrapper} onPress={() => this.pressedClose()}>
-                    <Text style={[styles.iconText, (this.props.active === 'close') ? styles.iconTextEnabled : null]}>{'\uf52a'}</Text>
+                    <DGText style={[styles.iconText, (this.props.active === 'close') ? styles.iconTextEnabled : null]}>{'\uf52a'}</DGText>
                 </TouchableOpacity>
             );
         }
@@ -75,11 +75,11 @@ class Footer extends React.Component {
             <View style={styles.footerWrapper}>
                 {closeButton}
                 <TouchableOpacity style={styles.iconTextWrapper} onPress={() => this.pressedOffers()}>
-                    <Text style={[styles.iconText, (this.props.active === 'offers') ? styles.iconTextEnabled : null]}>{'\uf015'}</Text>
+                    <DGText style={[styles.iconText, (this.props.active === 'offers') ? styles.iconTextEnabled : null]}>{'\uf015'}</DGText>
                     {numSoldBadge}
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.iconTextWrapper} onPress={() => this.pressedTemplates()}>
-                    <Text style={[styles.iconText, (this.props.active === 'templates') ? styles.iconTextEnabled : null]}>{'\uf067'}</Text>
+                    <DGText style={[styles.iconText, (this.props.active === 'templates') ? styles.iconTextEnabled : null]}>{'\uf067'}</DGText>
                 </TouchableOpacity>
             </View>
         )
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
         bottom: 0,
         width: '100%',
         height: 50,
-        backgroundColor: Styles.colors.backgroundWhite,
+        backgroundColor: Styles.colors.footerBackground,
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
@@ -111,12 +111,12 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
     },
     iconText: {
-        color: Styles.colors.disabledGrey,
+        color: Styles.colors.footerText,
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 18,
     },
     iconTextEnabled: {
-        color: Styles.colors.enabledBlue,
+        color: Styles.colors.footerTextAccent,
         fontSize: 30,
     },
     numSoldText: {

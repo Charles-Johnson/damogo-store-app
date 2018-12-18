@@ -49,7 +49,7 @@ class SplashScreen extends React.Component {
             try {
                 const jsonObj = JSON.parse(err);
                 if (jsonObj !== null && jsonObj.status == "ERR_05") {
-                    Alert.alert("Session Problem", "Looks like a problem with your session or login. Please login, again.");
+                    Alert.alert(Config.i18n("alertSessionErrorTitle"), Config.i18n("alertSessionErrorText"));
                     this.waitAndMoveTo("Login");
                     return;  // Short-circuit return. 
                 }
@@ -106,8 +106,8 @@ class SplashScreen extends React.Component {
                             fontSize: 16,
                             // marginTop: 10
                         }}>
-                        Save on food. Stop waste.
-                        </Text>
+                        {Config.i18n("logoTagLine")}
+                    </Text>
                 </View>
             </View>
         )

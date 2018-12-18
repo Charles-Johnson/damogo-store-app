@@ -72,9 +72,7 @@ export default class SettingScreen extends React.Component {
 
     render() {
         Config.log(3, "SettingScreen: render.");
-        // Config.log(5, "Faq: render: this.props:", this.props);
 
-        // const thisName = "FAQ";
         const thisName = this.props.navigation.state.params.name;
 
         // Need to use Dimensions for the ScrollView crappiness.

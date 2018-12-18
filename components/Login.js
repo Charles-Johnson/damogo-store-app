@@ -14,6 +14,7 @@ import firebase from 'react-native-firebase';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import LoadingPopup from './common/LoadingPopup';
+import DGButton from './common/DGButton';
 
 import ApiConn from './services/ApiConn';
 
@@ -25,10 +26,10 @@ export default class StoreLogin extends React.Component {
         super(props);
         this.state = {
             requestLoading: false,  // Loading spinner.
-            // email: "",
-            // pass: "",
-            email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
-            pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
+            email: "",
+            pass: "",
+            // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
+            // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
     }
 
@@ -59,6 +60,7 @@ export default class StoreLogin extends React.Component {
 
                     Config.setNonAsyncKeys(profileData);  // Set the store data into Config.
 
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
                     const resetAction = StackActions.reset({  // Redirect to MainDrawer.
                         index: 0,
                         actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
@@ -68,55 +70,30 @@ export default class StoreLogin extends React.Component {
                     return;
                 }
                 else {
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
                     throw new RuntimeException("Could not determine store name.");
                 }
             }
             else {  // User exists, but the login already exists?
-                Alert.alert(
-                    'Seems like you were registered!',
-                    `Please request DamoGO team for approving your account. \n For Debug: ${sessionReceived.message}`,
-                    [
-                        // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-                        { text: 'OK', onPress: () => console.log('OK Pressed') },
-                    ],
-                    { cancelable: false }  // Allow closing by clicking outside the box.
-                );
+                this.setState({ requestLoading: false });  // Always close this box after doing our work.
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
             }
         }
         catch (err) {
             Config.log(1, "Login: onLogin: CATCH: err:", err);
 
-            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) { this.badLogin(); }
-            else { this.badConnection(); }
+            this.setState({ requestLoading: false });  // Always close this box after doing our work.
+
+            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
+            }
+            else {
+                Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+            }
         }
 
-        this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
-
-    badConnection() {
-        Alert.alert(
-            'Problem logging in!',
-            'Check your internet connection and please try again.',
-            [
-                // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-                { text: 'OK', onPress: () => console.log('OK Pressed') },
-            ],
-            { cancelable: false }  // Allow closing by clicking outside the box.
-        );
-    }
-
-    badLogin() {
-        Alert.alert(
-            'Wrong password or account name!',
-            'Please try again or contact customer support',
-            [
-                // { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-                { text: 'OK', onPress: () => console.log('OK Pressed') },
-            ],
-            { cancelable: false }  // Allow closing by clicking outside the box.
-        );
-    }
-
 
     render() {
         if (this.state.requestLoading) {
@@ -130,16 +107,14 @@ export default class StoreLogin extends React.Component {
                             style={styles.logoImg}
                             resizeMode='contain'
                             source={Config.images.damogoLogo} />
-                        <Text style={styles.logoText}>
-                            Save on food. Stop waste.
-                        </Text>
+                        <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
                     </View>
                     <View style={styles.loginSection}>
                         <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputEmail]}
                                 // label="Portion Name"
-                                placeholder="Email"
+                                placeholder={Config.i18n("placeholderEmail")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 maxLength={50}
@@ -154,7 +129,7 @@ export default class StoreLogin extends React.Component {
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPass]}
                                 // label="Portion Name"
-                                placeholder="Password"
+                                placeholder={Config.i18n("placeholderPassword")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 maxLength={36}
@@ -167,14 +142,14 @@ export default class StoreLogin extends React.Component {
                                 value={this.state.pass}
                             />
                         </View>
-                        <TouchableOpacity
+                        <DGButton
                             style={styles.loginButton}
+                            text={Config.i18n("buttonSignin")}
                             onPress={() => {
                                 this.onLogin()
                                     .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
-                            }}>
-                            <Text style={styles.loginButtonText}>SIGN IN</Text>
-                        </TouchableOpacity>
+                            }}
+                        />
                     </View>
                 </View>
             )

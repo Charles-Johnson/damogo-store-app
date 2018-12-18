@@ -9,8 +9,8 @@ class Config {
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
-    // apiUrl = "http://192.168.1.102/";
-    apiUrl = "http://10.0.0.115/";
+    apiUrl = "http://192.168.1.101/";
+    // apiUrl = "http://10.0.0.115/";
 
     customerServiceEmail = "cs@damogo.com";
 
@@ -28,8 +28,7 @@ class Config {
     // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
-    currencySymbolPrefix = "";
-    currencySymbolPostfix = "₩";
+
     pageSize = 10;
 
     // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
@@ -199,13 +198,6 @@ class Config {
     // OFFERS
     // =======================================================================
 
-    // Used to translate item state codes into Strings
-    itemStates = {
-        S: "Sold",
-        U: "Unsold",
-        P: "Picked Up",
-    };
-
     // Storage for all things coming in.
     allSold = [];
     allUnsold = [];
@@ -321,7 +313,7 @@ class Config {
     }
 
     // Just returns a date in the ISO (YYYY-MM-DD) format.
-    formatISODate(inDate) {
+    getStandardDate(inDate) {
         if (typeof inDate === "undefined") { inDate = new Date(); }
         const d = new Date(inDate);
 

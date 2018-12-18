@@ -2,7 +2,9 @@ import React from 'react';
 import {
     StyleSheet,
     View,
-    KeyboardAvoidingView,
+    ScrollView,
+    Dimensions,
+    // KeyboardAvoidingView,
     Text,
     TextInput,
     Image,
@@ -20,6 +22,7 @@ import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
+import DGText from './common/DGText';
 
 export default class EditTemplate extends React.Component {
     constructor() {
@@ -44,27 +47,7 @@ export default class EditTemplate extends React.Component {
         this.discountBackground = { backgroundColor: Styles.colors.lightGrey, }
         this.unitCustomBackground = { backgroundColor: Styles.colors.backgroundWhite, }
 
-        this.unitOptions = {
-            orders: "Order(s)",
-            grams: "Grams",
-            small: "Small",
-            medium: "Medium",
-            large: "Large",
-            regular: "Regular",
-            ml: "mL",
-            pieces: "Piece(s)",
-            cups: "Cup(s)",
-            bottles: "Bottle(s)",
-            packs: "Pack(s)",
-            boxes: "Box(es)",
-            sets: "Set(s)",
-            portions: "Portion(s)",
-            bunches: "Bunch(es)",
-            cake: "Cake(s)",
-            sandwiches: "Sandwhich(es)",
-            custom: "Custom",
-        }
-
+        this.unitOptions = {}
         this.unit_custom_text = React.createRef();
 
         this.state = {
@@ -103,6 +86,8 @@ export default class EditTemplate extends React.Component {
         }
         if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
         if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
+
+        this.unitOptions = Config.i18n("unitOptions");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
@@ -227,11 +212,11 @@ export default class EditTemplate extends React.Component {
     deletePressed() {
         Config.log(3, "EditTemplate: deletePressed.");
 
-        Alert.alert("Delete Template", "Are you sure you want to delete this template?",
+        Alert.alert(Config.i18n("alertDeleteTemplateTitle"), Config.i18n("alertDeleteTemplateText"),
             [
-                { text: 'Cancel', onPress: () => { Config.log(5, "EditTemplate: deletePressed: Cancelled.") }, style: 'cancel' },
+                { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "EditTemplate: deletePressed: Cancelled.") }, style: 'cancel' },
                 {
-                    text: 'DELETE', onPress: () => {
+                    text: Config.i18n("alertDelete"), onPress: () => {
                         Config.log(5, "EditTemplate: deletePressed: Delete selected.");
 
                         this.setState({ refreshing: true, });
@@ -275,7 +260,7 @@ export default class EditTemplate extends React.Component {
             || this.discountBackground.backgroundColor !== Styles.colors.backgroundWhite
         ) {
             Config.log(5, "EditTemplate: saveTemplate: Bad inputs.");
-            Alert.alert("Please check inputs.", "Please check your inputs and try again.");
+            Alert.alert(Config.i18n("alertCheckInputsTitle"), Config.i18n("alertCheckInputsText"));
         }
         else {
             let tempObj = {
@@ -319,17 +304,17 @@ export default class EditTemplate extends React.Component {
     promptNewPickupTimes() {
         Config.log(3, "EditTemplate: promptNewPickupTimes.");
         return new Promise((resolve, reject) => {
-            Alert.alert("Pickup Times", "Looks like this is the first time you've entered pickup times. Would you like to save these times and use them as default values in future templates?",
+            Alert.alert(Config.i18n("alertNewPickupTitle"), Config.i18n("alertNewPickupText"),
                 [
                     {
-                        text: 'Cancel', onPress: () => {
+                        text: Config.i18n("alertCancel"), onPress: () => {
                             Config.log(5, "EditTemplate: saveTemplate: save pickup times: Cancelled.");
                             resolve();
                         }
                         , style: 'cancel'
                     },
                     {
-                        text: 'SUBMIT', onPress: () => {
+                        text: Config.i18n("alertSubmit"), onPress: () => {
                             Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
 
                             Config.setToStorage("pickupStartTime", this.pickup_start_time)  // Write to Config/Async one at a time...
@@ -399,7 +384,7 @@ export default class EditTemplate extends React.Component {
                     ref={this.unit_custom_text}
                     style={[Styles.common.textInput, styles.inputName]}
                     // label="Portion Name"
-                    placeholder="Please enter custom unit."
+                    placeholder={Config.i18n("editTemplatesCustomPlaceholder")}
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
                     // onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
@@ -436,37 +421,48 @@ export default class EditTemplate extends React.Component {
         if (this.image_path !== "") templatePic = { uri: Config.apiUrl + this.image_path };
         // else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
 
+        // Need to use Dimensions for the ScrollView crappiness.
+        const fullWidth = Dimensions.get('window').width; //full width
+
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
         // bottom margins.
         return (
-            <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
-                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                    <Header style={styles.headerText}
-                        left="back"
-                        title={((this.name === "") ? "New " : "Edit ") + ((this.type === 'P') ? "Portion" : "Item")}
-                        right={{
-                            icon: '\uf2ed',
-                            onPress: () => this.deletePressed(),
-                        }}
-                    />
+            // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
+            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                <Header style={styles.headerText}
+                    left="back"
+                    title={((this.name === "")
+                        ? Config.i18n("editTemplatesTitleNew")
+                        : Config.i18n("editTemplatesTitleEdit"))
+                        + " - "
+                        + ((this.type === 'P')
+                            ? Config.i18n("editTemplatesTitlePortion")
+                            : Config.i18n("editTemplatesTitleItem")
+                        )}
+                    right={{
+                        icon: '\uf2ed',
+                        onPress: () => this.deletePressed(),
+                    }}
+                />
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.portionPicWrapper} onPress={() => this.changeImage()}>
-                            <Image style={styles.portionPic}
+                        <TouchableOpacity style={styles.templatePicWrapper} onPress={() => this.changeImage()}>
+                            <Image style={styles.templatePic}
                                 resizeMode='cover'
                                 // resizeMode='contain'
                                 // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
                                 source={templatePic} />
-                            <View style={styles.portionPicEditWrapper}>
-                                <Text style={styles.portionPicEdit}>{'\uf044'}</Text>
+                            <View style={styles.templatePicEditWrapper}>
+                                <DGText style={styles.templatePicEdit}>{'\uf044'}</DGText>
                             </View>
                         </TouchableOpacity>
                         <View style={[Styles.common.textInputWrapper, this.nameBackground]}>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputName]}
                                 // label="Portion Name"
-                                placeholder="Name"
+                                placeholder={Config.i18n("editTemplatesNamePlaceholder")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
@@ -478,11 +474,11 @@ export default class EditTemplate extends React.Component {
                         </View>
                         {unitComponent}
                         <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
-                            <Text style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</Text>
+                            <DGText style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</DGText>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPrice]}
                                 // label="Portion Name"
-                                placeholder="Original Price"
+                                placeholder={Config.i18n("editTemplatesOriginalPlaceholder")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 onChangeText={(inStr) => { this.original_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'originalPriceBackground'); }}
@@ -490,15 +486,15 @@ export default class EditTemplate extends React.Component {
                                 keyboardType="numeric"
                                 value={"" + this.original_price}
                             />
-                            <Text style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</Text>
+                            <DGText style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</DGText>
                         </View>
                         <View style={styles.inputPriceWrapper}>
                             <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
-                                <Text style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</Text>
+                                <DGText style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</DGText>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
-                                    placeholder="Sale Price"
+                                    placeholder={Config.i18n("editTemplatesSalePlaceholder")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.sale_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'salePriceBackground'); }}
@@ -506,13 +502,13 @@ export default class EditTemplate extends React.Component {
                                     keyboardType="numeric"
                                     value={"" + this.sale_price}
                                 />
-                                <Text style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</Text>
+                                <DGText style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</DGText>
                             </View>
                             <View style={[Styles.common.textInputWrapper, this.discountBackground]}>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
-                                    placeholder="Discount"
+                                    placeholder={Config.i18n("editTemplatesDiscountPlaceholder")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.discount = inStr; this.validateInputString(inStr, Config.allowedNums, 'discountBackground'); }}
@@ -520,39 +516,40 @@ export default class EditTemplate extends React.Component {
                                     keyboardType="numeric"
                                     value={"" + this.discount}
                                 />
-                                <Text style={styles.inputRightMargin}>%</Text>
+                                <DGText style={styles.inputRightMargin}>%</DGText>
                             </View>
                         </View>
                         <View style={styles.inputTimeTitleWrapper}>
-                            <Text style={styles.inputTimeTitle}>Pickup Times</Text>
+                            <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesPickupTimes")}</DGText>
                         </View>
                         <View style={styles.inputTimeWrapper}>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_start_time')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_start_time}</Text>
+                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_start_time}</DGText>
                             </TouchableOpacity>
-                            <Text style={styles.inputTimeDivider}> - </Text>
+                            <DGText style={styles.inputTimeDivider}> - </DGText>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_end_time')}>
-                                <Text style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_end_time}</Text>
+                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_end_time}</DGText>
                             </TouchableOpacity>
                         </View>
                         <TouchableOpacity
                             style={styles.submitButton}
                             onPress={() => this.saveTemplate()}>
-                            <Text style={styles.submitButtonText}>SAVE TEMPLATE</Text>
+                            <DGText style={styles.submitButtonText}>{Config.i18n("editTemplatesSaveButton")}</DGText>
                         </TouchableOpacity>
                     </View>
-                </View>
-                {loadingIcon}
-            </KeyboardAvoidingView>
+                    {loadingIcon}
+                </ScrollView>
+            </View>
+            // </KeyboardAvoidingView>
         )
     }
 }
 
 const styles = StyleSheet.create({
-    mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
-    mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
+    mainContainer: { flex: 1, },  // Flex values screw up KeyboardAvoidingViews.
+    mainBody: { flex: 1, },  // Flex values screw up KeyboardAvoidingViews.
     headerText: {},
-    portionPicWrapper: {
+    templatePicWrapper: {
         marginTop: 20,
         marginBottom: 10,
         width: 150,
@@ -562,13 +559,13 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         position: 'relative',
     },
-    portionPic: {
+    templatePic: {
         width: 150,
         height: 150,
         // borderRadius: 5,
         // borderWidth: 2, borderColor: Styles.colors.darkGrey,
     },
-    portionPicEditWrapper: {
+    templatePicEditWrapper: {
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -581,7 +578,7 @@ const styles = StyleSheet.create({
         paddingLeft: 10,
         backgroundColor: Styles.colors.medBlue1,
     },
-    portionPicEdit: {
+    templatePicEdit: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 18,
         color: Styles.colors.textWhite,

@@ -3,7 +3,6 @@ import {
     StyleSheet,
     View,
     ScrollView,
-    Text,
     Image,
     FlatList,
     TouchableOpacity,
@@ -17,13 +16,12 @@ import Header from './common/Header';
 import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
+import DGText from './common/DGText';
 import LoadingPopup from './common/LoadingPopup';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
-
-const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export default class AllOffers extends React.Component {
 
@@ -83,10 +81,10 @@ export default class AllOffers extends React.Component {
     filterItemPressed(inValue) {
         Config.log(3, "AllOffers: filterItemPressed: inValue:", inValue);
 
-        // Buttons use full state names. Find the key that matches the state name (value) in Config.itemStates.
-        const thisKey = Object.keys(Config.itemStates)  // Get all the keys (properties) of the object in Config.itemStates
+        // Buttons use full state names. Find the key that matches the state name (value) in Config.i18n("itemStates").
+        const thisKey = Object.keys(Config.i18n("itemStates"))  // Get all the keys (properties) of the object in Config.i18n("itemStates")
             .find((key) => {  // Filter through the object (loop through)
-                return Config.itemStates[key].toUpperCase() === inValue;  // Look for the key with a value matching the incoming value, using UPPERCASE.
+                return Config.i18n("itemStates")[key].toUpperCase() === inValue;  // Look for the key with a value matching the incoming value, using UPPERCASE.
             });
 
         // Toggle the existence of a offer_state within the this.state.showingItems.
@@ -156,17 +154,17 @@ export default class AllOffers extends React.Component {
 
         this.closeOfferNumModal();
 
-        Alert.alert("Confirm", "Are you sure you want to change quantity to " + inNewNum + " offers for " + inItem.product_name + "?",
+        Alert.alert(Config.i18n("alertEditConfirmTitle"), Config.i18n("alertEditConfirmText", inNewNum, inItem.product_name),
             [
-                { text: 'Cancel', onPress: () => { Config.log(5, "AllOffers: deletePressed: Cancelled.") }, style: 'cancel' },
+                { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllOffers: deletePressed: Cancelled.") }, style: 'cancel' },
                 {
-                    text: 'SUBMIT', onPress: () => {
+                    text: Config.i18n("alertSubmit"), onPress: () => {
                         this.setState({ refreshing: true, });
 
                         ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date)
                             .then(() => {
                                 Config.log(5, "AllOffers: submitOffer: SUCCESS.");
-                                Alert.alert("SUCCESS", "Quantity has been updated!");
+                                Alert.alert(Config.i18n("alertEditSuccessTitle"), Config.i18n("alertEditSuccessText"));
 
                                 inItem.offer_qty = inNewNum;  // Update the item for updating UI.
                                 this.setState({ refreshing: false, });
@@ -185,22 +183,22 @@ export default class AllOffers extends React.Component {
     closeAllOffers = () => {
         Config.log(3, "Config: closeAllOffers.");
 
-        Alert.alert("Confirm", "Are you sure you want to remove ALL Unsold and Sold offers?",
+        Alert.alert(Config.i18n("alertConfirmCloseTitle"), Config.i18n("alertConfirmCloseText"),
             [
-                { text: 'Cancel', onPress: () => { Config.log(5, "Config: closeAllOffers: Cancelled.") }, style: 'cancel' },
+                { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "Config: closeAllOffers: Cancelled.") }, style: 'cancel' },
                 {
-                    text: 'SUBMIT', onPress: () => {
+                    text: Config.i18n("alertSubmit"), onPress: () => {
                         this.setState({ refreshing: true, });
 
-                        ApiConn.closeAllOffers(Config.formatISODate())  // Just use 'today' for now. Might have to use something else, if stores are open after midnight.
+                        ApiConn.closeAllOffers(Config.getStandardDate())  // Just use 'today' for now. Might have to use something else, if stores are open after midnight.
                             .then(() => {
-                                Config.log(5, "Config: closeAllOffers: SUCCESS.");
+                                Config.log(5, "AllOffers: closeAllOffers: SUCCESS.");
                                 ApiConn.getListOfOffers(new Date(), []);
-                                Alert.alert("SUCCESS", "All offers removed from sale!");
+                                Alert.alert(Config.i18n("alertCloseSuccessTitle"), Config.i18n("alertCloseSuccessText"));
                             })
                             .catch((error) => {
                                 this.setState({ refreshing: false, });
-                                Config.log(1, "Config: closeAllOffers: ERROR:", error);
+                                Config.log(1, "AllOffers: closeAllOffers: ERROR:", error);
                             });
                     }
                 },
@@ -212,16 +210,18 @@ export default class AllOffers extends React.Component {
         Config.log(3, "AllOffers: renderUnderHeader.");
 
         // Create the date String to display in the header area.
-        const dateString = monthNames[this.state.currentDate.getMonth()] + ' ' + this.state.currentDate.getDate() + ', ' + this.state.currentDate.getFullYear();
+        const thisDate = this.state.currentDate;
+        const dateString = Config.i18n("monthNames")[thisDate.getMonth()] + ' ' + thisDate.getDate() + ', ' + thisDate.getFullYear();
 
         // Create an array of <TouchableOpacity> items for each of the filter items.
         let allItems = [];
-        for (let key in Config.itemStates) {
+        let allStatesItems = Config.i18n("itemStates");
+        for (let key in allStatesItems) {
             // Config.log(5, "AllOffers: renderUnderHeader: key:", key);
 
             // Add the JSX snippets!
             allItems.push(
-                <FilterButton key={key} value={Config.itemStates[key].toUpperCase()} enabled={(this.state.showingItems.indexOf(key) !== -1)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                <FilterButton key={key} value={allStatesItems[key].toUpperCase()} enabled={(this.state.showingItems.indexOf(key) !== -1)} onPress={(inValue) => this.filterItemPressed(inValue)} />
             );
         }
 
@@ -229,8 +229,8 @@ export default class AllOffers extends React.Component {
             <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
                 <TouchableOpacity style={styles.dateWrapper} onPress={() => this.datePressed()}>
-                    <Text style={styles.dateText}>{dateString}</Text>
-                    <Text style={styles.dateTextEditIcon}></Text>
+                    <DGText style={styles.dateText}>{dateString}</DGText>
+                    <DGText style={styles.dateTextEditIcon}></DGText>
                 </TouchableOpacity>
                 <View style={Styles.common.filterToggleWrapper}>
                     {allItems}
@@ -242,12 +242,26 @@ export default class AllOffers extends React.Component {
     renderList(inKey, listArr) {
         Config.log(3, "AllOffers: renderList: inKey:", inKey, "listArr:", listArr);
 
+        let reminderToOffer = null;
+        const currentDateStr = Config.getStandardDate(this.state.currentDate);
+        const nowDate = Config.getStandardDate(new Date());
+        Config.log(5, "AllOffers: renderList: inKey:", inKey, "currendDate:", currentDateStr, "listArr.length: ", listArr.length)
+
+        if (inKey === "U" && currentDateStr === nowDate && listArr.length === 0) {
+            reminderToOffer = (
+                <TouchableOpacity style={styles.reminderWrapper} onPress={() => { this.props.navigation.navigate('AllTemplates'); }}>
+                    <DGText style={styles.reminderText}>{Config.i18n("offersNoUnsoldToday")}</DGText>
+                </TouchableOpacity>
+            );
+        }
+
         return (
             <View style={Styles.common.outerListWrapper}>
                 <View style={Styles.common.itemsListTitleWrapper}>
-                    <Text style={Styles.common.itemsListTitle}>{Config.itemStates[inKey]}</Text>
+                    <DGText style={Styles.common.itemsListTitle}>{Config.i18n("itemStates")[inKey]}</DGText>
                 </View>
                 <View style={Styles.common.itemsListWrapper}>
+                    {reminderToOffer}
                     <FlatList
                         style={[Styles.common.itemsList, Styles.common.dropShadow]}
                         data={listArr}
@@ -267,16 +281,19 @@ export default class AllOffers extends React.Component {
         // Set the color of the left band on the item.
         let itemStateStyle = styles.itemLeftMarginPickedup;
         let itemRightIcon = thisItem.item.offer_qty;
-        let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
+        // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
         // let itemRightIcon = '\uf571';
         // let itemRightIconStyle = null;
         let itemRightHandler = () => this.openDetail(thisItem.item);
+        let itemQtyOverlay = null;
 
         if (thisItem.item.offer_state === 'S') {
             itemStateStyle = styles.itemLeftMarginSold;
+            itemQtyOverlay = styles.itemPicOverlaySold;
         }
         else if (thisItem.item.offer_state === 'U') {
             itemStateStyle = styles.itemLeftMarginUnsold;
+            itemQtyOverlay = styles.itemPicOverlayUnsold;
             // itemRightIcon = '\uf044';
             // itemRightIcon = thisItem.item.offer_qty;
             itemRightHandler = () => this.openOfferNumModal(thisItem.item);
@@ -288,21 +305,30 @@ export default class AllOffers extends React.Component {
                 <View style={[Styles.common.itemInnerView, styles.itemInnerView]}>
                     <TouchableOpacity style={Styles.common.itemTextLeft} onPress={itemRightHandler}>
                         {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
-                        <Image style={Styles.common.itemPic}
-                            source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path } : Config.images.defaultFoodPicSmall} />
-                        <View style={Styles.common.itemTextWrapper}>
-                            <Text style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</Text>
-                            <View style={styles.itemTextPrices}>
-                                <Text style={styles.itemTextOriginalPrice}>{Config.currencySymbolPostfix}{thisItem.item.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                                <Text style={styles.itemTextSalePrice}>{Config.currencySymbolPostfix}{thisItem.item.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                                <Text style={styles.itemTextDiscount}>( {thisItem.item.discount} % )</Text>
+                        <View style={styles.itemPicWrapper}>
+                            <Image style={Styles.common.itemPic}
+                                source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path } : Config.images.defaultFoodPicSmall}
+                            />
+                            <View style={[styles.itemPicOverlay, itemQtyOverlay]}>
+                                <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
                             </View>
-                            <Text style={styles.itemTextAvailableTimes}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</Text>
+                        </View>
+                        <View style={Styles.common.itemTextWrapper}>
+                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</DGText>
+                            <View style={styles.itemTextPrices}>
+                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencySymbolPrefix")}{thisItem.item.original_price.toLocaleString()}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencySymbolPrefix")}{thisItem.item.sale_price.toLocaleString()}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
+                            </View>
+                            <View style={styles.itemTextAvailableTimesWrapper}>
+                                <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
+                                <DGText style={styles.itemTextAvailableTimesText}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</DGText>
+                            </View>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
-                        <Text style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</Text>
-                    </TouchableOpacity>
+                    {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
+                        <DGText style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</DGText>
+                    </TouchableOpacity> */}
                 </View>
                 {/* <View style={Styles.common.itemSideMargin}></View> */}
             </View>
@@ -323,13 +349,14 @@ export default class AllOffers extends React.Component {
                 close={() => this.closeOfferNumModal()}
                 submit={this.submitOfferNum}
                 item={this.modalItem}
-                text={"How many TOTAL " + ((this.modalItem !== null) ? this.modalItem.product_name : "items") + " to offer? (1-99)"}
+                text={Config.i18n("modalEditTotalQty", (this.modalItem !== null) ? this.modalItem.product_name : "items")}
             />);
 
         // let loadingIcon = null;
         // if (this.state.refreshing) {
         //     loadingIcon = (<LoadingPopup />);
         // }
+
 
         return (
             <View style={Styles.common.mainContainer}>
@@ -342,7 +369,7 @@ export default class AllOffers extends React.Component {
                         icon: '\uf029',
                         onPress: () => this.cameraPressed(),
                     }}
-                    filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
+                // filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}
@@ -366,7 +393,7 @@ export default class AllOffers extends React.Component {
                         {(this.state.showingItems.indexOf('S') !== -1) ? this.renderList("S", Config.allSold) : null}
                         {(this.state.showingItems.indexOf('U') !== -1) ? this.renderList("U", Config.allUnsold) : null}
                         {(this.state.showingItems.indexOf('P') !== -1) ? this.renderList("P", Config.allPickedup) : null}
-                        {(this.state.showingItems.length === 0) ? <View><Text> </Text></View> : null}
+                        {(this.state.showingItems.length === 0) ? <View><DGText> </DGText></View> : null}
                     </View>
                 </ScrollView>
                 <Footer
@@ -390,9 +417,8 @@ const styles = StyleSheet.create({
         // backgroundColor: 'yellow',
     },
     dateText: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 20,
-        color: Styles.colors.textBlue,
+        color: Styles.colors.headerText,
         // height: 30,
         // backgroundColor: 'blue',
     },
@@ -401,7 +427,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 10,
         fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 20,
-        color: Styles.colors.textBlue,
+        color: Styles.colors.headerText,
         // height: 30,
         // backgroundColor: 'green',
     },
@@ -424,30 +450,79 @@ const styles = StyleSheet.create({
     itemLeftMarginSold: { backgroundColor: Styles.colors.brightRed, },
     itemLeftMarginUnsold: { backgroundColor: Styles.colors.darkBlue1, },
     itemLeftMarginPickedup: { backgroundColor: Styles.colors.disabledGrey, },
+    itemPicWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    itemPicOverlay: {
+        position: 'absolute',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        top: 10,
+        left: 30,
+        backgroundColor: Styles.colors.greyOverlay,
+    },
+    itemPicOverlaySold: {
+        backgroundColor: Styles.colors.redOverlay,
+    },
+    itemPicOverlayUnsold: {
+        backgroundColor: Styles.colors.blueOverlay,
+    },
+    itemPicQty: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+        color: Styles.colors.textWhite,
+    },
     itemTextTitle: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 18,
+        fontSize: 16,
     },
     itemTextPrices: {
         flexDirection: 'row',
     },
     itemTextOriginalPrice: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 12,
         textDecorationLine: 'line-through',
         textDecorationStyle: 'solid',
         textDecorationColor: 'red',
     },
     itemTextSalePrice: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
         marginHorizontal: 10,
+        color: Styles.colors.textBlue,
     },
     itemTextDiscount: {
-        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 14,
     },
-    itemTextAvailableTimes: {
-        fontFamily: Styles.fonts.mainFontRegular,
+    itemTextAvailableTimesWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    itemTextAvailableTimesIcon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 14,
+        marginRight: 5,
+    },
+    itemTextAvailableTimesText: {
+        fontSize: 14,
     },
     itemTextAddOffer: {
 
+    },
+    reminderWrapper: {
+        alignItems: 'center',
+        padding: 10,
+        marginHorizontal: 20,
+        borderWidth: 1,
+        borderColor: Styles.colors.disabledGrey,
+        borderRadius: 10,
+    },
+    reminderText: {
+        width: 250,
+        textAlign: 'center',
     },
 });

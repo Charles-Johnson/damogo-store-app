@@ -44,10 +44,18 @@ const colors = {
     modalBackground: "rgba(0, 0, 0, 0.8)",
     profileOverlay: "rgba(0, 147, 215, 0.75)",
     whiteOverlay: "rgba(250, 250, 250, 0.75)",
+    greyOverlay: "rgba(129, 125, 125, 0.85)",
+    blueOverlay: "rgba(0, 109, 182, 0.85)",
+    redOverlay: "rgba(255, 52, 52, 0.85)",
     carouselSlide1Background: "rgb(0, 147, 215)",
     carouselSlide2Background: "rgb(0, 147, 215)",
     carouselSlide3Background: "rgb(0, 147, 215)",
     carouselSlide4Background: "rgb(0, 147, 215)",
+    headerBackground: "rgb(0, 147, 215)",
+    headerText: "rgb(250, 250, 250)",
+    footerBackground: "rgb(0, 147, 215)",
+    footerText: "rgb(250, 250, 250)",
+    footerTextAccent: "rgb(0, 117, 191)",
 }
 
 // Shared styles.
@@ -244,7 +252,7 @@ class Styles {
             backgroundColor: colors.textInputBackground,
             borderRadius: 5,
             borderWidth: 1, borderColor: colors.textInputBorder,
-            margin: 7,
+            margin: 5,
         },
         textInput: {
             fontFamily: fonts.mainFontRegular,
