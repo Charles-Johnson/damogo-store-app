@@ -247,12 +247,6 @@ class SuppliesOrderHistory extends React.Component {
                     navigation={this.props.navigation}
                     left={"back"}
                     right={{ icon: '\uf0b0', onPress: () => this.setModalVisible(!this.state.modalVisible) }} />
-                {/* <ScrollView
-                    contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
-                        <RefreshControl
-                            refreshing={this.state.refreshing}
-                            onRefresh={() => this.refreshList()}>
-                        </RefreshControl>}> */}
                 <FlatList
                     refreshing={this.state.refreshing}
                     onRefresh={() => this.refreshList()}
@@ -263,8 +257,6 @@ class SuppliesOrderHistory extends React.Component {
                     onEndReachedThreshold={0.1}
                     renderItem={this.renderItemList}
                     keyExtractor={(item, index) => index.toString()} />
-                {/* </ScrollView> */}
-                {/* <Text style={{ color: 'white', fontSize: 15 }}>Supplies Order History</Text> */}
             </View>
         )
     }
