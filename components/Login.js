@@ -76,7 +76,7 @@ export default class StoreLogin extends React.Component {
             }
             else {  // User exists, but the login already exists?
                 this.setState({ requestLoading: false });  // Always close this box after doing our work.
-                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", [sessionReceived.message]));
             }
         }
         catch (err) {

@@ -488,6 +488,7 @@ class ApiConn {
             });
         }
     };
+
     submitOrderSupply = function (listObj) {
         Config.log(3, "ApiConn: submitOrderSupply.");
 
@@ -512,16 +513,15 @@ class ApiConn {
                 });
         });
     }
-    getOrderHistory = function (filters, offset) {
+
+    getOrderHistory = function (filters, limit, offset) {
         const jsonObj = {
             route: 'get_supply_list',
             session_id: Config.sessionToken,
             params: {
-                filters: {
-                    filter_date: filters.filter_date,
-                    filter_word: filters.filter_word || "",
-                    offset: offset
-                }
+                filters: filters,
+                limit: limit,
+                offset: offset,
             }
         }
 

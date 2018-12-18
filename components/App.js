@@ -18,8 +18,8 @@ import SideDrawer from './SideDrawer';
 
 // For SideDrawer
 import ProfileSettings from './ProfileSettings'
-import { ReorderSuppliesStackNav } from './ReorderSupplies';
-import { SuppliesOrderHistoryStackNav } from './SuppliesOrderHistory';
+import SuppliesReorder from './SuppliesReorder';
+import SuppliesOrderHistory from './SuppliesOrderHistory';
 import SettingsScreen from './SettingsScreen';
 import CustomerSupport from './CustomerSupport';
 import HowToUse from './HowToUse';
@@ -33,6 +33,8 @@ import AllTemplates from './AllTemplates';
 import EditTemplate from './EditTemplate';
 import ScanQR from './ScanQR';
 import OfferDetail from './OfferDetail';
+import SuppliesConfirmation from './SuppliesConfirmation';
+
 
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
@@ -67,6 +69,7 @@ const HomeStack = createStackNavigator(
         EditTemplate,
         ScanQR,
         OfferDetail,
+        SuppliesConfirmation,
     }, {
         initialRouteName: 'AllOffers',
         mode: 'card',
@@ -95,14 +98,14 @@ const MainDrawer = createDrawerNavigator(
                 drawerLabel: Config.i18n("drawerItemSettings"),
             }
         },
-        ReorderSupplies: {
-            screen: ReorderSuppliesStackNav,
+        SuppliesReorder: {
+            screen: SuppliesReorder,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemSuppliesReorder:"),
+                drawerLabel: Config.i18n("drawerItemSuppliesReorder"),
             }
         },
         SuppliesOrderHistory: {
-            screen: SuppliesOrderHistoryStackNav,
+            screen: SuppliesOrderHistory,
             navigationOptions: {
                 drawerLabel: Config.i18n("drawerItemSuppliesHistory"),
             }

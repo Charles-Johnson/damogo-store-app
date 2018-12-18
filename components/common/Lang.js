@@ -72,6 +72,8 @@ class Lang {
         alertAddOfferText: "Are you sure you want to add {{0}} offers for {{1}}?",
         alertAddSuccessTitle: "Success!",
         alertAddSuccessText: "Your new offers have been added to the list.",
+        alertConfirmNoNewTitle: "Confirm",
+        alertConfirmNoNewText: "No new offers added.",
         // Edit Templates
         editTemplatesTitleNew: "New",
         editTemplatesTitleEdit: "Edit",
@@ -141,6 +143,35 @@ class Lang {
         signOutConfirmTitle: "Sign Out?",
         signOutConfirmText: "Are you sure you would like to sign out?",
         signOutOK: "SIGN OUT",
+        // Reorder Supplies
+        reorderSuppliesTitle: "Reorder Supplies",
+        reorderSubmitButton: "SUBMIT ORDER",
+        alertSubmitOrderTitle: "Submit Order?",
+        alertSubmitOrderText: "Are you sure you want to submit the order?",
+        alertSubmitEmptyTitle: "Nothing to Order",
+        alertSubmitEmptyText: "There were no items selected to order. Please check and try again.",
+        allSupplies: {
+            forks: "Forks",
+            spoons: "Spoons",
+            chopsticks: "Chopsticks",
+            foodContainers: "Food Containers",
+            bags: "Bags",
+            soupBowls: "Soup Bowls",
+        },
+        // Order Confirmation
+        orderConfirmTitle: "Order Confirmation",
+        orderText: "Order",
+        orderSupplyFiltersTitle: "Filters",
+        orderSupplyFiltersDate: "DATE",
+        orderSupplyFiltersType: "TYPE",
+        orderSupplyFiltersForward: "EARLIER FIRST",
+        orderSupplyFiltersReverse: "LATER FIRST",
+        orderSupplyFiltersForks: "FORKS",
+        orderSupplyFiltersSpoons: "SPOONS",
+        orderSupplyFiltersChopsticks: "CHOPSTICKS",
+        orderSupplyFiltersContainers: "CONTAINERS",
+        orderSupplyFiltersBags: "BAGS",
+        orderSupplyFiltersBowls: "BOWLS",
         // Terms and Conditions
         termsAndConditionsText: `
 Damogo Terms and Conditions ("Terms")

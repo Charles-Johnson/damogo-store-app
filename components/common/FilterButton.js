@@ -26,8 +26,8 @@ export default class FilterButton extends React.Component {
         // return the JSX snippet!
         return (
             <TouchableOpacity style={[Styles.common.filterToggle, this.props.custStyle, enabledFilter]} onPress={() => this.props.onPress(this.props.value)}>
-                <Text style={[Styles.common.filterToggleClose, enabledFilterClose]}>{closeIcon}</Text>
-                <Text style={Styles.common.filterToggleText}>{this.props.value}</Text>
+                <Text style={[Styles.common.filterToggleClose, this.props.textStyle, enabledFilterClose]}>{closeIcon}</Text>
+                <Text style={[Styles.common.filterToggleText, this.props.textStyle]}>{this.props.value}</Text>
             </TouchableOpacity>
         );
     }

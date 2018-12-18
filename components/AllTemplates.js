@@ -99,7 +99,7 @@ export default class AllTemplates extends React.Component {
         this.closeModal();
 
         if (inNewNum > 0) {
-            Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", inNewNum, inItem.product_namei),
+            Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", [inNewNum, inItem.product_name]),
                 [
                     { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllTemplates: deletePressed: Cancelled.") }, style: 'cancel' },
                     {
@@ -128,7 +128,7 @@ export default class AllTemplates extends React.Component {
                 ]);
         }
         else {
-            Alert.alert("Confirm", "No new offers added.");
+            Alert.alert(Config.i18n("alertConfirmNoNewTitle"), Config.i18n("alertConfirmNoNewText"));
         }
 
     }

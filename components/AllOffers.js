@@ -154,7 +154,7 @@ export default class AllOffers extends React.Component {
 
         this.closeOfferNumModal();
 
-        Alert.alert(Config.i18n("alertEditConfirmTitle"), Config.i18n("alertEditConfirmText", inNewNum, inItem.product_name),
+        Alert.alert(Config.i18n("alertEditConfirmTitle"), Config.i18n("alertEditConfirmText", [inNewNum, inItem.product_name]),
             [
                 { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllOffers: deletePressed: Cancelled.") }, style: 'cancel' },
                 {
@@ -349,7 +349,7 @@ export default class AllOffers extends React.Component {
                 close={() => this.closeOfferNumModal()}
                 submit={this.submitOfferNum}
                 item={this.modalItem}
-                text={Config.i18n("modalEditTotalQty", (this.modalItem !== null) ? this.modalItem.product_name : "items")}
+                text={Config.i18n("modalEditTotalQty", [(this.modalItem !== null) ? this.modalItem.product_name : "items"])}
             />);
 
         // let loadingIcon = null;

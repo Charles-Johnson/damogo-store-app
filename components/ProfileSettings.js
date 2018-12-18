@@ -142,7 +142,7 @@ export default class ProfileSettings extends React.Component {
                     },
                     {
                         text: Config.i18n("alertSave"), onPress: async () => {
-                            Config.log(5, "SignOut: handleBackPress: Saving!");
+                            Config.log(5, "ProfileSettings: handleBackPress: Saving!");
                             this.saveProfilePressed();
                         }
                     },

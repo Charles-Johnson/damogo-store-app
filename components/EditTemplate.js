@@ -5,14 +5,14 @@ import {
     ScrollView,
     Dimensions,
     // KeyboardAvoidingView,
-    Text,
+    // Text,
     TextInput,
     Image,
     TouchableOpacity,
     Alert,
     TimePickerAndroid,
     Picker,
-    ScrollView
+    BackHandler,
 } from 'react-native';
 
 import ImagePicker from 'react-native-image-picker';
@@ -51,6 +51,8 @@ export default class EditTemplate extends React.Component {
         this.unitOptions = {}
         this.unit_custom_text = React.createRef();
 
+        this.changesMade = false;
+
         this.state = {
             refreshing: false,  // For spinner while saving template.
             refreshToggle: true,
@@ -58,6 +60,8 @@ export default class EditTemplate extends React.Component {
     }
 
     componentDidMount() {
+        BackHandler.addEventListener('hardwareBackPress', () => this.handleBackPress());
+
         // If something was passed in, let's start processing for local use!
         // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
         let thisItem = {};  // Handle for cases of no item passed in.
@@ -93,6 +97,41 @@ export default class EditTemplate extends React.Component {
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
 
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', () => this.handleBackPress());
+    }
+
+    handleBackPress() {
+        Config.log(3, "EditTemplate: backPressed.");
+
+        Config.log(5, "EditTemplate: backPressed: this.changesMade:", this.changesMade);
+        if (this.changesMade) {
+            Alert.alert(
+                Config.i18n("alertChangesMadeTitle"),
+                Config.i18n("alertChangesMadeText"),
+                [
+                    {
+                        text: Config.i18n("alertDiscard"), onPress: () => {
+                            Config.log(5, "EditTemplate: handleBackPress: Cancelled.");
+                            this.props.navigation.goBack();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: Config.i18n("alertSave"), onPress: async () => {
+                            Config.log(5, "EditTemplate: handleBackPress: Saving!");
+                            this.saveTemplate();
+                        }
+                    },
+                ]);
+        }
+        else {
+            this.props.navigation.goBack();
+        }
+
+        return true;  // Need this for the BackHandler to not propagate.
+    }
+
     // When the user clicks on the image to change it.
     changeImage() {
         Config.log(3, "EditTemplate: changeImage.");
@@ -118,6 +157,7 @@ export default class EditTemplate extends React.Component {
                 Config.log(3, "EditTemplate: changeImage: showImagePicker: Error: ", response.error);
             }
             else {
+                this.changesMade = true;
                 // All went well -- the user chose or took a pic
                 // const source = { uri: response.uri };
 
@@ -145,6 +185,8 @@ export default class EditTemplate extends React.Component {
     // Change background color, depending on the status of the input.
     validateInputString(inStr, allowedRe, whichBack) {
         // Config.log(3, "EditTemplate: validateInputString: inStr", inStr);
+
+        this.changesMade = true;
 
         if (inStr.length > 0) {
             if (inStr.match(allowedRe)) {
@@ -339,6 +381,8 @@ export default class EditTemplate extends React.Component {
 
     async timePressed(inTime) {
         Config.log(3, "EditTemplate: timePressed.");
+
+        this.changesMade = true;
         try {
             const timeArr = this[inTime].split(":");
             const { action, hour, minute } = await TimePickerAndroid.open({
@@ -389,7 +433,7 @@ export default class EditTemplate extends React.Component {
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
                     // onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
-                    onChangeText={(inStr) => { this.unit_value = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                    onChangeText={(inStr) => { this.unit_value = inStr; this.changesMade = true; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                     onEndEditing={(evt) => { this.unit_value = evt.nativeEvent.text; if (this.unit_value === "") this.unit_value = "NONE"; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                     // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                     value={this.unit_value}
@@ -475,7 +519,7 @@ export default class EditTemplate extends React.Component {
                         </View>
                         {unitComponent}
                         <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
-                            <DGText style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</DGText>
+                            <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbolPrefix")}</DGText>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPrice]}
                                 // label="Portion Name"
@@ -487,11 +531,11 @@ export default class EditTemplate extends React.Component {
                                 keyboardType="numeric"
                                 value={"" + this.original_price}
                             />
-                            <DGText style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</DGText>
+                            <DGText style={styles.inputRightMargin}>{Config.i18n("currencySymbolPostfix")}</DGText>
                         </View>
                         <View style={styles.inputPriceWrapper}>
                             <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
-                                <DGText style={styles.inputLeftMargin}>{Config.currencySymbolPrefix}</DGText>
+                                <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbolPrefix")}</DGText>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
@@ -503,7 +547,7 @@ export default class EditTemplate extends React.Component {
                                     keyboardType="numeric"
                                     value={"" + this.sale_price}
                                 />
-                                <DGText style={styles.inputRightMargin}>{Config.currencySymbolPostfix}</DGText>
+                                <DGText style={styles.inputRightMargin}>{Config.i18n("currencySymbolPostfix")}</DGText>
                             </View>
                             <View style={[Styles.common.textInputWrapper, this.discountBackground]}>
                                 <TextInput

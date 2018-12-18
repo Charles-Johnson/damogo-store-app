@@ -18,7 +18,7 @@ export default class SideDrawer extends React.Component {
     drawerIcons = {
         // OffersTabs: '\uf00b',
         Settings: '\uf013',
-        ReorderSupplies: '\uf48b',
+        SuppliesReorder: '\uf48b',
         SuppliesOrderHistory: '\uf46d',
         CustomerSupport: '\uf590',
         HowToUse: '\uf51c',
@@ -29,29 +29,31 @@ export default class SideDrawer extends React.Component {
 
     // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
     gotoDrawerRoute(inRoute, inName) {
+        Config.log(5, "SideDrawer: gotoDrawerRoute: inRoute:", inRoute, "inName:", inName);
+
         this.props.navigation.navigate(inRoute, { name: inName, });
     }
 
-    renderDrawerItems = () => {
-        let allItems = [];
-        for (let i = 0; i < inItems.length; i++) {
-            let thisKey = inItems[i].key;
-            let thisName = thisKey;
-            if (Config.exists('descriptors', this.props)
-                && Config.exists(thisKey, this.props.descriptors)
-                && Config.exists('options', this.props.descriptors[thisKey])
-                && Config.exists('descriptors', this.props.descriptors[thisKey].options)
-            ) {
-                this.props.descriptors[thisKey].options.drawerLabel
-            }
-            let thisIcon = null;
-            if (Config.exists(thisKey, this.drawerIcons)) thisIcon = this.drawerIcons[thisKey];
+    // renderDrawerItems = () => {
+    //     let allItems = [];
+    //     for (let i = 0; i < inItems.length; i++) {
+    //         let thisKey = inItems[i].key;
+    //         let thisName = thisKey;
+    //         if (Config.exists('descriptors', this.props)
+    //             && Config.exists(thisKey, this.props.descriptors)
+    //             && Config.exists('options', this.props.descriptors[thisKey])
+    //             && Config.exists('descriptors', this.props.descriptors[thisKey].options)
+    //         ) {
+    //             this.props.descriptors[thisKey].options.drawerLabel
+    //         }
+    //         let thisIcon = null;
+    //         if (Config.exists(thisKey, this.drawerIcons)) thisIcon = this.drawerIcons[thisKey];
 
-            allItems.push(thisIcon, thisName);
-        }
+    //         allItems.push(thisIcon, thisName);
+    //     }
 
-        return allItems;
-    }
+    //     return allItems;
+    // }
 
     renderDrawerItem(inName) {
         let thisName = inName;
@@ -108,7 +110,7 @@ export default class SideDrawer extends React.Component {
                             {/* {this.renderDrawerItem('OffersTabs')} */}
                             <Text style={[styles.drawerItemText, styles.supplyText]}>SUPPLIES</Text>
                             <View style={styles.suppliesWrapper}>
-                                {this.renderDrawerItem('ReorderSupplies')}
+                                {this.renderDrawerItem('SuppliesReorder')}
                                 {this.renderDrawerItem('SuppliesOrderHistory')}
                             </View>
                             {this.renderDrawerItem('Settings')}

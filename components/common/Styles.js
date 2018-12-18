@@ -213,6 +213,17 @@ class Styles {
             shadowOpacity: 0.5,
             shadowRadius: 10,
         },
+        dropShadowShallow: {
+            // For Android.
+            elevation: 5,
+            borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
+
+            // For iOS.
+            shadowOffset: { width: 3, height: 3 },
+            shadowColor: "grey",
+            shadowOpacity: 0.5,
+            shadowRadius: 3,
+        },
         filterToggleWrapper: {
             flexDirection: 'row',
             justifyContent: 'space-around',
