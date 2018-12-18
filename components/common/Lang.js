@@ -85,7 +85,7 @@ class Lang {
         editTemplatesPickupTimes: "Pick Up Times",
         editTemplatesSaveButton: "SAVE TEMPLATE",
         alertNewPickupTitle: "Pickup Times",
-        alertNewPickupTitle: "Looks like this is the first time you've entered pickup times. Would you like to save these times and use them as default values in future templates?",
+        alertNewPickupText: "Looks like this is the first time you've entered pickup times. Would you like to save these times and use them as default values in future templates?",
         alertCheckInputsTitle: "Please check inputs.",
         alertCheckInputsText: "Please check your inputs and try again.",
         alertDeleteTemplateTitle: "Delete Template",

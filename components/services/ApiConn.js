@@ -50,7 +50,7 @@ class ApiConn {
                     }
                 })
                 .catch((err) => {
-                    Config.log(1, "ApiConn: fetchJson: fetch: CATCH: address:", address, "err:", err);
+                    Config.log(1, "Start ApiConn: fetchJson: fetch: CATCH: address:", Config.apiUrl + address, "err:", err);
                     reject("Server Error: Unable to complete request.");
                 })
         });
@@ -488,20 +488,59 @@ class ApiConn {
             });
         }
     };
+    submitOrderSupply = function (listObj) {
+        Config.log(3, "ApiConn: submitOrderSupply.");
 
-    getOrderHistory = function (order_date) {
+        const jsonObj = {
+            route: 'create_supply_reorder',
+            session_id: Config.sessionToken,
+            params: {
+                supply_orders: listObj
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/supply', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: submitOrderSupply: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+    getOrderHistory = function (filters, offset) {
         const jsonObj = {
             route: 'get_supply_list',
             session_id: Config.sessionToken,
             params: {
-                order_date
+                filters: {
+                    filter_date: filters.filter_date,
+                    filter_word: filters.filter_word || "",
+                    offset: offset
+                }
             }
         }
 
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
-        else
-            return this.fetchJson('damogo_store/supply', 'POST', jsonObj);
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_store/supply', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: getOrderHistory: result:", result);
+                        resolve(result);
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
     };
 
     // Use to do the login. Only requires an id_token.

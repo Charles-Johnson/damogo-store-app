@@ -5,128 +5,136 @@ import {
     TouchableOpacity,
     TextInput,
     StyleSheet,
-    ActivityIndicator
+    ActivityIndicator,
+    FlatList
 } from 'react-native'
-import {DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator} from 'react-navigation'
+import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
 import Header from './common/Header';
+import ApiConn from './services/ApiConn';
+import Config from './common/Config';
 
-const itemList = ['food containers','bags','DamoGO section displays']
+const itemList = ['food containers', 'bags', 'DamoGO section displays']
 
 export default class OrderConfirmation extends React.Component {
 
     static navigationOptions = {
-        header:null
+        header: null
     }
 
-    constructor(props){
+    constructor(props) {
         super(props);
-        this.state= {
-            isLoading:true
+        this.state = {
+            isLoading: true,
+            displayList: []
         }
     }
 
-    tempOrder = () =>{
+    tempOrder = () => {
         function s4() {
             return Math.floor((1 + Math.random()) * 0x10000)
-              .toString(16)
-              .substring(1);
-          }
-          return s4() + s4();
+                .toString(16)
+                .substring(1);
         }
+        return s4() + s4();
+    }
 
-    // loopRender = () => {
-    //     const forPrint = '';
-
-    //     for (let index = 0; index < this.state.cbd.length; index++) {
-    //         forPrint += this.state.cbd[index].value+' '+this.state.cbd[index].key
-    //     }
-    // }
-
-    async componentDidMount(){
-        try{
+    async componentDidMount() {
+        try {
             // TODO fetch with all props
             // its simple request with respone onDone.write to out database?
             // and then backend handles the request to suppliers?
 
-              this.forksVal = 0;
-              this.spoonsVal = 0;
-              this.chopsticksVal = 0;
-              this.foodContainers = 0;
-              this.bagsVal = 0;
-              this.soupBowls = 0;
-              this.displayList = [];
+            // this.forksVal = 0;
+            // this.spoonsVal = 0;
+            // this.chopsticksVal = 0;
+            // this.foodContainers = 0;
+            // this.bagsVal = 0;
+            // this.soupBowls = 0;
+            this.nameObj = {
+                forksVal: "Forks",
+                spoonsVal: "Spoons",
+                chopsticksVal: "Chopsticks",
+                foodContainers: "Food Containers",
+                bagsVal: "Bags",
+                soupBowls: "Soup Bowls"
+            }
+            this.displayList = [];
 
-              cbdList = this.props.navigation.getParam('cbd');
+            cbdList = this.props.navigation.getParam('objForSend');
 
-              for (let i = 0; i < cbdList.length; i++) {
-                  if (cbdList[i].key === 'forksVal') this.forksVal =cbdList[i].value;
-                  else if (cbdList[i].key === 'spoonsVal') this.spoonsVal=cbdList[i].value;
-                  else if (cbdList[i].key === 'chopsticksVal') this.chopsticksVal=cbdList[i].value;
-                  else if (cbdList[i].key === 'foodContainers') this.foodContainers=cbdList[i].value;
-                  else if (cbdList[i].key === 'bagsVal') this.bagsVal=cbdList[i].value;
-                  else if (cbdList[i].key === 'soupBowls') this.soupBowls=cbdList[i].value;
-                  if (cbdList[i].value !== 0){
-                    this.displayList.push(cbdList[i].key)
-                  }
-              }
+            await ApiConn.submitOrderSupply(cbdList)
+                .then((result) => {
+                    for (let i = 0; i < cbdList.length; i++) {
+                        if (cbdList[i].value !== 0) {
+                            this.displayList.push(cbdList[i])
+                            // cbdList[i][this.nameObj].key,cbdList[i].value
+                        }
+                    }
+                })
+                .catch((err) => {
+                    Config.log(3, "ReorderSupplies: CATCH: ERR: ", err);
+                })
+
 
 
             this.setState({
-                cbd:this.props.navigation.getParam('cbd'),
-                isLoading:false
+                isLoading: false,
+                displayList: this.displayList
             })
         }
         catch (error) {
             console.error(error);
         }
     }
-    
-    renderList = (keyName, value) => {
-        return(
+
+    renderListItem = (item) => {
+        console.log("DASDASDSADADSADSADSADSADSADASDA: ", item)
+        return (
             <View>
-                {(keyName === "forksVal") ? <Text>{value} Forks</Text> : null}
-                {(keyName === "spoonsVal") ? <Text>{value} Spoons</Text> : null}
-                {(keyName === "chopsticksVal") ? <Text>{value} Chopsticks</Text> : null}
-                {(keyName === "foodContainers") ? <Text>{value} Food Containers</Text> : null}
-                {(keyName === "bagsVal") ? <Text>{value} Bags</Text> : null}
-                {(keyName === "soupBowls") ? <Text>{value} Soup Bowls</Text> : null}
+                <Text style={{ color: "black" }}>{item.item.value} {this.nameObj[item.item.key]}</Text>
+
             </View>
         )
     }
 
-    render(){
+    render() {
 
-        if (this.state.isLoading == true){
-            return(
+        if (this.state.isLoading == true) {
+            return (
                 <View>
-                    <ActivityIndicator/>
+                    <ActivityIndicator />
                 </View>
 
             )
         }
-        else{
-            return(
+        else {
+            return (
                 <View>
-                    <Header style={styles.headerText} title="Order Confirmation" left={"back"}/>
+                    <Header style={styles.headerText} title="Order Confirmation" left={"back"} />
                     <Text>
                         Order #{this.tempOrder()}
                     </Text>
-                    <View>
+                    {/* <View>
                         {(this.displayList.indexOf('forksVal') !== -1) ? this.renderList("forksVal", this.forksVal) : null}
                         {(this.displayList.indexOf('spoonsVal') !== -1) ? this.renderList("spoonsVal", this.spoonsVal) : null}
                         {(this.displayList.indexOf('chopsticksVal') !== -1) ? this.renderList("chopsticksVal", this.chopsticksVal) : null}
                         {(this.displayList.indexOf('foodContainers') !== -1) ? this.renderList("foodContainers", this.foodContainers) : null}
                         {(this.displayList.indexOf('bagsVal') !== -1) ? this.renderList("bagsVal", this.bagsVal) : null}
                         {(this.displayList.indexOf('soupBowls') !== -1) ? this.renderList("soupBowls", this.soupBowls) : null}
-                    </View>
-                    <Text 
-                        style={{marginLeft:10, fontWeight:'bold', color:'black'}}>
-                            Order on {new Date().getDate()+'/'+new Date().getMonth() +'/'+ new Date().getFullYear()+' at '+new Date().getHours()+':'+new Date().getMinutes()}
+                    </View> */}
+                    <FlatList
+                        style={{ color: 'black' }}
+                        data={this.state.displayList}
+                        renderItem={(item) => this.renderListItem(item)}
+                        keyExtractor={(item, index) => index.toString()} />
+                    <Text
+                        style={{ marginLeft: 10, fontWeight: 'bold', color: 'black' }}>
+                        Order on {new Date().getDate() + '/' + new Date().getMonth() + '/' + new Date().getFullYear() + ' at ' + new Date().getHours() + ':' + new Date().getMinutes()}
                     </Text>
                 </View>
             )
         }
-        
+
     }
 }
 const styles = StyleSheet.create({

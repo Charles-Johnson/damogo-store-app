@@ -12,6 +12,7 @@ import {
     Alert,
     TimePickerAndroid,
     Picker,
+    ScrollView
 } from 'react-native';
 
 import ImagePicker from 'react-native-image-picker';

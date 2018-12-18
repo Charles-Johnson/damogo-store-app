@@ -5,6 +5,7 @@ import {
     TouchableOpacity,
     TextInput,
     StyleSheet,
+    ScrollView,
     Alert
 } from 'react-native'
 import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
@@ -71,15 +72,23 @@ class ReorderSupplies extends React.Component {
                     onPress: () => {
                         // TODO api request
                         // async await and then navigate
-                        this.props.navigation.navigate('OrderConfirmation', {
-                            cbd: [
-                                { 'key': 'forksVal', 'value': parseInt(this.state.forksVal) },
-                                { 'key': 'spoonsVal', 'value': parseInt(this.state.spoonsVal) },
-                                { 'key': 'chopsticksVal', 'value': parseInt(this.state.chopsticksVal) },
-                                { 'key': 'foodContainers', 'value': parseInt(this.state.foodContainers) },
-                                { 'key': 'bagsVal', 'value': parseInt(this.state.bagsVal) },
-                                { 'key': 'soupBowls', 'value': parseInt(this.state.soupBowls) }]
-                        })
+                        var cbd = [
+                            { 'key': 'forksVal', 'value': parseInt(this.state.forksVal) },
+                            { 'key': 'spoonsVal', 'value': parseInt(this.state.spoonsVal) },
+                            { 'key': 'chopsticksVal', 'value': parseInt(this.state.chopsticksVal) },
+                            { 'key': 'foodContainers', 'value': parseInt(this.state.foodContainers) },
+                            { 'key': 'bagsVal', 'value': parseInt(this.state.bagsVal) },
+                            { 'key': 'soupBowls', 'value': parseInt(this.state.soupBowls) }];
+                        var objForSend = []
+                        for (let i = 0; i < cbd.length; i++) {
+                            if (cbd[i].value !== 0) {
+                                objForSend.push(cbd[i]);
+                            }
+                        }
+                        this.props.navigation.navigate('OrderConfirmation', { objForSend: objForSend })
+
+
+
                     }
                 },], {
                     cancelable: false
@@ -146,7 +155,7 @@ class ReorderSupplies extends React.Component {
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title="Reorder Supplies" left={"back"} />
                 {/* {this.renderList("Forks","forksVal")} */}
-                <View style={styles.container}>
+                <ScrollView >
                     <View>
                         <Text style={styles.nameOfItem}>Forks</Text>
                     </View>
@@ -364,7 +373,7 @@ class ReorderSupplies extends React.Component {
                             SUBMIT ORDER
                             </Text>
                     </TouchableOpacity>
-                </View>
+                </ScrollView>
             </View>
         )
     }
