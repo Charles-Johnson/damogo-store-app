@@ -12,6 +12,7 @@ import {
 
 import Styles from './common/Styles';
 import Config from './common/Config';
+import DGText from './common/DGText';
 
 export default class SideDrawer extends React.Component {
 
@@ -121,6 +122,9 @@ export default class SideDrawer extends React.Component {
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
+                        </View>
+                        <View style={styles.versionWrapper}>
+                            <DGText style={styles.versionText}>a.0.1.0</DGText>
                         </View>
                     </ScrollView>
                 </View>
@@ -243,5 +247,13 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
         paddingBottom: 20,
         // borderWidth: 1, borderColor: 'green',
+    },
+    versionWrapper: {
+        position: 'absolute',
+        bottom: 10,
+        right: 5,
+    },
+    versionText: {
+        fontSize: 11,
     }
 });
