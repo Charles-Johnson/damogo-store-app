@@ -70,7 +70,6 @@ export default class EditTemplate extends React.Component {
         this.state = {
             refreshing: false,  // For spinner while saving template.
             refreshToggle: true,
-            imageUri: "",
         }
     }
 
@@ -142,10 +141,9 @@ export default class EditTemplate extends React.Component {
                     .then((results) => {
                         Config.log(5, "EditTemplate: changeImage: SUCCESS. New image URL: ", results[0]);
 
-                        this.setState({
-                            refreshing: false,
-                            imageUri: results[0],
-                        });
+                        this.image_path = results[0];
+
+                        this.setState({ refreshing: false, });
 
                         // this.props.navigation.goBack();  // Go back to the template list!
                         // ApiConn.getListOfTemplates();  // Force new list of templates!
@@ -291,7 +289,7 @@ export default class EditTemplate extends React.Component {
                 discount: this.discount,
                 pickup_start_time: this.pickup_start_time,
                 pickup_end_time: this.pickup_end_time,
-                image_path: this.state.imageUri,
+                image_path: this.image_path,
             }
 
             this.setState({ refreshing: true, });
@@ -435,8 +433,8 @@ export default class EditTemplate extends React.Component {
         }
 
         let templatePic = Config.images.noFoodPic;
-        if (this.state.imageUri !== "") templatePic = { uri: Config.apiUrl + this.state.imageUri };
-        else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
+        if (this.image_path !== "") templatePic = { uri: Config.apiUrl + this.image_path };
+        // else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
 
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the

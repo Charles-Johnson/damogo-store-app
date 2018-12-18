@@ -4,7 +4,6 @@ import {
     Text,
     View,
     FlatList,
-    // Dimensions,
     Image,
     TouchableOpacity,
     ActivityIndicator,
@@ -39,26 +38,19 @@ export default class AllTemplates extends React.Component {
     componentDidMount() {
         Config.log(3, "AllTemplates: componentDidMount.");
 
-        // Event Listener for orientation changes, for the Scrollview crappiness.
-        // Dimensions.addEventListener('change', () => {
-        //     this.setState({ refreshToggle: !this.state.refreshToggle, });
-        // });
-
         // Listen for any changes in the templates list.
-        Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);
+        Config.addTemplatesUpdatedListener(this.templatesUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        // Get templates from API server from beginning.
-        // ApiConn.getListOfTemplates(Config.pageSize, 0);
         this.refreshList();
     }
 
     componentWillUnmount() {
-        Config.log(5, "AllTemplates: componentWillUnmount.");
-        Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);
+        Config.log(3, "AllTemplates: componentWillUnmount.");
+        Config.removeTemplatesUpdatedListener(this.templatesUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
-    templatesUpdatedHandler = () => {
-        Config.log(5, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
+    templatesUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
+        Config.log(3, "AllTemplates: templatesUpdatedHandler: handler: List updated.");
 
         // this.currentOffset = Config.allPortions.length + Config.allSingles.length;
 
@@ -212,9 +204,6 @@ export default class AllTemplates extends React.Component {
 
     render() {
         Config.log(3, "AllTemplates: render.");
-
-        // Need to use Dimensions for the ScrollView crappiness.
-        // const fullWidth = Dimensions.get('window').width;
 
         let numItemsModal = null;
         if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
