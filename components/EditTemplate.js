@@ -10,6 +10,7 @@ import {
     Alert,
     TimePickerAndroid,
     Picker,
+    ScrollView
 } from 'react-native';
 
 import ImagePicker from 'react-native-image-picker';
@@ -441,7 +442,7 @@ export default class EditTemplate extends React.Component {
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
         // bottom margins.
         return (
-            <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
+            <ScrollView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <Header style={styles.headerText}
                         left="back"
@@ -543,7 +544,7 @@ export default class EditTemplate extends React.Component {
                     </View>
                 </View>
                 {loadingIcon}
-            </KeyboardAvoidingView>
+            </ScrollView>
         )
     }
 }

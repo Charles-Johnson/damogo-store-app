@@ -39,7 +39,7 @@ class SuppliesOrderHistory extends React.Component {
             isLoading: true,
             refreshToggle: true,
             refreshing: false,
-            filters: { filter_date: true },
+            filters: { filter_date: true, filter_word: "" },
             modalVisible: false,
             viewingRecent: true,
             offset: 0
@@ -55,11 +55,13 @@ class SuppliesOrderHistory extends React.Component {
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
     }
+
     setModalVisible(visible) {
         console.log("SuppliesOrderHistory setModalVisible called");
         this.setState({ modalVisible: visible })
     }
 
+    // Function for refreshing list with resetting the offset
     refreshList = async () => {
         console.log("refreshing list and the offset: ", this.state.offset, "filters: ", this.state.filters)
         // this.setState({ refreshing: true, });
@@ -68,71 +70,85 @@ class SuppliesOrderHistory extends React.Component {
 
             this.historyList = result;
             this.setState({
-                refreshToggle: !this.state.refreshToggle
+                refreshToggle: !this.state.refreshToggle,
+                offset: 0
             })
         }
         catch (err) {
             console.log("refreshList CATCH err: ", err)
         }
-        // ApiConn.getOrderHistory(this.state.filters, 0)
-        //     .then((result) => {
-        //         this.historyList = result;
-        //         this.setState({
-        //             refreshToggle: !this.state.refreshToggle
-        //         })
-        //         // this.setState({
-        //         //     refreshing: false
-        //         // })
-        //     })
-        //     .catch((err) => {
-        //         Config.log(3, "SuppliesOrderHistory: getOrderHistory: CATCH: ERR: " + err);
-        //         // this.setState({
-        //         //     refreshing: false
-        //         // })
-        //     })
     }
 
-
+    // on modal when applying filter
+    // close modal, refresh list, and scroll to top
     okPressed() {
         this.setModalVisible(!this.state.modalVisible);
         this.refreshList();
-    }
+        this.flatListRef.scrollToOffset({ animated: true, offset: 0 });
 
+    }
+    // just a view on which window now is open
     filterItemPressed(inValue) {
         if ((inValue === 'RECENT' && !this.state.viewingRecent)
             || (inValue === 'ORDER' && this.state.viewingRecent)) {
+            console.log("filterItemPressed pressed: ", this.state.viewingRecent)
             this.setState({
                 viewingRecent: !this.state.viewingRecent
             });  // Reset state for refresh.
         }
     }
+
+    // Filtering by recent items
     filterItemRecent(inValue) {
         if (inValue === 'MOST RECENT') {
             console.log("MOST RECENT: ", this.state.filters)
+            // applying new filter will reset other options with "" 
+            // and rest the offset cuz its new request
             this.setState({
                 filters: {
                     ...this.state.filters,
-                    filter_date: true
-                }
+                    filter_date: true,
+                    filter_word: ""
+
+                },
+                offset: 0
             })
         }
         else if (inValue === 'EARLIEST DATE') {
             console.log("EARLIEST DATE: ", this.state.filters)
-
+            // applying new filter will reset other options with "" 
+            // and rest the offset cuz its new request
             this.setState({
                 filters: {
                     ...this.state.filters,
-                    filter_date: false
-                }
+                    filter_date: false,
+                    filter_word: ""
+                },
+                offset: 0
             })
         }
 
 
     }
+    // Filtering by word
+    filterItemWord(inValue) {
+        console.log("filterItemWord pressed state: ", this.state.filters.filter_word);
+        // applying new filter will reset other options with "" 
+        // and rest the offset cuz its new request
+        this.setState({
+            filters: {
+                ...this.state.filters,
+                filter_word: inValue,
+                filter_date: ""
+            },
+            offset: 0
+        })
+
+    }
 
 
 
-
+    // render for each item for FLatlist
     renderItemList = (item) => {
         return (
             <View style={[Styles.common.itemOuterView, styles.tempLonger]}>
@@ -158,48 +174,70 @@ class SuppliesOrderHistory extends React.Component {
             </View>)
     }
 
+    // render modal for RECENT tab
     renderRecent = () => {
         const custStyle = StyleSheet.flatten({ width: 200 });  // Flatten back to standard object to send to child.
 
         return (
+            //  enabled = filter_date === true:
+            //      triple equal for empty string ""
+            //      on reset it doesnt produce true on ""==false
             <View>
-                <FilterButton custStyle={custStyle} value='MOST RECENT' enabled={(this.state.filters.filter_date)} onPress={(inValue) => this.filterItemRecent(inValue)} />
-                <FilterButton custStyle={custStyle} value='EARLIEST DATE' enabled={(!this.state.filters.filter_date)} onPress={(inValue) => this.filterItemRecent(inValue)} />
+                <FilterButton custStyle={custStyle} value='MOST RECENT' enabled={(this.state.filters.filter_date === true)} onPress={(inValue) => this.filterItemRecent(inValue)} />
+                <FilterButton custStyle={custStyle} value='EARLIEST DATE' enabled={(this.state.filters.filter_date === false)} onPress={(inValue) => this.filterItemRecent(inValue)} />
             </View>
         )
     }
 
+    // render modal for filter by word tab 
     renderOrder = () => {
+        const custStyle = StyleSheet.flatten({ width: 150, height: 20 });  // Flatten back to standard object to send to child.
 
         return (
             <View>
-                {/* <FilterButton custStyle={custStyle} value='RECENT' enabled={(this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                <FilterButton custStyle={custStyle} value='ORDER' enabled={(!this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} /> */}
+                <Text>What to show first?</Text>
+                <FilterButton custStyle={custStyle} value='FORKS' enabled={(this.state.filters.filter_word === "FORKS")} onPress={(inValue) => this.filterItemWord(inValue)} />
+                <FilterButton custStyle={custStyle} value='SPOONS' enabled={(this.state.filters.filter_word === "SPOONS")} onPress={(inValue) => this.filterItemWord(inValue)} />
+                <FilterButton custStyle={custStyle} value='CHOPSTICKS' enabled={(this.state.filters.filter_word === "CHOPSTICKS")} onPress={(inValue) => this.filterItemWord(inValue)} />
+                <FilterButton custStyle={custStyle} value='FOOD CONTAINERS' enabled={(this.state.filters.filter_word === "FOOD CONTAINERS")} onPress={(inValue) => this.filterItemWord(inValue)} />
+                <FilterButton custStyle={custStyle} value='BAGS' enabled={(this.state.filters.filter_word === "BAGS")} onPress={(inValue) => this.filterItemWord(inValue)} />
+                <FilterButton custStyle={custStyle} value='SOUP BOWLS' enabled={(this.state.filters.filter_word === "SOUP BOWLS")} onPress={(inValue) => this.filterItemWord(inValue)} />
             </View>
         )
     }
 
+    // function for lazy loading
     lazyLoading = () => {
-        console.log("LAZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY")
+        console.log("lazyLoading: call")
         this.setState(
             {
                 offset: this.state.offset + this.historyList.length,
-                refreshing: true
             },
             () => {
                 console.log("lazyloading setted the offset to: ", this.state.offset);
 
                 ApiConn.getOrderHistory(this.state.filters, this.state.offset)
                     .then((result) => {
-                        this.historyList.push(result),
+                        console.log("lazyLoading result: ", result)
+                        console.log("this.historyList b4: ", this.historyList)
+                        if (result == true) {
+                            console.log("result is true")
+                        }
+                        else {
+                            var tempList = this.historyList.concat(result)
+                            this.historyList = tempList
+                            console.log("this.historyList after: ", this.historyList)
+
                             this.setState({
-                                refreshing: false
+                                refreshToggle: !this.state.refreshToggle
                             })
+                        }
+
                     })
                     .catch((err) => {
                         Config.log(3, "SuppliesOrderHistory: lazyLoading: CATCH: ERR: " + err);
                         this.setState({
-                            refreshing: false
+                            refreshToggle: !this.state.refreshToggle
                         })
                     })
             })
@@ -231,7 +269,7 @@ class SuppliesOrderHistory extends React.Component {
                                     <TouchableOpacity style={[styles.submitButton, styles.cancelButton]} onPress={() => this.setModalVisible(!this.state.modalVisible)}>
                                         <Text style={[styles.submitButtonText, styles.cancelButtonText]}>Cancel</Text>
                                     </TouchableOpacity>
-                                    <TouchableOpacity style={styles.submitButton} onPress={() => this.refreshList()}>
+                                    <TouchableOpacity style={styles.submitButton} onPress={() => this.okPressed()}>
                                         <Text style={styles.submitButtonText}>OK</Text>
                                     </TouchableOpacity>
                                 </View>
@@ -248,6 +286,7 @@ class SuppliesOrderHistory extends React.Component {
                     left={"back"}
                     right={{ icon: '\uf0b0', onPress: () => this.setModalVisible(!this.state.modalVisible) }} />
                 <FlatList
+                    ref={(ref) => { this.flatListRef = ref; }}
                     refreshing={this.state.refreshing}
                     onRefresh={() => this.refreshList()}
                     style={styles.flatList}

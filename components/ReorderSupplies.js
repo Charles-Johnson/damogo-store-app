@@ -5,6 +5,7 @@ import {
     TouchableOpacity,
     TextInput,
     StyleSheet,
+    ScrollView,
     Alert
 } from 'react-native'
 import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
@@ -154,7 +155,7 @@ class ReorderSupplies extends React.Component {
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title="Reorder Supplies" left={"back"} />
                 {/* {this.renderList("Forks","forksVal")} */}
-                <View style={styles.container}>
+                <ScrollView >
                     <View>
                         <Text style={styles.nameOfItem}>Forks</Text>
                     </View>
@@ -372,7 +373,7 @@ class ReorderSupplies extends React.Component {
                             SUBMIT ORDER
                             </Text>
                     </TouchableOpacity>
-                </View>
+                </ScrollView>
             </View>
         )
     }
