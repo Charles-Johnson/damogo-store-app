@@ -50,7 +50,7 @@ class ApiConn {
                     }
                 })
                 .catch((err) => {
-                    Config.log(1, "ApiConn: fetchJson: fetch: CATCH: address:", address, "err:", err);
+                    Config.log(1, "Start ApiConn: fetchJson: fetch: CATCH: address:", Config.apiUrl + address, "err:", err);
                     reject("Server Error: Unable to complete request.");
                 })
         });
@@ -512,13 +512,15 @@ class ApiConn {
                 });
         });
     }
-    getOrderHistory = function (filters) {
+    getOrderHistory = function (filters, offset) {
         const jsonObj = {
             route: 'get_supply_list',
             session_id: Config.sessionToken,
             params: {
                 filters: {
-                    order_date: filters.order_date.getFullYear() + "-" + (filters.order_date.getMonth() + 1) + "-" + filters.order_date.getDate()
+                    filter_date: filters.filter_date,
+                    filter_word: filters.filter_word || "",
+                    offset: offset
                 }
             }
         }

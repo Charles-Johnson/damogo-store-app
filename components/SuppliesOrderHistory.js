@@ -10,6 +10,7 @@ import {
     FlatList,
     StyleSheet,
     Alert,
+    DatePickerAndroid,
     Modal
 } from 'react-native'
 import { DrawerNavigator, TabNavigator, createBottomTabNavigator, createStackNavigator } from 'react-navigation'
@@ -20,6 +21,8 @@ import FilterButton from './common/FilterButton';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
+
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 class SuppliesOrderHistory extends React.Component {
 
@@ -36,17 +39,14 @@ class SuppliesOrderHistory extends React.Component {
             isLoading: true,
             refreshToggle: true,
             refreshing: false,
-            filters: { order_date: new Date() },
+            filters: { filter_date: true },
             modalVisible: false,
-            viewingRecent: true
+            viewingRecent: true,
+            offset: 0
         }
     }
     historyList = [];
-    // TODO filter logic:
-    // componentDidMount get the filters from config
-    // if not exists default filters
-    // after applying filters set ti async and config
-    // filter page
+
     async componentDidMount() {
 
         await this.refreshList();
@@ -55,24 +55,47 @@ class SuppliesOrderHistory extends React.Component {
             this.setState({ refreshToggle: !this.state.refreshToggle, });
         });
     }
+    setModalVisible(visible) {
+        console.log("SuppliesOrderHistory setModalVisible called");
+        this.setState({ modalVisible: visible })
+    }
 
-    refreshList = () => {
+    refreshList = async () => {
+        console.log("refreshing list and the offset: ", this.state.offset, "filters: ", this.state.filters)
+        // this.setState({ refreshing: true, });
+        try {
+            const result = await ApiConn.getOrderHistory(this.state.filters, 0);
 
-        this.setState({ refreshing: true, });
-
-        ApiConn.getOrderHistory(this.state.filters)
-            .then((result) => {
-                this.historyList = result,
-                    this.setState({
-                        refreshing: false
-                    })
+            this.historyList = result;
+            this.setState({
+                refreshToggle: !this.state.refreshToggle
             })
-            .catch((err) => {
-                Config.log(3, "SuppliesOrderHistory: getOrderHistory: CATCH: ERR: " + err);
-                this.setState({
-                    refreshing: false
-                })
-            })
+        }
+        catch (err) {
+            console.log("refreshList CATCH err: ", err)
+        }
+        // ApiConn.getOrderHistory(this.state.filters, 0)
+        //     .then((result) => {
+        //         this.historyList = result;
+        //         this.setState({
+        //             refreshToggle: !this.state.refreshToggle
+        //         })
+        //         // this.setState({
+        //         //     refreshing: false
+        //         // })
+        //     })
+        //     .catch((err) => {
+        //         Config.log(3, "SuppliesOrderHistory: getOrderHistory: CATCH: ERR: " + err);
+        //         // this.setState({
+        //         //     refreshing: false
+        //         // })
+        //     })
+    }
+
+
+    okPressed() {
+        this.setModalVisible(!this.state.modalVisible);
+        this.refreshList();
     }
 
     filterItemPressed(inValue) {
@@ -83,14 +106,36 @@ class SuppliesOrderHistory extends React.Component {
             });  // Reset state for refresh.
         }
     }
+    filterItemRecent(inValue) {
+        if (inValue === 'MOST RECENT') {
+            console.log("MOST RECENT: ", this.state.filters)
+            this.setState({
+                filters: {
+                    ...this.state.filters,
+                    filter_date: true
+                }
+            })
+        }
+        else if (inValue === 'EARLIEST DATE') {
+            console.log("EARLIEST DATE: ", this.state.filters)
 
-    setModalVisible(visible) {
-        this.setState({ modalVisible: visible })
+            this.setState({
+                filters: {
+                    ...this.state.filters,
+                    filter_date: false
+                }
+            })
+        }
+
+
     }
+
+
+
 
     renderItemList = (item) => {
         return (
-            <View style={Styles.common.itemOuterView}>
+            <View style={[Styles.common.itemOuterView, styles.tempLonger]}>
                 <View style={Styles.common.itemInnerView}>
                     <View style={Styles.common.itemTextWrapper}>
                         <Text>
@@ -114,23 +159,12 @@ class SuppliesOrderHistory extends React.Component {
     }
 
     renderRecent = () => {
+        const custStyle = StyleSheet.flatten({ width: 200 });  // Flatten back to standard object to send to child.
 
         return (
             <View>
-                <TouchableOpacity>
-                    <View>
-                        <Text>
-                            Most recent date
-                        </Text>
-                    </View>
-                </TouchableOpacity>
-                <TouchableOpacity>
-                    <View>
-                        <Text>
-                            Earliest date
-                        </Text>
-                    </View>
-                </TouchableOpacity>
+                <FilterButton custStyle={custStyle} value='MOST RECENT' enabled={(this.state.filters.filter_date)} onPress={(inValue) => this.filterItemRecent(inValue)} />
+                <FilterButton custStyle={custStyle} value='EARLIEST DATE' enabled={(!this.state.filters.filter_date)} onPress={(inValue) => this.filterItemRecent(inValue)} />
             </View>
         )
     }
@@ -139,19 +173,38 @@ class SuppliesOrderHistory extends React.Component {
 
         return (
             <View>
-                <TouchableOpacity>
-                    <Text>
-                        DADADADADAD
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity>
-                    <Text>
-                        DADADADA
-                    </Text>
-                </TouchableOpacity>
+                {/* <FilterButton custStyle={custStyle} value='RECENT' enabled={(this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
+                <FilterButton custStyle={custStyle} value='ORDER' enabled={(!this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} /> */}
             </View>
         )
     }
+
+    lazyLoading = () => {
+        console.log("LAZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY")
+        this.setState(
+            {
+                offset: this.state.offset + this.historyList.length,
+                refreshing: true
+            },
+            () => {
+                console.log("lazyloading setted the offset to: ", this.state.offset);
+
+                ApiConn.getOrderHistory(this.state.filters, this.state.offset)
+                    .then((result) => {
+                        this.historyList.push(result),
+                            this.setState({
+                                refreshing: false
+                            })
+                    })
+                    .catch((err) => {
+                        Config.log(3, "SuppliesOrderHistory: lazyLoading: CATCH: ERR: " + err);
+                        this.setState({
+                            refreshing: false
+                        })
+                    })
+            })
+    }
+
     render() {
 
         const fullWidth = Dimensions.get('window').width
@@ -167,16 +220,21 @@ class SuppliesOrderHistory extends React.Component {
                     <TouchableOpacity
                         style={styles.modalOpacity}
                         onPress={() => this.setModalVisible(!this.state.modalVisible)}>
-                        <TouchableWithoutFeedback
-                            style={styles.modalView}>
-                            <View
-                                style={styles.modalMain}>
-                                <View
-                                    style={styles.modalView}>
+                        <TouchableWithoutFeedback style={styles.modalView}>
+                            <View style={styles.modalMain}>
+                                <View style={styles.modalHeader}>
                                     <FilterButton custStyle={custStyle} value='RECENT' enabled={(this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
                                     <FilterButton custStyle={custStyle} value='ORDER' enabled={(!this.state.viewingRecent)} onPress={(inValue) => this.filterItemPressed(inValue)} />
                                 </View>
                                 {(this.state.viewingRecent) ? this.renderRecent() : this.renderOrder()}
+                                <View>
+                                    <TouchableOpacity style={[styles.submitButton, styles.cancelButton]} onPress={() => this.setModalVisible(!this.state.modalVisible)}>
+                                        <Text style={[styles.submitButtonText, styles.cancelButtonText]}>Cancel</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={styles.submitButton} onPress={() => this.refreshList()}>
+                                        <Text style={styles.submitButtonText}>OK</Text>
+                                    </TouchableOpacity>
+                                </View>
                             </View>
                         </TouchableWithoutFeedback>
                     </TouchableOpacity>
@@ -189,19 +247,24 @@ class SuppliesOrderHistory extends React.Component {
                     navigation={this.props.navigation}
                     left={"back"}
                     right={{ icon: '\uf0b0', onPress: () => this.setModalVisible(!this.state.modalVisible) }} />
-                <ScrollView
+                {/* <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }} refreshControl={
                         <RefreshControl
                             refreshing={this.state.refreshing}
                             onRefresh={() => this.refreshList()}>
-                        </RefreshControl>}>
-                    <FlatList
-                        style={styles.flatList}
-                        data={this.historyList}
-                        renderItem={this.renderItemList}
-                        keyExtractor={(item, index) => index.toString()} />
-                </ScrollView>
-                <Text style={{ color: 'white', fontSize: 15 }}>Supplies Order History</Text>
+                        </RefreshControl>}> */}
+                <FlatList
+                    refreshing={this.state.refreshing}
+                    onRefresh={() => this.refreshList()}
+                    style={styles.flatList}
+                    data={this.historyList}
+                    extraData={this.state.refreshToggle}
+                    onEndReached={this.lazyLoading}
+                    onEndReachedThreshold={0.1}
+                    renderItem={this.renderItemList}
+                    keyExtractor={(item, index) => index.toString()} />
+                {/* </ScrollView> */}
+                {/* <Text style={{ color: 'white', fontSize: 15 }}>Supplies Order History</Text> */}
             </View>
         )
     }
@@ -214,6 +277,9 @@ const styles = StyleSheet.create({
 
     flatList: {
         width: Dimensions.get('window').width - 12
+    },
+    tempLonger: {
+        height: 200
     },
     itemText: {
         color: Styles.colors.textBlue
@@ -238,11 +304,20 @@ const styles = StyleSheet.create({
         width: 250,
         height: 300,
         backgroundColor: Styles.colors.backgroundWhite,
-        justifyContent: 'center',
+        justifyContent: 'space-between',
         // alignItems: 'center',
         borderRadius: 5,
-        padding: 30,
+        // padding: 30,
         flexDirection: 'column'
+    },
+    modalHeader: {
+        width: 250,
+        height: 25,
+        backgroundColor: Styles.colors.backgroundWhite,
+        justifyContent: 'center',
+        // borderRadius: 5,
+        paddingTop: 10,
+        flexDirection: 'row'
     },
     submitArea: {
         width: '100%',
