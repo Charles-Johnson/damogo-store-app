@@ -5,12 +5,15 @@ import {
 
 import Lang from './Lang';
 
+import BuildVersion from '../../build.json';
+
 class Config {
+    versionNum = "a.0.1.1";
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
-    apiUrl = "https://damogoapi.wcoding.com:8844/";
+    // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.101/";
-    // apiUrl = "http://10.0.0.115/";
+    apiUrl = "http://10.0.0.115/";
 
     customerServiceEmail = "cs@damogo.com";
 
@@ -78,6 +81,20 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
+
+        if (typeof BuildVersion !== "undefined" && BuildVersion !== null) {
+            if (this.exists("version", BuildVersion)) {
+                this.versionNum = `${BuildVersion.version.status}.${BuildVersion.version.major}.${BuildVersion.version.minor}.${BuildVersion.version.maintenance}`;
+            }
+
+            if (this.exists("debug", BuildVersion)) { this.LOG_LEVEL = parseInt(BuildVersion.debug); }
+
+            if (this.exists("apiUrl", BuildVersion)) { this.apiUrl = BuildVersion.apiUrl; }
+
+            if (this.exists("stub", BuildVersion)) { this.STUB_DATA = (BuildVersion.stub === "true"); }
+
+            if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = (BuildVersion.errorAlerts === "true"); }
+        }
 
         return new Promise(async (resolve, reject) => {
             // async function () {

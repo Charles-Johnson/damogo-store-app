@@ -6,6 +6,7 @@ import {
     Dimensions,
     Animated,
     Text,
+    Alert,
 } from 'react-native';
 
 import Config from './common/Config';
@@ -28,18 +29,27 @@ export default class ScanQR extends React.Component {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
             this.data = evt.data;
 
-            jsonObj = JSON.parse(this.data);
+            let jsonObj = null;
 
-            ApiConn.getOfferByReceipt(jsonObj.receipt_code)
-                .then((item) => {
-                    Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
+            try { jsonObj = JSON.parse(this.data); }
+            catch (e) { Config.log(1, "ScanQR: handleBarCodeRead: Invalid QR Code: item:", this.data); }
 
-                    this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
-                })
-                .catch((error) => {
-                    this.setState({ refreshing: false, });
-                    Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
-                });
+            if (jsonObj !== null) {
+
+                ApiConn.getOfferByReceipt(jsonObj.receipt_code)
+                    .then((item) => {
+                        Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
+
+                        this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
+                    })
+                    .catch((error) => {
+                        this.setState({ refreshing: false, });
+                        Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
+                    });
+            }
+            else {
+                Alert.alert("Invalid QR Code", "Unfortunately, this is not a valid Damogo QR order code.");
+            }
         }
     }
 

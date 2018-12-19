@@ -60,7 +60,7 @@ export default class EditTemplate extends React.Component {
     }
 
     componentDidMount() {
-        BackHandler.addEventListener('hardwareBackPress', () => this.handleBackPress());
+        BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
 
         // If something was passed in, let's start processing for local use!
         // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
@@ -98,10 +98,10 @@ export default class EditTemplate extends React.Component {
     }
 
     componentWillUnmount() {
-        BackHandler.removeEventListener('hardwareBackPress', () => this.handleBackPress());
+        BackHandler.removeEventListener('hardwareBackPress', this.handleBackPress);
     }
 
-    handleBackPress() {
+    handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
         Config.log(3, "EditTemplate: backPressed.");
 
         Config.log(5, "EditTemplate: backPressed: this.changesMade:", this.changesMade);
@@ -247,7 +247,7 @@ export default class EditTemplate extends React.Component {
             }
         }
 
-        Config.log(5, "EditTemplate: validateInputString: this:", this);
+        // Config.log(5, "EditTemplate: validateInputString: this:", this);
         // if (Object.keys(this).length > 0) { this.setState(this); }  // Update state if we changed anything.
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
@@ -446,12 +446,12 @@ export default class EditTemplate extends React.Component {
     }
 
     render() {
-        Config.log(3, "EditTemplate: render: this:", this);
+        // Config.log(3, "EditTemplate: render: this:", this);
 
         let unitComponent = null;
         if (this.type === 'P') {
             unitComponent = (
-                <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper, , this.unitCustomBackground]}>
+                <View style={[Styles.common.textInputWrapper, styles.inputPickerWrapper, this.unitCustomBackground]}>
                     {this.renderPickerItems()}
                 </View>
             )

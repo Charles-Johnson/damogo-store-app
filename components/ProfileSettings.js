@@ -47,11 +47,11 @@ export default class ProfileSettings extends React.Component {
     }
 
     componentDidMount() {
-        BackHandler.addEventListener('hardwareBackPress', () => this.handleBackPress());
+        BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
     }
 
     componentWillUnmount() {
-        BackHandler.removeEventListener('hardwareBackPress', () => this.handleBackPress());
+        BackHandler.removeEventListener('hardwareBackPress', this.handleBackPress);
     }
 
     // When the user clicks on the image to change it.
@@ -124,7 +124,7 @@ export default class ProfileSettings extends React.Component {
             });
     }
 
-    handleBackPress() {
+    handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
         Config.log(3, "ProfileSettings: backPressed.");
 
         Config.log(5, "ProfileSettings: backPressed: this.changesMade:", this.changesMade);

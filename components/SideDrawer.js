@@ -80,7 +80,7 @@ export default class SideDrawer extends React.Component {
     }
 
     render() {
-        Config.log(5, "SideDrawer: render: this.props:", this.props);
+        // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
         let profilePic = Config.images.noFoodPic;
         if (Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
@@ -124,7 +124,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('SignOut')}
                         </View>
                         <View style={styles.versionWrapper}>
-                            <DGText style={styles.versionText}>a.0.1.0</DGText>
+                            <DGText style={styles.versionText}>{Config.versionNum}</DGText>
                         </View>
                     </ScrollView>
                 </View>
@@ -254,6 +254,6 @@ const styles = StyleSheet.create({
         right: 5,
     },
     versionText: {
-        fontSize: 11,
+        fontSize: 10,
     }
 });
