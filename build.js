@@ -13,7 +13,7 @@ fs.readFile('build.json', function (err, content) {
         console.log("Incrementing build number...");
         jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
 
-        console.log("Setting LOG_LEVEL...");
+        console.log("Setting LOG_LEVEL to 0...");
         jsonObj.debug = 0;
 
         console.log("API URL set to release endpoint...");
@@ -26,19 +26,20 @@ fs.readFile('build.json', function (err, content) {
         jsonObj.errorAlerts = false;
     }
     else {
-        console.log("Incrementing build number...");
-        jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
+        // console.log("Incrementing build number...");
+        // jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
 
-        console.log("Setting LOG_LEVEL...");
+        console.log("Setting LOG_LEVEL to 5...");
         jsonObj.debug = 5;
 
-        console.log("API URL set to release endpoint...");
-        jsonObj.apiUrl = "http://192.168.1.101/";
+        console.log("API URL set to debug endpoint...");
+        // jsonObj.apiUrl = "http://192.168.1.101/";
+        jsonObj.apiUrl = "http://10.0.0.10/";
 
         console.log("Turning off STUBs...");
         jsonObj.stub = false;
 
-        console.log("Turning off ERROR_ALERTs...");
+        console.log("Turning on ERROR_ALERTs...");
         jsonObj.errorAlerts = true;
     }
 

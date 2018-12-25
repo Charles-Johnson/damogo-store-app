@@ -6,6 +6,7 @@ class Lang {
         alertSave: "SAVE",
         alertSubmit: "SUBMIT",
         alertDelete: "DELETE",
+        alertOk: "OK",
         currencySymbolPrefix: "",
         currencySymbolPostfix: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -172,6 +173,8 @@ class Lang {
         orderSupplyFiltersContainers: "CONTAINERS",
         orderSupplyFiltersBags: "BAGS",
         orderSupplyFiltersBowls: "BOWLS",
+        alertCamerPermissionTitle: "Camera Permissions",
+        alertCamerPermissionText: "We need your permission to use your camera phone.",
         // Terms and Conditions
         termsAndConditionsText: `
 Damogo Terms and Conditions ("Terms")

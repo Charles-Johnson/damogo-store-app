@@ -7,6 +7,7 @@ import {
     Animated,
     Text,
     Alert,
+    Vibration,
 } from 'react-native';
 
 import Config from './common/Config';
@@ -27,6 +28,8 @@ export default class ScanQR extends React.Component {
 
         if (this.data === "" && Config.exists('data', evt)) {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
+
+            Vibration.vibrate();
             this.data = evt.data;
 
             let jsonObj = null;
@@ -34,8 +37,7 @@ export default class ScanQR extends React.Component {
             try { jsonObj = JSON.parse(this.data); }
             catch (e) { Config.log(1, "ScanQR: handleBarCodeRead: Invalid QR Code: item:", this.data); }
 
-            if (jsonObj !== null) {
-
+            if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {  // QR Code needs to contain JSON and a receipt_code property.
                 ApiConn.getOfferByReceipt(jsonObj.receipt_code)
                     .then((item) => {
                         Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
@@ -48,7 +50,18 @@ export default class ScanQR extends React.Component {
                     });
             }
             else {
-                Alert.alert("Invalid QR Code", "Unfortunately, this is not a valid Damogo QR order code.");
+                Alert.alert(
+                    "Invalid QR Code",
+                    "Unfortunately, this is not a valid Damogo QR order code. Please try another code." + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
+                    [
+                        {
+                            text: Config.i18n("alertOk"),
+                            onPress: () => { this.data = ""; },  // Reset the data field to allow for another scan.
+                            style: 'cancel'
+                        },
+                    ]
+
+                );
             }
         }
     }
@@ -72,8 +85,8 @@ export default class ScanQR extends React.Component {
                         //     // console.log(barcodes)
                         //     alert("Barcode Found! \nType: " + barcodes[0].type + "\nData: " + barcodes[0].data);
                         // }}
-                        permissionDialogTitle={'Permission to use camera'}
-                        permissionDialogMessage={'We need your permission to use your camera phone'}
+                        permissionDialogTitle={Config.i18n("alertCamerPermissionTitle")}
+                        permissionDialogMessage={Config.i18n("alertCamerPermissionText")}
                         {...this.props.cameraProps}
                     >
                         <View style={styles.rectangleContainer}>

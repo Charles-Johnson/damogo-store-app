@@ -12,7 +12,7 @@ import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
 
-class SplashScreen extends React.Component {
+export default class SplashScreen extends React.Component {
     async componentDidMount() {
         Config.log(3, "SplashScreen: componentDidMount.");
 
@@ -39,7 +39,9 @@ class SplashScreen extends React.Component {
                 if (storeData.store_name === Config.storeName) {
                     Config.setNonAsyncKeys(storeData);  // Set the store data into Config.
 
-                    this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
+                    // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
+                    this.waitAndMoveTo("MainDrawer");
+
                     return;  // Short-circuit return.
                 }
             }
@@ -113,6 +115,3 @@ class SplashScreen extends React.Component {
         )
     }
 }
-
-// export default withNavigation(SplashScreen);
-export default SplashScreen;
