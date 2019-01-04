@@ -1,15 +1,13 @@
 import React from 'react';
 import {
     StyleSheet,
-    View,
-    TouchableOpacity,
+    Text,
 } from 'react-native';
 
 import { withNavigation } from 'react-navigation';
 
 import Config from './Config';
 import Styles from './Styles';
-import DGText from './DGText';
 
 class DGSoldOffersBadge extends React.Component {
 
@@ -32,6 +30,9 @@ class DGSoldOffersBadge extends React.Component {
 
     fetchCountBadge = () => {
         Config.log(3, "DGSoldOffersBadge: fetchCountBadge.");
+        // Config.log(5, "DGSoldOffersBadge: fetchCoundBadge: numNewSold:", Config.numNewSold);
+
+        this.setState({ count: Config.numNewSold, });
 
         // connectApi.item(URL)
         //     .then(number => {
@@ -60,13 +61,14 @@ const styles = StyleSheet.create({
         // zIndex: '100',
         // width: 15,
         // lineHeight: 15,
-        top: 5,
+        top: -5,
+        left: 20,
         // left: 10,
         textAlign: 'center',
         textAlignVertical: 'center',
         includeFontPadding: false,
         borderRadius: 20,
-        borderWidth: 2, borderColor: Styles.colors.backgroundWhite,
+        // borderWidth: 2, borderColor: Styles.colors.backgroundWhite,
     }
 });
 

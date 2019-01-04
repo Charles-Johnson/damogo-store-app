@@ -380,6 +380,31 @@ class ApiConn {
         });
     }
 
+    cancelOrderByReceiptCode = function (inReceiptCode) {
+        Config.log(3, "ApiConn: cancelOrderByReceiptCode: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'cancel_order',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: cancelOrderByReceiptCode: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
     soldOffer = function (inOfferId) {
         Config.log(3, "ApiConn: soldOffer: inOfferId:", inOfferId);
 
@@ -420,6 +445,31 @@ class ApiConn {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: pickupOffer: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    pickupOrderByReceiptCode = function (inReceiptCode) {
+        Config.log(3, "ApiConn: pickupOrderByReceiptCode: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'pickedup_order',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: pickupOrderByReceiptCode: result:", result);
                     resolve();
                 })
                 .catch((error) => {

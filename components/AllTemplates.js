@@ -121,7 +121,7 @@ export default class AllTemplates extends React.Component {
 
                                     setTimeout(() => {
                                         this.setState({ successModalVisible: false, });
-                                    }, 3000)
+                                    }, 2000)
 
                                     // TODO: Force refresh of Offers page?
 
@@ -190,7 +190,7 @@ export default class AllTemplates extends React.Component {
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
                                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
-                                <DGText style={styles.itemTextAvailableTimesText}>{thisItem.item.pickup_start_time} - {thisItem.item.pickup_end_time}</DGText>
+                                <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
                             </View>
                         </View>
                     </TouchableOpacity>

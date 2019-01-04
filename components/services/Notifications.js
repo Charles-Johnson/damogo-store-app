@@ -8,7 +8,7 @@ import firebase from 'react-native-firebase';
 
 import Config from '../common/Config';
 
-// import apiConn from '../services/ApiConn';
+import ApiConn from '../services/ApiConn';
 
 class Notifications {
     async getDeviceToken() {
@@ -166,10 +166,12 @@ class Notifications {
 
             if (Config.exists('_data', inNotification)) {
                 if (Config.exists('type', inNotification._data)) {
-                    if (inNotification._data.type === "SOLDOFFER") {
+                    ApiConn.getNumSoldOffers();
+
+                    if (inNotification._data.type === "NEWORDER") {
                         Alert.alert(
                             Config.i18n("notificationsSoldOfferTitle"),
-                            COnfig.i18n("notificationsSoldOfferText"),
+                            Config.i18n("notificationsSoldOfferText"),
                             [
                                 {
                                     text: Config.i18n("alertCancel"),
@@ -178,11 +180,8 @@ class Notifications {
                                 {
                                     text: Config.i18n("alertOk"),
                                     onPress: () => {
-                                        // console.log('what is going on?', this.props.navigation);
-                                        // navigatorService.navigate('TalkOrAlarm', {
-                                        //     imagePath,
-                                        //     rtsp
-                                        // })
+                                        ApiConn.getListOfOffers(new Date(), []);  // Force getting new orders.
+
                                         Config.mainNavigation.navigate(
                                             "AllOffers",
                                             // "OrderDetail",

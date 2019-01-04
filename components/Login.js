@@ -15,6 +15,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import LoadingPopup from './common/LoadingPopup';
 import DGButton from './common/DGButton';
+import DGLanguageToggle from './common/DGLanguageToggle';
 
 import ApiConn from './services/ApiConn';
 
@@ -24,7 +25,9 @@ import { StackActions, NavigationActions } from 'react-navigation';
 export default class StoreLogin extends React.Component {
     constructor(props) {
         super(props);
+
         this.state = {
+            toggleRefresh: false,
             requestLoading: false,  // Loading spinner.
             email: "",
             pass: "",
@@ -108,6 +111,10 @@ export default class StoreLogin extends React.Component {
         else {
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    <DGLanguageToggle
+                        textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
+                        onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
+                    />
                     <View style={styles.logoBannerWrapper}>
                         <Image
                             style={styles.logoImg}

@@ -16,18 +16,24 @@ import Header from './common/Header';
 
 import { RNCamera as Camera } from 'react-native-camera';
 import ApiConn from './services/ApiConn';
+import LoadingPopup from './common/LoadingPopup';
 
 export default class ScanQR extends React.Component {
-    constructor() {
-        super();
-        this.data = "";
-    }
+
+    data = "";
+
+    state = {
+        refreshing: false,
+    };
 
     handleBarCodeRead(evt) {
         // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
 
+
         if (this.data === "" && Config.exists('data', evt)) {
             Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
+
+            this.setState({ refreshing: true, });
 
             Vibration.vibrate();
             this.data = evt.data;
@@ -38,18 +44,21 @@ export default class ScanQR extends React.Component {
             catch (e) { Config.log(1, "ScanQR: handleBarCodeRead: Invalid QR Code: item:", this.data); }
 
             if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {  // QR Code needs to contain JSON and a receipt_code property.
-                ApiConn.getOfferByReceipt(jsonObj.receipt_code)
-                    .then((item) => {
-                        Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
+                this.markPickedUp(jsonObj.receipt_code);
+                // ApiConn.getOfferByReceipt(jsonObj.receipt_code)
+                //     .then((item) => {
+                //         Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
 
-                        this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
-                    })
-                    .catch((error) => {
-                        this.setState({ refreshing: false, });
-                        Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
-                    });
+                //         // this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
+                //     })
+                //     .catch((error) => {
+                //         this.setState({ refreshing: false, });
+                //         Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
+                //     });
             }
             else {
+                this.setState({ refreshing: false, });
+
                 Alert.alert(
                     "Invalid QR Code",
                     "Unfortunately, this is not a valid Damogo QR order code. Please try another code." + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
@@ -66,7 +75,32 @@ export default class ScanQR extends React.Component {
         }
     }
 
+    markPickedUp(receipt_code) {
+        Config.log(3, "ScanQR: markPickedUp.");
+        Config.log(5, "ScanQR: markPickedUp: marking: receipt_code:", receipt_code);
+
+        ApiConn.pickupOrderByReceiptCode(receipt_code)
+            .then(() => {
+                Config.log(5, "ScanQR: markPickedUp: SUCCESS.");
+
+                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
+
+                this.setState({ refreshing: false, });
+
+                this.props.navigation.goBack();  // Go back to the template list!
+            })
+            .catch((error) => {
+                this.setState({ refreshing: false, });
+                Config.log(1, "ScanQR: markPickedUp: ERROR:", error);
+            });
+    }
+
     render() {
+        let loadingPopup = null;
+        if (this.state.refreshing) {
+            loadingPopup = (<LoadingPopup />);
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header left="back" title={Config.i18n("scanQRCodeTitle")} />
@@ -107,6 +141,7 @@ export default class ScanQR extends React.Component {
                         </View>
                     </Camera>
                 </View>
+                {loadingPopup}
             </View>
         );
     }

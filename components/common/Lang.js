@@ -1,5 +1,7 @@
 export default {
     en: {
+        name: "ENGLISH",
+        name_ko: "한국어",
         // General
         alertCancel: "Cancel",
         alertDiscard: "Discard",
@@ -11,6 +13,8 @@ export default {
         currencySymbolPostfix: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
+        timePM: "PM",
+        timeAM: "AM",
         // Splash
         logoTagLine: "Create taste, not waste.",
         // Login
@@ -181,6 +185,19 @@ export default {
         notificationsSoldOfferText: "An offer was sold. Click OK to see offer.",
         // Scan QR Code
         scanQRCodeTitle: "Scan QR Code",
+        // Settings
+        settingsLanguageTitle: "LANGUAGE",
+        settingsLanguageText: "Change language to (requires restart.): ",
+        settingsNotificationsTitle: "NOTIFICATIONS",
+        settingsNotificationsEnable: "Enable notifications for new customer purchases.",
+        settingsNotificationsMute: "Mute notification sounds.",
+        settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
+        settingsChangePasswordTitle: "CHANGE PASSWORD",
+        settingsChangePasswordText: "Passwords must be at least 6 characters.",
+        settingsChangePasswordOld: "Old Password",
+        settingsChangePasswordNew: "New Password",
+        settingsChangePasswordConfirm: "Confirm New Password",
+        settingsChangePasswordButton: "SAVE PASSWORD",
         // Terms and Conditions
         termsAndConditionsText: `
 Damogo Terms and Conditions ("Terms")
@@ -234,6 +251,8 @@ If you have any questions about these Terms, please contact us.
     },
 
     ko: {
+        name: "한국어",
+        name_en: "ENGLISH",
         // General
         alertCancel: "취소",
         alertDiscard: "저장하지 않음",

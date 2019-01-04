@@ -38,15 +38,16 @@ export default class OfferDetail extends React.Component {
         this.offer_date = "";
         this.offer_state = "";
         this.sold_datetime = "";
-        // this.customer_name = "";
-        // this.customer_phone = "";
-        // this.customer_order_id = "";
-        // this.receipt_code = "";
+        this.pickedup_datetime = "";
+        this.customer_name = "";
+        this.customer_phone = "";
+        this.customer_order_id = "";
+        this.receipt_code = "";
 
-        this.customer_name = "Peter Panthamous";
-        this.customer_phone = "123-456-7890";
-        this.customer_order_id = "12353";
-        this.receipt_code = "230dii281kl";
+        // this.customer_name = "Peter Panthamous";
+        // this.customer_phone = "123-456-7890";
+        // this.customer_order_id = "12353";
+        // this.receipt_code = "230dii281kl";
 
         this.state = {
             refreshing: false,  // For spinner while saving template.
@@ -75,10 +76,11 @@ export default class OfferDetail extends React.Component {
         if (Config.exists('offer_date', thisItem)) this.offer_date = thisItem.offer_date;
         if (Config.exists('offer_state', thisItem)) this.offer_state = thisItem.offer_state;
         if (Config.exists('sold_datetime', thisItem)) this.sold_datetime = thisItem.sold_datetime;
-        // if (Config.exists('customer_name', thisItem)) this.customer_name = thisItem.customer_name;
-        // if (Config.exists('customer_phone', thisItem)) this.customer_phone = thisItem.customer_phone;
-        // if (Config.exists('customer_order_id', thisItem)) this.customer_order_id = thisItem.customer_order_id;
-        // if (Config.exists('receipt_code', thisItem)) this.receipt_code = thisItem.receipt_code;
+        if (Config.exists('pickedup_datetime', thisItem)) this.pickedup_datetime = thisItem.pickedup_datetime;
+        if (Config.exists('name', thisItem)) this.customer_name = thisItem.name;
+        if (Config.exists('phone', thisItem)) this.customer_phone = thisItem.phone;
+        if (Config.exists('customer_order_id', thisItem)) this.customer_order_id = thisItem.customer_order_id;
+        if (Config.exists('receipt_code', thisItem)) this.receipt_code = thisItem.receipt_code;
 
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
@@ -99,17 +101,17 @@ export default class OfferDetail extends React.Component {
                 {
                     text: Config.i18n("alertSubmit"),
                     onPress: () => {
-                        Config.log(5, "OfferDetail: markPickedUp: marking: this.offer_id:", this.offer_id);
+                        Config.log(5, "OfferDetail: markPickedUp: marking: this.receipt_code:", this.receipt_code);
 
                         this.setState({ refreshing: true, });
-                        ApiConn.pickupOffer(this.offer_id)
+                        ApiConn.pickupOrderByReceiptCode(this.receipt_code)
                             .then(() => {
                                 Config.log(5, "OfferDetail: markPickedUp: SUCCESS.");
+                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
 
                                 this.setState({ refreshing: false, });
 
                                 this.props.navigation.goBack();  // Go back to the template list!
-                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
                             })
                             .catch((error) => {
                                 this.setState({ refreshing: false, });
@@ -136,17 +138,17 @@ export default class OfferDetail extends React.Component {
                 {
                     text: Config.i18n("alertSubmit"),
                     onPress: () => {
-                        Config.log(5, "OfferDetail: cancelSale: cancelling sale: this.offer_id:", this.offer_id);
+                        Config.log(5, "OfferDetail: cancelSale: cancelling sale: this.receipt_code:", this.receipt_code);
 
                         this.setState({ refreshing: true, });
-                        ApiConn.cancelOffer(this.offer_id)
+                        ApiConn.cancelOrderByReceiptCode(this.receipt_code)
                             .then(() => {
                                 Config.log(5, "OfferDetail: cancelSale: SUCCESS.");
+                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
 
                                 this.setState({ refreshing: false, });
 
                                 this.props.navigation.goBack();  // Go back to the template list!
-                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
                             })
                             .catch((error) => {
                                 this.setState({ refreshing: false, });
@@ -192,6 +194,7 @@ export default class OfferDetail extends React.Component {
                             <Text style={[styles.itemBoldText, styles.itemLinkText]}> {this.customer_phone}</Text>
                         </TouchableOpacity>
                         <Text style={styles.itemStandardText}>SOLD: {this.sold_datetime}</Text>
+                        <Text style={styles.itemStandardText}>PICKED UP: {this.sold_datetime}</Text>
                     </View>
                 </View>
             );
@@ -263,7 +266,7 @@ export default class OfferDetail extends React.Component {
                             </View>
                             <View style={styles.itemSectionTwoWide}>
                                 <Text style={styles.itemStandardText}>{this.offer_date}</Text>
-                                <Text style={styles.itemStandardText}>{this.pickup_start_time} - {this.pickup_end_time}</Text>
+                                <Text style={styles.itemStandardText}>{Config.i18nTime(this.pickup_start_time)} - {Config.i18nTime(this.pickup_end_time)}</Text>
                             </View>
                         </View>
                         {customer_section}

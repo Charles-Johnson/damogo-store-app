@@ -571,11 +571,11 @@ export default class EditTemplate extends React.Component {
                         </View>
                         <View style={styles.inputTimeWrapper}>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_start_time')}>
-                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_start_time}</DGText>
+                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_start_time)}</DGText>
                             </TouchableOpacity>
                             <DGText style={styles.inputTimeDivider}> - </DGText>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_end_time')}>
-                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{this.pickup_end_time}</DGText>
+                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_end_time)}</DGText>
                             </TouchableOpacity>
                         </View>
                         <TouchableOpacity

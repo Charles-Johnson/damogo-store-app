@@ -257,7 +257,7 @@ class Styles {
             backgroundColor: colors.enabledBlue,
         },
         filterToggleEnabledClose: {
-            color: colors.enabledBlueClose,
+            // color: colors.enabledBlueClose,
         },
         textInputWrapper: {
             flexDirection: 'row',
