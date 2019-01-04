@@ -4,7 +4,7 @@ import {
     YellowBox,
 } from 'react-native';
 
-import { createDrawerNavigator, createStackNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
 // import firebase from 'react-native-firebase';
 
 import Config from './common/Config';
@@ -12,9 +12,13 @@ import Styles from './common/Styles';
 
 // For MainStack
 import SplashScreen from './SplashScreen';
-import StoreLogin from './Login';
-import SlideShow from './_Carousel';
+import Login from './Login';
+import SlideShow from './Carousel';
 import SideDrawer from './SideDrawer';
+import EditTemplate from './EditTemplate';
+import ScanQR from './ScanQR';
+import OfferDetail from './OfferDetail';
+import SuppliesConfirmation from './SuppliesConfirmation';
 
 // For SideDrawer
 import ProfileSettings from './ProfileSettings'
@@ -30,10 +34,12 @@ import SignOut from './SignOut';
 // For HomeStack
 import AllOffers from './AllOffers';
 import AllTemplates from './AllTemplates';
-import EditTemplate from './EditTemplate';
-import ScanQR from './ScanQR';
-import OfferDetail from './OfferDetail';
-import SuppliesConfirmation from './SuppliesConfirmation';
+import CloseAll from './CloseAll';
+
+import DGSoldOffersBadge from './common/DGSoldOffersBadge';
+import DGText from './common/DGText';
+
+import Notifications from './services/Notifications';
 
 
 YellowBox.ignoreWarnings([
@@ -43,6 +49,14 @@ YellowBox.ignoreWarnings([
 ]);
 
 export default class App extends Component {
+    componentDidMount() {
+        Notifications.startListeners();
+    }
+
+    componentWillUnmount() {
+        Notifications.stopListeners();
+    }
+
     // Trying to catch errors... not sure if this works?
     componentDidCatch(error, info) {
         Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
@@ -62,19 +76,73 @@ export default class App extends Component {
 }
 
 // These Navigators need to be created in reverse order of appearance!
-const HomeStack = createStackNavigator(
+const HomeStack = createBottomTabNavigator(
     {
-        AllOffers,
-        AllTemplates,
-        EditTemplate,
-        ScanQR,
-        OfferDetail,
-        SuppliesConfirmation,
+        CloseAll: {
+            screen: CloseAll,
+            navigationOptions: {
+                // tabBarLabel: '\uf067',
+                tabBarIcon: ({ focused, tintColor }) => (
+                    <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
+                ),
+            }
+        },
+        AllOffers: {
+            screen: AllOffers,
+            navigationOptions: {
+                // tabBarLabel: '\uf015',
+                tabBarIcon: ({ focused, tintColor }) => (
+                    <View>
+                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf015'}</DGText>
+                        <DGSoldOffersBadge />
+                    </View>
+                ),
+            }
+        },
+        AllTemplates: {
+            screen: AllTemplates,
+            navigationOptions: {
+                // tabBarLabel: '\uf067',
+                tabBarIcon: ({ focused, tintColor }) => (
+                    <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
+                ),
+            }
+        },
     }, {
-        initialRouteName: 'AllOffers',
-        mode: 'card',
-        headerMode: 'none',
-        // cardOverlayEnabled: true,
+        initialRouteName: "AllOffers",
+        tabBarOptions: {
+            activeTintColor: Styles.colors.darkBlue2,
+            inactiveTintColor: Styles.colors.textWhite,
+            showLabel: false,
+            // showIcon: false,
+            labelStyle: {
+                fontFamily: Styles.fonts.awesomeSolid,
+                fontSize: 20,
+                // backgroundColor: 'green',
+            },
+            tabStyle: {
+                justifyContent: 'center',
+                alignItems: 'center',
+                // width: 100,
+                // backgroundColor: 'red',
+            },
+            style: {
+                backgroundColor: Styles.colors.headerBackground,
+            },
+        },
+        // You can create a fake Tab and Screen above (or use a random Component), and then use the tabBarOnPress to prevent
+        // any navigation from going there.
+        // navigationOptions: ({ navigation }) => ({
+        //     tabBarOnPress: () => {
+        //         // Config.log(5, "App: createBottomTabNavigator: navigationOptions: tabBarOnPress: navigation: ", navigation);
+        //         if (navigation.state.routeName === "GoesNowhere") {
+        //             // Do something?
+        //         }
+        //         else {
+        //             navigation.navigate(navigation.state.routeName);
+        //         }
+        //     },
+        // }),
     }
 );
 
@@ -147,24 +215,18 @@ const MainDrawer = createDrawerNavigator(
 
 const MainStack = createStackNavigator(
     {
-        SplashScreen: {
-            screen: SplashScreen,
-            navigationOptions: { header: null }
-        },
-        SlideShow: {
-            screen: SlideShow,
-            navigationOptions: { header: null }
-        },
-        Login: {
-            screen: StoreLogin,
-            navigationOptions: { header: null }
-        },
-        MainDrawer: {
-            screen: MainDrawer,
-            navigationOptions: { header: null }
-        },
+        SplashScreen,
+        SlideShow,
+        Login,
+        MainDrawer,
+
+        EditTemplate,
+        ScanQR,
+        OfferDetail,
+        SuppliesConfirmation,
     },
     {
-        initialRouteName: "SplashScreen"
+        initialRouteName: "SplashScreen",
+        headerMode: 'none',
     }
 );

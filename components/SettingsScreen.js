@@ -114,7 +114,7 @@ export default class SettingScreen extends React.Component {
                         </View>
                         <View style={styles.passwordWrapper}>
                             <Text style={styles.sectionText}>CHANGE PASSWORD</Text>
-                            <Text style={styles.settingsText}>Passwords must to be at least 6 characters.</Text>
+                            <Text style={styles.settingsText}>Passwords must be at least 6 characters.</Text>
                             <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
                                 <TextInput
                                     style={Styles.common.textInput}

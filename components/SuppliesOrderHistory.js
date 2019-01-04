@@ -210,10 +210,10 @@ export default class SuppliesOrderHistory extends React.Component {
                                 {(this.state.viewingDate) ? this.renderRecent() : this.renderOrder()}
                                 <View style={styles.modalButtonWrapper}>
                                     <TouchableOpacity style={[styles.submitButton, styles.cancelButton]} onPress={() => this.setModalVisible(!this.state.modalVisible)}>
-                                        <DGText style={[styles.submitButtonText, styles.cancelButtonText]}>Cancel</DGText>
+                                        <DGText style={[styles.submitButtonText, styles.cancelButtonText]}>{Config.i18n("alertCancel")}</DGText>
                                     </TouchableOpacity>
                                     <TouchableOpacity style={styles.submitButton} onPress={() => this.okPressed()}>
-                                        <DGText style={styles.submitButtonText}>OK</DGText>
+                                        <DGText style={styles.submitButtonText}>{Config.i18n("alertOk")}</DGText>
                                     </TouchableOpacity>
                                 </View>
                             </View>
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     modalRecentButtons: {
-        width: 150,
+        width: 160,
         height: 35,
         marginVertical: 10,
     },

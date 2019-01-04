@@ -8,14 +8,15 @@ import {
     TouchableOpacity,
     ActivityIndicator,
     RefreshControl,
+    Modal,
     Alert,
 } from 'react-native';
 
 import Header from './common/Header';
-import Footer from './common/Footer';
-import FilterButton from './common/FilterButton';
+// import Footer from './common/Footer';
+// import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
-import LoadingPopup from './common/LoadingPopup';
+// import LoadingPopup from './common/LoadingPopup';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -29,6 +30,7 @@ export default class AllTemplates extends React.Component {
             refreshToggle: true,  // For refreshing on landscape/portrait rotations.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
             numModalVisible: false,
+            successModalVisible: false,
             viewingPortions: true,
         }
 
@@ -66,17 +68,17 @@ export default class AllTemplates extends React.Component {
         ApiConn.getListOfTemplates();  // Get new list of uploads from the API server!
     }
 
-    filterItemPressed(inValue) {
-        Config.log(3, "AllTemplates: filterItemPressed: inValue:", inValue);
+    // filterItemPressed(inValue) {
+    //     Config.log(3, "AllTemplates: filterItemPressed: inValue:", inValue);
 
-        // If the button pressed is different than the one currently being shown.
-        if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
-            Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:", inValue, " this.state.viewingPortions:", this.state.viewingPortions);
-            // this.currentOffset = 0;
+    //     // If the button pressed is different than the one currently being shown.
+    //     if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
+    //         Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:", inValue, " this.state.viewingPortions:", this.state.viewingPortions);
+    //         // this.currentOffset = 0;
 
-            this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
-        }
-    }
+    //         this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
+    //     }
+    // }
 
     editTemplate(inItem) {
         Config.log(3, "AllTemplates: editTemplate: inItem:", inItem);
@@ -96,7 +98,7 @@ export default class AllTemplates extends React.Component {
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
 
-        this.closeModal();
+        this.closeNumModal();
 
         if (inNewNum > 0) {
             Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", [inNewNum, inItem.product_name]),
@@ -109,10 +111,17 @@ export default class AllTemplates extends React.Component {
                             ApiConn.addOffers(inItem.product_id, inNewNum)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
-                                    Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));
+                                    // Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));
 
                                     inItem.offer_qty = inNewNum;  // Update the item for updating UI.
-                                    this.setState({ refreshing: false, });
+                                    this.setState({
+                                        refreshing: false,
+                                        successModalVisible: true,
+                                    });
+
+                                    setTimeout(() => {
+                                        this.setState({ successModalVisible: false, });
+                                    }, 3000)
 
                                     // TODO: Force refresh of Offers page?
 
@@ -133,9 +142,14 @@ export default class AllTemplates extends React.Component {
 
     }
 
-    closeModal() {
-        Config.log(3, "AllTemplates: closeModal.");
+    closeNumModal() {
+        Config.log(3, "AllTemplates: closeNumModal.");
         this.setState({ numModalVisible: false, });
+    }
+
+    closeSuccessModal() {
+        Config.log(3, "AllTemplates: closeSuccessModal.");
+        this.setState({ successModalVisible: false, });
     }
 
     renderUnderHeader() {
@@ -147,13 +161,13 @@ export default class AllTemplates extends React.Component {
             <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
                 <TouchableOpacity style={styles.addTemplateWrapper} onPress={() => this.editTemplate({ product_type: (this.state.viewingPortions) ? 'P' : 'S', })}>
-                    <DGText style={styles.addTemplateText}>New Template</DGText>
+                    <DGText style={styles.addTemplateText}>{Config.i18n("allTemplatesNewTemplate")}</DGText>
                     <DGText style={styles.addTemplateTextEditIcon}></DGText>
                 </TouchableOpacity>
-                <View style={Styles.common.filterToggleWrapper}>
+                {/* <View style={Styles.common.filterToggleWrapper}>
                     <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesPortion")} enabled={(this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
                     <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesItem")} enabled={(!this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                </View>
+                </View> */}
             </View>
         );
     }
@@ -166,7 +180,7 @@ export default class AllTemplates extends React.Component {
                 <View style={Styles.common.itemInnerView}>
                     <TouchableOpacity style={Styles.common.itemTextLeft} onPress={() => this.editTemplate(thisItem.item)}>
                         <Image style={Styles.common.itemPic}
-                            source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path, } : Config.images.defaultFoodPicSmall} />
+                            source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path, } : Config.images.noFoodPic} />
                         <View style={Styles.common.itemTextWrapper}>
                             <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</DGText>
                             <View style={styles.itemTextPrices}>
@@ -213,7 +227,7 @@ export default class AllTemplates extends React.Component {
         if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
             <NumberModal
                 visible={this.state.numModalVisible}
-                close={() => this.closeModal()}
+                close={() => this.closeNumModal()}
                 submit={this.submitOffer}
                 item={this.numModalItem}
                 text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
@@ -224,9 +238,30 @@ export default class AllTemplates extends React.Component {
         //     loadingIcon = (<LoadingPopup />);
         // }
 
+        let successModal = null;
+        if (this.state.successModalVisible) {
+            successModal = (
+                <Modal
+                    visible={this.state.successModalVisible}
+                    onRequestClose={() => this.closeSuccessModal()}
+                    animationType="fade"
+                    transparent={true}
+                >
+                    <View style={styles.successModalWrapper}>
+                        <DGText style={styles.successModalText}>{Config.i18n("alertAddSuccessText")}</DGText>
+                    </View>
+                </Modal>
+            );
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
-                <Header style={styles.headerText} left="drawer" title={Config.i18n("allTemplatesTitle")} addUnderHeader={this.renderUnderHeader()}></Header>
+                <Header
+                    style={styles.headerText}
+                    left="drawer"
+                    title={Config.i18n("allTemplatesTitle")}
+                    addUnderHeader={this.renderUnderHeader()}
+                />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     <View style={Styles.common.outerListWrapper}>
                         <View style={Styles.common.itemsListWrapper}>
@@ -257,8 +292,9 @@ export default class AllTemplates extends React.Component {
                         </View>
                     </View>
                 </View>
-                <Footer active="templates" />
+                {/* <Footer active="templates" /> */}
                 {numItemsModal}
+                {successModal}
                 {/* {loadingIcon} */}
             </View >
         );
@@ -275,8 +311,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        paddingTop: 5,
-        // paddingVertical: 10,
+        // paddingTop: 5,
+        paddingVertical: 10,
         // backgroundColor: 'yellow',
     },
     addTemplateText: {
@@ -345,6 +381,23 @@ const styles = StyleSheet.create({
         paddingRight: 5,
     },
     itemTextAddOffer: {
-
+    },
+    successModalWrapper: {
+        flex: 1,
+        height: '100%',
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: Styles.colors.greyOverlay,
+    },
+    successModalText: {
+        backgroundColor: 'white',
+        alignItems: 'center',
+        width: 200,
+        paddingVertical: 20,
+        paddingHorizontal: 30,
+        borderRadius: 10,
+        fontSize: 18,
+        textAlign: 'center',
     },
 });

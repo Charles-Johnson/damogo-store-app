@@ -14,13 +14,13 @@ export default class FilterButton extends React.Component {
         // Defaults.
         let enabledFilter = null;
         let enabledFilterClose = null;
-        let closeIcon = "O";
+        let closeIcon = '\uf0c8';
 
         // If the current state processed is a displayed state.
         if (this.props.enabled) {
             enabledFilter = Styles.common.filterToggleEnabled;
             enabledFilterClose = Styles.common.filterToggleEnabledClose;
-            closeIcon = "X";
+            closeIcon = '\uf14a';
         }
 
         // return the JSX snippet!

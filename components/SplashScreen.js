@@ -32,11 +32,11 @@ export default class SplashScreen extends React.Component {
             if (sessionToken !== null && sessionToken !== "") {  // See if there's already a sessionToken.
                 Config.log(5, "SplashScreen: componentDidMount: sessionToken:", sessionToken);
 
-                const storeData = await ApiConn.getStoreProfile();  // Try to get the profile to see of the store names match up. Shallow test for session.
+                const storeData = await ApiConn.checkinAndGetStoreProfile();  // Get profile data. Also checks session on backend.
                 Config.log(5, "SplashScreen: componentDidMount: storeData:", storeData);
 
                 Config.log(5, "SplashScreen: componentDidMount: storeData.store_name:", storeData.store_name, "Config.storeName", Config.storeName);
-                if (storeData.store_name === Config.storeName) {
+                if (storeData.store_name === Config.storeName) {  // See if profile cust names match up. Shallow test for session.
                     Config.setNonAsyncKeys(storeData);  // Set the store data into Config.
 
                     // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
@@ -50,7 +50,7 @@ export default class SplashScreen extends React.Component {
             Config.log(1, "SplashScreen: componentDidMount: CATCH: err:", err);
             try {
                 const jsonObj = JSON.parse(err);
-                if (jsonObj !== null && jsonObj.status == "ERR_05") {
+                if (jsonObj !== null && jsonObj.status == "ERR_06") {
                     Alert.alert(Config.i18n("alertSessionErrorTitle"), Config.i18n("alertSessionErrorText"));
                     this.waitAndMoveTo("Login");
                     return;  // Short-circuit return. 

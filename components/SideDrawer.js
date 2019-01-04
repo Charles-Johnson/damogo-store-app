@@ -87,7 +87,7 @@ export default class SideDrawer extends React.Component {
 
         return (
             <View style={styles.mainWrapper}>
-                <TouchableOpacity style={styles.profileWrapper} onPress={() => this.gotoDrawerRoute("ProfileSettings", "Profile")}>
+                <TouchableOpacity style={styles.profileWrapper} onPress={() => this.gotoDrawerRoute("ProfileSettings", Config.i18n("drawerItemProfile"))}>
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>

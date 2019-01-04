@@ -4,8 +4,9 @@ const fonts = {
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
-    awesomeRegular: 'FontAwesome',
+    awesomeRegular: 'Font Awesome 5 Free Regular',
     awesomeSolid: 'Font Awesome 5 Free Solid',
+    awesomeBrands: 'Font Awesome 5 Brands Regular',
 }
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
@@ -241,7 +242,8 @@ class Styles {
             borderRadius: 20,
         },
         filterToggleClose: {
-            fontFamily: fonts.mainFontRegular,
+            // fontFamily: fonts.mainFontRegular,
+            fontFamily: fonts.awesomeRegular,
             fontSize: 12,
             color: colors.disabledGreyClose,
             marginHorizontal: 8,

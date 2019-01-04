@@ -154,11 +154,12 @@ android {
 }
 
 dependencies {
-    implementation project(':react-native-image-picker')
     implementation fileTree(dir: "libs", include: ["*.jar"])
     // implementation "com.android.support:appcompat-v7:23.0.1"
     implementation "com.android.support:appcompat-v7:${rootProject.ext.supportLibVersion}"
     implementation "com.facebook.react:react-native:+"  // From node_modules
+
+    implementation project(':react-native-image-picker')  // For react-native-image-picker.
 
     // For react-native-camera.
     implementation (project(':react-native-camera')) {
@@ -172,29 +173,16 @@ dependencies {
         }
     }
 
-    // For react-native-firebase.
+    // For react-native-firebase. (Core)
     implementation project(':react-native-firebase')
-    // implementation "com.google.android.gms:play-services-base:16.0.1"
-    // implementation "com.google.firebase:firebase-core:16.0.4"
-
-    // old versions
-    // implementation "com.google.android.gms:play-services-base:15.0.0"
-    // implementation "com.google.firebase:firebase-core:15.0.2"
-    // implementation "com.google.firebase:firebase-messaging:15.0.2"
-
-    // implementation "com.google.firebase:firebase-auth:15.1.0"
-    // implementation "com.google.firebase:firebase-storage:15.0.2"
-
-    // new try versions
-    // it is working omg
     implementation "com.google.android.gms:play-services-base:16.0.1"
     implementation "com.google.firebase:firebase-core:16.0.5"
-    implementation "com.google.firebase:firebase-messaging:17.3.4"
 
+    // For react-native-firebase. (Auth.)
     implementation "com.google.firebase:firebase-auth:16.0.5"
-    implementation "com.google.firebase:firebase-storage:16.0.5"
+    // implementation "com.google.firebase:firebase-storage:16.0.5"
 
-    // for cloud messaging
+    // For react-native-firebase. (Cloud Messaging)
     implementation "com.google.firebase:firebase-messaging:17.3.4"
     implementation 'me.leolin:ShortcutBadger:1.1.21@aar' // <-- Add this line if you wish to use badge on Android
 }
@@ -205,4 +193,4 @@ task copyDownloadableDepsToLibs(type: Copy) {
     from configurations.compile
     into 'libs'
 }
-apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.gms.google-services'  // For react-native-firebase. (Core)

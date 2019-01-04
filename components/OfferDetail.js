@@ -89,14 +89,16 @@ export default class OfferDetail extends React.Component {
         Alert.alert("Mark Picked Up", "Are you sure you want to mark this offer as Picked Up?",
             [
                 {
-                    text: 'Cancel', onPress: () => {
+                    text: Config.i18n("alertCancel"),
+                    onPress: () => {
                         Config.log(5, "OfferDetail: markPickedUp: Alert cancelled.");
                         resolve();
                     }
                     , style: 'cancel'
                 },
                 {
-                    text: 'SUBMIT', onPress: () => {
+                    text: Config.i18n("alertSubmit"),
+                    onPress: () => {
                         Config.log(5, "OfferDetail: markPickedUp: marking: this.offer_id:", this.offer_id);
 
                         this.setState({ refreshing: true, });
@@ -124,14 +126,16 @@ export default class OfferDetail extends React.Component {
         Alert.alert("Cancel Sale", "Are you sure you want to cancel and remove this sold offer? A notification will be sent to the customer.",
             [
                 {
-                    text: 'Cancel', onPress: () => {
+                    text: Config.i18n("alertCancel"),
+                    onPress: () => {
                         Config.log(5, "OfferDetail: cancelSale: Alert cancelled.");
                         resolve();
                     }
                     , style: 'cancel'
                 },
                 {
-                    text: 'SUBMIT', onPress: () => {
+                    text: Config.i18n("alertSubmit"),
+                    onPress: () => {
                         Config.log(5, "OfferDetail: cancelSale: cancelling sale: this.offer_id:", this.offer_id);
 
                         this.setState({ refreshing: true, });
@@ -231,7 +235,7 @@ export default class OfferDetail extends React.Component {
                         <Image style={styles.itemImage}
                             resizeMode='contain'
                             // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                            source={(this.image_path !== "") ? { uri: Config.apiUrl + this.image_path } : Config.images.defaultFoodPic} />
+                            source={(this.image_path !== "") ? { uri: Config.apiUrl + this.image_path } : Config.images.noFoodPic} />
                     </View>
                     <View style={styles.itemInfoWrapper}>
                         <View style={styles.itemSectionWrapper}>

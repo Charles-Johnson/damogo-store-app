@@ -388,8 +388,9 @@ export default class EditTemplate extends React.Component {
             const { action, hour, minute } = await TimePickerAndroid.open({
                 hour: parseInt(timeArr[0]),
                 minute: parseInt(timeArr[1]),
-                is24Hour: true, // Will display '2 PM'
+                is24Hour: false, // Will display '2 PM'
             });
+            Config.log(5, "EditTemplate: timePressed: open: hour:", hour, "minute:", minute, "action:", action);
             if (action !== TimePickerAndroid.dismissedAction) {
                 this[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
                 this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
@@ -477,19 +478,20 @@ export default class EditTemplate extends React.Component {
             // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
-                    left="back"
+                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
                     title={((this.name === "")
                         ? Config.i18n("editTemplatesTitleNew")
                         : Config.i18n("editTemplatesTitleEdit"))
-                        + " - "
+                        // + " - "
+                        + " "
                         + ((this.type === 'P')
                             ? Config.i18n("editTemplatesTitlePortion")
                             : Config.i18n("editTemplatesTitleItem")
                         )}
-                    right={{
+                    right={(this.id !== "") ? {
                         icon: '\uf2ed',
                         onPress: () => this.deletePressed(),
-                    }}
+                    } : null}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>

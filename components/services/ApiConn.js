@@ -1,8 +1,9 @@
-import Config from '../common/Config';
-
 import {
     Alert,
 } from 'react-native';
+
+import Config from '../common/Config';
+import Notifications from './Notifications';
 
 class ApiConn {
 
@@ -67,7 +68,7 @@ class ApiConn {
             route: 'get_offers',
             session_id: Config.sessionToken,
             params: {
-                offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
+                offer_date: Config.getStandardDate(inDate),
                 filter: inFilters,
             }
         }
@@ -82,7 +83,13 @@ class ApiConn {
                     Config.log(5, "ApiConn: getListOfOffers: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
+
                     this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
+
+                    if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
+                        Config.numNewSold = Config.allSold.length;
+                        Config.notifyNewSoldUpdatedListeners();
+                    }
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -185,6 +192,31 @@ class ApiConn {
         Config.notifyTemplatesUpdatedListeners();  // Let everyone know there's new data!
     }
 
+    getNumSoldOffers = function () {
+        Config.log(3, "ApiConn: getNumSoldOffers.");
+
+        const jsonObj = {
+            route: 'get_qty_sold_offers',
+            session_id: Config.sessionToken,
+            params: {}
+        }
+
+        if (Config.STUB_DATA)
+            return Config.numNewSold += 1;
+        else {
+            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getNumSoldOffers: result:", result);
+
+                    Config.numNewSold = parseInt(result);
+                    Config.notifyNewSoldUpdatedListeners();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                });
+        }
+    };
 
     saveTemplate = function (inObj) {
         Config.log(3, "ApiConn: saveTemplate: inObj:", inObj);
@@ -424,12 +456,20 @@ class ApiConn {
     }
 
     // To get the store profile data. Only requires the sessionToken.
-    getStoreProfile = function () {
+    checkinAndGetStoreProfile = async function () {
         Config.log(3, "ApiConn: getStoreProfile.");
+
+        try {
+            await Notifications.getDeviceToken();
+        }
+        catch (error) {
+            Config.log(1, "ApiConn: checkinAndGetStoreProfile: getDeviceToken: ERROR:", error);
+        }
 
         const jsonObj = {
             route: 'get_store_profile',
             session_id: Config.sessionToken,
+            device_id: Config.deviceToken,
             params: {}
         }
 
@@ -439,12 +479,14 @@ class ApiConn {
             return new Promise((resolve, reject) => {
                 this.fetchJson('damogo_store/profile', 'POST', jsonObj)
                     .then((result) => {
-                        Config.log(5, "ApiConn: getStoreProfile: result:", result);
+                        Config.log(5, "ApiConn: checkinAndGetStoreProfile: result:", result);
                         resolve(result);
                     })
                     .catch((error) => {
-                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        if (error.indexOf("ERR_06") === -1) {
+                            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                            else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        }
                         reject(error);
                     });
             });
@@ -544,13 +586,19 @@ class ApiConn {
     };
 
     // Use to do the login. Only requires an id_token.
-    loginRequest = function (id_token, device_id) {
-        Config.log(3, "ApiConn: loginRequest: id_token:", id_token, " device_id", device_id);
+    loginRequest = async function (id_token) {
+        Config.log(3, "ApiConn: loginRequest: id_token:", id_token);
 
-        if (!Config.exists(device_id)) device_id = "";  // In case the device_id was not sent or null.
+        try {
+            await Notifications.getDeviceToken();
+        }
+        catch (error) {
+            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
+        }
+
         const jsonObj = {
             id_token: id_token,
-            device_id: device_id,
+            device_id: Config.deviceToken,
         }
 
         if (Config.STUB_DATA)

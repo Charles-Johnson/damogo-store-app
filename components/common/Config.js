@@ -29,7 +29,7 @@ class Config {
     UPLOAD_IMAGE_QUALITY = 0.8;  // From 0 to 1.
 
     // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
-    allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
+    allowedChars = /^[0-9a-zA-Z \-\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
 
     pageSize = 10;
@@ -73,6 +73,9 @@ class Config {
         "open_days",
         "image_path",
     ];
+
+    // Other data that's not part of the user data
+    deviceToken = "";
 
     // =======================================================================
     // INIT AND LOGOUT
@@ -233,7 +236,7 @@ class Config {
 
         if (idxListener === -1) {  // If it doesn't exist, add it.
             const newLen = this.offersListUpdated.push(newListener);
-            return newLen - 1;
+            return newLen - 1;  // Return the index of the new listener in the list.
         }
     };
 
@@ -302,6 +305,49 @@ class Config {
 
 
     // =======================================================================
+    // NEW SOLD OFFERS NUM
+    // =======================================================================
+
+    // Storage for all things coming in.
+    numNewSold = 0;
+
+    // Components that want to know when new things come in. Should be populated with callbacks.
+    newSoldListUpdated = [];
+
+    // Convenience function to add to newSoldListUpdated. The newListeners should be handlers (functions!).
+    addNewSoldUpdatedListener = function (newListener) {
+        this.log(3, "Config: addNewSoldUpdatedListener: newListener:", newListener);
+        // Toggle the existence of a listener within the newSoldListUpdated array.
+        const idxListener = this.newSoldListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the newSoldListUpdated list.
+        this.log(5, "Config: addNewSoldUpdatedListener: idxListener:", idxListener, " newSoldListUpdated:", this.newSoldListUpdated);
+
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.newSoldListUpdated.push(newListener);
+            return newLen - 1;  // Return the index of the new listener in the list.
+        }
+    };
+
+    // Convenience function to remove from newSoldListUpdated. The newListeners should be handlers (functions!).
+    removeNewSoldUpdatedListener = function (newListener) {
+        this.log(3, "Config: removeNewSoldUpdatedListener: newListener:", newListener, " newSoldListUpdated.length:", this.newSoldListUpdated.length);
+        // Toggle the existence of a listener within the newSoldListUpdated array.
+        const idxListener = this.newSoldListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the newSoldListUpdated list.
+        this.log(5, "Config: removeNewSoldUpdatedListener: idxListener:", idxListener);
+
+        if (idxListener !== -1) { this.newSoldListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeNewSoldUpdatedListener: END: newSoldListUpdated.length:", this.newSoldListUpdated.length);
+    };
+
+    // Convenience function to notify everyone on the newSoldListUpdated list.
+    notifyNewSoldUpdatedListeners = function () {
+        this.log(3, "Config: notifyNewSoldUpdatedListeners.");
+        for (let i = 0; i < this.newSoldListUpdated.length; i++) {
+            if (typeof this.newSoldListUpdated[i] === 'function') this.newSoldListUpdated[i]();
+        }
+    };
+
+
+    // =======================================================================
     // UTILITY
     // =======================================================================
 
@@ -333,17 +379,18 @@ class Config {
     // Just returns a date in the ISO (YYYY-MM-DD) format.
     getStandardDate(inDate) {
         if (typeof inDate === "undefined") { inDate = new Date(); }
-        const d = new Date(inDate);
+        // const d = new Date(inDate);
 
-        let month = '' + (d.getMonth() + 1);
+        let month = '' + (inDate.getMonth() + 1);
         if (month.length < 2) month = '0' + month;
 
-        let day = '' + d.getDate();
+        let day = '' + inDate.getDate();
         if (day.length < 2) day = '0' + day;
 
-        const year = d.getFullYear();
+        const year = inDate.getFullYear();
 
         return [year, month, day].join('-');
+        // return inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate();
     }
 
 

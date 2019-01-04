@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 
 import Header from './common/Header';
-import Footer from './common/Footer';
+// import Footer from './common/Footer';
 import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
 import DGText from './common/DGText';
@@ -111,7 +111,7 @@ export default class AllOffers extends React.Component {
             const { action, year, month, day } = await DatePickerAndroid.open({
                 date: this.state.currentDate,
                 maxDate: new Date(),
-                mode: 'spinner',
+                mode: 'calendar',
             });
             if (action !== DatePickerAndroid.dismissedAction) {
                 this.setState({ currentDate: new Date(year, month, day) });  // Set the new date.
@@ -205,7 +205,6 @@ export default class AllOffers extends React.Component {
             ]);
     }
 
-
     renderUnderHeader() {
         Config.log(3, "AllOffers: renderUnderHeader.");
 
@@ -257,8 +256,8 @@ export default class AllOffers extends React.Component {
 
         return (
             <View style={Styles.common.outerListWrapper}>
-                <View style={Styles.common.itemsListTitleWrapper}>
-                    <DGText style={Styles.common.itemsListTitle}>{Config.i18n("itemStates")[inKey]}</DGText>
+                <View style={[Styles.common.itemsListTitleWrapper, styles.itemsListTitleWrapper]}>
+                    <DGText style={[Styles.common.itemsListTitle, styles.itemsListTitle]}>{Config.i18n("itemStates")[inKey]}</DGText>
                 </View>
                 <View style={Styles.common.itemsListWrapper}>
                     {reminderToOffer}
@@ -307,7 +306,7 @@ export default class AllOffers extends React.Component {
                         {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
                         <View style={styles.itemPicWrapper}>
                             <Image style={Styles.common.itemPic}
-                                source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path } : Config.images.defaultFoodPicSmall}
+                                source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path } : Config.images.noFoodPic}
                             />
                             <View style={[styles.itemPicOverlay, itemQtyOverlay]}>
                                 <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
@@ -362,7 +361,7 @@ export default class AllOffers extends React.Component {
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText}
                     left="drawer"
-                    title="My Uploads"
+                    title={Config.i18n("drawerItemOffersTabs")}
                     addUnderHeader={this.renderUnderHeader()}
                     // navigation={this.props.navigation}
                     right={{
@@ -396,10 +395,10 @@ export default class AllOffers extends React.Component {
                         {(this.state.showingItems.length === 0) ? <View><DGText> </DGText></View> : null}
                     </View>
                 </ScrollView>
-                <Footer
+                {/* <Footer
                     active="offers"
                     onCloseAll={this.closeAllOffers}
-                />
+                /> */}
                 {numItemsModal}
                 {/* {loadingIcon} */}
             </View >
@@ -524,5 +523,13 @@ const styles = StyleSheet.create({
     reminderText: {
         width: 250,
         textAlign: 'center',
+    },
+    itemsListTitleWrapper: {
+        // backgroundColor: 'green',
+        borderTopWidth: 5,
+        borderTopColor: Styles.colors.separatorGrey,
+    },
+    itemsListTitle: {
+        // backgroundColor: 'yellow',
     },
 });

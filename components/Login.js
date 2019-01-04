@@ -35,6 +35,12 @@ export default class StoreLogin extends React.Component {
 
     onLogin = async () => {
         Config.log(3, "Login: onLogin.");
+
+        if (this.state.email === "" || this.state.pass === "") {
+            Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
+            return;
+        }
+
         this.setState({ requestLoading: true })
 
         try {
@@ -45,14 +51,14 @@ export default class StoreLogin extends React.Component {
             Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
             // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
-            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "");
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
             if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
                 await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                 // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                var profileData = await ApiConn.getStoreProfile();
+                var profileData = await ApiConn.checkinAndGetStoreProfile();
                 if (Config.exists('store_name', profileData) && profileData.store_name !== "") {
                     Config.log(5, "Login: onLogin: profileData.store_name:", profileData.store_name);
 
