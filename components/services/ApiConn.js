@@ -29,7 +29,7 @@ class ApiConn {
                     if (response.status === 200) {
                         response.text()
                             .then((bodyText) => {
-                                Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
                                 if (bodyText !== null && bodyText !== "") {
                                     try {
                                         let bodyObj = JSON.parse(bodyText);
@@ -80,7 +80,7 @@ class ApiConn {
         else {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: getListOfOffers: result:", result);
+                    // Config.log(5, "ApiConn: getListOfOffers: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
 
@@ -154,7 +154,7 @@ class ApiConn {
         else {
             this.fetchJson('damogo_store/template', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: getListOfTemplates: result:", result);
+                    // Config.log(5, "ApiConn: getListOfTemplates: result:", result);
                     // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
                     // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
                     this._newTemplatesReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
@@ -172,7 +172,7 @@ class ApiConn {
 
     // _newTemplatesReceived = function (inTemplates, listShouldReset) {
     _newTemplatesReceived = function (inTemplates) {
-        Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
+        // Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
 
         if (typeof inTemplates === 'undefined' || inTemplates === null) inTemplates = [];  // Check that inTemplates has a value.
 
@@ -473,8 +473,8 @@ class ApiConn {
                     resolve();
                 })
                 .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    // else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
                     reject(error);
                 });
         });

@@ -45,23 +45,13 @@ export default class ScanQR extends React.Component {
 
             if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {  // QR Code needs to contain JSON and a receipt_code property.
                 this.markPickedUp(jsonObj.receipt_code);
-                // ApiConn.getOfferByReceipt(jsonObj.receipt_code)
-                //     .then((item) => {
-                //         Config.log(5, "ScanQR: handleBarCodeRead: getOfferByReceipt: item:", item);
-
-                //         // this.props.navigation.navigate("OfferDetail", { item: inItem, });  // Go to the details page with the info!
-                //     })
-                //     .catch((error) => {
-                //         this.setState({ refreshing: false, });
-                //         Config.log(1, "ScanQR: handleBarCodeRead: getOfferByReceipt ERROR:", error);
-                //     });
             }
             else {
                 this.setState({ refreshing: false, });
 
                 Alert.alert(
-                    "Invalid QR Code",
-                    "Unfortunately, this is not a valid Damogo QR order code. Please try another code." + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
+                    Config.i18n("scanQRInvalidCodeTitle"),
+                    Config.i18n("scanQRInvalidCodeText") + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
                     [
                         {
                             text: Config.i18n("alertOk"),
@@ -69,7 +59,6 @@ export default class ScanQR extends React.Component {
                             style: 'cancel'
                         },
                     ]
-
                 );
             }
         }
@@ -84,14 +73,44 @@ export default class ScanQR extends React.Component {
                 Config.log(5, "ScanQR: markPickedUp: SUCCESS.");
 
                 ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
+                ApiConn.getOfferByReceipt(receipt_code)
+                    .then((item) => {
+                        Config.log(5, "ScanQR: markPickedUp: getOfferByReceipt: item:", item);
 
-                this.setState({ refreshing: false, });
+                        this.setState({ refreshing: false, });
+                        this.data = "";  // Reset the data field to allow for another scan.
 
-                this.props.navigation.goBack();  // Go back to the template list!
+                        this.props.navigation.navigate("OfferDetail", { item: item, });  // Go to the details page with the info!
+                    })
+                    .catch((error) => {
+                        this.setState({ refreshing: false, });
+                        this.data = "";  // Reset the data field to allow for another scan.
+
+                        Config.log(1, "ScanQR: markPickedUp: getOfferByReceipt ERROR:", error);
+                    });
+
+                // this.setState({ refreshing: false, });
+
+                // Alert.alert(Config.i18n("scanQRSuccessTitle"), Config.i18n("scanQRSuccessText"));
+
+                // this.props.navigation.goBack();  // Go back to the template list!
             })
             .catch((error) => {
-                this.setState({ refreshing: false, });
                 Config.log(1, "ScanQR: markPickedUp: ERROR:", error);
+
+                this.setState({ refreshing: false, });
+
+                Alert.alert(
+                    Config.i18n("scanQRPickupErrorTitle"),
+                    Config.i18n("scanQRPickupErrorText"),
+                    [
+                        {
+                            text: Config.i18n("alertOk"),
+                            onPress: () => { this.data = ""; },  // Reset the data field to allow for another scan.
+                            style: 'cancel'
+                        },
+                    ]
+                );
             });
     }
 

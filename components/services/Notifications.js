@@ -166,7 +166,6 @@ class Notifications {
 
             if (Config.exists('_data', inNotification)) {
                 if (Config.exists('type', inNotification._data)) {
-                    ApiConn.getNumSoldOffers();
 
                     if (inNotification._data.type === "NEWORDER") {
                         Alert.alert(
@@ -175,7 +174,11 @@ class Notifications {
                             [
                                 {
                                     text: Config.i18n("alertCancel"),
-                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                    onPress: () => {
+                                        Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.');
+
+                                        ApiConn.getNumSoldOffers();
+                                    }
                                 },
                                 {
                                     text: Config.i18n("alertOk"),
@@ -199,7 +202,7 @@ class Notifications {
                     // else if (inNotification._data.type === "CANCELLED") {
                     //     Alert.alert(
                     //         Config.i18n("notificationsCancelledTitle"),
-                    //         COnfig.i18n("notificationsCancelledText"),
+                    //         Config.i18n("notificationsCancelledText"),
                     //         [
                     //             {
                     //                 text: Config.i18n("alertCancel"),

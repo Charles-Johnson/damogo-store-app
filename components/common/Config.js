@@ -206,6 +206,22 @@ class Config {
         return returnStr;
     }
 
+    // Formats time in the regional preference.
+    i18nCurrency = function (inString) {
+        let returnStr = inString;
+
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+
+        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
+            returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
+        }
+        else {
+            this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
+        }
+
+        return returnStr;
+    }
+
     // Toggling between languages.
     toggleLanguage() {
         if (this.lang === "en") {

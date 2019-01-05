@@ -88,7 +88,7 @@ export default class OfferDetail extends React.Component {
     markPickedUp = () => {
         Config.log(3, "OfferDetail: markPickedUp.");
 
-        Alert.alert("Mark Picked Up", "Are you sure you want to mark this offer as Picked Up?",
+        Alert.alert(Config.i18n("offerDetailsMarkPickedupTitle"), Config.i18n("offerDetailsMarkPickedupText"),
             [
                 {
                     text: Config.i18n("alertCancel"),
@@ -125,7 +125,7 @@ export default class OfferDetail extends React.Component {
     cancelSale = () => {
         Config.log(3, "OfferDetail: cancelSale.");
 
-        Alert.alert("Cancel Sale", "Are you sure you want to cancel and remove this sold offer? A notification will be sent to the customer.",
+        Alert.alert(Config.i18n("offerDetailCancelTitle"), Config.i18n("offerDetailCancelText"),
             [
                 {
                     text: Config.i18n("alertCancel"),
@@ -184,7 +184,7 @@ export default class OfferDetail extends React.Component {
             customer_section = (
                 <View style={styles.itemSectionWrapper}>
                     <View style={styles.itemPriceLeft}>
-                        <Text style={styles.sectionTitleText}>Customer:</Text>
+                        <Text style={styles.sectionTitleText}>{Config.i18n("offerDetailCustomer")}:</Text>
                     </View>
                     <View style={styles.itemSectionTwoWide}>
                         {/* <Text style={styles.itemCustomerOrderId}>{this.customer_order_id}</Text> */}
@@ -193,8 +193,8 @@ export default class OfferDetail extends React.Component {
                             <Text style={[styles.itemBoldText, styles.itemIconText, styles.itemLinkText]}>{'\uf098'}</Text>
                             <Text style={[styles.itemBoldText, styles.itemLinkText]}> {this.customer_phone}</Text>
                         </TouchableOpacity>
-                        <Text style={styles.itemStandardText}>SOLD: {this.sold_datetime}</Text>
-                        <Text style={styles.itemStandardText}>PICKED UP: {this.sold_datetime}</Text>
+                        <Text style={styles.itemStandardText}>{Config.i18n("offerDetailSold")}: {this.sold_datetime}</Text>
+                        <Text style={styles.itemStandardText}>{Config.i18n("offerDetailPickedUp")}: {this.pickedup_datetime}</Text>
                     </View>
                 </View>
             );
@@ -203,10 +203,10 @@ export default class OfferDetail extends React.Component {
                 button_section = (
                     <View style={styles.buttonWrapper}>
                         <TouchableOpacity style={styles.markPickedUpButton} onPress={this.markPickedUp}>
-                            <Text style={styles.markPickedUpText}>Mark Picked Up</Text>
+                            <Text style={styles.markPickedUpText}>{Config.i18n("offerDetailPickedUpButton")}</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={styles.cancelSaleButton} onPress={this.cancelSale}>
-                            <Text style={styles.cancelSaleText}>Cancel Sale</Text>
+                            <Text style={styles.cancelSaleText}>{Config.i18n("offerDetailCancelButton")}</Text>
                         </TouchableOpacity>
                     </View>
                 );
@@ -243,26 +243,26 @@ export default class OfferDetail extends React.Component {
                     <View style={styles.itemInfoWrapper}>
                         <View style={styles.itemSectionWrapper}>
                             <View style={styles.itemSectionTitleWrapper}>
-                                <Text style={styles.sectionTitleText}>Prices:</Text>
+                                <Text style={styles.sectionTitleText}>{Config.i18n("offerDetailPrices")}:</Text>
                             </View>
                             <View style={styles.itemSectionOneWide}>
                                 <View style={styles.itemPriceOriginalWrapper}>
-                                    <Text style={styles.itemsSmallText}>Orig: </Text>
+                                    <Text style={styles.itemsSmallText}>{Config.i18n("offerDetailOriginal")}: </Text>
                                     <Text style={[styles.itemStandardText, styles.itemPriceOriginalStrike]}>{Config.currencySymbolPrefix}{this.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
                                 </View>
                                 <View style={styles.itemPriceDiscountWrapper}>
-                                    <Text style={styles.itemsSmallText}>Disc: </Text>
+                                    <Text style={styles.itemsSmallText}>{Config.i18n("offerDetailDiscount")}: </Text>
                                     <Text style={styles.itemStandardText}>{this.discount}%</Text>
                                 </View>
                             </View>
                             <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
-                                <Text style={styles.itemSaleText}>Sale!</Text>
+                                <Text style={styles.itemSaleText}>{Config.i18n("offerDetailSale")}!</Text>
                                 <Text style={styles.itemPriceSale}>{Config.currencySymbolPrefix}{this.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
                             </View>
                         </View>
                         <View style={styles.itemSectionWrapper}>
                             <View style={styles.itemSectionTitleWrapper}>
-                                <Text style={styles.sectionTitleText}>Pickup:</Text>
+                                <Text style={styles.sectionTitleText}>{Config.i18n("offerDetailPickUp")}:</Text>
                             </View>
                             <View style={styles.itemSectionTwoWide}>
                                 <Text style={styles.itemStandardText}>{this.offer_date}</Text>

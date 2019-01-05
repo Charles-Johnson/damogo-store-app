@@ -521,7 +521,7 @@ export default class EditTemplate extends React.Component {
                         </View>
                         {unitComponent}
                         <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
-                            <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbolPrefix")}</DGText>
+                            <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbol")}</DGText>
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputPrice]}
                                 // label="Portion Name"
@@ -537,7 +537,7 @@ export default class EditTemplate extends React.Component {
                         </View>
                         <View style={styles.inputPriceWrapper}>
                             <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
-                                <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbolPrefix")}</DGText>
+                                <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbol")}</DGText>
                                 <TextInput
                                     style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
