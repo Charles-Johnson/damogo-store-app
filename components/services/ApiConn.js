@@ -94,7 +94,7 @@ class ApiConn {
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
                     this._newOffersReceived();
                 });
@@ -162,7 +162,7 @@ class ApiConn {
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
                     // this._newTemplatesReceived(null, false);
                     this._newTemplatesReceived(null);
@@ -213,7 +213,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                 });
         }
     };
@@ -246,7 +246,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -271,7 +271,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -296,7 +296,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -322,7 +322,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -349,7 +349,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -374,7 +374,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -399,7 +399,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -424,7 +424,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -449,7 +449,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -474,7 +474,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -499,7 +499,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -535,7 +535,7 @@ class ApiConn {
                     .catch((error) => {
                         if (error.indexOf("ERR_06") === -1) {
                             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                            else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         }
                         reject(error);
                     });
@@ -574,7 +574,7 @@ class ApiConn {
                     })
                     .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
                     });
             });
@@ -600,7 +600,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -628,7 +628,7 @@ class ApiConn {
                     })
                     .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
                     });
             });

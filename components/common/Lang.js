@@ -9,13 +9,15 @@ export default {
         alertSubmit: "SUBMIT",
         alertDelete: "DELETE",
         alertOk: "OK",
+        timePM: "PM",
+        timeAM: "AM",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
         currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
-        timePM: "PM",
-        timeAM: "AM",
+        alertServerErrorTitle: "Sorry!",
+        alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
         // Splash
         logoTagLine: "Create taste, not waste.",
         // Login
