@@ -1,16 +1,19 @@
 import React from 'react';
 import {
+    StyleSheet,
     View,
     Text,
     Image,
     Alert,
 } from 'react-native'
 
+import { StackActions, NavigationActions } from 'react-navigation';
+
 import Config from './common/Config';
 import Styles from './common/Styles';
-import ApiConn from './services/ApiConn';
+import DGText from './common/DGText';
 
-import { StackActions, NavigationActions } from 'react-navigation';
+import ApiConn from './services/ApiConn';
 
 export default class SplashScreen extends React.Component {
     async componentDidMount() {

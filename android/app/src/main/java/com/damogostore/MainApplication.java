@@ -3,6 +3,7 @@ package com.damogostore;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
+import com.microsoft.codepush.react.CodePush;  // For react-native-code-push
 import com.imagepicker.ImagePickerPackage;
 import org.reactnative.camera.RNCameraPackage;
 import io.invertase.firebase.RNFirebasePackage;
@@ -20,6 +21,12 @@ import java.util.List;
 public class MainApplication extends Application implements ReactApplication {
 
   private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
+
+        @Override
+        protected String getJSBundleFile() {
+          return CodePush.getJSBundleFile();  // For react-native-code-push
+        }
+    
     @Override
     public boolean getUseDeveloperSupport() {
       return BuildConfig.DEBUG;
@@ -29,6 +36,7 @@ public class MainApplication extends Application implements ReactApplication {
     protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
+            new CodePush("f5469ed4-9529-4e2e-a990-c0a95c43da6a", getApplicationContext(), BuildConfig.DEBUG),  // For react-native-code-push
             new ImagePickerPackage(),
             new RNCameraPackage(),
             new RNFirebasePackage(),
