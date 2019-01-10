@@ -188,7 +188,7 @@ class Config {
     i18nTime = function (inString) {
         let returnStr = inString;
 
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
             const timeArr = inString.split(":");
