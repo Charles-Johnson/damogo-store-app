@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import {
     View,
     YellowBox,
+    Image,
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
@@ -58,8 +59,8 @@ export default class App extends Component {
     }
 
     // Trying to catch errors... not sure if this works?
-    componentDidCatch(error, info) {
-        Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
+    static getDerivedStateFromError(error) {
+        Config.log(3, "App: componentDidCatch: error:", error);
     }
 
     render() {
@@ -78,15 +79,15 @@ export default class App extends Component {
 // These Navigators need to be created in reverse order of appearance!
 const HomeStack = createBottomTabNavigator(
     {
-        CloseAll: {
-            screen: CloseAll,
-            navigationOptions: {
-                // tabBarLabel: '\uf067',
-                tabBarIcon: ({ focused, tintColor }) => (
-                    <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
-                ),
-            }
-        },
+        // CloseAll: {
+        //     screen: CloseAll,
+        //     navigationOptions: {
+        //         // tabBarLabel: '\uf067',
+        //         tabBarIcon: ({ focused, tintColor }) => (
+        //             <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
+        //         ),
+        //     }
+        // },
         AllOffers: {
             screen: AllOffers,
             navigationOptions: {
@@ -103,9 +104,14 @@ const HomeStack = createBottomTabNavigator(
             screen: AllTemplates,
             navigationOptions: {
                 // tabBarLabel: '\uf067',
-                tabBarIcon: ({ focused, tintColor }) => (
-                    <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
-                ),
+                // tabBarIcon: ({ focused, tintColor }) => (
+                //     <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
+                // ),
+                tabBarIcon: ({ focused, tintColor }) => {
+                    let thisIcon = Config.images.tabBarMenuWhite;
+                    if (focused) { thisIcon = Config.images.tabBarMenuBlack; }
+                    return (<Image style={{ width: 30, height: 30, }} source={thisIcon} resizeMode='contain' />)
+                }
             }
         },
     }, {
@@ -200,6 +206,12 @@ const MainDrawer = createDrawerNavigator(
             screen: TermsConditions,
             navigationOptions: {
                 drawerLabel: "drawerItemTermsConditions",
+            }
+        },
+        CloseAll: {
+            screen: CloseAll,
+            navigationOptions: {
+                drawerLabel: "drawerItemCloseAll",
             }
         },
         SignOut: {

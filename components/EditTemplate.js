@@ -305,6 +305,10 @@ export default class EditTemplate extends React.Component {
             Config.log(5, "EditTemplate: saveTemplate: Bad inputs.");
             Alert.alert(Config.i18n("alertCheckInputsTitle"), Config.i18n("alertCheckInputsText"));
         }
+        else if (parseInt(this.discount) < 50) {
+            Config.log(5, "EditTemplate: saveTemplate: Insufficient Discount.");
+            Alert.alert(Config.i18n("alertMoreDiscountTitle"), Config.i18n("alertMoreDiscountText"));
+        }
         else {
             let tempObj = {
                 product_id: this.id,

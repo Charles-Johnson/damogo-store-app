@@ -25,6 +25,7 @@ export default class SideDrawer extends React.Component {
         HowToUse: '\uf51c',
         // Faq: '\uf059',
         TermsConditions: '\uf058',
+        CloseAll: Config.images.closeAllIcon,
         SignOut: '\uf2f5',
     };
 
@@ -67,12 +68,19 @@ export default class SideDrawer extends React.Component {
         }
 
         let thisIcon = null;
-        if (Config.exists(inName, this.drawerIcons)) thisIcon = this.drawerIcons[inName];
+        if (Config.exists(inName, this.drawerIcons)) {
+            if (typeof this.drawerIcons[inName] === 'string') {
+                thisIcon = (<Text style={styles.drawerItemIconText}>{this.drawerIcons[inName]}</Text>);
+            }
+            else {
+                thisIcon = (<Image style={styles.drawerItemIconImage} source={this.drawerIcons[inName]} resizeMode='contain' />);
+            }
+        }
 
         return (
-            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, thisName)}>
+            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
                 <View style={styles.drawerItemIconWrapper}>
-                    <Text style={styles.drawerItemIcon}>{thisIcon}</Text>
+                    {thisIcon}
                 </View>
                 <Text style={styles.drawerItemText}>{Config.i18n(thisName)}</Text>
             </TouchableOpacity>
@@ -119,6 +127,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('HowToUse')}
                             {/* {this.renderDrawerItem('Faq')} */}
                             {this.renderDrawerItem('TermsConditions')}
+                            {this.renderDrawerItem('CloseAll')}
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
@@ -222,10 +231,15 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         // borderWidth: 1, borderColor: 'green',
     },
-    drawerItemIcon: {
+    drawerItemIconText: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 15,
         color: Styles.colors.textWhite,
+    },
+    drawerItemIconImage: {
+        width: 20,
+        height: 20,
+        // borderWidth: 1, borderColor: 'red',
     },
     drawerItemText: {
         fontFamily: Styles.fonts.mainFontRegular,
@@ -255,5 +269,5 @@ const styles = StyleSheet.create({
     },
     versionText: {
         fontSize: 10,
-    }
+    },
 });

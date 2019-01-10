@@ -225,8 +225,8 @@ export default class ProfileSettings extends React.Component {
                         </TouchableOpacity>
                         <View style={styles.twoColumnInputs}>
                             {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
-                            {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name")}
-                            {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address")}
+                            {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name", false)}
+                            {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address", false)}
                             {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num")}
                             {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage")}
                             {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days")}

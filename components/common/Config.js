@@ -39,15 +39,19 @@ class Config {
 
     // Default images.
     images = {
-        generalSlideShow1: require('../../assets/images/Placeholder.png'),
-        generalSlideShow2: require('../../assets/images/Placeholder.png'),
-        genaralSlideShow3: require('../../assets/images/Placeholder.png'),
+        carouselIcon1: require('../../assets/images/carousel1.png'),
+        carouselIcon2: require('../../assets/images/carousel2.png'),
+        carouselIcon3: require('../../assets/images/carousel3.png'),
+        carouselIcon4: require('../../assets/images/carousel4.png'),
         placeholderPic: require('../../assets/images/Placeholder.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
         defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
-        bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
+        bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
+        closeAllIcon: require('../../assets/images/soldout-white.png'),
+        tabBarMenuBlack: require('../../assets/images/forkknife-black.png'),
+        tabBarMenuWhite: require('../../assets/images/forkknife-white.png'),
     };
 
     // Set by Login. Used by SplashScreen to verify session. The initialize function will also put these into the Config.
@@ -57,6 +61,7 @@ class Config {
         "pickupStartTime",  // Used by EditTemplate as default values for new templates.
         "pickupEndTime",  // Used by EditTemplate as default values for new templates.
         "lang",
+        "notification_enable",
     ];
 
     // Set by Login and SplashScreen, after reading from Profile API.
@@ -249,6 +254,7 @@ class Config {
                 })
                 .catch((error) => {
                     this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
+                    reject(error);
                 });
         });
     };

@@ -32,7 +32,7 @@ export default class AllOffers extends React.Component {
             refreshToggle: true,  // For refreshing on landscape/portrait rotations.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
             currentDate: new Date(),
-            showingItems: ["U", "S"],
+            showingItems: ["U", "S", "P"],
             numModalVisible: false,
         }
 

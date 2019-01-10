@@ -27,7 +27,7 @@ export default class AllTemplates extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            refreshToggle: true,  // For refreshing on landscape/portrait rotations.
+            refreshToggle: true,  // For tracking when to refresh the FlatList.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
             numModalVisible: false,
             successModalVisible: false,

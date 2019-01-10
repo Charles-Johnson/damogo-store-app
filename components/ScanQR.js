@@ -138,8 +138,8 @@ export default class ScanQR extends React.Component {
                         //     // console.log(barcodes)
                         //     alert("Barcode Found! \nType: " + barcodes[0].type + "\nData: " + barcodes[0].data);
                         // }}
-                        permissionDialogTitle={Config.i18n("alertCamerPermissionTitle")}
-                        permissionDialogMessage={Config.i18n("alertCamerPermissionText")}
+                        permissionDialogTitle={Config.i18n("alertCameraPermissionTitle")}
+                        permissionDialogMessage={Config.i18n("alertCameraPermissionText")}
                         {...this.props.cameraProps}
                     >
                         <View style={styles.rectangleContainer}>

@@ -136,6 +136,7 @@ export default class StoreLogin extends React.Component {
                                 // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
                                 // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                                 value={this.state.email}
+                                autoCapitalize='none'
                             />
                         </View>
                         <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
@@ -153,6 +154,7 @@ export default class StoreLogin extends React.Component {
                                 // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
                                 // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                                 value={this.state.pass}
+                                autoCapitalize='none'
                             />
                         </View>
                         <DGButton

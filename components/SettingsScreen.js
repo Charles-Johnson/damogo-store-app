@@ -19,6 +19,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
 import LoadingPopup from './common/LoadingPopup';
+import ApiConn from './services/ApiConn';
 
 // import DGTextInput from './common/DGTextInput';
 
@@ -26,12 +27,13 @@ export default class SettingScreen extends React.Component {
     static navigationOptions = { header: null, }
 
     state = {
-        pushNotifications: true,
+        enableNotifications: (Config.notification_enable === "1"),
         muteNotifications: false,
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
         refreshing: false,
+        toggleRefresh: false,
     }
 
     toggleLanguage() {
@@ -44,7 +46,7 @@ export default class SettingScreen extends React.Component {
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
-                this.log(5, "Config: toggleLanguage: setToStorage: error:", error);
+                this.log(5, "SettingScreen: toggleLanguage: setToStorage: error:", error);
             });
     }
 
@@ -75,6 +77,23 @@ export default class SettingScreen extends React.Component {
         } catch ({ code, message }) {
             Config.log(1, "SettingScreen: datePressed: Cannot open time picker:", message);
         }
+    }
+
+    changeNotification(enabled) {
+        // For this one, seems better UX if the UI is updated before the backend.
+        this.setState({ enableNotifications: enabled, });  // Update the UI
+
+        // Update the backend.
+        let newVal = 1;
+        if (!enabled) { newVal = 0; }
+        Config.setToStorage("notification_enable", "" + newVal)
+            .then(() => {
+                ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
+            })
+            .catch((error) => {
+                this.setState({ refreshing: false, });
+                this.log(5, "SettingScreen: changeNotification: setToStorage: error:", error);
+            });
     }
 
     changePasswordPressed = () => {
@@ -152,10 +171,10 @@ export default class SettingScreen extends React.Component {
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
-                                        onValueChange={(val) => { this.setState({ pushNotifications: val }); }}
+                                        onValueChange={(val) => { this.changeNotification(val); }}
                                         thumbColor={Styles.colors.darkBlue1}
                                         style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                        value={this.state.pushNotifications}
+                                        value={this.state.enableNotifications}
                                     />
                                 </View>
                             </View>

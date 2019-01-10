@@ -19,7 +19,7 @@ export default {
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
         // Splash
-        logoTagLine: "Create taste, not waste.",
+        logoTagLine: "Save on food. Stop waste.",
         // Login
         signInText: "Sign in with your current account",
         placeholderEmail: "Email",
@@ -42,7 +42,7 @@ export default {
         alertLoginErrorTitle: "Problem logging in!",
         alertLoginErrorText: "Check your internet connection and please try again.",
         // Carousel
-        slideOneTitle: "INCREASE REVENUE\nand reduce your food costs!",
+        slideOneTitle: "INCREASE REVENUE\nand save on costs!",
         slideOneText: "Sell unsold food you would have otherwise\nthrown away and reduce your\nfood waste and food costs!",
         slideTwoTitle: "REACH NEW CUSTOMERS",
         slideTwoText: "Increase exporsure to new and\nlocal customers thru our platform.",
@@ -50,6 +50,8 @@ export default {
         slideThreeText: "Get promoted on our social media\nand other media outlets.\n\nStrengthen your brand image by\nshowing that you care about\nfood waste reduction and the planet\nand benefit from being a socially responsible business.",
         slideFourTitle: "COMPLETELY RISK-FREE",
         slideFourText: "Signup is free, no monthly charges, no\nminimum terms, no hidden fees,\nand you can cancel anytime!",
+        slideSkip: "Skip",
+        slideDone: "Done",
         // SlideDrawer
         drawerItemOffersTabs: "My Uploads",
         drawerItemProfile: "Profile",
@@ -60,6 +62,7 @@ export default {
         drawerItemHowToUse: "How To Use",
         drawerItemFaq: "FAQ",
         drawerItemTermsConditions: "Terms & Conditions",
+        drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "Sign Out",
         // All Offers
         offersNoUnsoldToday: "Make more money by uploading excess food now!",
@@ -101,6 +104,8 @@ export default {
         alertCheckInputsText: "Please check your inputs and try again.",
         alertDeleteTemplateTitle: "Delete Template",
         alertDeleteTemplateText: "Are you sure you want to delete this template?",
+        alertMoreDiscountTitle: "ERROR!",
+        alertMoreDiscountText: "Discounted price must be 50% or more!",
         unitOptions: {
             orders: "Order(s)",
             grams: "Grams",
@@ -135,7 +140,7 @@ export default {
         offerDetailPrices: "Prices",
         offerDetailOriginal: "Orig",
         offerDetailDiscount: "Disc",
-        offerDetailSale: "Sale!",
+        offerDetailSale: "SOLD!",
         offerDetailPickUp: "Pick Up",
         // Profile
         placeholderName: "Name",
@@ -195,8 +200,8 @@ export default {
         orderSupplyFiltersContainers: "CONTAINERS",
         orderSupplyFiltersBags: "BAGS",
         orderSupplyFiltersBowls: "BOWLS",
-        alertCamerPermissionTitle: "Camera Permissions",
-        alertCamerPermissionText: "We need your permission to use your camera phone.",
+        alertCameraPermissionTitle: "Camera Permissions",
+        alertCameraPermissionText: "We need your permission to use your camera phone.",
         // Notifications
         notificationsSoldOfferTitle: "New Sold Offer!",
         notificationsSoldOfferText: "An offer was sold. Click OK to see sold offers.",
@@ -282,11 +287,16 @@ If you have any questions about these Terms, please contact us.
         alertSave: "저장",
         alertSubmit: "확인",
         alertDelete: "삭제",
+        alertOk: "확인",
+        timePM: "오후",
+        timeAM: "오전",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
         currencySymbol: "₩",
         monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
         itemStates: { S: "품절", U: "재고", P: "픽업 완료", },
+        alertServerErrorTitle: "죄송해요!",
+        alertServerErrorText: "현재 서버에 일시적인 문제가 있어요. 다시 한번 시도해 주세요!",
         // Splash
         logoTagLine: "Create taste, not waste.",
         // Login
@@ -319,6 +329,8 @@ If you have any questions about these Terms, please contact us.
         slideThreeText: "SNS 및 기타 미디어 매체에 홍보하세요.\n\n우리 매장은 음식물쓰레기 감소와 환경에 관심을 가지고 있고\n사회적인 책임을 다하면서도 이익을 얻는다는 것을 보여주고\n매장과 브랜드 이미지를 강화하세요.",
         slideFourTitle: "위험 부담 없음",
         slideFourText: "가입비 무료, 월 사용료,\n최소 사용 기간, 숨겨진 수수료는 없어요,\n취소는 언제든지 할 수 있어요!",
+        slideSkip: "건너뛰기",
+        slideDone: "완료",
         // SlideDrawer
         drawerItemOffersTabs: "내 목록",
         drawerItemProfile: "프로필",
@@ -329,6 +341,7 @@ If you have any questions about these Terms, please contact us.
         drawerItemHowToUse: "사용 방법",
         drawerItemFaq: "자주 묻는 질문",
         drawerItemTermsConditions: "이용약관",
+        drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "로그아웃",
         // All Offers
         offersNoUnsoldToday: "소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!",
@@ -341,11 +354,11 @@ If you have any questions about these Terms, please contact us.
         alertCloseSuccessTitle: "완료!",
         alertCloseSuccessText: "삭제 완료!",
         modalEditTotalQty: "판매 가능한 총 수량은 {{0}} 몇 개인가요? (1-99)",
-
         // All Templates
         allTemplatesTitle: "상품 설정",
         allTemplatesPortion: "1인분",
         allTemplatesItem: "상품",
+        allTemplatesNewTemplate: "새로운 제품 등록",
         alertAddOfferTitle: "확인",
         alertAddOfferText: "수량을 {{0}} 추가하시겠어요? {{1}}?",
         alertAddSuccessTitle: "완료!",
@@ -355,7 +368,7 @@ If you have any questions about these Terms, please contact us.
         // Edit Templates
         editTemplatesTitleNew: "추가하기",
         editTemplatesTitleEdit: "변경하기",
-        editTemplatesTitlePortion: "1인분",
+        editTemplatesTitlePortion: "제품 정보 등록",
         editTemplatesTitleItem: "상품명",
         editTemplatesNamePlaceholder: "판매 금액",
         editTemplatesOriginalPlaceholder: "기존 판매 금액",
@@ -370,6 +383,8 @@ If you have any questions about these Terms, please contact us.
         alertCheckInputsText: "입력한 시간을 다시 한 번 확인해주세요.",
         alertDeleteTemplateTitle: "메뉴 삭제하기",
         alertDeleteTemplateText: "해당 상품을 정말 삭제하시겠어요?",
+        alertMoreDiscountTitle: "불가능해요!",
+        alertMoreDiscountText: "할인은 최소 50%이상만 가능해요!",
         unitOptions: {
             orders: "인원",
             grams: "그램(g)",
@@ -392,6 +407,21 @@ If you have any questions about these Terms, please contact us.
         },
         // Offer Details
         offerDetailsHeader: "정보 입력하기",
+        offerDetailsMarkPickedupTitle: "픽업 승인",
+        offerDetailsMarkPickedupText: "이 제안을 픽업으로 표시하시겠습니까?",
+        offerDetailCancelTitle: "판매 취소",
+        offerDetailCancelText: "등록된 메뉴를 취소하고 삭제하시겠어요? 고객에게 취소 알림이 전달되면 실망할거에요.",
+        offerDetailCustomer: "고객",
+        offerDetailSold: "구매 완료",
+        offerDetailPickedUp: "픽업",
+        offerDetailPickedUpButton: "픽업 완료",
+        offerDetailCancelButton: "판매 취소",
+        offerDetailPrices: "가격",
+        offerDetailOriginal: "기존가격",
+        offerDetailDiscount: "할인가격",
+        offerDetailSale: "재고 없음!!",
+        offerDetailPickUp: "픽업",
+
         // Profile
         placeholderName: "매장명",
         placeholderPhone: "매장 연락처",
@@ -450,6 +480,36 @@ If you have any questions about these Terms, please contact us.
         orderSupplyFiltersContainers: "포장용기",
         orderSupplyFiltersBags: "쇼핑백",
         orderSupplyFiltersBowls: "국물용",
-        // Terms and Conditions
+        alertCameraPermissionTitle: "카메라 접근 허용",
+        alertCameraPermissionText: "카메라 사용을 위해 접근 허용하기.",
+        // Notifications
+        notificationsSoldOfferTitle: "신규고객 구매 요청 알림!",
+        notificationsSoldOfferText: "제품이 판매됐어요. 판매된 항목을 보려면 확인을 클릭해주세요.",
+        // Scan QR Code
+        scanQRCodeTitle: "QR 코드 스캔하기",
+        scanQRInvalidCodeTitle: "QR 코드 에러",
+        scanQRInvalidCodeText: "Damogo QR 코드를 다시 한 번 스캔해주세요.",
+        scanQRSuccessTitle: "픽업 완료!",
+        scanQRSuccessText: "고객이 픽업 완료 했어요!",
+        scanQRPickupErrorTitle: "죄송해요!",
+        scanQRPickupErrorText: "주문내역을 다시 한 번 확인해주세요.",
+        // Settings
+        settingsLanguageTitle: "언어 설정",
+        settingsLanguageText: "언어 변경하기(앱 재실행이 필요해요.): ",
+        settingsNotificationsTitle: "구매 알림",
+        settingsNotificationsEnable: "신규 고객 구매에 대한 알림 받기.",
+        settingsNotificationsMute: "알림 끄기.",
+        settingsDefaultPickupTitle: "기본 픽업 시간",
+        settingsChangePasswordTitle: "암호 변경",
+        settingsChangePasswordText: "암호는 최소 6자 이상.",
+        settingsChangePasswordOld: "현재 암호 입력하기",
+        settingsChangePasswordNew: "새로운 암호 입력하기",
+        settingsChangePasswordConfirm: "암호 확인하기",
+        settingsChangePasswordButton: "암호 저장하기",
+        offerDetailsMarkPickedupTitle: "픽업 완료",
+        offerDetailsMarkPickedupText: "이 제품을 픽업완료로 표시할까요??",
+        offerDetailCancelTitle: "판매 취소하기",
+        offerDetailCancelText: "등록된 제품을 취소할까요?, 고객이 취소 알림을 수신하게 됩니다.",
+
     },
 }

@@ -94,7 +94,7 @@ export default class OfferDetail extends React.Component {
                     text: Config.i18n("alertCancel"),
                     onPress: () => {
                         Config.log(5, "OfferDetail: markPickedUp: Alert cancelled.");
-                        resolve();
+                        // resolve();
                     }
                     , style: 'cancel'
                 },
@@ -131,7 +131,7 @@ export default class OfferDetail extends React.Component {
                     text: Config.i18n("alertCancel"),
                     onPress: () => {
                         Config.log(5, "OfferDetail: cancelSale: Alert cancelled.");
-                        resolve();
+                        // resolve();
                     }
                     , style: 'cancel'
                 },
@@ -256,7 +256,7 @@ export default class OfferDetail extends React.Component {
                                 </View>
                             </View>
                             <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
-                                <Text style={styles.itemSaleText}>{Config.i18n("offerDetailSale")}!</Text>
+                                <Text style={styles.itemSaleText}>{Config.i18n("offerDetailSale")}</Text>
                                 <Text style={styles.itemPriceSale}>{Config.currencySymbolPrefix}{this.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
                             </View>
                         </View>
