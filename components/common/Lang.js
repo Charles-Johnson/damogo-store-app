@@ -215,7 +215,8 @@ export default {
         scanQRPickupErrorText: "There are no open orders with this id.",
         // Settings
         settingsLanguageTitle: "LANGUAGE",
-        settingsLanguageText: "Change language to (requires restart.): ",
+        // settingsLanguageText: "Change language to (requires restart.): ",
+        settingsLanguageText: "Change language to:",
         settingsNotificationsTitle: "NOTIFICATIONS",
         settingsNotificationsEnable: "Enable notifications for new customer purchases.",
         settingsNotificationsMute: "Mute notification sounds.",
@@ -495,7 +496,8 @@ If you have any questions about these Terms, please contact us.
         scanQRPickupErrorText: "주문내역을 다시 한 번 확인해주세요.",
         // Settings
         settingsLanguageTitle: "언어 설정",
-        settingsLanguageText: "언어 변경하기(앱 재실행이 필요해요.): ",
+        // settingsLanguageText: "언어 변경하기(앱 재실행이 필요해요.): ",
+        settingsLanguageText: "언어 변경하기:",
         settingsNotificationsTitle: "구매 알림",
         settingsNotificationsEnable: "신규 고객 구매에 대한 알림 받기.",
         settingsNotificationsMute: "알림 끄기.",
