@@ -43,6 +43,8 @@ export default class OfferDetail extends React.Component {
         this.customer_phone = "";
         this.customer_order_id = "";
         this.receipt_code = "";
+        this.offer_qty = "";
+        this.total_price = "";
 
         // this.customer_name = "Peter Panthamous";
         // this.customer_phone = "123-456-7890";
@@ -81,6 +83,8 @@ export default class OfferDetail extends React.Component {
         if (Config.exists('phone', thisItem)) this.customer_phone = thisItem.phone;
         if (Config.exists('customer_order_id', thisItem)) this.customer_order_id = thisItem.customer_order_id;
         if (Config.exists('receipt_code', thisItem)) this.receipt_code = thisItem.receipt_code;
+        if (Config.exists('offer_qty', thisItem)) this.offer_qty = thisItem.offer_qty;
+        if (Config.exists('total_price', thisItem)) this.total_price = thisItem.total_price;
 
         this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
     }
@@ -179,6 +183,8 @@ export default class OfferDetail extends React.Component {
 
         let customer_section = null;
         let button_section = null;
+        let this_qty = "";
+        let this_price = this.sale_price.toLocaleString();
 
         if (this.offer_state !== "U") {
             customer_section = (
@@ -211,6 +217,9 @@ export default class OfferDetail extends React.Component {
                     </View>
                 );
             }
+
+            this_qty = this.offer_qty + "x ";
+            // this_price = this.total_price.toLocaleString();
         }
 
         let loadingIcon = null;
@@ -231,7 +240,7 @@ export default class OfferDetail extends React.Component {
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}>
                     {/* <View style={[Styles.common.mainBody, styles.mainBody]}> */}
                     <View style={styles.itemTitleWrapper}>
-                        <Text style={styles.itemTitleText}>{this.product_name} ({this.unit})</Text>
+                        <Text style={styles.itemTitleText}>{this.qty}{this.product_name} ({this.unit})</Text>
                         {/* <Text style={styles.itemTitleSubText}>({this.unit}) - {(this.product_type === "P" ? "portion" : "item")}</Text> */}
                     </View>
                     <View style={styles.itemImageWrapper}>
@@ -257,7 +266,7 @@ export default class OfferDetail extends React.Component {
                             </View>
                             <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
                                 <Text style={styles.itemSaleText}>{Config.i18n("offerDetailSale")}</Text>
-                                <Text style={styles.itemPriceSale}>{Config.currencySymbolPrefix}{this.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
+                                <Text style={styles.itemPriceSale}>{Config.i18nCurrency(this_price)}</Text>
                             </View>
                         </View>
                         <View style={styles.itemSectionWrapper}>
