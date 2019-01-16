@@ -142,6 +142,7 @@ export default {
         offerDetailDiscount: "Disc",
         offerDetailSale: "SOLD!",
         offerDetailPickUp: "Pick Up",
+        offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
@@ -371,7 +372,7 @@ If you have any questions about these Terms, please contact us.
         editTemplatesTitleEdit: "변경하기",
         editTemplatesTitlePortion: "제품 정보 등록",
         editTemplatesTitleItem: "상품명",
-        editTemplatesNamePlaceholder: "판매 금액",
+        editTemplatesNamePlaceholder: "메뉴명",
         editTemplatesOriginalPlaceholder: "기존 판매 금액",
         editTemplatesSalePlaceholder: "할인 금액",
         editTemplatesDiscountPlaceholder: "할인율",
@@ -387,7 +388,7 @@ If you have any questions about these Terms, please contact us.
         alertMoreDiscountTitle: "불가능해요!",
         alertMoreDiscountText: "할인은 최소 50%이상만 가능해요!",
         unitOptions: {
-            orders: "인원",
+            orders: "수량 설정",
             grams: "그램(g)",
             small: "스몰(Small)",
             medium: "미디움(Medium)",
@@ -422,7 +423,7 @@ If you have any questions about these Terms, please contact us.
         offerDetailDiscount: "할인가격",
         offerDetailSale: "재고 없음!!",
         offerDetailPickUp: "픽업",
-
+        offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
         // Profile
         placeholderName: "매장명",
         placeholderPhone: "매장 연락처",
