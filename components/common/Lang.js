@@ -55,6 +55,7 @@ export default {
         // SlideDrawer
         drawerItemOffersTabs: "My Uploads",
         drawerItemProfile: "Profile",
+        drawerItemSuppliesTitle: "SUPPLIES",
         drawerItemSuppliesReorder: "Reorder Supplies",
         drawerItemSuppliesHistory: "Supplies Order History",
         drawerItemSettings: "Settings",
@@ -335,6 +336,7 @@ If you have any questions about these Terms, please contact us.
         // SlideDrawer
         drawerItemOffersTabs: "내 목록",
         drawerItemProfile: "프로필",
+        drawerItemSuppliesTitle: "포장비품",
         drawerItemSuppliesReorder: "포장비품 주문하기",
         drawerItemSuppliesHistory: "포장비품 주문내역",
         drawerItemSettings: "설정",

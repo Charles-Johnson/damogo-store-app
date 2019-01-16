@@ -36,6 +36,11 @@ export default class SideDrawer extends React.Component {
         this.props.navigation.navigate(inRoute, { name: inName, });
     }
 
+    gotoLink(inLink) {
+        Linking.openURL(inLink)
+            .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
+    }
+
     // renderDrawerItems = () => {
     //     let allItems = [];
     //     for (let i = 0; i < inItems.length; i++) {
@@ -57,7 +62,9 @@ export default class SideDrawer extends React.Component {
     //     return allItems;
     // }
 
-    renderDrawerItem(inName) {
+    renderDrawerItem(inName, routeEnabled) {
+        if (typeof routeEnabled === 'undefined' || routeEnabled === null) routeEnabled = true;  // Default parameter value.
+
         let thisName = inName;
         if (Config.exists('descriptors', this.props)
             && Config.exists(inName, this.props.descriptors)
@@ -77,12 +84,18 @@ export default class SideDrawer extends React.Component {
             }
         }
 
+        let gotoRoute = () => this.gotoDrawerRoute(inName, Config.i18n(thisName));
+        if (routeEnabled === false) gotoRoute = () => { };  // Disabling routing to specific components.
+
+        let gotoRouteClass = null;
+        if (routeEnabled === false) gotoRouteClass = styles.drawerItemTextDisabled;  // Greying out of disabled items on SideDrawer.
+
         return (
-            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
-                <View style={styles.drawerItemIconWrapper}>
+            <TouchableOpacity style={styles.drawerItemWrapper} onPress={gotoRoute}>
+                <View style={[styles.drawerItemIconWrapper, gotoRouteClass]}>
                     {thisIcon}
                 </View>
-                <Text style={styles.drawerItemText}>{Config.i18n(thisName)}</Text>
+                <DGText style={[styles.drawerItemText, gotoRouteClass]}>{Config.i18n(thisName)}</DGText>
             </TouchableOpacity>
         );
     }
@@ -117,10 +130,10 @@ export default class SideDrawer extends React.Component {
                     <ScrollView contentContainerStyle={{ flexGrow: 1, }}>
                         <View style={styles.upperDrawers}>
                             {/* {this.renderDrawerItem('OffersTabs')} */}
-                            <Text style={[styles.drawerItemText, styles.supplyText]}>SUPPLIES</Text>
+                            <DGText style={[styles.drawerItemText, styles.supplyText]}>{Config.i18n("drawerItemSuppliesTitle")}</DGText>
                             <View style={styles.suppliesWrapper}>
-                                {this.renderDrawerItem('SuppliesReorder')}
-                                {this.renderDrawerItem('SuppliesOrderHistory')}
+                                {this.renderDrawerItem('SuppliesReorder', false)}
+                                {this.renderDrawerItem('SuppliesOrderHistory', false)}
                             </View>
                             {this.renderDrawerItem('Settings')}
                             {this.renderDrawerItem('CustomerSupport')}
@@ -128,6 +141,15 @@ export default class SideDrawer extends React.Component {
                             {/* {this.renderDrawerItem('Faq')} */}
                             {this.renderDrawerItem('TermsConditions')}
                             {this.renderDrawerItem('CloseAll')}
+                        </View>
+                        <View style={styles.linkDrawers}>
+                            <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSFacebook")); }}>
+                                <DGText style={styles.snsLink}>{'\uf082'}</DGText>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
+                                <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
+                            </TouchableOpacity>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
@@ -247,6 +269,9 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
         marginLeft: 20,
     },
+    drawerItemTextDisabled: {
+        color: Styles.colors.disabledGrey,
+    },
     suppliesWrapper: {
         marginBottom: 10,
         paddingBottom: 5,
@@ -254,6 +279,22 @@ const styles = StyleSheet.create({
     },
     supplyText: {
         marginLeft: 0,
+    },
+    linkDrawers: {
+        marginTop: 20,
+        flexDirection: 'row',
+    },
+    linkDrawersTitle: {
+        color: Styles.colors.textWhite,
+        marginRight: 20,
+    },
+    snsLinkWrapper: {
+        marginHorizontal: 10,
+    },
+    snsLink: {
+        fontFamily: Styles.fonts.awesomeBrands,
+        fontSize: 30,
+        color: Styles.colors.textWhite,
     },
     lowerDrawers: {
         flex: 1,

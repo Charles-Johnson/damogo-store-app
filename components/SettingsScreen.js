@@ -99,7 +99,10 @@ export default class SettingScreen extends React.Component {
     changePasswordPressed = () => {
         Config.log(3, "SettingScreen: changePasswordPressed.");
 
-        if (this.state.newPassword === this.state.confirmPassword) {
+        if (this.state.oldPassword === "" || this.state.newPassword === "" || this.state.confirmPassword === "") {
+            Alert.alert(Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText"));
+        }
+        else if (this.state.newPassword === this.state.confirmPassword) {
             this.changePassword(this.state.oldPassword, this.state.newPassword);
         }
     }
