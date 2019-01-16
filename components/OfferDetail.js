@@ -15,6 +15,7 @@ import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
+import DGText from './common/DGText';
 
 import ApiConn from './services/ApiConn';
 
@@ -183,10 +184,15 @@ export default class OfferDetail extends React.Component {
 
         let customer_section = null;
         let button_section = null;
-        let this_qty = "";
-        let this_price = this.sale_price.toLocaleString();
+        let this_price = this.sale_price;
+
+        let orderQtyAndPrice = null;
 
         if (this.offer_state !== "U") {
+
+            this_price = this.total_price;
+            orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer_qty, Config.i18nCurrency(this.sale_price), Config.i18nCurrency(this.total_price)])}</DGText>);
+
             customer_section = (
                 <View style={styles.itemSectionWrapper}>
                     <View style={styles.itemPriceLeft}>
@@ -217,9 +223,6 @@ export default class OfferDetail extends React.Component {
                     </View>
                 );
             }
-
-            this_qty = this.offer_qty + "x ";
-            // this_price = this.total_price.toLocaleString();
         }
 
         let loadingIcon = null;
@@ -234,18 +237,19 @@ export default class OfferDetail extends React.Component {
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText}
                     left="back"
-                    title="Offer Details"
+                    title={this.offer_qty + " " + this.product_name + " (" + this.unit + ")"}
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}>
                     {/* <View style={[Styles.common.mainBody, styles.mainBody]}> */}
                     <View style={styles.itemTitleWrapper}>
-                        <Text style={styles.itemTitleText}>{this.qty}{this.product_name} ({this.unit})</Text>
+                        {/* <Text style={styles.itemTitleText}>{this.offer_qty}{this.product_name} ({this.unit})</Text> */}
                         {/* <Text style={styles.itemTitleSubText}>({this.unit}) - {(this.product_type === "P" ? "portion" : "item")}</Text> */}
                     </View>
                     <View style={styles.itemImageWrapper}>
                         <Image style={styles.itemImage}
-                            resizeMode='contain'
+                            // resizeMode='contain'
+                            resizeMode='cover'
                             // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
                             source={(this.image_path !== "") ? { uri: Config.apiUrl + this.image_path } : Config.images.noFoodPic} />
                     </View>
@@ -269,6 +273,7 @@ export default class OfferDetail extends React.Component {
                                 <Text style={styles.itemPriceSale}>{Config.i18nCurrency(this_price)}</Text>
                             </View>
                         </View>
+                        {orderQtyAndPrice}
                         <View style={styles.itemSectionWrapper}>
                             <View style={styles.itemSectionTitleWrapper}>
                                 <Text style={styles.sectionTitleText}>{Config.i18n("offerDetailPickUp")}:</Text>
@@ -292,22 +297,22 @@ export default class OfferDetail extends React.Component {
 const styles = StyleSheet.create({
     headerText: {},
     mainBody: {},
-    itemTitleWrapper: {
-        width: '100%',
-        alignItems: 'center',
-        padding: 10,
-        // borderWidth: 1, borderColor: 'blue',
-    },
-    itemTitleText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 24,
-        color: Styles.colors.textBlue,
-    },
-    itemTitleSubText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
-        color: Styles.colors.textBlue,
-    },
+    // itemTitleWrapper: {
+    //     width: '100%',
+    //     alignItems: 'center',
+    //     padding: 10,
+    //     // borderWidth: 1, borderColor: 'blue',
+    // },
+    // itemTitleText: {
+    //     fontFamily: Styles.fonts.mainFontBold,
+    //     fontSize: 24,
+    //     color: Styles.colors.textBlue,
+    // },
+    // itemTitleSubText: {
+    //     fontFamily: Styles.fonts.mainFontRegular,
+    //     fontSize: 20,
+    //     color: Styles.colors.textBlue,
+    // },
     itemImageWrapper: {
         width: '100%',
         // marginVertical: 5,
@@ -360,6 +365,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingVertical: 5,
         borderRadius: 10,
+    },
+    lowerBodyQtyAndPrice: {
+        marginVertical: 10,
+        fontSize: 20,
+        textAlign: 'center',
     },
     itemsSmallText: {
         fontFamily: Styles.fonts.mainFontRegular,

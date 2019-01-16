@@ -1,1 +1,12 @@
-{"version":{"status":"a","major":0,"minor":1,"maintenance":5},"debug":5,"apiUrl":"http://10.0.0.36/","stub":false,"errorAlerts":true}
+{
+    "version": {
+        "status": "a",
+        "major": 0,
+        "minor": 1,
+        "maintenance": 5
+    },
+    "debug": 3,
+    "apiUrl": "http://192.168.1.110/",
+    "stub": false,
+    "errorAlerts": true
+}
