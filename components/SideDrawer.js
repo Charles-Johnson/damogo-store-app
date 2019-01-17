@@ -6,6 +6,8 @@ import {
     ScrollView,
     Text,
     Image,
+    Linking,
+    Alert,
 } from 'react-native';
 
 // import { DrawerItems } from 'react-navigation';
