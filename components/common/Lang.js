@@ -41,6 +41,7 @@ export default {
         alertBadLoginText: "Please try again or contact customer support.",
         alertLoginErrorTitle: "Problem logging in!",
         alertLoginErrorText: "Check your internet connection and please try again.",
+        loginPrivacyText: "By logging in you agree to our privacy policy.",
         // Carousel
         slideOneTitle: "INCREASE REVENUE\nand save on costs!",
         slideOneText: "Sell unsold food you would have otherwise\nthrown away and reduce your\nfood waste and food costs!",
@@ -323,6 +324,7 @@ If you have any questions about these Terms, please contact us.
         alertBadLoginText: "다시 시도하거나, 고객지원팀에게 문의해주세요.",
         alertLoginErrorTitle: "로그인 오류!",
         alertLoginErrorText: "인터넷 연결 상태를 확인 후 다시 시도해주세요.",
+        loginPrivacyText: "DamoGO 신규 계정 생성 시, 개인 정보 처리 방침 약관 동의 후 이용 가능합니다.",
         // Carousel
         slideOneTitle: "추가 수익은 올리고,\n고정비는 낮추세요!",
         slideOneText: "소진되지 못한 음식을 판매해서,\n음식물 쓰레기와 처리비용을\n모두 줄일 수 있어요!",

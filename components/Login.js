@@ -20,6 +20,7 @@ import DGLanguageToggle from './common/DGLanguageToggle';
 import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
+import DGText from './common/DGText';
 
 
 export default class StoreLogin extends React.Component {
@@ -165,6 +166,7 @@ export default class StoreLogin extends React.Component {
                                     .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
                             }}
                         />
+                        <DGText style={styles.privacyText}>{Config.i18n("loginPrivacyText")}</DGText>
                     </View>
                 </View>
             )
@@ -228,5 +230,10 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         color: Styles.colors.buttonTextColor,
         fontSize: 16,
+    },
+    privacyText: {
+        fontSize: 14,
+        marginHorizontal: 50,
+        textAlign: 'center',
     }
 });
