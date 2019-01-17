@@ -166,7 +166,7 @@ class Config {
 
     // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "" || this.lang === "undefined") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang])) {
             let currString = Lang[this.lang][inKey];
@@ -247,16 +247,39 @@ class Config {
         this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
 
         return new Promise((resolve, reject) => {
-            AsyncStorage.setItem(keyToUpdate, valToUpdate)
-                .then(() => {
-                    this[keyToUpdate] = valToUpdate;
-                    this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
-                    resolve();
-                })
-                .catch((error) => {
-                    this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
-                    reject(error);
-                });
+            if (typeof keyToUpdate === 'string') {
+                AsyncStorage.setItem(keyToUpdate, "" + valToUpdate)
+                    .then(() => {
+                        this[keyToUpdate] = valToUpdate;
+                        this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
+                        resolve();
+                    })
+                    .catch((error) => {
+                        this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
+                        reject();
+                    });
+            }
+            else {
+                // Prep the data for the multiSet.
+                let newArr = [];
+                for (let i = 0; i < keyToUpdate.length; i++) {
+                    // this.log(5, "Config: setToStorage: multiSet: then: keyToUpdate:", keyToUpdate[i], "valToUpdate:", valToUpdate[i]);
+                    newArr.push([keyToUpdate[i], "" + valToUpdate[i]]);
+                }
+                AsyncStorage.multiSet(newArr)
+                    .then(() => {
+                        this.log(5, "Config: setToStorage: multiSet: then: SUCCESS.");
+                        // Once Async is finished, then set the Config values.
+                        for (let i = 0; i < keyToUpdate.length; i++) {
+                            this[keyToUpdate[i]] = valToUpdate[i];
+                        }
+                        resolve();
+                    })
+                    .catch((error) => {
+                        this.log(1, "Config: setToStorage: multiSet: CATCH: error:", error);
+                        reject();
+                    });
+            }
         });
     };
 

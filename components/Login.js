@@ -66,7 +66,7 @@ export default class StoreLogin extends React.Component {
                 if (Config.exists('store_name', profileData) && profileData.store_name !== "") {
                     Config.log(5, "Login: onLogin: profileData.store_name:", profileData.store_name);
 
-                    await Config.setToStorage('storeName', profileData.store_name);
+                    await Config.setToStorage(['storeName', 'notification_enable'], [profileData.store_name, profileData.notification_enable]);
 
                     Config.setNonAsyncKeys(profileData);  // Set the store data into Config.
 

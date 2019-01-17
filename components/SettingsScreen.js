@@ -91,8 +91,8 @@ export default class SettingScreen extends React.Component {
                 ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
             })
             .catch((error) => {
-                this.setState({ refreshing: false, });
-                this.log(5, "SettingScreen: changeNotification: setToStorage: error:", error);
+                // this.setState({ refreshing: false, });
+                Config.log(5, "SettingScreen: changeNotification: setToStorage: error:", error);
             });
     }
 

@@ -355,7 +355,7 @@ If you have any questions about these Terms, please contact us.
         drawerItemTermsConditions: "이용약관",
         drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "로그아웃",
-        drawerSNSTitle: "Find us also on...",
+        drawerSNSTitle: "다음 위치에서 검색하기",
         // All Offers
         offersNoUnsoldToday: "소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!",
         alertEditConfirmTitle: "수량 확인",
