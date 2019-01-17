@@ -29,7 +29,7 @@ class Config {
     UPLOAD_IMAGE_QUALITY = 0.8;  // From 0 to 1.
 
     // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
-    allowedChars = /^[0-9a-zA-Z \-\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
+    allowedChars = /^[0-9a-zA-Z \.\-\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
 
     pageSize = 10;

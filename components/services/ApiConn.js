@@ -227,6 +227,7 @@ class ApiConn {
             params: {
                 product_id: Config.exists('product_id', inObj) ? inObj.product_id : '',
                 product_name: Config.exists('product_name', inObj) ? inObj.product_name : '',
+                description: Config.exists('description', inObj) ? inObj.description : '',
                 product_type: Config.exists('product_type', inObj) ? inObj.product_type : '',
                 product_unit: Config.exists('product_unit', inObj) ? inObj.product_unit : '',
                 original_price: Config.exists('original_price', inObj) ? inObj.original_price : '',

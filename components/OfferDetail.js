@@ -28,6 +28,7 @@ export default class OfferDetail extends React.Component {
         this.product_type = "";
         this.product_id = "";
         this.product_name = "";
+        this.description = "";
         this.image_path = "";
         this.unit = "";
         this.original_price = "";
@@ -68,6 +69,7 @@ export default class OfferDetail extends React.Component {
         if (Config.exists('product_type', thisItem)) this.product_type = thisItem.product_type;
         if (Config.exists('product_id', thisItem)) this.product_id = thisItem.product_id;
         if (Config.exists('product_name', thisItem)) this.product_name = thisItem.product_name;
+        if (Config.exists('description', thisItem)) this.description = thisItem.description;
         if (Config.exists('image_path', thisItem)) this.image_path = thisItem.image_path;
         if (Config.exists('unit', thisItem)) this.unit = thisItem.unit;
         if (Config.exists('original_price', thisItem)) this.original_price = thisItem.original_price;

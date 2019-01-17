@@ -24,6 +24,7 @@ import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
 import DGText from './common/DGText';
+import DGTextInput from './common/DGTextInput';
 
 export default class EditTemplate extends React.Component {
     constructor() {
@@ -33,6 +34,7 @@ export default class EditTemplate extends React.Component {
         this.type = "";
         this.id = "";
         this.name = "";
+        this.description = "";
         this.image_path = "";
         this.unit_value = "NONE";
         this.original_price = "";
@@ -43,6 +45,7 @@ export default class EditTemplate extends React.Component {
         // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
+        this.descBackground = { backgroundColor: Styles.colors.lightGrey, }
         this.originalPriceBackground = { backgroundColor: Styles.colors.lightGrey, }
         this.salePriceBackground = { backgroundColor: Styles.colors.lightGrey, }
         this.discountBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -74,6 +77,10 @@ export default class EditTemplate extends React.Component {
         if (Config.exists('product_name', thisItem)) {
             this.name = thisItem.product_name;
             if (this.name !== "") this.nameBackground = { backgroundColor: Styles.colors.backgroundWhite, };
+        }
+        if (Config.exists('description', thisItem)) {
+            this.description = thisItem.description;
+            if (this.description) this.descBackground = { backgroundColor: Styles.colors.backgroundWhite, };
         }
         if (Config.exists('image_path', thisItem)) this.image_path = thisItem.image_path;
         if (Config.exists('unit', thisItem)) this.unit_value = thisItem.unit;
@@ -313,6 +320,7 @@ export default class EditTemplate extends React.Component {
             let tempObj = {
                 product_id: this.id,
                 product_name: this.name,
+                description: this.description,
                 product_type: this.type,
                 // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
                 product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
@@ -523,6 +531,15 @@ export default class EditTemplate extends React.Component {
                                 value={this.name}
                             />
                         </View>
+                        <DGTextInput
+                            style={styles.inputDesc}
+                            styleWrapper={this.descBackground}
+                            placeholder={Config.i18n("editTemplatesDescPlaceholder")}
+                            placeholderTextColor={Styles.colors.textInputPlaceholder}
+                            onChangeText={(inStr) => { this.description = inStr; this.validateInputString(inStr, Config.allowedChars, 'descBackground'); }}
+                            onEndEditing={(evt) => this.description = evt.nativeEvent.text}
+                            value={this.description}
+                        />
                         {unitComponent}
                         <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
                             <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbol")}</DGText>
@@ -603,7 +620,7 @@ const styles = StyleSheet.create({
     templatePicWrapper: {
         marginTop: 20,
         marginBottom: 10,
-        width: 150,
+        width: 250,
         height: 150,
         borderRadius: 5,
         borderWidth: 3, borderColor: Styles.colors.medBlue1,
@@ -611,7 +628,7 @@ const styles = StyleSheet.create({
         position: 'relative',
     },
     templatePic: {
-        width: 150,
+        width: 250,
         height: 150,
         // borderRadius: 5,
         // borderWidth: 2, borderColor: Styles.colors.darkGrey,
@@ -635,6 +652,9 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
     },
     inputName: {
+        width: 300,
+    },
+    inputDesc: {
         width: 300,
     },
     inputPriceWrapper: {
