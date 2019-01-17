@@ -70,6 +70,7 @@ class Config {
     // Instead, we just write to the API, then navigate the app back to SplashScreen, which reloads these into Config.
     nonAsyncKeys = [
         "owner_name",
+        "description",
         "postal_address",
         "lat",
         "long",

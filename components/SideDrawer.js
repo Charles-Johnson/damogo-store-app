@@ -74,10 +74,13 @@ export default class SideDrawer extends React.Component {
             thisName = this.props.descriptors[inName].options.drawerLabel
         }
 
+        let gotoRouteClass = null;
+        if (routeEnabled === false) gotoRouteClass = styles.drawerItemTextDisabled;  // Greying out of disabled items on SideDrawer.
+
         let thisIcon = null;
         if (Config.exists(inName, this.drawerIcons)) {
             if (typeof this.drawerIcons[inName] === 'string') {
-                thisIcon = (<Text style={styles.drawerItemIconText}>{this.drawerIcons[inName]}</Text>);
+                thisIcon = (<Text style={[styles.drawerItemIconText, gotoRouteClass]}>{this.drawerIcons[inName]}</Text>);
             }
             else {
                 thisIcon = (<Image style={styles.drawerItemIconImage} source={this.drawerIcons[inName]} resizeMode='contain' />);
@@ -87,12 +90,9 @@ export default class SideDrawer extends React.Component {
         let gotoRoute = () => this.gotoDrawerRoute(inName, Config.i18n(thisName));
         if (routeEnabled === false) gotoRoute = () => { };  // Disabling routing to specific components.
 
-        let gotoRouteClass = null;
-        if (routeEnabled === false) gotoRouteClass = styles.drawerItemTextDisabled;  // Greying out of disabled items on SideDrawer.
-
         return (
             <TouchableOpacity style={styles.drawerItemWrapper} onPress={gotoRoute}>
-                <View style={[styles.drawerItemIconWrapper, gotoRouteClass]}>
+                <View style={styles.drawerItemIconWrapper}>
                     {thisIcon}
                 </View>
                 <DGText style={[styles.drawerItemText, gotoRouteClass]}>{Config.i18n(thisName)}</DGText>

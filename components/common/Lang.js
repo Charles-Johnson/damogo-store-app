@@ -66,6 +66,7 @@ export default {
         drawerItemTermsConditions: "Terms & Conditions",
         drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "Sign Out",
+        drawerSNSTitle: "Find us also on...",
         // All Offers
         offersNoUnsoldToday: "Make more money by uploading excess food now!",
         alertEditConfirmTitle: "Confirm Quantity",
@@ -152,6 +153,7 @@ export default {
         selectImage: "Select Image",
         profileName: "Name",
         profileOwner: "Owner",
+        profileDesc: "Desc",
         profileAddress: "Address",
         profilePhone: "Phone",
         profileHomepage: "Web",
@@ -160,6 +162,7 @@ export default {
         profileNamePlaceholder: "Name",
         profileOwnerPlaceholder: "Enter Owner Name",
         profileAddressPlaceholder: "Enter Address",
+        profileDescPlaceholder: "Enter Description (50 char max.)",
         profilePhonePlaceholder: "(eg. +82 02 123-4567)",
         profileHomepagePlaceholder: "Enter homepage address.",
         profileOpenDaysPlaceholder: "(eg. MTuWThF)",
@@ -168,6 +171,8 @@ export default {
         alertChangesMadeText: "Changes were made. Are you sure you want to go back?",
         alertProfileSavedTitle: "Profile Saved",
         alertProfileSavedText: "Your data has been successfully saved!",
+        alertProfileDescTooLongTitle: "Description Too Long!",
+        alertProfileDescTooLongText: "Description can only be 50 characters max. Please edit and try again.",
         // DGUploadedImage
         popupTitleSelectImage: "Select Image",
         // Sign Out
@@ -349,6 +354,7 @@ If you have any questions about these Terms, please contact us.
         drawerItemTermsConditions: "이용약관",
         drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "로그아웃",
+        drawerSNSTitle: "Find us also on...",
         // All Offers
         offersNoUnsoldToday: "소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!",
         alertEditConfirmTitle: "수량 확인",
@@ -435,6 +441,7 @@ If you have any questions about these Terms, please contact us.
         selectImage: "이미지 선택하기",
         profileName: "매장명",
         profileOwner: "담당자",
+        profileDesc: "Desc",
         profileAddress: "주소",
         profilePhone: "연락처",
         profileHomepage: "홈페이지/SNS",
@@ -442,6 +449,7 @@ If you have any questions about these Terms, please contact us.
         profileOpenHours: "영업시간",
         profileNamePlaceholder: "매장명",
         profileOwnerPlaceholder: "담당자 성함을 입력해주세요",
+        profileDescPlaceholder: "Enter Description (50 char max.)",
         profileAddressPlaceholder: "예) 다모고동7-7",
         profilePhonePlaceholder: "예) 010-0000-0000",
         profileHomepagePlaceholder: "홈페이지나 SNS주소를 입력해주세요.",
@@ -451,6 +459,8 @@ If you have any questions about these Terms, please contact us.
         alertChangesMadeText: "변경사항이 있어요. 돌아가시겠어요?",
         alertProfileSavedTitle: "프로필 저장하기",
         alertProfileSavedText: "정보 변경이 완료 됐어요!",
+        alertProfileDescTooLongTitle: "Description Too Long!",
+        alertProfileDescTooLongText: "Description can only be 50 characters max. Please edit and try again.",
         // DGUploadedImage
         popupTitleSelectImage: "이미지 선택하기",
         // Sign Out

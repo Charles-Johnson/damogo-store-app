@@ -33,6 +33,7 @@ export default class ProfileSettings extends React.Component {
             // Fill with values from Config.
             store_name: Config.storeName,
             owner_name: Config.owner_name,
+            description: Config.description,
             postal_address: Config.postal_address,
             phone_num: Config.phone_num,
             homepage: Config.homepage,
@@ -109,6 +110,11 @@ export default class ProfileSettings extends React.Component {
     saveProfilePressed() {
         Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
 
+        if (this.state.description.length > 50) {
+            Alert.alert(Config.i18n("alertProfileDescTooLongTitle"), Config.i18n("alertProfileDescTooLongText"));
+            return;
+        }
+
         this.setState({ refreshing: true, });  // Start the spinner!
 
         ApiConn.updateStoreProfile(this.state)
@@ -121,6 +127,7 @@ export default class ProfileSettings extends React.Component {
             })
             .catch((error) => {
                 Config.log(5, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+                this.setState({ refreshing: false, });
             });
     }
 
@@ -227,6 +234,7 @@ export default class ProfileSettings extends React.Component {
                             {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
                             {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name", false)}
                             {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address", false)}
+                            {this.renderStandardInput(Config.i18n("profileDesc"), Config.i18n("profileDescPlaceholder"), "description")}
                             {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num")}
                             {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage")}
                             {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days")}

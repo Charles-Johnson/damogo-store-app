@@ -552,6 +552,7 @@ class ApiConn {
             params: {
                 // store_name: Config.exists('store_name', inObj) ? inObj.store_name : '',
                 owner_name: Config.exists('owner_name', inObj) ? inObj.owner_name : '',
+                description: Config.exists('description', inObj) ? inObj.description : '',
                 postal_address: Config.exists('postal_address', inObj) ? inObj.postal_address : '',
                 phone_num: Config.exists('phone_num', inObj) ? inObj.phone_num : '',
                 homepage: Config.exists('homepage', inObj) ? inObj.homepage : '',
