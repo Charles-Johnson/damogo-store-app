@@ -30,7 +30,7 @@ export default {
         disclaimer2a: "to our",
         termsAndConditions: "Terms of Use",
         disclaimer2b: "and",
-        privacyPolicy: "PrivacyPolicy",
+        privacyPolicy: "Privacy Policy",
         signupWith: "Sign up with",
         viewWithoutLogin: "View offers without logging in",
         alertSessionErrorTitle: "Session Problem",
@@ -41,7 +41,9 @@ export default {
         alertBadLoginText: "Please try again or contact customer support.",
         alertLoginErrorTitle: "Problem logging in!",
         alertLoginErrorText: "Check your internet connection and please try again.",
-        loginPrivacyText: "By logging in you agree to our privacy policy.",
+        loginPrivacyText1: "By logging in you agree to our ",
+        loginPrivacyText2: "Privacy Policy",
+        loginPrivacyText3: ".",
         // Carousel
         slideOneTitle: "INCREASE REVENUE\nand save on costs!",
         slideOneText: "Sell unsold food you would have otherwise\nthrown away and reduce your\nfood waste and food costs!",
@@ -285,6 +287,7 @@ Contact Us
 If you have any questions about these Terms, please contact us.
 
         `,
+        howToUse: ""
 
     },
 
@@ -330,7 +333,9 @@ If you have any questions about these Terms, please contact us.
         alertBadLoginText: "다시 시도하거나, 고객지원팀에게 문의해주세요.",
         alertLoginErrorTitle: "로그인 오류!",
         alertLoginErrorText: "인터넷 연결 상태를 확인 후 다시 시도해주세요.",
-        loginPrivacyText: "DamoGO 신규 계정 생성 시, 개인 정보 처리 방침 약관 동의 후 이용 가능합니다.",
+        loginPrivacyText1: "DamoGO 신규 계정 생성 시, ",
+        loginPrivacyText2: "개인 정보 처리 방침 ",
+        loginPrivacyText3: "약관 동의 후 이용 가능합니다.",
         // Carousel
         slideOneTitle: "추가 수익은 올리고,\n고정비는 낮추세요!",
         slideOneText: "소진되지 못한 음식을 판매해서,\n음식물 쓰레기와 처리비용을\n모두 줄일 수 있어요!",
@@ -529,6 +534,7 @@ If you have any questions about these Terms, please contact us.
         offerDetailsMarkPickedupText: "이 제품을 픽업완료로 표시할까요??",
         offerDetailCancelTitle: "판매 취소하기",
         offerDetailCancelText: "등록된 제품을 취소할까요?, 고객이 취소 알림을 수신하게 됩니다.",
+        howToUse: ""
 
     },
 }
