@@ -104,7 +104,21 @@ export default class StoreLogin extends React.Component {
 
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
+    showPrivacy() {
+        // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+        //     index: 0,
+        //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+        // });
+        // this.props.navigation.dispatch(resetAction);
 
+        const resetAction = StackActions.push({
+            routeName: 'PrivacyPolicy',
+            params: {
+                name: Config.i18n("privacyPolicy")
+            }
+        });
+        this.props.navigation.dispatch(resetAction);
+    }
     render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />);
@@ -167,6 +181,20 @@ export default class StoreLogin extends React.Component {
                             }}
                         />
                         <DGText style={styles.privacyText}>{Config.i18n("loginPrivacyText")}</DGText>
+
+                        <View style={styles.privacyWrapper}>
+                            <DGText style={styles.privacyText}>
+                                {Config.i18n("loginPrivacyText1")}
+                            </DGText>
+                            <TouchableOpacity onPress={() => { this.showPrivacy() }}>
+                                <DGText style={styles.privacyLink}>
+                                    {Config.i18n("loginPrivacyText2")}
+                                </DGText>
+                            </TouchableOpacity>
+                            <DGText style={styles.privacyText}>
+                                {Config.i18n("loginPrivacyText3")}
+                            </DGText>
+                        </View>
                     </View>
                 </View>
             )
@@ -198,6 +226,19 @@ const styles = StyleSheet.create({
     },
     inputPass: {
         width: 250,
+    },
+    privacyLink: {
+        color: Styles.colors.medBlue1,
+        fontSize: 14,
+        // marginHorizontal: 50,
+        textAlign: 'center',
+    },
+    privacyWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        // width: 300
     },
 
 
@@ -233,7 +274,7 @@ const styles = StyleSheet.create({
     },
     privacyText: {
         fontSize: 14,
-        marginHorizontal: 50,
+        // marginHorizontal: 50,
         textAlign: 'center',
     }
 });
