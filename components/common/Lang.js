@@ -11,9 +11,12 @@ export default {
         alertOk: "OK",
         timePM: "PM",
         timeAM: "AM",
+        dateFormat: "{{0}} {{1}}, {{2}}",
+        timeFormat: "{{0}}:{{1}} {{2}}",
+        currencyFormat: "₩{{0}}",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
-        currencySymbol: "₩",
+        // currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
         alertServerErrorTitle: "Sorry!",
@@ -238,57 +241,8 @@ export default {
         settingsChangePasswordNew: "New Password",
         settingsChangePasswordConfirm: "Confirm New Password",
         settingsChangePasswordButton: "SAVE PASSWORD",
-        // Terms and Conditions
-        termsAndConditionsText: `
-Damogo Terms and Conditions ("Terms")
-
-
-Please read these Terms and Conditions ("Terms", "Terms and Conditions") carefully before using the http://www.mywebsite.com (change this) website and the My Mobile App (change this) mobile application (the "Service") operated by My Company (change this) ("us", "we", or "our").
-
-Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.
-
-By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.
-
-Purchases
-
-If you wish to purchase any product or service made available through the Service ("Purchase"), you may be asked to supply certain information relevant to your Purchase including, without limitation, your …
-
-The Purchases section is for businesses that sell online (physical or digital). For the full disclosure section, create your own Terms and Conditions.
-
-
-Subscriptions
-
-Some parts of the Service are billed on a subscription basis ("Subscription(s)"). You will be billed in advance on a recurring ...
-
-The Subscriptions section is for SaaS businesses. For the full disclosure section, create your own Terms and Conditions.
-
-
-Content
-
-Our Service allows you to post, link, store, share and otherwise make available certain information, text, graphics, videos, or other material ("Content"). You are responsible for the …
-
-The Content section is for businesses that allow users to create, edit, share, make content on their websites or apps. For the full disclosure section, create your own Terms and Conditions.
-
-
-
-
-Links To Other Web Sites
-
-Our Service may contain links to third-party web sites or services that are not owned or controlled by My Company (change this).
-
-My Company (change this) has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that My Company (change this) shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.
-
-Changes
-
-We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 (change this) days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
-
-Contact Us
-
-If you have any questions about these Terms, please contact us.
-
-        `,
+        // How to Use
         howToUse: ""
-
     },
 
     ko: {
@@ -303,9 +257,12 @@ If you have any questions about these Terms, please contact us.
         alertOk: "확인",
         timePM: "오후",
         timeAM: "오전",
+        dateFormat: "{{0}} {{1}}일 {{2}}년",
+        timeFormat: "{{2}} {{0}}:{{1}}",
+        currencyFormat: "{{0}}원",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
-        currencySymbol: "₩",
+        // currencySymbol: "₩",
         monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
         itemStates: { S: "품절", U: "재고", P: "픽업 완료", },
         alertServerErrorTitle: "죄송해요!",
@@ -530,11 +487,7 @@ If you have any questions about these Terms, please contact us.
         settingsChangePasswordNew: "새로운 암호 입력하기",
         settingsChangePasswordConfirm: "암호 확인하기",
         settingsChangePasswordButton: "암호 저장하기",
-        offerDetailsMarkPickedupTitle: "픽업 완료",
-        offerDetailsMarkPickedupText: "이 제품을 픽업완료로 표시할까요??",
-        offerDetailCancelTitle: "판매 취소하기",
-        offerDetailCancelText: "등록된 제품을 취소할까요?, 고객이 취소 알림을 수신하게 됩니다.",
+        // How to Use
         howToUse: ""
-
     },
 }

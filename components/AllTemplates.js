@@ -184,8 +184,8 @@ export default class AllTemplates extends React.Component {
                         <View style={Styles.common.itemTextWrapper}>
                             <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</DGText>
                             <View style={styles.itemTextPrices}>
-                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18nCurrency(thisItem.item.original_price)}</DGText>
-                                <DGText style={styles.itemTextSalePrice}>{Config.i18nCurrency(thisItem.item.sale_price)}</DGText>
+                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencyFormat", [thisItem.item.original_price])}</DGText>
+                                <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencyFormat", [thisItem.item.sale_price])}</DGText>
                                 <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
