@@ -20,7 +20,7 @@ import LoadingPopup from './common/LoadingPopup';
 
 export default class ScanQR extends React.Component {
 
-    data = "";
+    readyForNewBarCode = true;
 
     state = {
         refreshing: false,
@@ -29,37 +29,43 @@ export default class ScanQR extends React.Component {
     handleBarCodeRead(evt) {
         // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
 
+        if (readyForNewBarCode) {  // Quickly handle duplicate events.
+            readyForNewBarCode = false;
 
-        if (this.data === "" && Config.exists('data', evt)) {
-            Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
+            if (Config.exists('data', evt)) {
+                Config.log(5, "ScanQR: handleBarCodeRead: data:", evt.data);
 
-            this.setState({ refreshing: true, });
+                this.setState({ refreshing: true, });
 
-            Vibration.vibrate();
-            this.data = evt.data;
+                Vibration.vibrate();
 
-            let jsonObj = null;
+                let jsonObj = null;
 
-            try { jsonObj = JSON.parse(this.data); }
-            catch (e) { Config.log(1, "ScanQR: handleBarCodeRead: Invalid QR Code: item:", this.data); }
+                try { jsonObj = JSON.parse(evt.data); }
+                catch (e) { Config.log(1, "ScanQR: handleBarCodeRead: Invalid QR Code: item:", evt.data); }
 
-            if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {  // QR Code needs to contain JSON and a receipt_code property.
-                this.markPickedUp(jsonObj.receipt_code);
+                if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {  // QR Code needs to contain JSON and a receipt_code property.
+                    this.markPickedUp(jsonObj.receipt_code);
+                }
+                else {
+                    this.setState({ refreshing: false, });
+
+                    Alert.alert(
+                        Config.i18n("scanQRInvalidCodeTitle"),
+                        Config.i18n("scanQRInvalidCodeText") + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
+                        [
+                            {
+                                text: Config.i18n("alertOk"),
+                                onPress: () => { readyForNewBarCode = true; },  // Reset the data field to allow for another scan.
+                                style: 'cancel'
+                            },
+                        ]
+                    );
+                }
             }
             else {
-                this.setState({ refreshing: false, });
-
-                Alert.alert(
-                    Config.i18n("scanQRInvalidCodeTitle"),
-                    Config.i18n("scanQRInvalidCodeText") + ((Config.LOG_LEVEL >= 5) ? `\n\nScanned: [${evt.data}].` : ""),
-                    [
-                        {
-                            text: Config.i18n("alertOk"),
-                            onPress: () => { this.data = ""; },  // Reset the data field to allow for another scan.
-                            style: 'cancel'
-                        },
-                    ]
-                );
+                Config.log(5, "ScanQR: handleBarCodeRead: no data in event.");
+                readyForNewBarCode = true;
             }
         }
     }
@@ -78,13 +84,13 @@ export default class ScanQR extends React.Component {
                         Config.log(5, "ScanQR: markPickedUp: getOfferByReceipt: item:", item);
 
                         this.setState({ refreshing: false, });
-                        this.data = "";  // Reset the data field to allow for another scan.
+                        readyForNewBarCode = true;  // Reset the data field to allow for another scan.
 
                         this.props.navigation.navigate("OfferDetail", { item: item, });  // Go to the details page with the info!
                     })
                     .catch((error) => {
                         this.setState({ refreshing: false, });
-                        this.data = "";  // Reset the data field to allow for another scan.
+                        readyForNewBarCode = true;  // Reset the data field to allow for another scan.
 
                         Config.log(1, "ScanQR: markPickedUp: getOfferByReceipt ERROR:", error);
                     });
@@ -106,7 +112,7 @@ export default class ScanQR extends React.Component {
                     [
                         {
                             text: Config.i18n("alertOk"),
-                            onPress: () => { this.data = ""; },  // Reset the data field to allow for another scan.
+                            onPress: () => { readyForNewBarCode = true; },  // Reset the data field to allow for another scan.
                             style: 'cancel'
                         },
                     ]
