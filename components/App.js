@@ -28,7 +28,7 @@ import SettingsScreen from './SettingsScreen';
 import CustomerSupport from './CustomerSupport';
 import HowToUse from './HowToUse';
 import Faq from './Faq';
-import TermsConditions from './TermsConditions';
+// import TermsConditions from './TermsConditions';
 import SignOut from './SignOut';
 
 // For HomeStack
@@ -201,12 +201,12 @@ const MainDrawer = createDrawerNavigator(
                 drawerLabel: "drawerItemFaq",
             }
         },
-        TermsConditions: {
-            screen: TermsConditions,
-            navigationOptions: {
-                drawerLabel: "drawerItemTermsConditions",
-            }
-        },
+        // TermsConditions: {
+        //     screen: TermsConditions,
+        //     navigationOptions: {
+        //         drawerLabel: "drawerItemTermsConditions",
+        //     }
+        // },
         CloseAll: {
             screen: CloseAll,
             navigationOptions: {

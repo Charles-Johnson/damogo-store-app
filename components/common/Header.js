@@ -33,7 +33,7 @@ class Header extends React.Component {
             >
                 <DGText style={{
                     fontFamily: Styles.fonts.awesomeSolid,
-                    fontSize: 25,
+                    fontSize: 20,
                     color: Styles.colors.headerText,
                 }} >{iconUnicode}</DGText>
             </TouchableOpacity>
@@ -82,7 +82,7 @@ class Header extends React.Component {
                     {leftIcon}
                     <DGText style={{
                         color: Styles.colors.headerText,
-                        fontSize: 25,
+                        fontSize: 20,
                     }}>{this.props.title}</DGText>
                     {rightIcon}
                 </View>
