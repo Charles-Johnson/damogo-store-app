@@ -20,7 +20,6 @@ import EditTemplate from './EditTemplate';
 import ScanQR from './ScanQR';
 import OfferDetail from './OfferDetail';
 import SuppliesConfirmation from './SuppliesConfirmation';
-import PrivacyPolicy from './PrivacyPolicy';
 // For SideDrawer
 import ProfileSettings from './ProfileSettings'
 import SuppliesReorder from './SuppliesReorder';
@@ -231,7 +230,6 @@ const MainStack = createStackNavigator(
         SlideShow,
         Login,
         MainDrawer,
-        PrivacyPolicy,
         EditTemplate,
         ScanQR,
         OfferDetail,

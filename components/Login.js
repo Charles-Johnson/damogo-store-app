@@ -7,6 +7,7 @@ import {
     TextInput,
     TouchableOpacity,
     Alert,
+    Linking,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -104,20 +105,23 @@ export default class StoreLogin extends React.Component {
 
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
-    showPrivacy() {
+    showPrivacy(inLink) {
         // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
         //     index: 0,
         //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
         // });
         // this.props.navigation.dispatch(resetAction);
 
-        const resetAction = StackActions.push({
-            routeName: 'PrivacyPolicy',
-            params: {
-                name: Config.i18n("privacyPolicy")
-            }
-        });
-        this.props.navigation.dispatch(resetAction);
+        // const resetAction = StackActions.push({
+        //     routeName: 'PrivacyPolicy',
+        //     params: {
+        //         name: Config.i18n("privacyPolicy")
+        //     }
+        // });
+        // this.props.navigation.dispatch(resetAction);
+
+        Linking.openURL(inLink)
+            .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
     }
     render() {
         if (this.state.requestLoading) {
@@ -186,7 +190,7 @@ export default class StoreLogin extends React.Component {
                             <DGText style={styles.privacyText}>
                                 {Config.i18n("loginPrivacyText1")}
                             </DGText>
-                            <TouchableOpacity onPress={() => { this.showPrivacy() }}>
+                            <TouchableOpacity onPress={() => { this.showPrivacy(Config.i18n("PrivacyPolicyLink")) }}>
                                 <DGText style={styles.privacyLink}>
                                     {Config.i18n("loginPrivacyText2")}
                                 </DGText>

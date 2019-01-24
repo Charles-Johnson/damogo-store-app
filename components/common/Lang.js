@@ -31,6 +31,7 @@ export default {
         termsAndConditions: "Terms of Use",
         disclaimer2b: "and",
         privacyPolicy: "Privacy Policy",
+        PrivacyPolicyLink: "https://damogoapi.wcoding.com:8844/html/ENGPartnerDamoGOPrivacyPolicyV2.html",
         signupWith: "Sign up with",
         viewWithoutLogin: "View offers without logging in",
         alertSessionErrorTitle: "Session Problem",
@@ -287,7 +288,7 @@ Contact Us
 If you have any questions about these Terms, please contact us.
 
         `,
-        howToUse: ""
+        howToUse: "How to Use\n\n1) Uploading an excess food item for DamoGO users to purchase:\n    a) Open the DamoGO app and click the food menu icon on the bottom right\n    b) Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n    c) Click “+” on the food item\n    d) Choose number of items available for upload\n    e) Click “ok” and confirm by clicking “submit”\n    f) You will see the item in the home screen/my uploads under “unsold”\n    g)If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes\n\n2) Creating a brand new item template with no pre-existing template:\n    a) Open app and click the food menu icon on the bottom right\n    b) Click “new template” at top\n    c)Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n    d) Save item and refer to #1 above\n\n3) When a customer makes a purchase of one of your items on the DamoGO app:\n    a) You will see the purchase under the “sold” section of the home screen\n    b) If necessary, prepare item for customer pick up \n\n4) When a customer comes into the store to pick up the purchased item\n    a) Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n    b) Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n    c) Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n    d) If necessary, input the transaction on your store POS\n    e) Give the customer your delicious food!\n\n5) Ordering new supplies (if necessary)\n    a) Go to the menu bar on top-left of app and click “Reorder Supplies”\n    b) Choose quantities of each item you want to order\n    c) Click “submit order” - you will see the order history under “Supplies Order History”\n"
 
     },
 
@@ -323,6 +324,7 @@ If you have any questions about these Terms, please contact us.
         termsAndConditions: "이용약관",
         disclaimer2b: "및",
         privacyPolicy: "개인정보처리방침",
+        PrivacyPolicyLink: "https://damogoapi.wcoding.com:8844/html/KORPartnerDamoGOPrivacyPolicyV2.html",
         signupWith: "가입하기",
         viewWithoutLogin: "로그인하지 않고 둘러보기",
         alertSessionErrorTitle: "로그인 오류",
@@ -360,7 +362,7 @@ If you have any questions about these Terms, please contact us.
         drawerItemTermsConditions: "이용약관",
         drawerItemCloseAll: "Sold Out",
         drawerItemSignOut: "로그아웃",
-        drawerSNSTitle: "다음 위치에서 검색하기",
+        drawerSNSTitle: "팔로우하러 가기!",
         // All Offers
         offersNoUnsoldToday: "소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!",
         alertEditConfirmTitle: "수량 확인",
@@ -386,10 +388,10 @@ If you have any questions about these Terms, please contact us.
         // Edit Templates
         editTemplatesTitleNew: "추가하기",
         editTemplatesTitleEdit: "변경하기",
-        editTemplatesTitlePortion: "제품 정보 등록",
+        editTemplatesTitlePortion: "제품 정보 변경하기",
         editTemplatesTitleItem: "상품명",
         editTemplatesNamePlaceholder: "메뉴명",
-        editTemplatesDescPlaceholder: "Description (50 char max.)",
+        editTemplatesDescPlaceholder: "메뉴 소개 변경하기(최대 50글자)",
         editTemplatesOriginalPlaceholder: "기존 판매 금액",
         editTemplatesSalePlaceholder: "할인 금액",
         editTemplatesDiscountPlaceholder: "할인율",
@@ -425,7 +427,7 @@ If you have any questions about these Terms, please contact us.
             custom: "직접입력",
         },
         // Offer Details
-        offerDetailsHeader: "정보 입력하기",
+        offerDetailsHeader: "제품 정보",
         offerDetailsMarkPickedupTitle: "픽업 승인",
         offerDetailsMarkPickedupText: "이 제안을 픽업으로 표시하시겠습니까?",
         offerDetailCancelTitle: "판매 취소",
@@ -448,7 +450,7 @@ If you have any questions about these Terms, please contact us.
         selectImage: "이미지 선택하기",
         profileName: "매장명",
         profileOwner: "담당자",
-        profileDesc: "Desc",
+        profileDesc: "소개",
         profileAddress: "주소",
         profilePhone: "연락처",
         profileHomepage: "홈페이지/SNS",
@@ -456,7 +458,7 @@ If you have any questions about these Terms, please contact us.
         profileOpenHours: "영업시간",
         profileNamePlaceholder: "매장명",
         profileOwnerPlaceholder: "담당자 성함을 입력해주세요",
-        profileDescPlaceholder: "Enter Description (50 char max.)",
+        profileDescPlaceholder: "매장을 소개 해주세요(최대 50글자)",
         profileAddressPlaceholder: "예) 다모고동7-7",
         profilePhonePlaceholder: "예) 010-0000-0000",
         profileHomepagePlaceholder: "홈페이지나 SNS주소를 입력해주세요.",
@@ -534,7 +536,7 @@ If you have any questions about these Terms, please contact us.
         offerDetailsMarkPickedupText: "이 제품을 픽업완료로 표시할까요??",
         offerDetailCancelTitle: "판매 취소하기",
         offerDetailCancelText: "등록된 제품을 취소할까요?, 고객이 취소 알림을 수신하게 됩니다.",
-        howToUse: ""
+        howToUse: "매장용 앱 - 사용 방법\n\n1.DamoGO 사용자가 구매할 수 있는 제품 최대 수량 올리기:\n    a) DamoGO 앱을 열기 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 해당 항목에 대한 기존 템플릿 선택(기존 템플릿이 없는 새 항목인 경우 아래 #2로 이동)\n    c) 식품 항목에서 \"+\" 클릭\n    d) 업로드할 수 있는 항목 수 선택\n    e) \"확인\"을 클릭하고 \"확인\"을 클릭하여 확인하십시오.\n    f) 홈 스크린/내 업로드에 \"재고\" 항목이 표시됨\n    g) 픽업 시간, 가격 및/또는 할인 금액을 편집하려면 편집 아이콘을 클릭하십시오.\n\n2. 기존 템플릿이 없는 새 항목 템플릿 생성:\n    a) 앱을 열고 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 맨 위에 있는 \"새로운 제품 등록\" 클릭\n    c) 입력 항목 이름(\" 베이컨 치즈버거\", \"런치 뷔페\" 등), 측정 단위(옵션), 설명(옵션)을 선택하십시오. 원래 가격과 할인된 가격 중 하나를 입력하십시오(1개만 선택하십시오). 고객이 항목을 픽업할 시간 범위를 선택하십시오. 필요한 경우 일자별 입력 판매(선택 사항)\n    d) 항목 저장 및 위 #1 참조\n\n3. 고객이 DamoGO 앱에서 당신의 아이템 중 하나를 구매하는 경우:\n    a) 홈 스크린의 \"품절\" 섹션에서 구매 내역 확인\n    b) 필요한 경우 고객 픽업을 위한 아이템 준비 \n\n4. 고객이 구입한 품목을 픽업하기 위해 가게에 들어오면\n    a) 고객 스마트폰의 DamoGO 앱에서 QR 코드 영수증 확인\n    b) 스마트폰에서 앱을 사용하여 QR 코드 검색 - 앱 오른쪽 위에 있는 QR 코드 아이콘 클릭\n    c) 고객의 영수증이 앱에 \"픽업 완료\"로 표시되고, 아이템이 앱의 스토어 버전에서 \"픽업 완료\"으로 자동 표시됨\n    d)필요한 경우, 스토어 POS에 거래 입력\n    e) 손님에게 당신의 맛있는 음식을 주어라!\n\n5. 새 소모품 주문(필요한 경우)\n    a) 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 \"포장비품 주문하기\"를 클릭하십시오.\n    b) 주문할 각 품목의 수량 선택\n    c) \"비품 주문하기\" 클릭 - \"포장비품 주문내역\"에서 주문 내역 확인\n"
 
     },
 }

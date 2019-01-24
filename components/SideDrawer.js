@@ -26,7 +26,8 @@ export default class SideDrawer extends React.Component {
         CustomerSupport: '\uf590',
         HowToUse: '\uf51c',
         // Faq: '\uf059',
-        TermsConditions: '\uf058',
+        // TermsConditions: '\uf058',
+        PrivacyPolicy: '\uf3ed',
         CloseAll: Config.images.closeAllIcon,
         SignOut: '\uf2f5',
     };
@@ -141,7 +142,13 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('CustomerSupport')}
                             {this.renderDrawerItem('HowToUse')}
                             {/* {this.renderDrawerItem('Faq')} */}
-                            {this.renderDrawerItem('TermsConditions')}
+                            {/* {this.renderDrawerItem('TermsConditions')} */}
+                            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => { this.gotoLink(Config.i18n("PrivacyPolicyLink")); }}>
+                                <View style={styles.drawerItemIconWrapper}>
+                                    <DGText style={styles.drawerItemIconText}> {this.drawerIcons['PrivacyPolicy']}</DGText>
+                                </View>
+                                <DGText style={styles.drawerItemText}>{Config.i18n("privacyPolicy")}</DGText>
+                            </TouchableOpacity>
                             {this.renderDrawerItem('CloseAll')}
                         </View>
                         <View style={styles.linkDrawers}>
