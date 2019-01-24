@@ -110,7 +110,7 @@ export default class ProfileSettings extends React.Component {
     saveProfilePressed() {
         Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
 
-        if (this.state.description.length > 50) {
+        if (this.state.description.length > 200) {
             Alert.alert(Config.i18n("alertProfileDescTooLongTitle"), Config.i18n("alertProfileDescTooLongText"));
             return;
         }

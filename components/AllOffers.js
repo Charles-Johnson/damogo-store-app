@@ -210,7 +210,9 @@ export default class AllOffers extends React.Component {
 
         // Create the date String to display in the header area.
         const thisDate = this.state.currentDate;
-        const dateString = Config.i18n("monthNames")[thisDate.getMonth()] + ' ' + thisDate.getDate() + ', ' + thisDate.getFullYear();
+        // const dateString = Config.i18n("monthNames")[thisDate.getMonth()] + ' ' + thisDate.getDate() + ', ' + thisDate.getFullYear();
+        // const dateString = Config.i18nDate(thisDate.getMonth(), thisDate.getDate(), thisDate.getFullYear());
+        const dateString = Config.i18n("dateFormat", [Config.i18n("monthNames")[thisDate.getMonth()], thisDate.getDate(), thisDate.getFullYear()]);
 
         // Create an array of <TouchableOpacity> items for each of the filter items.
         let allItems = [];
@@ -313,10 +315,10 @@ export default class AllOffers extends React.Component {
                             </View>
                         </View>
                         <View style={Styles.common.itemTextWrapper}>
-                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.product_type === "P") ? " (" + thisItem.item.unit + ")" : null}</DGText>
+                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.unit !== "") ? " (" + thisItem.item.unit + ")" : null}</DGText>
                             <View style={styles.itemTextPrices}>
-                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18nCurrency(thisItem.item.original_price)}</DGText>
-                                <DGText style={styles.itemTextSalePrice}>{Config.i18nCurrency(thisItem.item.sale_price)}</DGText>
+                                <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencyFormat", [thisItem.item.original_price])}</DGText>
+                                <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencyFormat", [thisItem.item.sale_price])}</DGText>
                                 <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>

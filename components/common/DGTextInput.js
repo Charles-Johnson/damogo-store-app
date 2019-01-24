@@ -12,25 +12,37 @@ import Config from './Config';
 
 export default class DGTextInput extends React.Component {
     render() {
-        let iconWrapper = null;
+        let leftMarginWrapper = null;
         if (Config.exists("icon", this.props)) {
-            iconWrapper = (
+            leftMarginWrapper = (
                 <View style={styles.iconWrapper}>
                     <Text style={styles.icon}>{this.props.icon}</Text>
                 </View>
             );
         }
 
+        if (Config.exists("addLeftMargin", this.props)) {
+            if (typeof this.props.addLeftMargin === 'function') leftMarginWrapper = this.props.addLeftMargin();
+            else leftMarginWrapper = this.props.addLeftMargin;
+        }
+
+        let rightMarginWrapper = null;
+        if (Config.exists("addRightMargin", this.props)) {
+            if (typeof this.props.rightMarginWrapper === 'function') rightMarginWrapper = this.props.addRightMargin();
+            else rightMarginWrapper = this.props.addRightMargin;
+        }
+
         return (
             <View style={[styles.inputWrapper, this.props.styleWrapper]}>
-                {iconWrapper}
+                {leftMarginWrapper}
                 <TextInput
-                    {...this.props}
-                    style={[styles.textInput, this.props.style]}
+                    maxLength={50}
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
-                    maxLength={50}
+                    {...this.props}
+                    style={[styles.textInput, this.props.style]}  // This has to be after the catch-all, otherwise it will be overwritten.
                 />
+                {rightMarginWrapper}
             </View>
         );
     }
@@ -44,7 +56,7 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         borderWidth: 1,
         borderColor: Styles.colors.textInputBorder,
-        margin: 7,
+        margin: 3,
     },
     iconWrapper: {
         width: 35,
@@ -57,8 +69,8 @@ const styles = StyleSheet.create({
     },
     textInput: {
         fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
-        width: 200,
+        fontSize: 18,
+        // width: 200,
         // borderRadius: 5,
         padding: 7,
         // backgroundColor: 'green',

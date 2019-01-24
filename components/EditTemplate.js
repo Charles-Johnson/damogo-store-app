@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 
 import ImagePicker from 'react-native-image-picker';
+import RNPickerSelect from 'react-native-picker-select';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -323,7 +324,8 @@ export default class EditTemplate extends React.Component {
                 description: this.description,
                 product_type: this.type,
                 // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
-                product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
+                // product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
+                product_unit: (this.unit_value === "NONE") ? "" : this.unit_value,  // If never assigned a value, just take the first one in the list.
                 original_price: this.original_price,
                 sale_price: this.sale_price,
                 discount: this.discount,
@@ -415,20 +417,33 @@ export default class EditTemplate extends React.Component {
     renderPickerItems() {
         Config.log(3, "EditTemplate: renderPickerItems. this.unitOptions:", this.unitOptions);
         if (this.unit_value === "NONE" || (this.unit_value !== "custom" && this.unitOptions.hasOwnProperty(this.unit_value))) {
-            let allUnits = [];
-            for (thisKey in this.unitOptions) { allUnits.push(<Picker.Item label={this.unitOptions[thisKey]} value={thisKey} key={thisKey} />) }
 
+            // let allUnits = [];
+            // for (thisKey in this.unitOptions) { allUnits.push(<Picker.Item label={this.unitOptions[thisKey]} value={thisKey} key={thisKey} />) }
+            // return (
+            //     <Picker
+            //         selectedValue={this.unit_value}
+            //         style={styles.inputPicker}
+            //         onValueChange={(itemValue, itemIndex) => {
+            //             this.unit_value = itemValue;
+            //             this.setState({ refreshToggle: !this.state.refreshToggle, });
+            //         }}>
+            //         {allUnits}
+            //     </Picker>
+            // );
+
+            let allUnits = [];
+            for (thisKey in this.unitOptions) { allUnits.push({ label: this.unitOptions[thisKey], value: thisKey, color: 'black', }); }
             return (
-                <Picker
-                    selectedValue={this.unit_value}
-                    style={styles.inputPicker}
+                <RNPickerSelect
+                    value={this.unit_value}
+                    items={allUnits}
+                    style={pickerSelectStyles}
                     onValueChange={(itemValue, itemIndex) => {
                         this.unit_value = itemValue;
                         this.setState({ refreshToggle: !this.state.refreshToggle, });
-                    }}>
-                    {allUnits}
-                </Picker>
-            );
+                    }} />
+            )
         }
         else {
             let openedByPicker = false;  // To control the autoFocus of this textinput.
@@ -482,6 +497,12 @@ export default class EditTemplate extends React.Component {
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
 
+        let rightPercent = (
+            <View style={styles.inputRightMarginWrapper}>
+                <DGText style={styles.inputRightMargin}>%</DGText>
+            </View>
+        );
+
         // To make the KeyboardAvoidingView work, you need to remove flex from any child Views. Also, it will mess up the width of direct children, so move
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
@@ -517,23 +538,21 @@ export default class EditTemplate extends React.Component {
                                 <DGText style={styles.templatePicEdit}>{'\uf044'}</DGText>
                             </View>
                         </TouchableOpacity>
-                        <View style={[Styles.common.textInputWrapper, this.nameBackground]}>
-                            <TextInput
-                                style={[Styles.common.textInput, styles.inputName]}
-                                // label="Portion Name"
-                                placeholder={Config.i18n("editTemplatesNamePlaceholder")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                underlineColorAndroid="transparent"
-                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => { this.name = inStr; this.validateInputString(inStr, Config.allowedChars, 'nameBackground'); }}
-                                onEndEditing={(evt) => this.name = evt.nativeEvent.text}
-                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-                                value={this.name}
-                            />
-                        </View>
+                        <DGTextInput
+                            style={styles.inputName}
+                            styleWrapper={[styles.inputWrapper, styles.inputNameWrapper, this.nameBackground]}
+                            // label="Portion Name"
+                            placeholder={Config.i18n("editTemplatesNamePlaceholder")}
+                            placeholderTextColor={Styles.colors.textInputPlaceholder}
+                            // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                            onChangeText={(inStr) => { this.name = inStr; this.validateInputString(inStr, Config.allowedChars, 'nameBackground'); }}
+                            onEndEditing={(evt) => this.name = evt.nativeEvent.text}
+                            // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                            value={this.name}
+                        />
                         <DGTextInput
                             style={styles.inputDesc}
-                            styleWrapper={this.descBackground}
+                            styleWrapper={[styles.inputWrapper, this.descBackground]}
                             placeholder={Config.i18n("editTemplatesDescPlaceholder")}
                             placeholderTextColor={Styles.colors.textInputPlaceholder}
                             onChangeText={(inStr) => { this.description = inStr; this.validateInputString(inStr, Config.allowedChars, 'descBackground'); }}
@@ -541,50 +560,41 @@ export default class EditTemplate extends React.Component {
                             value={this.description}
                         />
                         {unitComponent}
-                        <View style={[Styles.common.textInputWrapper, this.originalPriceBackground]}>
-                            <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbol")}</DGText>
-                            <TextInput
-                                style={[Styles.common.textInput, styles.inputPrice]}
+                        <View style={styles.inputPriceWrapper}>
+                            <DGTextInput
+                                styleWrapper={[styles.inputWrapper, styles.inputPrice, this.originalPriceBackground]}
                                 // label="Portion Name"
                                 placeholder={Config.i18n("editTemplatesOriginalPlaceholder")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                underlineColorAndroid="transparent"
                                 onChangeText={(inStr) => { this.original_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'originalPriceBackground'); }}
                                 onEndEditing={(evt) => this.original_price = evt.nativeEvent.text}
                                 keyboardType="numeric"
                                 value={"" + this.original_price}
                             />
-                            <DGText style={styles.inputRightMargin}>{Config.i18n("currencySymbolPostfix")}</DGText>
-                        </View>
-                        <View style={styles.inputPriceWrapper}>
-                            <View style={[Styles.common.textInputWrapper, this.salePriceBackground]}>
-                                <DGText style={styles.inputLeftMargin}>{Config.i18n("currencySymbol")}</DGText>
-                                <TextInput
-                                    style={[Styles.common.textInput, styles.inputPrice]}
+                            <View style={styles.inputPriceWrapperRow}>
+                                <DGTextInput
+                                    styleWrapper={[styles.inputWrapper, styles.inputPrice, this.salePriceBackground]}
                                     // label="Portion Name"
                                     placeholder={Config.i18n("editTemplatesSalePlaceholder")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                    underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.sale_price = inStr; this.validateInputString(inStr, Config.allowedNums, 'salePriceBackground'); }}
                                     onEndEditing={(evt) => this.sale_price = evt.nativeEvent.text}
                                     keyboardType="numeric"
                                     value={"" + this.sale_price}
                                 />
-                                <DGText style={styles.inputRightMargin}>{Config.i18n("currencySymbolPostfix")}</DGText>
-                            </View>
-                            <View style={[Styles.common.textInputWrapper, this.discountBackground]}>
-                                <TextInput
-                                    style={[Styles.common.textInput, styles.inputPrice]}
+                                <DGTextInput
+                                    styleWrapper={[styles.inputWrapper, styles.inputPrice, this.salePriceBackground]}
+                                    // style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
                                     placeholder={Config.i18n("editTemplatesDiscountPlaceholder")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                    underlineColorAndroid="transparent"
                                     onChangeText={(inStr) => { this.discount = inStr; this.validateInputString(inStr, Config.allowedNums, 'discountBackground'); }}
                                     onEndEditing={(evt) => this.discount = evt.nativeEvent.text}
                                     keyboardType="numeric"
                                     value={"" + this.discount}
+                                    maxLength={4}
+                                    addRightMargin={rightPercent}
                                 />
-                                <DGText style={styles.inputRightMargin}>%</DGText>
                             </View>
                         </View>
                         <View style={styles.inputTimeTitleWrapper}>
@@ -651,6 +661,12 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: Styles.colors.textWhite,
     },
+    inputWrapper: {
+        margin: 0,
+    },
+    inputNameWrapper: {
+        marginBottom: 5,
+    },
     inputName: {
         width: 300,
     },
@@ -658,6 +674,11 @@ const styles = StyleSheet.create({
         width: 300,
     },
     inputPriceWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'cyan',
+    },
+    inputPriceWrapperRow: {
         flexDirection: 'row',
     },
     inputPickerWrapper: {
@@ -671,6 +692,9 @@ const styles = StyleSheet.create({
     },
     inputPrice: {
         width: 125,
+        margin: 3,
+        // marginHorizontal: 5,
+        // backgroundColor: 'pink',
     },
     inputTimeWrapper: {
         flexDirection: 'row',
@@ -681,6 +705,10 @@ const styles = StyleSheet.create({
     inputLeftMargin: {
         fontFamily: Styles.fonts.mainFontBoldItalic,
         marginLeft: 10,
+    },
+    inputRightMarginWrapper: {
+        width: 35,
+        paddingLeft: 10,
     },
     inputRightMargin: {
         fontFamily: Styles.fonts.mainFontBoldItalic,
@@ -722,5 +750,24 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
         color: Styles.colors.buttonTextColor,
+    }
+});
+
+const pickerSelectStyles = StyleSheet.create({
+    underline: {
+        borderTopWidth: 0,
+        // borderTopColor: '#888988',
+        // marginHorizontal: 4,
+        // backgroundColor: 'pink',
+    },
+    inputAndroid: {
+        width: 300,
+        height: 43,
+        margin: 0,
+        // backgroundColor: 'pink',
+    },
+    viewContainer: {
+        margin: 0,
+        // backgroundColor: 'pink',
     }
 });

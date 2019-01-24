@@ -193,7 +193,7 @@ export default class OfferDetail extends React.Component {
         if (this.offer_state !== "U") {
 
             this_price = this.total_price;
-            orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer_qty, Config.i18nCurrency(this.sale_price), Config.i18nCurrency(this.total_price)])}</DGText>);
+            orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer_qty, Config.i18n("currencyFormat", [this.sale_price]), Config.i18n("currencyFormat", [this.total_price])])}</DGText>);
 
             customer_section = (
                 <View style={styles.itemSectionWrapper}>
@@ -272,7 +272,7 @@ export default class OfferDetail extends React.Component {
                             </View>
                             <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
                                 <Text style={styles.itemSaleText}>{Config.i18n("offerDetailSale")}</Text>
-                                <Text style={styles.itemPriceSale}>{Config.i18nCurrency(this_price)}</Text>
+                                <Text style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [this_price])}</Text>
                             </View>
                         </View>
                         {orderQtyAndPrice}

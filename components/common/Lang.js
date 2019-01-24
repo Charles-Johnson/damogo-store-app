@@ -11,9 +11,12 @@ export default {
         alertOk: "OK",
         timePM: "PM",
         timeAM: "AM",
+        dateFormat: "{{0}} {{1}}, {{2}}",
+        timeFormat: "{{0}}:{{1}} {{2}}",
+        currencyFormat: "₩{{0}}",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
-        currencySymbol: "₩",
+        // currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
         alertServerErrorTitle: "Sorry!",
@@ -240,54 +243,6 @@ export default {
         settingsChangePasswordConfirm: "Confirm New Password",
         settingsChangePasswordButton: "SAVE PASSWORD",
         // Terms and Conditions
-        termsAndConditionsText: `
-Damogo Terms and Conditions ("Terms")
-
-
-Please read these Terms and Conditions ("Terms", "Terms and Conditions") carefully before using the http://www.mywebsite.com (change this) website and the My Mobile App (change this) mobile application (the "Service") operated by My Company (change this) ("us", "we", or "our").
-
-Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.
-
-By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.
-
-Purchases
-
-If you wish to purchase any product or service made available through the Service ("Purchase"), you may be asked to supply certain information relevant to your Purchase including, without limitation, your …
-
-The Purchases section is for businesses that sell online (physical or digital). For the full disclosure section, create your own Terms and Conditions.
-
-
-Subscriptions
-
-Some parts of the Service are billed on a subscription basis ("Subscription(s)"). You will be billed in advance on a recurring ...
-
-The Subscriptions section is for SaaS businesses. For the full disclosure section, create your own Terms and Conditions.
-
-
-Content
-
-Our Service allows you to post, link, store, share and otherwise make available certain information, text, graphics, videos, or other material ("Content"). You are responsible for the …
-
-The Content section is for businesses that allow users to create, edit, share, make content on their websites or apps. For the full disclosure section, create your own Terms and Conditions.
-
-
-
-
-Links To Other Web Sites
-
-Our Service may contain links to third-party web sites or services that are not owned or controlled by My Company (change this).
-
-My Company (change this) has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that My Company (change this) shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.
-
-Changes
-
-We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 (change this) days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
-
-Contact Us
-
-If you have any questions about these Terms, please contact us.
-
-        `,
         howToUse: "How to Use\n\n1) Uploading an excess food item for DamoGO users to purchase:\n    a) Open the DamoGO app and click the food menu icon on the bottom right\n    b) Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n    c) Click “+” on the food item\n    d) Choose number of items available for upload\n    e) Click “ok” and confirm by clicking “submit”\n    f) You will see the item in the home screen/my uploads under “unsold”\n    g)If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes\n\n2) Creating a brand new item template with no pre-existing template:\n    a) Open app and click the food menu icon on the bottom right\n    b) Click “new template” at top\n    c)Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n    d) Save item and refer to #1 above\n\n3) When a customer makes a purchase of one of your items on the DamoGO app:\n    a) You will see the purchase under the “sold” section of the home screen\n    b) If necessary, prepare item for customer pick up \n\n4) When a customer comes into the store to pick up the purchased item\n    a) Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n    b) Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n    c) Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n    d) If necessary, input the transaction on your store POS\n    e) Give the customer your delicious food!\n\n5) Ordering new supplies (if necessary)\n    a) Go to the menu bar on top-left of app and click “Reorder Supplies”\n    b) Choose quantities of each item you want to order\n    c) Click “submit order” - you will see the order history under “Supplies Order History”\n"
 
     },
@@ -304,9 +259,12 @@ If you have any questions about these Terms, please contact us.
         alertOk: "확인",
         timePM: "오후",
         timeAM: "오전",
+        dateFormat: "{{0}} {{1}}일 {{2}}년",
+        timeFormat: "{{2}} {{0}}:{{1}}",
+        currencyFormat: "{{0}}원",
         // currencySymbolPrefix: "",
         // currencySymbolPostfix: "₩",
-        currencySymbol: "₩",
+        // currencySymbol: "₩",
         monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
         itemStates: { S: "품절", U: "재고", P: "픽업 완료", },
         alertServerErrorTitle: "죄송해요!",
