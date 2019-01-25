@@ -96,8 +96,8 @@ export default {
         alertConfirmNoNewTitle: "Confirm",
         alertConfirmNoNewText: "No new offers added.",
         // Edit Templates
-        editTemplatesTitleNew: "New",
-        editTemplatesTitleEdit: "Edit",
+        editTemplatesTitleNew: "New Template",
+        editTemplatesTitleEdit: "Edit Template",
         editTemplatesTitlePortion: "Template",
         editTemplatesTitleItem: "Item",
         editTemplatesNamePlaceholder: "Name",
@@ -344,9 +344,9 @@ export default {
         alertConfirmNoNewTitle: "확인",
         alertConfirmNoNewText: "판매 가능한 상품이 없어요. 추가해주세요",
         // Edit Templates
-        editTemplatesTitleNew: "추가하기",
-        editTemplatesTitleEdit: "변경하기",
-        editTemplatesTitlePortion: "제품 정보 변경하기",
+        editTemplatesTitleNew: "새로운 제품정보 입력",
+        editTemplatesTitleEdit: "제품정보 변경하기",
+        editTemplatesTitlePortion: "제품정보 변경하기",
         editTemplatesTitleItem: "상품명",
         editTemplatesNamePlaceholder: "메뉴명",
         editTemplatesDescPlaceholder: "메뉴 소개 변경하기(최대 50글자)",

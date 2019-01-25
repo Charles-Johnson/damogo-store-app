@@ -181,7 +181,7 @@ export default class SettingScreen extends React.Component {
                                     />
                                 </View>
                             </View>
-                            <View style={styles.settingsRowWrapper}>
+                            {/* <View style={styles.settingsRowWrapper}>
                                 <View style={styles.settingsTextWrapper}>
                                     <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsMute")}</DGText>
                                 </View>
@@ -193,7 +193,7 @@ export default class SettingScreen extends React.Component {
                                         value={this.state.muteNotifications}
                                     />
                                 </View>
-                            </View>
+                            </View> */}
                         </View>
                         <View style={styles.timeWrapper}>
                             <View style={styles.inputTimeTitleWrapper}>
