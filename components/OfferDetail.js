@@ -185,6 +185,7 @@ export default class OfferDetail extends React.Component {
         // Config.log(5, "OfferDetail: render: this:", this);
 
         let customer_section = null;
+        let status_section = null;
         let button_section = null;
         let this_price = this.sale_price;
 
@@ -207,9 +208,14 @@ export default class OfferDetail extends React.Component {
                             <Text style={[styles.itemBoldText, styles.itemIconText, styles.itemLinkText]}>{'\uf098'}</Text>
                             <Text style={[styles.itemBoldText, styles.itemLinkText]}> {this.customer_phone}</Text>
                         </TouchableOpacity>
-                        <Text style={styles.itemStandardText}>{Config.i18n("offerDetailSold")}: {this.sold_datetime}</Text>
-                        <Text style={styles.itemStandardText}>{Config.i18n("offerDetailPickedUp")}: {this.pickedup_datetime}</Text>
                     </View>
+                </View>
+            );
+
+            status_section = (
+                <View style={styles.statusWrapper}>
+                    <Text style={styles.itemStandardText}>{Config.i18n("offerDetailSold")}: {this.sold_datetime}</Text>
+                    <Text style={styles.itemStandardText}>{Config.i18n("offerDetailPickedUp")}: {this.pickedup_datetime}</Text>
                 </View>
             );
 
@@ -235,11 +241,23 @@ export default class OfferDetail extends React.Component {
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
 
+        let unitText = "";
+        if (this.unit !== "") {
+            if (Config.exists(this.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[this.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[this.unit];
+            }
+            else {
+                // unitText = " (" + this.unit + ")";
+                unitText = " - " + this.unit;
+            }
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText}
                     left="back"
-                    title={this.offer_qty + " " + this.product_name + " (" + this.unit + ")"}
+                    title={this.offer_qty + " " + this.product_name + unitText}
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}>
@@ -286,6 +304,7 @@ export default class OfferDetail extends React.Component {
                             </View>
                         </View>
                         {customer_section}
+                        {status_section}
                         {button_section}
                     </View>
                     {/* </View> */}
@@ -341,7 +360,7 @@ const styles = StyleSheet.create({
     },
     sectionTitleText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        fontSize: 18,
     },
     itemSectionOneWide: {
         flex: 1,
@@ -404,6 +423,11 @@ const styles = StyleSheet.create({
     itemCustomerPhoneWrapper: {
         flexDirection: 'row',
     },
+    statusWrapper: {
+        marginTop: 10,
+        alignItems: 'flex-end',
+        // backgroundColor: 'pink',
+    },
     buttonWrapper: {
         justifyContent: 'center',
         alignItems: 'center',
@@ -424,7 +448,7 @@ const styles = StyleSheet.create({
         color: Styles.colors.buttonTextColor,
     },
     cancelSaleButton: {
-        marginTop: 25,
+        marginTop: 15,
         width: 200,
         height: 40,
         justifyContent: 'center',

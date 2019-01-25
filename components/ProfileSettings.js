@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     profilePicWrapper: {
         marginTop: 20,
         marginBottom: 10,
-        width: 150,
+        width: 250,
         height: 150,
         borderRadius: 5,
         borderWidth: 3, borderColor: Styles.colors.medBlue1,
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
         position: 'relative',
     },
     profilePic: {
-        width: 150,
+        width: 250,
         height: 150,
         // borderRadius: 5,
         // borderWidth: 2, borderColor: Styles.colors.darkGrey,

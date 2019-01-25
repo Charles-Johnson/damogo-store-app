@@ -42,7 +42,7 @@ public class MainApplication extends Application implements ReactApplication {
             new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
             new AppCenterReactNativeAnalyticsPackage(MainApplication.this, getResources().getString(R.string.appCenterAnalytics_whenToEnableAnalytics)),
             new AppCenterReactNativePackage(MainApplication.this),
-            new CodePush("f5469ed4-9529-4e2e-a990-c0a95c43da6a", getApplicationContext(), BuildConfig.DEBUG),  // For react-native-code-push
+            new CodePush("f5469ed4-9529-4e2e-a990-c0a95c43da6a", MainApplication.this, BuildConfig.DEBUG),  // For react-native-code-push
             new ImagePickerPackage(),
             new RNCameraPackage(),
             new RNFirebasePackage(),
