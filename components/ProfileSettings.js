@@ -162,10 +162,13 @@ export default class ProfileSettings extends React.Component {
         return true;  // Need this for the BackHandler to not propagate.
     }
 
-    renderStandardInput(inLabel, inPlaceholder, inStateName, editable) {
+    renderStandardInput(inLabel, inPlaceholder, inStateName, editable, maxLen, multiline, height) {
         Config.log(5, "ProfileSettings: renderStandardInput: inLabel:", inLabel, "inStateName:", inStateName, "editable:", editable);
 
         if (typeof editable === "undefined" || editable === "") editable = true;
+        if (typeof maxLen === "undefined" || maxLen === 0) maxLen = 50;
+        if (typeof multiline === "undefined" || multiline === "") multiline = false;
+        // if (typeof height === "undefined" || height === 0) height = true;
 
         let editableBackground = { backgroundColor: Styles.colors.backgroundWhite, };
         if (!editable) editableBackground = { backgroundColor: Styles.colors.lightGrey, };
@@ -189,6 +192,8 @@ export default class ProfileSettings extends React.Component {
                         }}
                         value={this.state[inStateName]}
                         editable={editable}
+                        maxLength={maxLen}
+                        multiline={multiline}
                     />
                 </View>
             </View>
@@ -234,7 +239,7 @@ export default class ProfileSettings extends React.Component {
                             {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
                             {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name", false)}
                             {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address", false)}
-                            {this.renderStandardInput(Config.i18n("profileDesc"), Config.i18n("profileDescPlaceholder"), "description")}
+                            {this.renderStandardInput(Config.i18n("profileDesc"), Config.i18n("profileDescPlaceholder"), "description", true, 200, true, 50)}
                             {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num")}
                             {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage")}
                             {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days")}

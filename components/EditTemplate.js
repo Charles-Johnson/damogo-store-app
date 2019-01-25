@@ -516,11 +516,12 @@ export default class EditTemplate extends React.Component {
                         ? Config.i18n("editTemplatesTitleNew")
                         : Config.i18n("editTemplatesTitleEdit"))
                         // + " - "
-                        + " "
-                        + ((this.type === 'P')
-                            ? Config.i18n("editTemplatesTitlePortion")
-                            : Config.i18n("editTemplatesTitleItem")
-                        )}
+                        // + " "
+                        // + ((this.type === 'P')
+                        //     ? Config.i18n("editTemplatesTitlePortion")
+                        //     : Config.i18n("editTemplatesTitleItem")
+                        // )
+                    }
                     right={(this.id !== "") ? {
                         icon: '\uf2ed',
                         onPress: () => this.deletePressed(),
@@ -558,6 +559,8 @@ export default class EditTemplate extends React.Component {
                             onChangeText={(inStr) => { this.description = inStr; this.validateInputString(inStr, Config.allowedChars, 'descBackground'); }}
                             onEndEditing={(evt) => this.description = evt.nativeEvent.text}
                             value={this.description}
+                            maxLength={200}
+                            multiline
                         />
                         {unitComponent}
                         <View style={styles.inputPriceWrapper}>
