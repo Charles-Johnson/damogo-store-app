@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
     inputWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
+        // justifyContent: 'center',
         backgroundColor: Styles.colors.textInputBackground,
         borderRadius: 5,
         borderWidth: 1,
@@ -70,6 +71,7 @@ const styles = StyleSheet.create({
     textInput: {
         fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 18,
+        width: '100%',
         // width: 200,
         // borderRadius: 5,
         padding: 7,

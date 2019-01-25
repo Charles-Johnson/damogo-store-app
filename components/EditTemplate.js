@@ -313,7 +313,7 @@ export default class EditTemplate extends React.Component {
             Config.log(5, "EditTemplate: saveTemplate: Bad inputs.");
             Alert.alert(Config.i18n("alertCheckInputsTitle"), Config.i18n("alertCheckInputsText"));
         }
-        else if (parseInt(this.discount) < 200) {
+        else if (parseInt(this.discount) < 50) {
             Config.log(5, "EditTemplate: saveTemplate: Insufficient Discount.");
             Alert.alert(Config.i18n("alertMoreDiscountTitle"), Config.i18n("alertMoreDiscountText"));
         }
@@ -339,8 +339,6 @@ export default class EditTemplate extends React.Component {
             Config.log(5, "EditTemplate: saveTemplate: saveTemplate: tempObj:", tempObj);
             ApiConn.saveTemplate(tempObj)
                 .then(() => {
-                    // TODO: Add picture!
-
                     Config.log(5, "EditTemplate: saveTemplate: SUCCESS.");
 
                     this.setState({ refreshing: false, });
@@ -436,6 +434,11 @@ export default class EditTemplate extends React.Component {
             for (thisKey in this.unitOptions) { allUnits.push({ label: this.unitOptions[thisKey], value: thisKey, color: 'black', }); }
             return (
                 <RNPickerSelect
+                    placeholder={{
+                        label: Config.i18n("editTemplatePickerPlaceholder"),
+                        value: null,
+                        color: '#9EA0A4',
+                    }}
                     value={this.unit_value}
                     items={allUnits}
                     style={pickerSelectStyles}
@@ -586,7 +589,7 @@ export default class EditTemplate extends React.Component {
                                     value={"" + this.sale_price}
                                 />
                                 <DGTextInput
-                                    styleWrapper={[styles.inputWrapper, styles.inputPrice, this.salePriceBackground]}
+                                    styleWrapper={[styles.inputWrapper, styles.inputPrice, this.discountBackground]}
                                     // style={[Styles.common.textInput, styles.inputPrice]}
                                     // label="Portion Name"
                                     placeholder={Config.i18n("editTemplatesDiscountPlaceholder")}
