@@ -189,7 +189,12 @@ class Config {
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
-        if (this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
+        if (inString !== null
+            && inString !== ""
+            && this.exists(this.lang, Lang)
+            && this.exists("timeAM", Lang[this.lang])
+            && this.exists("timePM", Lang[this.lang])
+        ) {
             const timeArr = inString.split(":");
             let hours = parseInt(timeArr[0]);
 
