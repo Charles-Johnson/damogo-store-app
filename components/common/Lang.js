@@ -27,6 +27,7 @@ export default {
         logoTagLine: "Create taste, not waste.",
         // Login
         signInText: "Sign in with your current account",
+        placeholderId: "ID",
         placeholderEmail: "Email",
         placeholderPassword: "Password",
         forgotPassword: "Forgot password?",
@@ -277,6 +278,7 @@ export default {
         logoTagLine: "Create taste, not waste.",
         // Login
         signInText: "현재 계정으로 로그인하기",
+        placeholderId: "아이디",
         placeholderEmail: "이메일",
         placeholderPassword: "암호",
         forgotPassword: "암호를 잊으셨나요?",
@@ -297,9 +299,9 @@ export default {
         alertBadLoginText: "다시 시도하거나, 고객지원팀에게 문의해주세요.",
         alertLoginErrorTitle: "로그인 오류!",
         alertLoginErrorText: "인터넷 연결 상태를 확인 후 다시 시도해주세요.",
-        loginPrivacyText1: "DamoGO 신규 계정 생성 시, ",
-        loginPrivacyText2: "개인 정보 처리 방침 ",
-        loginPrivacyText3: "약관 동의 후 이용 가능합니다.",
+        loginPrivacyText1: "로그인시 ",
+        loginPrivacyText2: "개인정보 처리방침",
+        loginPrivacyText3: "에 동의한 것으로 간주합니다",
         // Carousel
         slideOneTitle: "추가 수익은 올리고,\n고정비는 낮추세요!",
         slideOneText: "소진되지 못한 음식을 판매해서,\n음식물 쓰레기와 처리비용을\n모두 줄일 수 있어요!",
@@ -383,7 +385,7 @@ export default {
             packs: "팩",
             boxes: "상자",
             sets: "세트",
-            portions: "(0)인분",
+            portions: "인분",
             bunches: "다발",
             cake: "케익",
             sandwiches: "샌드위치",

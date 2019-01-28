@@ -146,7 +146,7 @@ export default class StoreLogin extends React.Component {
                             <TextInput
                                 style={[Styles.common.textInput, styles.inputEmail]}
                                 // label="Portion Name"
-                                placeholder={Config.i18n("placeholderEmail")}
+                                placeholder={Config.i18n("placeholderId")}
                                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                                 underlineColorAndroid="transparent"
                                 maxLength={50}
