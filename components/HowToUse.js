@@ -23,8 +23,8 @@ export default class HowToUse extends React.Component {
         let List = []
         for (let i = 0; i < renderList.length; i++) {
             List.push(<View style={styles.qanda} key={i}>
-                <Text style={styles.question}>{Config.i18n("howToUseQuestion" + renderList[i])}</Text>
-                <Text style={styles.answer}>{Config.i18n("howToUseAnswer" + renderList[i])}</Text>
+                <DGText style={styles.question}>{Config.i18n("howToUseQuestion" + renderList[i])}</DGText>
+                <DGText style={styles.answer}>{Config.i18n("howToUseAnswer" + renderList[i])}</DGText>
             </View>)
 
         }
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
         margin: 20,
     },
     qanda: {
-        marginBottom: 20,
+        marginBottom: 25,
     },
     question: {
         fontFamily: Styles.fonts.mainFontBold,
@@ -54,8 +54,7 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
     },
     answer: {
-        marginTop: 5,
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 18,
+        marginTop: 10,
+        marginLeft: 10,
     },
 });
