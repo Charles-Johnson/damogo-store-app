@@ -174,6 +174,19 @@ export default class AllTemplates extends React.Component {
 
     renderListItem(thisItem) {
         Config.log(3, "AllTemplates: renderListItem: thisItem:", thisItem);
+
+        let unitText = "";
+        if (thisItem.item.unit !== "") {
+            if (Config.exists(thisItem.item.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[thisItem.item.unit];
+            }
+            else {
+                // unitText = " (" + thisItem.item.unit + ")";
+                unitText = " - " + thisItem.item.unit;
+            }
+        }
+
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={Styles.common.itemSideMargin}></View>
@@ -182,7 +195,7 @@ export default class AllTemplates extends React.Component {
                         <Image style={Styles.common.itemPic}
                             source={Config.exists('image_path', thisItem.item) ? { uri: Config.apiUrl + thisItem.item.image_path, } : Config.images.noFoodPic} />
                         <View style={Styles.common.itemTextWrapper}>
-                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.unit !== "") ? " (" + thisItem.item.unit + ")" : null}</DGText>
+                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{unitText}</DGText>
                             <View style={styles.itemTextPrices}>
                                 <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencyFormat", [thisItem.item.original_price])}</DGText>
                                 <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencyFormat", [thisItem.item.sale_price])}</DGText>
@@ -230,7 +243,8 @@ export default class AllTemplates extends React.Component {
                 close={() => this.closeNumModal()}
                 submit={this.submitOffer}
                 item={this.numModalItem}
-                text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
+                // text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
+                text={Config.i18n("modalEditTotalQty", [this.numModalItem.product_name])}
             />);
 
         // let loadingIcon = null;

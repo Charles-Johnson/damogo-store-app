@@ -29,7 +29,7 @@ class Config {
     UPLOAD_IMAGE_QUALITY = 0.8;  // From 0 to 1.
 
     // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
-    allowedChars = /^[0-9a-zA-Z \.\-\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
+    allowedChars = /^[0-9a-zA-Z \'\.\-\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
 
     pageSize = 10;
@@ -45,7 +45,7 @@ class Config {
         carouselIcon4: require('../../assets/images/carousel4.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
-        noFoodPic: require('../../assets/images/logogrey.png'),
+        noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         closeAllIcon: require('../../assets/images/soldout-white.png'),
         tabBarMenuBlack: require('../../assets/images/forkknife-black.png'),
@@ -189,7 +189,12 @@ class Config {
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
-        if (this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
+        if (inString !== null
+            && inString !== ""
+            && this.exists(this.lang, Lang)
+            && this.exists("timeAM", Lang[this.lang])
+            && this.exists("timePM", Lang[this.lang])
+        ) {
             const timeArr = inString.split(":");
             let hours = parseInt(timeArr[0]);
 

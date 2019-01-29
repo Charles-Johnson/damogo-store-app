@@ -300,6 +300,18 @@ export default class AllOffers extends React.Component {
             itemRightHandler = () => this.openOfferNumModal(thisItem.item);
         }
 
+        let unitText = "";
+        if (thisItem.item.unit !== "") {
+            if (Config.exists(thisItem.item.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[thisItem.item.unit];
+            }
+            else {
+                // unitText = " (" + thisItem.item.unit + ")";
+                unitText = " - " + thisItem.item.unit;
+            }
+        }
+
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
@@ -315,7 +327,7 @@ export default class AllOffers extends React.Component {
                             </View>
                         </View>
                         <View style={Styles.common.itemTextWrapper}>
-                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{(thisItem.item.unit !== "") ? " (" + thisItem.item.unit + ")" : null}</DGText>
+                            <DGText style={styles.itemTextTitle}>{thisItem.item.product_name}{unitText}</DGText>
                             <View style={styles.itemTextPrices}>
                                 <DGText style={styles.itemTextOriginalPrice}>{Config.i18n("currencyFormat", [thisItem.item.original_price])}</DGText>
                                 <DGText style={styles.itemTextSalePrice}>{Config.i18n("currencyFormat", [thisItem.item.sale_price])}</DGText>
