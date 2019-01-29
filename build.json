@@ -2,8 +2,8 @@
     "version": {
         "status": "a",
         "major": 0,
-        "minor": 1,
-        "maintenance": 13
+        "minor": 2,
+        "maintenance": 0
     },
     "debug": 0,
     "apiUrl": "https://damogoapi.wcoding.com:8844/",

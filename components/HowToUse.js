@@ -19,13 +19,21 @@ export default class HowToUse extends React.Component {
 
         // const thisName = "How to Use";
         const thisName = this.props.navigation.state.params.name;
+        renderList = [1, 2, 3, 4, 5];
+        let List = []
+        for (let i = 0; i < renderList.length; i++) {
+            List.push(<View style={styles.qanda} key={i}>
+                <DGText style={styles.question}>{Config.i18n("howToUseQuestion" + renderList[i])}</DGText>
+                <DGText style={styles.answer}>{Config.i18n("howToUseAnswer" + renderList[i])}</DGText>
+            </View>)
 
+        }
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView>
                     <View style={styles.body}>
-                        <DGText style={styles.text}>{Config.i18n("howToUse")}</DGText>
+                        {List}
                     </View>
                 </ScrollView>
             </View>
@@ -37,8 +45,16 @@ const styles = StyleSheet.create({
     body: {
         margin: 20,
     },
-    text: {
-        // fontFamily: Styles.fonts.mainFontRegular,
-        // fontSize: 20,
-    }
+    qanda: {
+        marginBottom: 25,
+    },
+    question: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 18,
+        color: Styles.colors.textBlue,
+    },
+    answer: {
+        marginTop: 10,
+        marginLeft: 10,
+    },
 });
