@@ -218,45 +218,36 @@ export default class SettingScreen extends React.Component {
                         <View style={styles.passwordWrapper}>
                             <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
                             <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
-                            <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
-                                <TextInput
-                                    style={Styles.common.textInput}
-                                    placeholder={Config.i18n("settingsChangePasswordOld")}
-                                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                    underlineColorAndroid="transparent"
-                                    maxLength={36}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                    onChangeText={(inStr) => { this.setState({ oldPassword: inStr }); }}
-                                    value={this.state.oldPassword}
-                                />
-                            </View>
-                            <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
-                                <TextInput
-                                    style={Styles.common.textInput}
-                                    placeholder={Config.i18n("settingsChangePasswordNew")}
-                                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                    underlineColorAndroid="transparent"
-                                    maxLength={36}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                    onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
-                                    value={this.state.newPassword}
-                                />
-                            </View>
-                            <View style={[Styles.common.textInputWrapper, , { backgroundColor: Styles.colors.backgroundWhite, }]}>
-                                <TextInput
-                                    style={Styles.common.textInput}
-                                    placeholder={Config.i18n("settingsChangePasswordConfirm")}
-                                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                    underlineColorAndroid="transparent"
-                                    maxLength={36}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                    onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
-                                    value={this.state.confirmPassword}
-                                />
-                            </View>
+                            <DGTextInput
+                                placeholder={Config.i18n("settingsChangePasswordOld")}
+                                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                                maxLength={36}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                onChangeText={(inStr) => { this.setState({ oldPassword: inStr }); }}
+                                value={this.state.oldPassword}
+                                autoCapitalize='none'
+                            />
+                            <DGTextInput
+                                placeholder={Config.i18n("settingsChangePasswordNew")}
+                                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                                maxLength={36}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
+                                value={this.state.newPassword}
+                                autoCapitalize='none'
+                            />
+                            <DGTextInput
+                                placeholder={Config.i18n("settingsChangePasswordConfirm")}
+                                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                                maxLength={36}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
+                                value={this.state.confirmPassword}
+                                autoCapitalize='none'
+                            />
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
                                 onPress={this.changePasswordPressed}>
