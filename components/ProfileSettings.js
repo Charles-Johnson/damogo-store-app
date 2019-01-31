@@ -229,11 +229,13 @@ export default class ProfileSettings extends React.Component {
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.profilePicWrapper} onPress={() => this.changeImage()}>
+                        <TouchableOpacity style={styles.profilePicWrapper} onPress={() => {
+                            // this.changeImage();
+                        }}>
                             <Image style={styles.profilePic} resizeMode='cover' source={thisPic} />
-                            <View style={styles.profilePicEditWrapper}>
+                            {/* <View style={styles.profilePicEditWrapper}>
                                 <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
-                            </View>
+                            </View> */}
                         </TouchableOpacity>
                         <View style={styles.twoColumnInputs}>
                             {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
