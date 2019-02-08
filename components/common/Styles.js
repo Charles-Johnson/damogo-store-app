@@ -4,9 +4,9 @@ const fonts = {
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
-    awesomeRegular: 'Font Awesome 5 Free Regular',
-    awesomeSolid: 'Font Awesome 5 Free Solid',
-    awesomeBrands: 'Font Awesome 5 Brands Regular',
+    awesomeRegular: 'FontAwesome5FreeRegular',
+    awesomeSolid: 'FontAwesome5FreeSolid',
+    awesomeBrands: 'FontAwesome5BrandsRegular',
 }
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
@@ -31,6 +31,7 @@ const colors = {
     // Basic common colors.
     backgroundBlue: "rgb(0, 147, 215)",
     backgroundWhite: "rgb(250, 250, 250)",
+    textBlack: "black",
     textBlue: "rgb(0, 147,215)",
     textWhite: "rgb(250, 250, 250)",
     separatorGrey: "rgb(219, 214, 209)",
@@ -265,14 +266,15 @@ class Styles {
             alignItems: 'center',
             backgroundColor: colors.textInputBackground,
             borderRadius: 5,
-            borderWidth: 1, borderColor: colors.textInputBorder,
+            borderWidth: 1,
+            borderColor: colors.textInputBorder,
             margin: 5,
         },
         textInput: {
             fontFamily: fonts.mainFontRegular,
             fontSize: 18,
             width: 200,
-            // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
+            // // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
             borderRadius: 5,
             padding: 7,
         },

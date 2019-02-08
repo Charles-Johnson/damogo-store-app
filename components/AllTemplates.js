@@ -16,7 +16,7 @@ import Header from './common/Header';
 // import Footer from './common/Footer';
 // import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal';
-// import LoadingPopup from './common/LoadingPopup';
+import LoadingPopup from './common/LoadingPopup';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -29,6 +29,7 @@ export default class AllTemplates extends React.Component {
         this.state = {
             refreshToggle: true,  // For tracking when to refresh the FlatList.
             refreshing: false,  // For refreshing on pull-down of ScrollView.
+            showLoading: false,
             numModalVisible: false,
             successModalVisible: false,
             viewingPortions: true,
@@ -98,15 +99,20 @@ export default class AllTemplates extends React.Component {
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
 
-        this.closeNumModal();
+        // this.closeNumModal();
 
         if (inNewNum > 0) {
             Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", [inNewNum, inItem.product_name]),
                 [
-                    { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllTemplates: deletePressed: Cancelled.") }, style: 'cancel' },
+                    {
+                        text: Config.i18n("alertCancel"), onPress: () => {
+                            Config.log(5, "AllTemplates: deletePressed: Cancelled.");
+                            // this.closeNumModal();
+                        }, style: 'cancel'
+                    },
                     {
                         text: Config.i18n("alertSubmit"), onPress: () => {
-                            this.setState({ refreshing: true, });
+                            this.setState({ showLoading: true, numModalVisible: false, });
 
                             ApiConn.addOffers(inItem.product_id, inNewNum)
                                 .then(() => {
@@ -115,7 +121,7 @@ export default class AllTemplates extends React.Component {
 
                                     inItem.offer_qty = inNewNum;  // Update the item for updating UI.
                                     this.setState({
-                                        refreshing: false,
+                                        showLoading: false,
                                         successModalVisible: true,
                                     });
 
@@ -247,10 +253,10 @@ export default class AllTemplates extends React.Component {
                 text={Config.i18n("modalEditTotalQty", [this.numModalItem.product_name])}
             />);
 
-        // let loadingIcon = null;
-        // if (this.state.refreshing) {
-        //     loadingIcon = (<LoadingPopup />);
-        // }
+        let loadingIcon = null;
+        if (this.state.showLoading) {
+            loadingIcon = (<LoadingPopup />);
+        }
 
         let successModal = null;
         if (this.state.successModalVisible) {
@@ -309,7 +315,7 @@ export default class AllTemplates extends React.Component {
                 {/* <Footer active="templates" /> */}
                 {numItemsModal}
                 {successModal}
-                {/* {loadingIcon} */}
+                {loadingIcon}
             </View >
         );
     }
