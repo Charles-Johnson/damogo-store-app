@@ -498,6 +498,22 @@ class Config {
         // return inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate();
     }
 
+    // Returns a date object with the time string specified.
+    getDateWithTime(inTimeStr) {
+        let newDate = new Date();
+
+        if (typeof inTimeStr !== 'undefined' && inTimeStr !== null && inTimeStr !== "") {
+            const timeArr = inTimeStr.split(":");
+            const hour = parseInt(timeArr[0]);
+            const minute = parseInt(timeArr[1]);
+
+            newDate.setHours(hour);
+            newDate.setMinutes(minute);
+        }
+
+        return newDate;
+    }
+
 
     // =======================================================================
     // STUB DATA

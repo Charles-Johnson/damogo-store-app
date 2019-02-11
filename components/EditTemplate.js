@@ -17,6 +17,7 @@ import {
 
 import ImagePicker from 'react-native-image-picker';
 import RNPickerSelect from 'react-native-picker-select';
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -58,6 +59,8 @@ export default class EditTemplate extends React.Component {
         this.changesMade = false;
 
         this.state = {
+            pickupStartTimePicker: false,
+            pickupEndTimePicker: false,
             refreshing: false,  // For spinner while saving template.
             refreshToggle: true,
         }
@@ -391,26 +394,26 @@ export default class EditTemplate extends React.Component {
         });
     }
 
-    async timePressed(inTime) {
-        Config.log(3, "EditTemplate: timePressed.");
+    // async timePressed(inTime) {
+    //     Config.log(3, "EditTemplate: timePressed.");
 
-        this.changesMade = true;
-        try {
-            const timeArr = this[inTime].split(":");
-            const { action, hour, minute } = await TimePickerAndroid.open({
-                hour: parseInt(timeArr[0]),
-                minute: parseInt(timeArr[1]),
-                is24Hour: false, // Will display '2 PM'
-            });
-            Config.log(5, "EditTemplate: timePressed: open: hour:", hour, "minute:", minute, "action:", action);
-            if (action !== TimePickerAndroid.dismissedAction) {
-                this[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-                this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
-            }
-        } catch ({ code, message }) {
-            Config.log(1, "EditTemplate: datePressed: Cannot open time picker:", message);
-        }
-    }
+    //     this.changesMade = true;
+    //     try {
+    //         const timeArr = this[inTime].split(":");
+    //         const { action, hour, minute } = await TimePickerAndroid.open({
+    //             hour: parseInt(timeArr[0]),
+    //             minute: parseInt(timeArr[1]),
+    //             is24Hour: false, // Will display '2 PM'
+    //         });
+    //         Config.log(5, "EditTemplate: timePressed: open: hour:", hour, "minute:", minute, "action:", action);
+    //         if (action !== TimePickerAndroid.dismissedAction) {
+    //             this[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+    //             this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
+    //         }
+    //     } catch ({ code, message }) {
+    //         Config.log(1, "EditTemplate: datePressed: Cannot open time picker:", message);
+    //     }
+    // }
 
     renderPickerItems() {
         Config.log(3, "EditTemplate: renderPickerItems. this.unitOptions:", this.unitOptions);
@@ -607,13 +610,39 @@ export default class EditTemplate extends React.Component {
                             <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesPickupTimes")}</DGText>
                         </View>
                         <View style={styles.inputTimeWrapper}>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_start_time')}>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupStartTimePicker: true, }) }}>
                                 <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_start_time)}</DGText>
                             </TouchableOpacity>
+                            <DateTimePicker
+                                isVisible={this.state.pickupStartTimePicker}
+                                onConfirm={(newDate) => {
+                                    const hour = newDate.getHours();
+                                    const minute = newDate.getMinutes();
+                                    this.pickup_start_time = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                    this.setState({ pickupStartTimePicker: false, });
+                                }}
+                                onCancel={() => { this.setState({ pickupStartTimePicker: false, }); }}
+                                mode={'time'}
+                                is24Hour={false}
+                                date={Config.getDateWithTime(this.pickup_start_time)}
+                            />
                             <DGText style={styles.inputTimeDivider}> - </DGText>
-                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickup_end_time')}>
+                            <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupEndTimePicker: true, }) }}>
                                 <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_end_time)}</DGText>
                             </TouchableOpacity>
+                            <DateTimePicker
+                                isVisible={this.state.pickupEndTimePicker}
+                                onConfirm={(newDate) => {
+                                    const hour = newDate.getHours();
+                                    const minute = newDate.getMinutes();
+                                    this.pickup_end_time = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                    this.setState({ pickupEndTimePicker: false, });
+                                }}
+                                onCancel={() => { this.setState({ pickupEndTimePicker: false, }); }}
+                                mode={'time'}
+                                is24Hour={false}
+                                date={Config.getDateWithTime(this.pickup_end_time)}
+                            />
                         </View>
                         <TouchableOpacity
                             style={styles.submitButton}
@@ -771,6 +800,13 @@ const pickerSelectStyles = StyleSheet.create({
         height: 43,
         margin: 0,
         // backgroundColor: 'pink',
+    },
+    inputIOS: {
+        width: 300,
+        height: 43,
+        margin: 0,
+        paddingLeft: 10,
+        color: Styles.colors.textBlack,
     },
     viewContainer: {
         margin: 0,

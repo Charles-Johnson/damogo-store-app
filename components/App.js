@@ -3,6 +3,8 @@ import {
     View,
     YellowBox,
     Image,
+    SafeAreaView,
+    Platform,
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
@@ -65,13 +67,24 @@ export default class App extends Component {
     render() {
         Config.log(5, "App: render.");
 
-        return (
-            <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
-                <MainStack ref={(navigatorRef) => {
-                    Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-                }} />
-            </View >
-        )
+        if (Platform.OS === 'ios') {
+            return (
+                <SafeAreaView style={{ flex: 1, }}>
+                    <MainStack ref={(navigatorRef) => {
+                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                    }} />
+                </SafeAreaView>
+            );
+        }
+        else {
+            return (
+                <View style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}>
+                    <MainStack ref={(navigatorRef) => {
+                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                    }} />
+                </View >
+            );
+        }
     }
 }
 

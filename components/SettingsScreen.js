@@ -10,9 +10,11 @@ import {
     Dimensions,
     Alert,
     StyleSheet,
+    Platform,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 import Header from './common/Header';
 import Config from './common/Config';
@@ -30,6 +32,8 @@ export default class SettingScreen extends React.Component {
     state = {
         enableNotifications: (Config.notification_enable === "1"),
         muteNotifications: false,
+        pickupStartTimePicker: false,
+        pickupEndTimePicker: false,
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
@@ -51,34 +55,34 @@ export default class SettingScreen extends React.Component {
             });
     }
 
-    async timePressed(inTime) {
-        Config.log(3, "SettingScreen: timePressed.");
+    // async timePressed(inTime) {
+    //     Config.log(3, "SettingScreen: timePressed.");
 
-        this.changesMade = true;
-        try {
-            if (Config[inTime] !== "") {
-                const timeArr = Config[inTime].split(":");
-                var { action, hour, minute } = await TimePickerAndroid.open({
-                    hour: parseInt(timeArr[0]),
-                    minute: parseInt(timeArr[1]),
-                    is24Hour: false, // Will display '2 PM'
-                });
-            }
-            else {
-                var { action, hour, minute } = await TimePickerAndroid.open({
-                    is24Hour: false, // Will display '2 PM'
-                });
-            }
+    //     this.changesMade = true;
+    //     try {
+    //         if (Config[inTime] !== "") {
+    //             const timeArr = Config[inTime].split(":");
+    //             var { action, hour, minute } = await TimePickerAndroid.open({
+    //                 hour: parseInt(timeArr[0]),
+    //                 minute: parseInt(timeArr[1]),
+    //                 is24Hour: false, // Will display '2 PM'
+    //             });
+    //         }
+    //         else {
+    //             var { action, hour, minute } = await TimePickerAndroid.open({
+    //                 is24Hour: false, // Will display '2 PM'
+    //             });
+    //         }
 
-            Config.log(5, "SettingScreen: timePressed: open: hour:", hour, "minute:", minute, "action:", action);
-            if (action !== TimePickerAndroid.dismissedAction) {
-                Config[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-                this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
-            }
-        } catch ({ code, message }) {
-            Config.log(1, "SettingScreen: datePressed: Cannot open time picker:", message);
-        }
-    }
+    //         Config.log(5, "SettingScreen: timePressed: open: hour:", hour, "minute:", minute, "action:", action);
+    //         if (action !== TimePickerAndroid.dismissedAction) {
+    //             Config[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+    //             this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh to show new time.
+    //         }
+    //     } catch ({ code, message }) {
+    //         Config.log(1, "SettingScreen: datePressed: Cannot open time picker:", message);
+    //     }
+    // }
 
     changeNotification(enabled) {
         // For this one, seems better UX if the UI is updated before the backend.
@@ -159,6 +163,11 @@ export default class SettingScreen extends React.Component {
         let refreshSpinner = null;
         if (this.state.refreshing) { refreshSpinner = (<LoadingPopup />); }
 
+        let scaleUpSwitch = null;
+        if (Platform.OS === 'android') {
+            scaleUpSwitch = { transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], };
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
@@ -182,8 +191,10 @@ export default class SettingScreen extends React.Component {
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
                                         onValueChange={(val) => { this.changeNotification(val); }}
-                                        // thumbColor={Styles.colors.darkBlue1}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        // thumbColor={Styles.colors.buttonBackground}
+                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
+                                        ios_backgroundColor={Styles.colors.disabledGrey}
+                                        style={scaleUpSwitch}
                                         value={this.state.enableNotifications}
                                     />
                                 </View>
@@ -196,7 +207,9 @@ export default class SettingScreen extends React.Component {
                                     <Switch
                                         onValueChange={(val) => { this.setState({ muteNotifications: val }); }}
                                         thumbColor={Styles.colors.buttonBackground}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
+                                        ios_backgroundColor={Styles.colors.disabledGrey}
+                                        style={scaleUpSwitch}
                                         value={this.state.muteNotifications}
                                     />
                                 </View>
@@ -207,13 +220,39 @@ export default class SettingScreen extends React.Component {
                                 <DGText style={styles.sectionText}>{Config.i18n("settingsDefaultPickupTitle")}</DGText>
                             </View>
                             <View style={styles.inputTimeWrapper}>
-                                <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickupStartTime')}>
-                                    <DGText style={[Styles.common.textInput, styles.inputTime]}>{(Config.pickupStartTime !== "") ? Config.i18nTime(Config.pickupStartTime) : ""}</DGText>
+                                <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupStartTimePicker: true, }) }}>
+                                    <DGText style={[Styles.common.textInput, styles.inputTime]}>{(Config.pickupStartTime !== "") ? Config.i18nTime(Config.pickupStartTime) : " "}</DGText>
                                 </TouchableOpacity>
+                                <DateTimePicker
+                                    isVisible={this.state.pickupStartTimePicker}
+                                    onConfirm={(newDate) => {
+                                        const hour = newDate.getHours();
+                                        const minute = newDate.getMinutes();
+                                        Config.pickupStartTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                        this.setState({ pickupStartTimePicker: false, });
+                                    }}
+                                    onCancel={() => { this.setState({ pickupStartTimePicker: false, }); }}
+                                    mode={'time'}
+                                    is24Hour={false}
+                                    date={Config.getDateWithTime(Config.pickupStartTime)}
+                                />
                                 <DGText style={styles.inputTimeDivider}> - </DGText>
-                                <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => this.timePressed('pickupEndTime')}>
-                                    <DGText style={[Styles.common.textInput, styles.inputTime]}>{(Config.pickupEndTime !== "") ? Config.i18nTime(Config.pickupEndTime) : ""}</DGText>
+                                <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupEndTimePicker: true, }) }}>
+                                    <DGText style={[Styles.common.textInput, styles.inputTime]}>{(Config.pickupEndTime !== "") ? Config.i18nTime(Config.pickupEndTime) : " "}</DGText>
                                 </TouchableOpacity>
+                                <DateTimePicker
+                                    isVisible={this.state.pickupEndTimePicker}
+                                    onConfirm={(newDate) => {
+                                        const hour = newDate.getHours();
+                                        const minute = newDate.getMinutes();
+                                        Config.pickupEndTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                        this.setState({ pickupEndTimePicker: false, });
+                                    }}
+                                    onCancel={() => { this.setState({ pickupEndTimePicker: false, }); }}
+                                    mode={'time'}
+                                    is24Hour={false}
+                                    date={Config.getDateWithTime(Config.pickupEndTime)}
+                                />
                             </View>
                         </View>
                         <View style={styles.passwordWrapper}>
@@ -281,21 +320,26 @@ const styles = StyleSheet.create({
     sectionText: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
+        // backgroundColor: 'pink',
     },
     settingsRowWrapper: {
         flexDirection: 'row',
         // marginHorizontal: 20,
-        marginTop: 10,
+        // marginTop: 10,
     },
     settingsTextWrapper: {
         flex: 1,
+        justifyContent: 'center',
+        // backgroundColor: 'yellow',
     },
     settingsText: {
         fontSize: 14,
     },
     settingsSwitchWrapper: {
-        width: 50,
+        width: 60,
+        alignItems: 'flex-end',
         // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'lime',
     },
     timeWrapper: {
         marginTop: 10,
