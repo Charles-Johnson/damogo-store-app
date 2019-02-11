@@ -182,7 +182,7 @@ export default class SettingScreen extends React.Component {
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
                                         onValueChange={(val) => { this.changeNotification(val); }}
-                                        thumbColor={Styles.colors.darkBlue1}
+                                        // thumbColor={Styles.colors.darkBlue1}
                                         style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                         value={this.state.enableNotifications}
                                     />
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     inputTime: {
         width: 100,
         textAlign: 'center',
-        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: Styles.colors.backgroundWhite,
     },
     passwordWrapper: {
         marginTop: 20,

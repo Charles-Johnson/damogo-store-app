@@ -123,8 +123,6 @@ export default class AllTemplates extends React.Component {
                                         this.setState({ successModalVisible: false, });
                                     }, 2000)
 
-                                    // TODO: Force refresh of Offers page?
-
                                     // this.props.navigation.goBack();  // Go back to the template list!
                                     ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
                                 })

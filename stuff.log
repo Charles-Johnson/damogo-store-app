@@ -1,0 +1,242 @@
+Starting the logger (C:\Temp\android-sdk/platform-tools/adb logcat *:S ReactNative:V ReactNativeJS:V)...
+--------- beginning of /dev/log/main
+D/ReactNative( 4568): ReactInstanceManager.detachViewFromInstance()
+D/ReactNative(10974): [CodePush] Loading JS bundle from "assets://index.android.bundle"
+D/ReactNative(10974): ReactInstanceManager.ctor()
+D/ReactNative(10974): ReactInstanceManager.createReactContextInBackground()
+D/ReactNative(10974): ReactInstanceManager.recreateReactContextInBackgroundInner()
+D/ReactNative(10974): ReactInstanceManager.recreateReactContextInBackgroundFromBundleLoader()
+D/ReactNative(10974): ReactInstanceManager.recreateReactContextInBackground()
+D/ReactNative(10974): ReactInstanceManager.runCreateReactContextOnNewThread()
+D/ReactNative(10974): ReactInstanceManager.createReactContext()
+D/ReactNative(10974): Initializing React Xplat Bridge.
+D/ReactNative(10974): Initializing React Xplat Bridge before initializeBridge
+D/ReactNative(10974): Initializing React Xplat Bridge after initializeBridge
+D/ReactNative(10974): CatalystInstanceImpl.runJSBundle()
+D/ReactNative(10974): ReactInstanceManager.setupReactContext()
+D/ReactNative(10974): CatalystInstanceImpl.initialize()
+D/ReactNative(10974): ReactInstanceManager.attachRootViewToInstance()
+I/ReactNativeJS(10974): Running application "damogoCust" with appParams: {"rootTag":1}. __DEV__ === false, development-level warning are OFF, performance optimizations are ON
+I/ReactNativeJS(10974): App: render.
+I/ReactNativeJS(10974): Splash: render.
+I/ReactNativeJS(10974): Splash: componentDidMount.
+I/ReactNativeJS(10974): Config: initializeConfig.
+I/ReactNativeJS(10974): [CodePush] Checking for update.
+I/ReactNativeJS(10974): SideDrawer: render: profileName: 둘러보기 profileEmail:로그인하거나 신규 가입해주세요!
+I/ReactNativeJS(10974): [CodePush] App is up to date.
+I/ReactNativeJS(10974): SideDrawer: render: profileName: 둘러보기 profileEmail:로그인하거나 신규 가입해주세요!
+I/ReactNativeJS(10974): SideDrawer: render: profileName: 둘러보기 profileEmail:로그인하거나 신규 가입해주세요!
+I/ReactNativeJS(10974): SideDrawer: render: profileName: 둘러보기 profileEmail:로그인하거나 신규 가입해주세요!
+I/ReactNativeJS(10974): SideDrawer: render: profileName: 둘러보기 profileEmail:로그인하거나 신규 가입해주세요!
+D/ReactNative(10974): ReactInstanceManager.detachViewFromInstance()
+--------- beginning of /dev/log/system
+D/ReactNative(10974): ReactInstanceManager.attachRootViewToInstance()
+I/ReactNativeJS(10974): Running application "damogoCust" with appParams: {"rootTag":11}. __DEV__ === false, development-level warning are OFF, performance optimizations are ON
+I/ReactNativeJS(10974): [CodePush] Checking for update.
+I/ReactNativeJS(10974): [CodePush] App is up to date.
+D/ReactNative(10974): ReactInstanceManager.detachViewFromInstance()
+D/ReactNative(10974): ReactInstanceManager.attachRootViewToInstance()
+I/ReactNativeJS(10974): Running application "damogoCust" with appParams: {"rootTag":21}. __DEV__ === false, development-level warning are OFF, performance optimizations are ON
+I/ReactNativeJS(10974): [CodePush] Checking for update.
+I/ReactNativeJS(10974): [CodePush] App is up to date.
+D/ReactNative(10974): ReactInstanceManager.detachViewFromInstance()
+D/ReactNative(17788): [CodePush] Loading JS bundle from "assets://index.android.bundle"
+D/ReactNative(17788): ReactInstanceManager.ctor()
+D/ReactNative(17788): ReactInstanceManager.createReactContextInBackground()
+D/ReactNative(17788): ReactInstanceManager.recreateReactContextInBackgroundInner()
+D/ReactNative(17788): ReactInstanceManager.recreateReactContextInBackgroundFromBundleLoader()
+D/ReactNative(17788): ReactInstanceManager.recreateReactContextInBackground()
+D/ReactNative(17788): ReactInstanceManager.runCreateReactContextOnNewThread()
+D/ReactNative(17788): ReactInstanceManager.createReactContext()
+D/ReactNative(17788): Initializing React Xplat Bridge.
+D/ReactNative(17788): Initializing React Xplat Bridge before initializeBridge
+D/ReactNative(17788): Initializing React Xplat Bridge after initializeBridge
+D/ReactNative(17788): CatalystInstanceImpl.runJSBundle()
+D/ReactNative(17788): ReactInstanceManager.setupReactContext()
+D/ReactNative(17788): CatalystInstanceImpl.initialize()
+D/ReactNative(17788): ReactInstanceManager.attachRootViewToInstance()
+I/ReactNativeJS(17788): Running application "damogoCust" with appParams: {"rootTag":1}. __DEV__ === false, development-level warning are OFF, performance optimizations are ON
+I/ReactNativeJS(17788): App: render.
+I/ReactNativeJS(17788): Splash: render.
+I/ReactNativeJS(17788): Splash: componentDidMount.
+I/ReactNativeJS(17788): Config: initializeConfig.
+I/ReactNativeJS(17788): Notifications: getDeviceToken.
+I/ReactNativeJS(17788): 'Config: getCurrentPosition: position:', { timestamp: 1549612440088,
+I/ReactNativeJS(17788):   coords: 
+I/ReactNativeJS(17788):    { speed: 0,
+I/ReactNativeJS(17788):      heading: 0,
+I/ReactNativeJS(17788):      accuracy: 32,
+I/ReactNativeJS(17788):      longitude: 127.0516312369113,
+I/ReactNativeJS(17788):      altitude: 68.65220529636798,
+I/ReactNativeJS(17788):      latitude: 37.500435865541576 } }
+I/ReactNativeJS(17788): 'Notifications: componentDidMount: getInitialNotification:', null
+I/ReactNativeJS(17788): [CodePush] Checking for update.
+I/ReactNativeJS(17788): [CodePush] Reporting binary update (0.3)
+I/ReactNativeJS(17788): 'Config: initializeConfig: allKeys:', []
+I/ReactNativeJS(17788): 'Config: initializeConfig: results:', [ [ 'sessionToken', null ],
+I/ReactNativeJS(17788):   [ 'user_id', null ],
+I/ReactNativeJS(17788):   [ 'email', null ],
+I/ReactNativeJS(17788):   [ 'lang', null ],
+I/ReactNativeJS(17788):   [ 'gps', null ],
+I/ReactNativeJS(17788):   [ 'mute', null ],
+I/ReactNativeJS(17788):   [ 'notification_enable', null ],
+I/ReactNativeJS(17788):   [ 'filters', null ] ]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[sessionToken] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[user_id] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[email] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[lang] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[gps] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[mute] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[notification_enable] value[null]
+I/ReactNativeJS(17788): Config: initializeConfig: loading AsyncStorage key[filters] value[null]
+I/ReactNativeJS(17788): 'Config: InitializeConfig: filters NOT exists, filters: ', ''
+I/ReactNativeJS(17788): 'Config: setToStorage: keyToUpdate:', 'filters', 'valToUpdate:', '{"storesEnabled":["REST","GROC","COFF","BAKE"],"showFavoritesOnly":false,"showAvailableOnly":false,"filterLocationByMe":true,"showOnlyHood":""}'
+I/ReactNativeJS(17788): 'Splash: waitAndMoveTo: nextScreen:', 'Carousel'
+I/ReactNativeJS(17788): Config: setToStorage: setItem: then: SUCCESS.
+I/ReactNativeJS(17788): 'Config: InitializeConfig: defaultfilters: filters: ', '{"storesEnabled":["REST","GROC","COFF","BAKE"],"showFavoritesOnly":false,"showAvailableOnly":false,"filterLocationByMe":true,"showOnlyHood":""}'
+I/ReactNativeJS(17788): [CodePush] App is up to date.
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: false,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?PayMethod=CARD&GoodsCnt=1&GoodsName=Food%20item&Amt=1000&Moid=mnoid1234567890&MID=testpay01m&ReturnURL=https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp&BuyerName=mn_John&BuyerTel=012345678&BuyerEmail=gun1%40infinisoft.co.kr&EncodingType=utf-8&FORWARD=N&ediDate=20190208172754&MerchantKey=Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==&EncryptData=NWU2NDY1NzBmYTgwMzYwMDVlYjRjNDVlMWY2ZDMwODA=&MallIP=127.0.0.1&UserIP=127.0.0.1&MallResultFWD=N&device=mobile',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: false,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?PayMethod=CARD&GoodsCnt=1&GoodsName=Food%20item&Amt=1000&Moid=mnoid1234567890&MID=testpay01m&ReturnURL=https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp&BuyerName=mn_John&BuyerTel=012345678&BuyerEmail=gun1%40infinisoft.co.kr&EncodingType=utf-8&FORWARD=N&ediDate=20190208172754&MerchantKey=Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==&EncryptData=NWU2NDY1NzBmYTgwMzYwMDVlYjRjNDVlMWY2ZDMwODA=&MallIP=127.0.0.1&UserIP=127.0.0.1&MallResultFWD=N&device=mobile',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: false,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/index_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: false,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/index_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: false,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/isp/sendMISPTrans.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/isp/sendMISPTrans.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/isp/sendMISPTransinfo.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/isp/sendMISPTransinfo.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payConfirm_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payConfirm_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/index_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/index_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/xansim/input_XMPI.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/xansim/input_XMPI.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payConfirm_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payConfirm_card_m.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payTrans.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payTrans.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payResult_card.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/card/payResult_card.jsp',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/issue/IssueLoader.jsp?type=0',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'https://pg.innopay.co.kr/pay/issue/IssueLoader.jsp?type=0',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: true,
+I/ReactNativeJS(17788):   title: 'INNOPAY 전자결제서비스',
+I/ReactNativeJS(17788):   url: 'about:blank',
+I/ReactNativeJS(17788):   target: 195 }
+I/ReactNativeJS(17788): 'DGPayments: onNavigationStateChange: data:', { canGoForward: false,
+I/ReactNativeJS(17788):   canGoBack: true,
+I/ReactNativeJS(17788):   loading: false,
+I/ReactNativeJS(17788):   title: null,
+I/ReactNativeJS(17788):   url: 'about:blank',
+I/ReactNativeJS(17788):   target: 195 }
+Terminate batch job (Y/N)? 

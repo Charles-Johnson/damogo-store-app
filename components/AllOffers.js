@@ -231,7 +231,7 @@ export default class AllOffers extends React.Component {
                 <View style={Styles.common.headerSeparator}></View>
                 <TouchableOpacity style={styles.dateWrapper} onPress={() => this.datePressed()}>
                     <DGText style={styles.dateText}>{dateString}</DGText>
-                    <DGText style={styles.dateTextEditIcon}></DGText>
+                    <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
                 </TouchableOpacity>
                 <View style={Styles.common.filterToggleWrapper}>
                     {allItems}
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
     dateTextEditIcon: {
         // marginTop: 10,
         marginHorizontal: 10,
-        fontFamily: Styles.fonts.awesomeRegular,
+        fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 20,
         color: Styles.colors.headerText,
         // height: 30,
