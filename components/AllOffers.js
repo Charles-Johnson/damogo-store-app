@@ -124,11 +124,11 @@ export default class AllOffers extends React.Component {
         }
     }
 
-    cameraPressed() {
-        Config.log(3, "AllOffers: cameraPressed.");
+    // cameraPressed() {
+    //     Config.log(3, "AllOffers: cameraPressed.");
 
-        if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
-    }
+    //     if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
+    // }
 
     openOfferNumModal(inItem) {
         Config.log(3, "AllOffers: openOfferNumModal: inItem:", inItem);
@@ -377,11 +377,11 @@ export default class AllOffers extends React.Component {
                     left="drawer"
                     title={Config.i18n("drawerItemOffersTabs")}
                     addUnderHeader={this.renderUnderHeader()}
-                    // navigation={this.props.navigation}
-                    right={{
-                        icon: '\uf029',
-                        onPress: () => this.cameraPressed(),
-                    }}
+                // navigation={this.props.navigation}
+                // right={{
+                //     icon: '\uf029',
+                //     onPress: () => this.cameraPressed(),
+                // }}
                 // filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
                 />
                 <ScrollView

@@ -5,6 +5,7 @@ import {
     Image,
     SafeAreaView,
     Platform,
+    TouchableOpacity,
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
@@ -110,6 +111,31 @@ const HomeStack = createBottomTabNavigator(
                         <DGSoldOffersBadge />
                     </View>
                 ),
+            }
+        },
+        ScanQR: {
+            screen: ScanQR,
+            navigationOptions: ({ navigation }) => {
+                // tabBarLabel: '\uf029',
+                return {
+                    tabBarIcon: ({ focused, tintColor }) => (
+                        <TouchableOpacity
+                            style={{
+                                backgroundColor: Styles.colors.lightBlue1,
+                                width: 80,
+                                height: 80,
+                                borderRadius: 40,
+                                borderWidth: 2,
+                                borderColor: Styles.colors.backgroundWhite,
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                            }}
+                            onPress={() => { if (typeof navigation !== 'undefined' && navigation !== null) navigation.navigate("ScanQR"); }}
+                        >
+                            <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 25, color: tintColor, }}>{'\uf029'}</DGText>
+                        </TouchableOpacity>
+                    ),
+                }
             }
         },
         AllTemplates: {
@@ -244,7 +270,7 @@ const MainStack = createStackNavigator(
         Login,
         MainDrawer,
         EditTemplate,
-        ScanQR,
+        // ScanQR,
         OfferDetail,
         SuppliesConfirmation,
     },

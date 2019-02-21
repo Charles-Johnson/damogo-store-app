@@ -216,6 +216,7 @@ export default class EditTemplate extends React.Component {
                             console.log("currOrig:", currOrig, "this.sale_price:", this.sale_price);
                             if (!isNaN(currOrig) && !isNaN(this.sale_price) && currOrig > 0) {
                                 this.discount = "" + Math.round((1 - (this.sale_price / currOrig)) * 100);  // Set the discount price.
+                                if (this.discount < 0) this.discount = 0;
                             }
                             // this.discountValue = this.discount;
                         }
@@ -225,6 +226,7 @@ export default class EditTemplate extends React.Component {
                             this.sale_price = 0;
                             if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
                                 this.sale_price = "" + Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
+                                if (this.sale_price < 0) this.sale_price = 0;
                             }
                             // this.saleValue = this.sale_price;
                         }
@@ -234,6 +236,7 @@ export default class EditTemplate extends React.Component {
                                 this.sale_price = 0;
                                 if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
                                     this.sale_price = "" + Math.round(currOrig * ((100 - this.discount) / 100));  // Set the sale price.
+                                    if (this.sale_price < 0) this.sale_price = 0;
                                 }
                             }
                         }

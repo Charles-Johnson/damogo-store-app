@@ -24,7 +24,36 @@ export default class ScanQR extends React.Component {
 
     state = {
         refreshing: false,
+        showCamera: true,
     };
+
+    componentDidMount() {
+        Config.log(3, "ScanQR: componentDidMount.");
+
+        this.focusListener = this.props.navigation.addListener('willFocus', this.componentFocusing);
+        this.blurListener = this.props.navigation.addListener('willBlur', this.componentBlurring);
+    }
+
+    componentWillUnmount() {
+        Config.log(3, "ScanQR: componentWillUnmount.");
+
+        this.focusListener.remove();
+        this.blurListener.remove();
+    }
+
+    componentFocusing = () => {
+        Config.log(3, "ScanQR: componentFocusing.");
+
+        this.readyForNewBarCode = true;
+        this.setState({ refreshing: false, });
+    }
+
+    componentBlurring = () => {
+        Config.log(3, "ScanQR: componentBlurring.");
+
+        this.readyForNewBarCode = false;
+        this.setState({ refreshing: true, });
+    }
 
     handleBarCodeRead(evt) {
         // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
@@ -120,6 +149,43 @@ export default class ScanQR extends React.Component {
             });
     }
 
+    renderCamera() {
+        return (
+            <Camera
+                style={styles.camera}
+                type={Camera.Constants.Type.back}
+                // flashMode={Camera.Constants.FlashMode.on}
+                onBarCodeRead={(evt) => this.handleBarCodeRead(evt)}
+                barCodeTypes={[Camera.Constants.BarCodeType.qr]}
+                // onGoogleVisionBarcodesDetected={({ barcodes }) => {
+                //     // console.log(barcodes)
+                //     alert("Barcode Found! \nType: " + barcodes[0].type + "\nData: " + barcodes[0].data);
+                // }}
+                permissionDialogTitle={Config.i18n("alertCameraPermissionTitle")}
+                permissionDialogMessage={Config.i18n("alertCameraPermissionText")}
+            // ratio={"16:9"}
+            // {...this.props.cameraProps}
+            >
+                <View style={styles.rectangleContainer}>
+                    <View style={[styles.rectangle, this.props.markerStyle ? this.props.markerStyle : null]}>
+                        <SweepingLine
+                            style={{
+                                width: '100%',
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                borderBottomWidth: 1,
+                                borderBottomColor: 'red',
+                                // backgroundColor: 'red',
+                            }}
+                            maxHeight={246}>
+                        </SweepingLine>
+                    </View>
+                </View>
+            </Camera>
+        );
+    }
+
     render() {
         let loadingPopup = null;
         if (this.state.refreshing) {
@@ -128,43 +194,14 @@ export default class ScanQR extends React.Component {
 
         return (
             <View style={Styles.common.mainContainer}>
-                <Header left="back" title={Config.i18n("scanQRCodeTitle")} />
+                {/* <Header left="back" title={Config.i18n("scanQRCodeTitle")} /> */}
+                <Header title={Config.i18n("scanQRCodeTitle")} />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <Image
+                    {/* <Image
                         style={styles.topLogo}
                         resizeMode='contain'
-                        source={Config.images.damogoLogo} />
-                    <Camera
-                        style={[styles.camera, this.props.cameraStyle]}
-                        type={Camera.Constants.Type.back}
-                        // flashMode={Camera.Constants.FlashMode.on}
-                        onBarCodeRead={(evt) => this.handleBarCodeRead(evt)}
-                        barCodeTypes={[Camera.Constants.BarCodeType.qr]}
-                        // onGoogleVisionBarcodesDetected={({ barcodes }) => {
-                        //     // console.log(barcodes)
-                        //     alert("Barcode Found! \nType: " + barcodes[0].type + "\nData: " + barcodes[0].data);
-                        // }}
-                        permissionDialogTitle={Config.i18n("alertCameraPermissionTitle")}
-                        permissionDialogMessage={Config.i18n("alertCameraPermissionText")}
-                        {...this.props.cameraProps}
-                    >
-                        <View style={styles.rectangleContainer}>
-                            <View style={[styles.rectangle, this.props.markerStyle ? this.props.markerStyle : null]}>
-                                <SweepingLine
-                                    style={{
-                                        width: '100%',
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
-                                        borderBottomWidth: 1,
-                                        borderBottomColor: 'red',
-                                        // backgroundColor: 'red',
-                                    }}
-                                    maxHeight={250}>
-                                </SweepingLine>
-                            </View>
-                        </View>
-                    </Camera>
+                        source={Config.images.damogoLogo} /> */}
+                    {!this.state.refreshing && this.renderCamera()}
                 </View>
                 {loadingPopup}
             </View>
@@ -175,7 +212,9 @@ export default class ScanQR extends React.Component {
 const styles = StyleSheet.create({
     mainBody: {
         flex: 1,
-        // justifyContent: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'black',
         // borderWidth: 2, borderColor: 'red',
     },
     topLogo: {
@@ -185,13 +224,17 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
     },
     camera: {
-        flex: 0,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'transparent',
+        flex: 1,
+        // justifyContent: 'flex-end',
+        // alignItems: 'center',
+        // justifyContent: 'center',
+        // backgroundColor: 'transparent',
         // width: '100%',
-        height: Dimensions.get('window').width,
+        // height: Dimensions.get('window').width,
+        // height: Dimensions.get('window').height,
+        // height: '100%',
         width: Dimensions.get('window').width,
+        // borderWidth: 2, borderColor: 'red',
     },
     rectangleContainer: {
         flex: 1,
