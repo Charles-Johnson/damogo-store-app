@@ -41,7 +41,10 @@ export default class StoreLogin extends React.Component {
     onLogin = async () => {
         Config.log(3, "Login: onLogin.");
 
-        if (this.state.email === "" || this.state.pass === "") {
+        const trimmedEmail = this.state.email.trim();
+        const trimmedPass = this.state.pass.trim();
+
+        if (trimmedEmail === "" || trimmedPass === "") {
             Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
             return;
         }
@@ -49,13 +52,13 @@ export default class StoreLogin extends React.Component {
         this.setState({ requestLoading: true })
 
         try {
-            var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
+            var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
             Config.log(5, "Login: onLogin: userCredential:", userCredential);
 
             var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
             Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
-            // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
+            // Use the API to get the sessionToken!
             var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
@@ -151,7 +154,7 @@ export default class StoreLogin extends React.Component {
                                 underlineColorAndroid="transparent"
                                 maxLength={50}
                                 // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => { this.setState({ email: inStr }); }}
+                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
                                 // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
                                 // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                                 value={this.state.email}
@@ -169,7 +172,7 @@ export default class StoreLogin extends React.Component {
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
+                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
                                 // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
                                 // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                                 value={this.state.pass}
