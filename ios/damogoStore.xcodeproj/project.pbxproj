@@ -5,7 +5,6 @@
 	};
 	objectVersion = 46;
 	objects = {
-
 /* Begin PBXBuildFile section */
 		00C302E51ABCBA2D00DB3ED1 /* libRCTActionSheet.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302AC1ABCB8CE00DB3ED1 /* libRCTActionSheet.a */; };
 		00C302E71ABCBA2D00DB3ED1 /* libRCTGeolocation.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302BA1ABCB90400DB3ED1 /* libRCTGeolocation.a */; };
@@ -63,6 +62,9 @@
 		F417D865220C3DB60090F6A4 /* libCodePush.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6B0220BF76B0090F6A4 /* libCodePush.a */; };
 		F417D866220C3DB70090F6A4 /* libRNCamera.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6BC220BF76D0090F6A4 /* libRNCamera.a */; };
 		F449A0AE220DB08000BC748B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		39B2A34B8E2A44ACBBD03774 /* GibsonLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */; };
+		A9EF6112E4E446C991344321 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = E7C9162CDD69460FBD25BDED /* GibsonRegular.otf */; };
+		BB1C213329254C5E8E4E5965 /* GibsonSemibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -458,6 +460,9 @@
 		F417D85E220C3DB60090F6A4 /* libFirebaseCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F417D860220C3DB60090F6A4 /* libFirebaseMessaging.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseMessaging.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F449A0AD220D93C600BC748B /* damogoStore.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = damogoStore.entitlements; path = damogoStore/damogoStore.entitlements; sourceTree = "<group>"; };
+		1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */ = {isa = PBXFileReference; name = "GibsonLight.otf"; path = "../assets/fonts/GibsonLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E7C9162CDD69460FBD25BDED /* GibsonRegular.otf */ = {isa = PBXFileReference; name = "GibsonRegular.otf"; path = "../assets/fonts/GibsonRegular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */ = {isa = PBXFileReference; name = "GibsonSemibold.otf"; path = "../assets/fonts/GibsonSemibold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -756,6 +761,9 @@
 				030FF85FF6AE4828BBB70723 /* FontAwesome5BrandsRegular.otf */,
 				E70653E31DDF40398B43D6E7 /* FontAwesome5FreeRegular.otf */,
 				84A1F27F3FF14EE59C9155CE /* FontAwesome5FreeSolid.otf */,
+				1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */,
+				E7C9162CDD69460FBD25BDED /* GibsonRegular.otf */,
+				6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -1399,6 +1407,9 @@
 				41729755BF874DBE94ED0E33 /* FontAwesome5BrandsRegular.otf in Resources */,
 				A6549EA421944F1288EE74CF /* FontAwesome5FreeRegular.otf in Resources */,
 				6F0C8E6E00D94314A143EB24 /* FontAwesome5FreeSolid.otf in Resources */,
+				39B2A34B8E2A44ACBBD03774 /* GibsonLight.otf in Resources */,
+				A9EF6112E4E446C991344321 /* GibsonRegular.otf in Resources */,
+				BB1C213329254C5E8E4E5965 /* GibsonSemibold.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
