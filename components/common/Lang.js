@@ -184,6 +184,8 @@ export default {
         alertProfileSavedText: "Your data has been successfully saved!",
         alertProfileDescTooLongTitle: "Description Too Long!",
         alertProfileDescTooLongText: "Description can only be 200 characters max. Please edit and try again.",
+        alertNoChangesTitle: "No Changes",
+        alertNoChangesText: "No changes made.",
         // DGUploadedImage
         popupTitleSelectImage: "Select Image",
         // Sign Out

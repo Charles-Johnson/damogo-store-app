@@ -521,7 +521,7 @@ class ApiConn {
             route: 'get_store_profile',
             session_id: Config.sessionToken,
             device_id: Config.deviceToken,
-            params: {}
+            params: {},
         }
 
         if (Config.STUB_DATA)
@@ -651,6 +651,7 @@ class ApiConn {
         const jsonObj = {
             id_token: id_token,
             device_id: Config.deviceToken,
+            lang: Config.lang,
         }
 
         if (Config.STUB_DATA)
@@ -743,30 +744,72 @@ class ApiConn {
         });
     }
 
-    changeNotification = function (inNotify) {
-        Config.log(3, "ApiConn: changeNotification: inNotify:", inNotify);
+    // Change Notification Permissions
+    changeNotification = function (notification_enable) {
+        Config.log(3, "ApiConn: changeNotification: notification_enable:", notification_enable);
 
-        const jsonObj = {
-            route: 'change_notification',
-            session_id: Config.sessionToken,
-            params: {
-                notification_enable: inNotify,
+        if (Config.exists("sessionToken")) {  // Assuming there is a session...
+            const jsonObj = {
+                route: "change_notification",
+                id_token: Config.sessionToken,
+                params: {
+                    // user_id: Config.user_id,
+                    notification_enable
+                }
             }
-        }
 
-        return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/profile', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: changeNotification: result:", result);
-                    resolve();
-                })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+            if (Config.STUB_DATA)
+                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+                return new Promise((resolve, reject) => { resolve(); });
+            else
+                return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
+        }
     }
+
+    // Change language
+    changeLanguage = function () {
+        Config.log(3, "ApiConn: changeLanguage: Config.lang:", Config.lang);
+
+        if (Config.exists("sessionToken")) {  // Assuming there is a session...
+            const jsonObj = {
+                route: "change_language",
+                id_token: Config.sessionToken,
+                lang: Config.lang,
+                params: {}
+            }
+
+            if (Config.STUB_DATA)
+                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+                return new Promise((resolve, reject) => { resolve(); });
+            else
+                return this.fetchJson('damogo_store/profile', 'POST', jsonObj);
+        }
+    }
+
+    // changeNotification = function (inNotify) {
+    //     Config.log(3, "ApiConn: changeNotification: inNotify:", inNotify);
+
+    //     const jsonObj = {
+    //         route: 'change_notification',
+    //         session_id: Config.sessionToken,
+    //         params: {
+    //             notification_enable: inNotify,
+    //         }
+    //     }
+
+    //     return new Promise((resolve, reject) => {
+    //         this.fetchJson('damogo_store/profile', 'POST', jsonObj)
+    //             .then((result) => {
+    //                 Config.log(5, "ApiConn: changeNotification: result:", result);
+    //                 resolve();
+    //             })
+    //             .catch((error) => {
+    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+    //                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+    //                 reject(error);
+    //             });
+    //     });
+    // }
 }
 
 export default new ApiConn();

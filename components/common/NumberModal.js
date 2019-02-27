@@ -5,12 +5,13 @@ import {
     TouchableOpacity,
     View,
     Text,
-    TextInput,
+    // TextInput,
     Alert,
 } from 'react-native';
 
 import Styles from './Styles';
 import Config from './Config';
+import DGTextInput from './DGTextInput';
 
 // Display component for choosing a number.
 export default class NumberModal extends React.Component {
@@ -105,18 +106,18 @@ export default class NumberModal extends React.Component {
                             <TouchableOpacity style={styles.adjustButton} onPress={() => this.decrementNum()}>
                                 <Text style={styles.adjustButtonText}>-</Text>
                             </TouchableOpacity>
-                            <View style={[styles.adjustInputWrapper, this.inputBackground]}>
-                                <TextInput
-                                    style={styles.adjustInput}
-                                    underlineColorAndroid="transparent"
-                                    // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                    onChangeText={(inStr) => { this.numItems = inStr; this.validateInputString(inStr); }}
-                                    onEndEditing={(evt) => this.numItems = evt.nativeEvent.text}
-                                    // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-                                    keyboardType="numeric"
-                                    value={"" + this.numItems}
-                                />
-                            </View>
+                            <DGTextInput
+                                style={styles.adjustInput}
+                                styleWrapper={[styles.adjustInputWrapper, this.inputBackground]}
+                                underlineColorAndroid="transparent"
+                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                                onChangeText={(inStr) => { this.numItems = inStr; this.validateInputString(inStr); }}
+                                onEndEditing={(evt) => this.numItems = evt.nativeEvent.text}
+                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                                keyboardType="numeric"
+                                value={"" + this.numItems}
+                                maxLength={3}
+                            />
                             <TouchableOpacity style={styles.adjustButton} onPress={() => this.incrementNum()}>
                                 <Text style={styles.adjustButtonText}>+</Text>
                             </TouchableOpacity>
@@ -199,7 +200,7 @@ const styles = StyleSheet.create({
     adjustInput: {
         width: '100%',
         height: '100%',
-        paddingTop: 15,
+        paddingTop: 10,
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 30,
         color: Styles.colors.textBlue,

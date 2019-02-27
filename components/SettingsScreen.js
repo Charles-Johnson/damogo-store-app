@@ -2,11 +2,11 @@ import React from 'react';
 import {
     View,
     ScrollView,
-    Text,
-    TextInput,
+    // Text,
+    // TextInput,
     TouchableOpacity,
     Switch,
-    TimePickerAndroid,
+    // TimePickerAndroid,
     Dimensions,
     Alert,
     StyleSheet,
@@ -48,10 +48,16 @@ export default class SettingScreen extends React.Component {
             .then(() => {
                 this.setState({ refreshing: false, });
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
+
+                ApiConn.changeLanguage()
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
+                    });  // Not gonna wait for this one
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
-                this.log(5, "SettingScreen: toggleLanguage: setToStorage: error:", error);
+                this.log(1, "SettingScreen: toggleLanguage: setToStorage: error:", error);
             });
     }
 
@@ -93,11 +99,15 @@ export default class SettingScreen extends React.Component {
         if (!enabled) { newVal = 0; }
         Config.setToStorage("notification_enable", "" + newVal)
             .then(() => {
-                ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
+                ApiConn.changeNotification(newVal)
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "SettingScreen: changeNotification: changeNotification: ERROR:", error);
+                    });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
-                Config.log(5, "SettingScreen: changeNotification: setToStorage: error:", error);
+                Config.log(1, "SettingScreen: changeNotification: setToStorage: error:", error);
             });
     }
 

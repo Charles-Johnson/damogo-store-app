@@ -109,6 +109,7 @@ export default class SuppliesReorder extends React.Component {
                         styleWrapper={styles.numberInputWrapper}
                         value={this.state[stateName]}
                         onChangeText={(val) => this.setState({ [stateName]: this.inputFilter(val) })}
+                        maxLength={11}
                     />
                     <TouchableOpacity
                         style={styles.iconWrapper}

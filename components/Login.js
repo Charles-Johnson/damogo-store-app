@@ -4,7 +4,7 @@ import {
     Image,
     View,
     Text,
-    TextInput,
+    // TextInput,
     TouchableOpacity,
     Alert,
     Linking,
@@ -22,6 +22,7 @@ import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
 import DGText from './common/DGText';
+import DGTextInput from './common/DGTextInput';
 
 
 export default class StoreLogin extends React.Component {
@@ -145,40 +146,36 @@ export default class StoreLogin extends React.Component {
                         <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
                     </View>
                     <View style={styles.loginSection}>
-                        <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
-                            <TextInput
-                                style={[Styles.common.textInput, styles.inputEmail]}
-                                // label="Portion Name"
-                                placeholder={Config.i18n("placeholderId")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                underlineColorAndroid="transparent"
-                                maxLength={50}
-                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
-                                // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
-                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-                                value={this.state.email}
-                                autoCapitalize='none'
-                            />
-                        </View>
-                        <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
-                            <TextInput
-                                style={[Styles.common.textInput, styles.inputPass]}
-                                // label="Portion Name"
-                                placeholder={Config.i18n("placeholderPassword")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                underlineColorAndroid="transparent"
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
-                                // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
-                                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-                                value={this.state.pass}
-                                autoCapitalize='none'
-                            />
-                        </View>
+                        <DGTextInput
+                            style={styles.inputEmail}
+                            // label="Portion Name"
+                            placeholder={Config.i18n("placeholderId")}
+                            placeholderTextColor={Styles.colors.textInputPlaceholder}
+                            underlineColorAndroid="transparent"
+                            maxLength={50}
+                            // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                            onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                            // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
+                            // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                            value={this.state.email}
+                            autoCapitalize='none'
+                        />
+                        <DGTextInput
+                            style={styles.inputPass}
+                            // label="Portion Name"
+                            placeholder={Config.i18n("placeholderPassword")}
+                            placeholderTextColor={Styles.colors.textInputPlaceholder}
+                            underlineColorAndroid="transparent"
+                            maxLength={36}
+                            secureTextEntry={true}  // Obscures the letters (*'s).
+                            textContentType="password"  // Allows autoentry of password from iOS keychain.
+                            // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                            onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                            // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
+                            // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                            value={this.state.pass}
+                            autoCapitalize='none'
+                        />
                         <DGButton
                             style={styles.loginButton}
                             text={Config.i18n("buttonSignin")}
@@ -229,10 +226,10 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     inputEmail: {
-        width: 250,
+        width: 275,
     },
     inputPass: {
-        width: 250,
+        width: 275,
     },
     privacyLink: {
         color: Styles.colors.medBlue1,

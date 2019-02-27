@@ -5,7 +5,7 @@ import {
     View,
     ScrollView,
     Text,
-    TextInput,
+    // TextInput,
     Image,
     TouchableOpacity,
     Dimensions,
@@ -22,6 +22,7 @@ import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
+import DGTextInput from './common/DGTextInput';
 
 export default class ProfileSettings extends React.Component {
     static navigationOptions = { header: null, }
@@ -126,8 +127,10 @@ export default class ProfileSettings extends React.Component {
                 Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
             .catch((error) => {
-                Config.log(5, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+                Config.log(1, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+
                 this.setState({ refreshing: false, });
+                Alert.alert(Config.i18n("alertNoChangesTitle"), Config.i18n("alertNoChangesText"));
             });
     }
 
@@ -178,24 +181,22 @@ export default class ProfileSettings extends React.Component {
                 <View style={styles.inputLabelWrapper}>
                     <Text style={styles.inputLabel}>{inLabel}</Text>
                 </View>
-                <View style={[Styles.common.textInputWrapper, editableBackground]}>
-                    <TextInput
-                        style={[Styles.common.textInput, styles.inputText]}
-                        placeholder={inPlaceholder}
-                        placeholderTextColor={Styles.colors.textInputPlaceholder}
-                        underlineColorAndroid="transparent"
-                        onChangeText={(inStr) => {
-                            this.changesMade = true;
-                            let newState = {};  // Awkward, but to make the assignment dynamic.
-                            newState[inStateName] = inStr;
-                            this.setState(newState);
-                        }}
-                        value={this.state[inStateName]}
-                        editable={editable}
-                        maxLength={maxLen}
-                        multiline={multiline}
-                    />
-                </View>
+                <DGTextInput
+                    style={styles.inputText}
+                    placeholder={inPlaceholder}
+                    placeholderTextColor={Styles.colors.textInputPlaceholder}
+                    underlineColorAndroid="transparent"
+                    onChangeText={(inStr) => {
+                        this.changesMade = true;
+                        let newState = {};  // Awkward, but to make the assignment dynamic.
+                        newState[inStateName] = inStr;
+                        this.setState(newState);
+                    }}
+                    value={this.state[inStateName]}
+                    editable={editable}
+                    maxLength={maxLen}
+                    multiline={multiline}
+                />
             </View>
         );
     }
@@ -238,14 +239,14 @@ export default class ProfileSettings extends React.Component {
                             </View> */}
                         </TouchableOpacity>
                         <View style={styles.twoColumnInputs}>
-                            {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false)}
+                            {this.renderStandardInput(Config.i18n("profileName"), Config.i18n("profileNamePlaceholder"), "store_name", false, 45)}
                             {/* {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name", false)} */}
-                            {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address", false)}
+                            {this.renderStandardInput(Config.i18n("profileAddress"), Config.i18n("profileAddressPlaceholder"), "postal_address", false, 250)}
                             {this.renderStandardInput(Config.i18n("profileDesc"), Config.i18n("profileDescPlaceholder"), "description", true, 200, true, 50)}
-                            {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num")}
-                            {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage")}
-                            {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days")}
-                            {this.renderStandardInput(Config.i18n("profileOpenHours"), Config.i18n("profileOpenHoursPlaceholder"), "open_hours")}
+                            {this.renderStandardInput(Config.i18n("profilePhone"), Config.i18n("profilePhonePlaceholder"), "phone_num", true, 20)}
+                            {this.renderStandardInput(Config.i18n("profileHomepage"), Config.i18n("profileHomepagePlaceholder"), "homepage", true, 255)}
+                            {this.renderStandardInput(Config.i18n("profileOpenDays"), Config.i18n("profileOpenDaysPlaceholder"), "open_days", true, 20)}
+                            {this.renderStandardInput(Config.i18n("profileOpenHours"), Config.i18n("profileOpenHoursPlaceholder"), "open_hours", true, 20)}
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
                                 onPress={() => this.saveProfilePressed()}>
@@ -318,6 +319,7 @@ const styles = StyleSheet.create({
     },
     inputText: {
         width: 250,
+        fontSize: 16,
     },
     buttonWrapper: {
         marginTop: 10,

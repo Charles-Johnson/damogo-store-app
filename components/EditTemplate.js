@@ -6,7 +6,7 @@ import {
     Dimensions,
     // KeyboardAvoidingView,
     // Text,
-    TextInput,
+    // TextInput,
     Image,
     TouchableOpacity,
     Alert,
@@ -462,7 +462,7 @@ export default class EditTemplate extends React.Component {
 
             return (
                 // <View style={[Styles.common.textInputWrapper, this.unitCustomBackground]}>
-                <TextInput
+                <DGTextInput
                     ref={this.unit_custom_text}
                     style={[Styles.common.textInput, styles.inputName]}
                     // label="Portion Name"
@@ -475,6 +475,7 @@ export default class EditTemplate extends React.Component {
                     // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                     value={this.unit_value}
                     autoFocus={openedByPicker}
+                    maxLength={45}
                 />
                 // </View>
             );
@@ -559,6 +560,7 @@ export default class EditTemplate extends React.Component {
                             onEndEditing={(evt) => this.name = evt.nativeEvent.text}
                             // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
                             value={this.name}
+                            maxLength={255}
                         />
                         <DGTextInput
                             style={styles.inputDesc}
@@ -568,7 +570,7 @@ export default class EditTemplate extends React.Component {
                             onChangeText={(inStr) => { this.description = inStr; this.validateInputString(inStr, Config.allowedChars, 'descBackground'); }}
                             onEndEditing={(evt) => this.description = evt.nativeEvent.text}
                             value={this.description}
-                            maxLength={200}
+                            maxLength={255}
                             multiline
                         />
                         {unitComponent}
@@ -582,6 +584,7 @@ export default class EditTemplate extends React.Component {
                                 onEndEditing={(evt) => this.original_price = evt.nativeEvent.text}
                                 keyboardType="numeric"
                                 value={"" + this.original_price}
+                                maxLength={10}
                             />
                             <View style={styles.inputPriceWrapperRow}>
                                 <DGTextInput
@@ -593,6 +596,7 @@ export default class EditTemplate extends React.Component {
                                     onEndEditing={(evt) => this.sale_price = evt.nativeEvent.text}
                                     keyboardType="numeric"
                                     value={"" + this.sale_price}
+                                    maxLength={10}
                                 />
                                 <DGTextInput
                                     styleWrapper={[styles.inputWrapper, styles.inputPrice, this.discountBackground]}
