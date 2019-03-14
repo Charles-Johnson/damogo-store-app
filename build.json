@@ -1,12 +1,12 @@
 {
     "version": {
         "status": "a",
-        "major": 0,
-        "minor": 3,
+        "major": 1,
+        "minor": 0,
         "maintenance": 0
     },
-    "debug": 5,
-    "apiUrl": "https://damogoapi.wcoding.com:8844/",
+    "debug": 0,
+    "apiUrl": "https://damogoapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": false
 }
