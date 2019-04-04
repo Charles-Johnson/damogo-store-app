@@ -7,10 +7,12 @@ import {
     FlatList,
     TouchableOpacity,
     Alert,
-    DatePickerAndroid,
+    // DatePickerAndroid,
     RefreshControl,
     Dimensions,
 } from 'react-native';
+
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 import Header from './common/Header';
 // import Footer from './common/Footer';
@@ -105,24 +107,24 @@ export default class AllOffers extends React.Component {
         this.setState({ showingItems: tempStatuses, });  // Reset the state.
     }
 
-    async datePressed() {
-        Config.log(3, "AllOffers: datePressed.");
-        try {
-            const { action, year, month, day } = await DatePickerAndroid.open({
-                date: this.state.currentDate,
-                maxDate: new Date(),
-                mode: 'calendar',
-            });
-            if (action !== DatePickerAndroid.dismissedAction) {
-                this.setState({ currentDate: new Date(year, month, day) });  // Set the new date.
+    // async datePressed() {
+    //     Config.log(3, "AllOffers: datePressed.");
+    //     try {
+    //         const { action, year, month, day } = await DatePickerAndroid.open({
+    //             date: this.state.currentDate,
+    //             maxDate: new Date(),
+    //             mode: 'calendar',
+    //         });
+    //         if (action !== DatePickerAndroid.dismissedAction) {
+    //             this.setState({ currentDate: new Date(year, month, day) });  // Set the new date.
 
-                this.refreshList();  // Then get all the data again from the API.
-            }
-        }
-        catch ({ code, message }) {
-            Config.log(1, 'AllOffers: datePressed: Cannot open date picker:', message);
-        }
-    }
+    //             this.refreshList();  // Then get all the data again from the API.
+    //         }
+    //     }
+    //     catch ({ code, message }) {
+    //         Config.log(1, 'AllOffers: datePressed: Cannot open date picker:', message);
+    //     }
+    // }
 
     // cameraPressed() {
     //     Config.log(3, "AllOffers: cameraPressed.");
@@ -229,10 +231,23 @@ export default class AllOffers extends React.Component {
         return (
             <View style={Styles.common.filterWrapper}>
                 <View style={Styles.common.headerSeparator}></View>
-                <TouchableOpacity style={styles.dateWrapper} onPress={() => this.datePressed()}>
-                    <DGText style={styles.dateText}>{dateString}</DGText>
-                    <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
-                </TouchableOpacity>
+                <View style={styles.dateWrapper}>
+                    <TouchableOpacity style={styles.dateWrapper} onPress={() => { this.setState({ showDatePicker: true, }) }}>
+                        <DGText style={styles.dateText}>{dateString}</DGText>
+                        <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
+                    </TouchableOpacity>
+                    <DateTimePicker
+                        isVisible={this.state.showDatePicker}
+                        onConfirm={(newDate) => {
+                            this.setState({ showDatePicker: false, currentDate: newDate });  // Set the new date.
+                            this.refreshList();  // Then get all the data again from the API.
+                        }}
+                        onCancel={() => { this.setState({ showDatePicker: false, }); }}
+                        mode={'date'}
+                        is24Hour={false}
+                        date={this.state.currentDate}
+                    />
+                </View>
                 <View style={Styles.common.filterToggleWrapper}>
                     {allItems}
                 </View>

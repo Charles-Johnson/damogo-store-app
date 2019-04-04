@@ -10,7 +10,7 @@ import {
     Image,
     TouchableOpacity,
     Alert,
-    TimePickerAndroid,
+    // TimePickerAndroid,
     Picker,
     BackHandler,
 } from 'react-native';
