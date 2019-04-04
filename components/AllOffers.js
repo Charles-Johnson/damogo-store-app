@@ -252,6 +252,7 @@ export default class AllOffers extends React.Component {
                         mode={'date'}
                         is24Hour={false}
                         date={this.state.currentDate}
+                        maximumDate={this.state.currentDate}
                     />
                 </View>
                 <View style={Styles.common.filterToggleWrapper}>
