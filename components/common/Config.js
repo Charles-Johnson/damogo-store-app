@@ -3,6 +3,8 @@ import {
     Alert,
 } from 'react-native'
 
+import codePush from "react-native-code-push"
+
 import Lang from './Lang';
 
 import BuildVersion from '../../build.json';
@@ -14,6 +16,8 @@ class Config {
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.101/";
     apiUrl = "http://10.0.0.115/";  // EDIT THIS VALUE IN batch.json!
+
+    codePushVersion = "";
 
     customerServiceEmail = "cs@damogo.com";
 
@@ -89,6 +93,15 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
+
+        // Get codepush version.
+        codePush.getUpdateMetadata().then((metadata) => {
+            if (metadata !== null) {
+                this.codePushVersion = " (" + metadata.label + ")";
+                // this.codePushVersion = " (" + metadata.appVersion + "." + metadata.label + ")";
+                // this.setState({label: metadata.label, version: metadata.appVersion, description: metadata.description});
+            }
+        });
 
         // Read from build.json for build specific parameters.
         if (typeof BuildVersion !== "undefined" && BuildVersion !== null) {
