@@ -150,7 +150,12 @@ export default class EditTemplate extends React.Component {
         const options = {
             title: 'Select Image',
             // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
-            storageOptions: { skipBackup: true, path: 'damogo', },
+            storageOptions: {
+                skipBackup: true,
+                path: 'damogo',
+                waitUntilSaved: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
+                cameraRoll: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
+            },
             maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
             maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
             quality: Config.UPLOAD_IMAGE_QUALITY,

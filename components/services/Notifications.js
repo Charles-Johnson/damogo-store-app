@@ -36,14 +36,23 @@ class Notifications {
             }
         }
 
-        // If you want to manually add a notification into the status bar. 
-        //Build and create a channel.
+        // Channel will be used by scheduled notifications. And maybe act as a default channel.
         if (Platform.OS == 'android') {
             const damogoChannel = new firebase.notifications.Android.Channel(
-                'damogo-general',
-                'Damogo',
+                'damogopartner-general',
+                'Damogo Partner',
                 firebase.notifications.Android.Importance.Max
-            ).setDescription('Damogo general notifications.');
+            )
+                .setDescription('Damogo partner general notifications.')
+                .enableLights(true)
+                .setLightColor('#0000FF')  // Doesn't seem to work -- set on the Notification, instead.
+                .enableVibration(true)
+                .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
+                .setSound('default')
+                .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
+                ;
+
+            Config.log(5, "Notifications: getDeviceToken: Creating channel.");
             firebase.notifications().android.createChannel(damogoChannel);
         }
 
@@ -80,6 +89,9 @@ class Notifications {
         this.notificationListener = firebase.notifications().onNotification((inNotification) => {
             // Process your notification as required
             Config.log(5, 'Notifications: componentDidMount: onNotification:', inNotification);
+
+            inNotification.setSound('default');  // Force to play sound or vibrate.
+
             this.unpackNotification(inNotification);
 
             // Normally, if the app is already open and active,

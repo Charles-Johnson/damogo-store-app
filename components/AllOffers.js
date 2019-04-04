@@ -154,14 +154,20 @@ export default class AllOffers extends React.Component {
     submitOfferNum = (inItem, inNewNum) => {
         Config.log(3, "AllOffers: submitOfferNum: inItem:", inItem, "inNewNum:", inNewNum);
 
-        this.closeOfferNumModal();
+        // this.closeOfferNumModal();  // Bug in IOS makes app freeze, because Alert shows up under the Modal.
 
         Alert.alert(Config.i18n("alertEditConfirmTitle"), Config.i18n("alertEditConfirmText", [inNewNum, inItem.product_name]),
             [
-                { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "AllOffers: deletePressed: Cancelled.") }, style: 'cancel' },
+                {
+                    text: Config.i18n("alertCancel"), onPress: () => {
+                        Config.log(5, "AllOffers: deletePressed: Cancelled.");
+
+                        this.setState({ numModalVisible: false, });
+                    }, style: 'cancel'
+                },
                 {
                     text: Config.i18n("alertSubmit"), onPress: () => {
-                        this.setState({ refreshing: true, });
+                        this.setState({ refreshing: true, numModalVisible: false, });
 
                         ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date)
                             .then(() => {
