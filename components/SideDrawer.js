@@ -164,7 +164,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('SignOut')}
                         </View>
                         <View style={styles.versionWrapper}>
-                            <DGText style={styles.versionText}>{Config.versionNum}</DGText>
+                            <DGText style={styles.versionText}>{Config.versionNum + Config.codePushVersion}</DGText>
                         </View>
                     </ScrollView>
                 </View>
