@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     Alert,
     Linking,
+    KeyboardAvoidingView,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -138,14 +139,14 @@ export default class StoreLogin extends React.Component {
                         textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                         onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
                     />
-                    <View style={styles.logoBannerWrapper}>
-                        <Image
-                            style={styles.logoImg}
-                            resizeMode='contain'
-                            source={Config.images.damogoLogo} />
-                        <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
-                    </View>
-                    <View style={styles.loginSection}>
+                    <KeyboardAvoidingView style={styles.loginSection} behavior="padding" enabled>
+                        <View style={styles.logoBannerWrapper}>
+                            <Image
+                                style={styles.logoImg}
+                                resizeMode='contain'
+                                source={Config.images.damogoLogo} />
+                            <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
+                        </View>
                         <DGTextInput
                             style={styles.inputEmail}
                             // label="Portion Name"
@@ -199,7 +200,7 @@ export default class StoreLogin extends React.Component {
                                 {Config.i18n("loginPrivacyText3")}
                             </DGText>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 </View>
             )
         }
