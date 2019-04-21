@@ -55,7 +55,7 @@ export default class ScanQR extends React.Component {
         this.setState({ refreshing: true, });
     }
 
-    handleBarCodeRead(evt) {
+    handleBarCodeRead = (evt) => {
         // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
 
         if (this.readyForNewBarCode) {  // Quickly handle duplicate events.
@@ -155,7 +155,7 @@ export default class ScanQR extends React.Component {
                 style={styles.camera}
                 type={Camera.Constants.Type.back}
                 // flashMode={Camera.Constants.FlashMode.on}
-                onBarCodeRead={(evt) => this.handleBarCodeRead(evt)}
+                onBarCodeRead={this.handleBarCodeRead}
                 barCodeTypes={[Camera.Constants.BarCodeType.qr]}
                 // onGoogleVisionBarcodesDetected={({ barcodes }) => {
                 //     // console.log(barcodes)

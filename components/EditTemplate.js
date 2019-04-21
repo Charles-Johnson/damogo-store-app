@@ -144,7 +144,7 @@ export default class EditTemplate extends React.Component {
     }
 
     // When the user clicks on the image to change it.
-    changeImage() {
+    changeImage = () => {
         Config.log(3, "EditTemplate: changeImage.");
 
         const options = {
@@ -271,7 +271,7 @@ export default class EditTemplate extends React.Component {
         this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
 
-    deletePressed() {
+    deletePressed = () => {
         Config.log(3, "EditTemplate: deletePressed.");
 
         Alert.alert(Config.i18n("alertDeleteTemplateTitle"), Config.i18n("alertDeleteTemplateText"),
@@ -301,7 +301,7 @@ export default class EditTemplate extends React.Component {
         // TODO: Tie in delete with API.
     }
 
-    async saveTemplate() {
+    saveTemplate = async () => {
         Config.log(3, "EditTemplate: saveTemplate.");
 
         if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
@@ -526,7 +526,7 @@ export default class EditTemplate extends React.Component {
             // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
-                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
+                    left={{ icon: '\uf053', onPress: this.handleBackPress, }}
                     title={((this.name === "")
                         ? Config.i18n("editTemplatesTitleNew")
                         : Config.i18n("editTemplatesTitleEdit"))
@@ -539,12 +539,12 @@ export default class EditTemplate extends React.Component {
                     }
                     right={(this.id !== "") ? {
                         icon: '\uf2ed',
-                        onPress: () => this.deletePressed(),
+                        onPress: this.deletePressed,
                     } : null}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.templatePicWrapper} onPress={() => this.changeImage()}>
+                        <TouchableOpacity style={styles.templatePicWrapper} onPress={this.changeImage}>
                             <Image style={styles.templatePic}
                                 resizeMode='cover'
                                 // resizeMode='contain'
@@ -658,7 +658,7 @@ export default class EditTemplate extends React.Component {
                         </View>
                         <TouchableOpacity
                             style={styles.submitButton}
-                            onPress={() => this.saveTemplate()}>
+                            onPress={this.saveTemplate}>
                             <DGText style={styles.submitButtonText}>{Config.i18n("editTemplatesSaveButton")}</DGText>
                         </TouchableOpacity>
                     </View>

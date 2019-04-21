@@ -57,63 +57,63 @@ export default class ProfileSettings extends React.Component {
     }
 
     // When the user clicks on the image to change it.
-    changeImage() {
+    changeImage = () => {
         Config.log(3, "ProfileSettings: changeImage.");
 
-        const options = {
-            title: Config.i18n("selectImage"),
-            // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
-            storageOptions: {
-                skipBackup: true,
-                path: 'damogo',
-                waitUntilSaved: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
-                cameraRoll: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
-            },
-            maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
-            maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
-            quality: Config.UPLOAD_IMAGE_QUALITY,
-            noData: true,
-        };
+        // const options = {
+        //     title: Config.i18n("selectImage"),
+        //     // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
+        //     storageOptions: {
+        //         skipBackup: true,
+        //         path: 'damogo',
+        //         waitUntilSaved: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
+        //         cameraRoll: true,  // Without this, IOS pukes and doesn't send anything for POST or FILE.
+        //     },
+        //     maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
+        //     maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
+        //     quality: Config.UPLOAD_IMAGE_QUALITY,
+        //     noData: true,
+        // };
 
-        ImagePicker.showImagePicker(options, (response) => {
-            // ImagePicker.launchImageLibrary(options, (response) => {
-            Config.log(5, "ProfileSettings: changeImage: showImagePicker: response:", response);
+        // ImagePicker.showImagePicker(options, (response) => {
+        //     // ImagePicker.launchImageLibrary(options, (response) => {
+        //     Config.log(5, "ProfileSettings: changeImage: showImagePicker: response:", response);
 
-            if (response.didCancel) {
-                Config.log(5, "ProfileSettings: changeImage: showImagePicker: cancelled.");
-            }
-            else if (response.error) {
-                Config.log(3, "ProfileSettings: changeImage: showImagePicker: Error: ", response.error);
-            }
-            else {
-                // All went well -- the user chose or took a pic
-                // const source = { uri: response.uri };
+        //     if (response.didCancel) {
+        //         Config.log(5, "ProfileSettings: changeImage: showImagePicker: cancelled.");
+        //     }
+        //     else if (response.error) {
+        //         Config.log(3, "ProfileSettings: changeImage: showImagePicker: Error: ", response.error);
+        //     }
+        //     else {
+        //         // All went well -- the user chose or took a pic
+        //         // const source = { uri: response.uri };
 
-                // You can also display the image using data:
-                // const source = { uri: 'data:image/jpeg;base64,' + response.data };
-                this.changesMade = true;
+        //         // You can also display the image using data:
+        //         // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+        //         this.changesMade = true;
 
-                ApiConn.sendPic(response)
-                    .then((results) => {
-                        Config.log(5, "ProfileSettings: changeImage: SUCCESS. New image URL: ", results[0]);
+        //         ApiConn.sendPic(response)
+        //             .then((results) => {
+        //                 Config.log(5, "ProfileSettings: changeImage: SUCCESS. New image URL: ", results[0]);
 
-                        this.setState({
-                            refreshing: false,
-                            image_path: results[0],
-                        });
+        //                 this.setState({
+        //                     refreshing: false,
+        //                     image_path: results[0],
+        //                 });
 
-                        // this.props.navigation.goBack();  // Go back to the template list!
-                        // ApiConn.getListOfTemplates();  // Force new list of templates!
-                    })
-                    .catch((error) => {
-                        // this.setState({ refreshing: false, });
-                        Config.log(1, "ProfileSettings: changeImage: ERROR:", error);
-                    });
-            }
-        });
+        //                 // this.props.navigation.goBack();  // Go back to the template list!
+        //                 // ApiConn.getListOfTemplates();  // Force new list of templates!
+        //             })
+        //             .catch((error) => {
+        //                 // this.setState({ refreshing: false, });
+        //                 Config.log(1, "ProfileSettings: changeImage: ERROR:", error);
+        //             });
+        //     }
+        // });
     }
 
-    saveProfilePressed() {
+    saveProfilePressed = () => {
         Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
 
         if (this.state.description.length > 200) {
@@ -231,13 +231,11 @@ export default class ProfileSettings extends React.Component {
                 <Header
                     style={styles.headerText}
                     title={thisName}
-                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
+                    left={{ icon: '\uf053', onPress: this.handleBackPress, }}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.profilePicWrapper} onPress={() => {
-                            // this.changeImage();
-                        }}>
+                        <TouchableOpacity style={styles.profilePicWrapper} onPress={this.changeImage}>
                             <Image style={styles.profilePic} resizeMode='cover' source={thisPic} />
                             {/* <View style={styles.profilePicEditWrapper}>
                                 <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
@@ -254,7 +252,7 @@ export default class ProfileSettings extends React.Component {
                             {this.renderStandardInput(Config.i18n("profileOpenHours"), Config.i18n("profileOpenHoursPlaceholder"), "open_hours", true, 20)}
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
-                                onPress={() => this.saveProfilePressed()}>
+                                onPress={this.saveProfilePressed}>
                                 <Text style={styles.buttonText}>{Config.i18n("buttonSaveProfile")}</Text>
                             </TouchableOpacity>
                         </View>
