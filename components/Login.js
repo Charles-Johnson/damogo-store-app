@@ -8,6 +8,8 @@ import {
     TouchableOpacity,
     Alert,
     Linking,
+    Platform,
+    KeyboardAvoidingView,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -109,6 +111,7 @@ export default class StoreLogin extends React.Component {
 
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
+
     showPrivacy(inLink) {
         // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
         //     index: 0,
@@ -127,25 +130,29 @@ export default class StoreLogin extends React.Component {
         Linking.openURL(inLink)
             .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
     }
+
     render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />);
         }
         else {
+
+            const keyboardAvoid = (Platform.OS === "ios") ? true : false;
+
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <DGLanguageToggle
                         textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                         onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
                     />
-                    <View style={styles.logoBannerWrapper}>
-                        <Image
-                            style={styles.logoImg}
-                            resizeMode='contain'
-                            source={Config.images.damogoLogo} />
-                        <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
-                    </View>
-                    <View style={styles.loginSection}>
+                    <KeyboardAvoidingView style={styles.loginSection} behavior="padding" enabled={keyboardAvoid}>
+                        <View style={styles.logoBannerWrapper}>
+                            <Image
+                                style={styles.logoImg}
+                                resizeMode='contain'
+                                source={Config.images.damogoLogo} />
+                            <Text style={styles.logoText}>{Config.i18n("logoTagLine")}</Text>
+                        </View>
                         <DGTextInput
                             style={styles.inputEmail}
                             // label="Portion Name"
@@ -199,7 +206,7 @@ export default class StoreLogin extends React.Component {
                                 {Config.i18n("loginPrivacyText3")}
                             </DGText>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 </View>
             )
         }
