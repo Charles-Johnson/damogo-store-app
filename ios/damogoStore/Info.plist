@@ -21,7 +21,7 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>7</string>
 	<key>CodePushDeploymentKey</key>
 	<string>sUWdNY81gjlBk4c7_uLYDIDYqRU-HJ62hdKVV</string>
 	<key>LSRequiresIPhoneOS</key>
@@ -40,7 +40,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your camera for profile photos.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>$(PRODUCT_NAME) would like to access your location to help you find nearby food.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to save profile photos to your photo gallery.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
