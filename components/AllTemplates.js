@@ -207,7 +207,10 @@ export default class AllTemplates extends React.Component {
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
                                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
-                                <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
+                                <View style={styles.itemTextAvailableTimesTextWrapper}>
+                                    <DGText style={styles.itemTextSellByDateText}>{Config.i18nDate(new Date().getMonth(), new Date().getDate(), new Date().getFullYear())}</DGText>
+                                    <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
@@ -386,13 +389,19 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
+    itemTextAvailableTimesTextWrapper :{
+
+    },
     itemTextAvailableTimesIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 14,
         marginRight: 5,
     },
     itemTextAvailableTimesText: {
-        fontSize: 14,
+        fontSize: 12,
+    },
+    itemTextSellByDateText : {
+        fontSize : 14
     },
     itemTextRight: {
         justifyContent: 'center',
