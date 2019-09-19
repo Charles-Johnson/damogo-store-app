@@ -20,6 +20,7 @@ export default {
         // currencySymbolPostfix: "₩",
         // currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
@@ -158,6 +159,8 @@ export default {
         offerDetailSale: "SOLD!",
         offerDetailPickUp: "Pick Up",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "Offer Date",
+        offerSellByDate : "Sell-By Date",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
@@ -433,6 +436,8 @@ export default {
         offerDetailSale: "구매 완료!!",
         offerDetailPickUp: "픽업",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "등록 일자",
+        offerSellByDate : "판매 기한",
         // Profile
         placeholderName: "매장명",
         placeholderPhone: "매장 연락처",

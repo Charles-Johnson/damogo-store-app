@@ -233,8 +233,9 @@ class ApiConn {
                 original_price: Config.exists('original_price', inObj) ? inObj.original_price : '',
                 sale_price: Config.exists('sale_price', inObj) ? inObj.sale_price : '',
                 discount: Config.exists('discount', inObj) ? inObj.discount : '',
-                pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
-                pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
+                //PICKUPTIME pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
+                //PICKUPTIME pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
+                // sell_by_date : Config.exists('sell_by_date', inObj) ? inObj.sell_by_date : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
         }

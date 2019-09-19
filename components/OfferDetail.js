@@ -34,8 +34,9 @@ export default class OfferDetail extends React.Component {
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
-        this.pickup_start_time = "";
-        this.pickup_end_time = "";
+        //PICKUPTIME this.pickup_start_time = "";
+        //PICKUPTIME this.pickup_end_time = "";
+        this.sell_by_date = "";
         this.offer_id = "";
         this.offer_date = "";
         this.offer_state = "";
@@ -75,8 +76,9 @@ export default class OfferDetail extends React.Component {
         if (Config.exists('original_price', thisItem)) this.original_price = thisItem.original_price;
         if (Config.exists('sale_price', thisItem)) this.sale_price = thisItem.sale_price;
         if (Config.exists('discount', thisItem)) this.discount = thisItem.discount;
-        if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
-        if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
+        //PICKUPTIME if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
+        //PICKUPTIME if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
+        if (Config.exists('sell_by_date', thisItem)) this.sell_by_date = thisItem.sell_by_date;
         if (Config.exists('offer_id', thisItem)) this.offer_id = thisItem.offer_id;
         if (Config.exists('offer_date', thisItem)) this.offer_date = thisItem.offer_date;
         if (Config.exists('offer_state', thisItem)) this.offer_state = thisItem.offer_state;
@@ -178,6 +180,20 @@ export default class OfferDetail extends React.Component {
             .catch((error) => {
                 Config.log(1, "OfferDetail: callPhone: ERROR:", error);
             });
+    }
+
+    renderSellByDate = (dateTimeString) =>{
+        const dateObj = new Date(dateTimeString)
+        const fullDateString = Config.getStandardDate(dateObj)
+        const hour = dateObj.getHours();
+        const minute = dateObj.getMinutes();
+        let timeString = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+        timeString = Config.i18nTime(timeString)
+
+        return(
+            <Text style={styles.itemStandardText}>{fullDateString} / {timeString}</Text>
+            //<Text style={styles.itemStandardText}>{Config.i18nDateTime(this.sell_by_date, true)}</Text>
+        )
     }
 
     render() {
@@ -295,14 +311,28 @@ export default class OfferDetail extends React.Component {
                         </View>
                         {orderQtyAndPrice}
                         <View style={styles.itemSectionWrapper}>
+                           <View style={styles.itemSectionTitleWrapper}>
+                                <Text style={styles.sectionTitleText}>{Config.i18n("offerDate")}:</Text>
+                            </View>
+                            <View style={[styles.itemSectionTwoWide,{alignItems : 'flex-end'}]}>
+                                <Text style={styles.itemStandardText}>{this.offer_date}</Text>
+                            </View>
+                        </View>
+                        <View style={styles.itemSectionWrapper}>
+                           <View style={styles.itemSectionTitleWrapper}>
+                                <Text style={styles.sectionTitleText}>{Config.i18n("offerSellByDate")}:</Text>
+                            </View>
+                            <View style={[styles.itemSectionTwoWide,{alignItems : 'flex-end'}]}>
+                                {this.renderSellByDate(new Date())}
+                                {/* {this.renderSellByDate(this.sell_by_date} */}
+                            </View>
+                        </View>
+                        {/*PICKUPTIME  <View style={styles.itemSectionWrapper}>
                             <View style={styles.itemSectionTitleWrapper}>
                                 <Text style={styles.sectionTitleText}>{Config.i18n("offerDetailPickUp")}:</Text>
                             </View>
-                            <View style={styles.itemSectionTwoWide}>
-                                <Text style={styles.itemStandardText}>{this.offer_date}</Text>
-                                <Text style={styles.itemStandardText}>{Config.i18nTime(this.pickup_start_time)} - {Config.i18nTime(this.pickup_end_time)}</Text>
-                            </View>
-                        </View>
+                            <Text style={styles.itemStandardText}>{Config.i18nTime(this.pickup_start_time)} - {Config.i18nTime(this.pickup_end_time)}</Text>
+                        </View> */}
                         {customer_section}
                         {status_section}
                         {button_section}
