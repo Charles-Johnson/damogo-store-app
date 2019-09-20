@@ -319,7 +319,7 @@ export default class AllOffers extends React.Component {
             itemQtyOverlay = styles.itemPicOverlayUnsold;
             // itemRightIcon = '\uf044';
             // itemRightIcon = thisItem.item.offer_qty;
-            // itemRightHandler = () => this.openOfferNumModal(thisItem.item);
+            itemRightHandler = () => this.openOfferNumModal(thisItem.item);
         }
 
         let unitText = "";
@@ -358,8 +358,8 @@ export default class AllOffers extends React.Component {
                             <View style={styles.itemTextAvailableTimesWrapper}>
                                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
                                 <View style={styles.itemTextAvailableTimesTextWrapper}>
-                                    {/* <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(thisItem.item.sell_by_date, true)}</DGText> */}
-                                    <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText>
+                                    <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(thisItem.item.sell_by_date, true)}</DGText>
+                                    {/* <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
                                     {/*PICKUPTIME <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText> */}
                                 </View>
                             </View>

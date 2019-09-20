@@ -44,7 +44,9 @@ export default class EditTemplate extends React.Component {
         this.discount = "";
         //PICKUPTIME this.pickup_start_time = (Config.pickupStartTime !== "") ? Config.pickupStartTime : "18:00";
         //PICKUPTIME this.pickup_end_time = (Config.pickupEndTime !== "") ? Config.pickupEndTime : "22:00";
-        this.sell_by_date = new Date().toJSON(); // Default value for sell_by_date is today and it has to be a string
+
+        // Default value for sell_by_date is today + 1 day(=86400000 milsecs)
+        this.sell_by_date = (new Date(new Date().getTime()+86400000)).toJSON(); 
         // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -307,14 +309,17 @@ export default class EditTemplate extends React.Component {
     saveTemplate = async () => {
         Config.log(3, "EditTemplate: saveTemplate.");
 
-        if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
-            try {
-                // await this.promptNewPickupTimes();
-            }
-            catch (err) {
-                Config.log(5, "EditTemplate: saveTemplate: ERROR: ", err);
-            }
-        }
+        // Offer period should be at least 10 minutes
+        let isSellByDateValid = new Date(this.sell_by_date).getTime() > new Date().getTime() + 600000
+
+        //PICKUPTIME if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
+        //     try {
+        //         await this.promptNewPickupTimes();
+        //     }
+        //     catch (err) {
+        //         Config.log(5, "EditTemplate: saveTemplate: ERROR: ", err);
+        //     }
+        // }
 
         // Validation -- using hokey and fragile background colors, but does the business for now.
         if (
@@ -330,6 +335,9 @@ export default class EditTemplate extends React.Component {
         else if (parseInt(this.discount) < 50) {
             Config.log(5, "EditTemplate: saveTemplate: Insufficient Discount.");
             Alert.alert(Config.i18n("alertMoreDiscountTitle"), Config.i18n("alertMoreDiscountText"));
+        }else if (!isSellByDateValid){
+            Config.log(5, "EditTemplate: saveTemplate: Sell-By Date is too soon");
+            Alert.alert(Config.i18n("alertCheckSellByDateTitle"), Config.i18n("alertCheckSellByDateText"));
         }
         else {
             let tempObj = {
@@ -345,7 +353,7 @@ export default class EditTemplate extends React.Component {
                 discount: this.discount,
                 //PICKUPTIME pickup_start_time: this.pickup_start_time,
                 //PICKUPTIME pickup_end_time: this.pickup_end_time,
-                // sell_by_date : this.sell_by_date,
+                sell_by_date : this.sell_by_date,
                 image_path: this.image_path,
             }
 
@@ -626,7 +634,7 @@ export default class EditTemplate extends React.Component {
                         <View style={styles.inputTimeTitleWrapper}>
                             <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesSellByDate")}</DGText>
                         </View>
-                        <TouchableOpacity style={[Styles.common.textInputWrapper, styles.sellByDatePickerButton]} onPress={() => { this.setState({ sellByDatePicker: true, }) }}>
+                        <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ sellByDatePicker: true, }) }}>
                             <DGText style={[Styles.common.textInput, styles.inputSellByDate]}>
                             {Config.i18nDateTime(this.sell_by_date, true)}
                             </DGText>
@@ -761,9 +769,6 @@ const styles = StyleSheet.create({
     inputPicker: {
         width: 300,
     },
-    sellByDatePickerButton : {
-        flexDirection : 'column'
-    },
     inputPrice: {
         width: 125,
         margin: 3,
@@ -793,7 +798,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
     },
     inputSellByDate : {
-        width : 225
+        width : 300
     },
     inputPickupTimeWrapper: {
         flexDirection: 'row',

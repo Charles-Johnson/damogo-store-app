@@ -122,6 +122,8 @@ export default {
         alertDeleteTemplateText: "Are you sure you want to delete this template?",
         alertMoreDiscountTitle: "ERROR!",
         alertMoreDiscountText: "Discounted price must be 50% or more!",
+        alertCheckSellByDateTitle : "Sell-By Date",
+        alertCheckSellByDateText : "Sell-By date must be 10 minutes or more from now",
         unitOptions: {
             // orders: "Order(s)",
             grams: "Grams",
@@ -388,7 +390,7 @@ export default {
         editTemplatesDiscountPlaceholder: "할인율",
         editTemplatesCustomPlaceholder: "직접입력",
         editTemplatesPickupTimes: "픽업 가능 시간 설정",
-        editTemplatesSellByDate : "판매 종료일 설정",
+        editTemplatesSellByDate : "판매 기한 설정",
         editTemplatesSaveButton: "저장",
         editTemplatePickerPlaceholder: "수량 설정...",
         alertNewPickupTitle: "픽업 시간 설정",
@@ -399,6 +401,8 @@ export default {
         alertDeleteTemplateText: "해당 상품을 정말 삭제하시겠어요?",
         alertMoreDiscountTitle: "불가능해요!",
         alertMoreDiscountText: "할인은 최소 50%이상만 가능해요!",
+        alertCheckSellByDateTitle : "판매 기한 확인",
+        alertCheckSellByDateText : "판매 기한은 최소 10분이에요!",
         unitOptions: {
             // orders: "수량 설정",
             grams: "그램(g)",
