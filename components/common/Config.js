@@ -268,7 +268,7 @@ class Config {
         let timeString = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
         timeString = this.i18nTime(timeString)
 
-        return dateString + " / " + timeString
+        return timeString + ", " + dateString;
     }
 
     // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.

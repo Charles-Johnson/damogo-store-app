@@ -191,7 +191,7 @@ export default class OfferDetail extends React.Component {
         timeString = Config.i18nTime(timeString)
 
         return(
-            <Text style={styles.itemStandardText}>{fullDateString} / {timeString}</Text>
+            <Text style={styles.itemStandardText}>{timeString}, {fullDateString}</Text>
             //<Text style={styles.itemStandardText}>{Config.i18nDateTime(this.sell_by_date, true)}</Text>
         )
     }
