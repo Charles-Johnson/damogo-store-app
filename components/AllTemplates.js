@@ -114,7 +114,7 @@ export default class AllTemplates extends React.Component {
                         text: Config.i18n("alertSubmit"), onPress: () => {
                             this.setState({ showLoading: true, numModalVisible: false, });
 
-                            ApiConn.addOffers(inItem.product_id, inNewNum)
+                            ApiConn.addOffers(inItem.product_id, inNewNum, inItem.sell_by_date)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
                                     // Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));

@@ -308,8 +308,8 @@ class ApiConn {
         });
     }
 
-    addOffers = function (inProductId, inQty) {
-        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty);
+    addOffers = function (inProductId, inQty, sellByDate) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "sellByDate", sellByDate);
 
         const jsonObj = {
             route: 'add_offers',
@@ -317,6 +317,7 @@ class ApiConn {
             params: {
                 product_id: inProductId,
                 offer_qty: inQty,
+                sell_by_date : sellByDate
             }
         }
 
