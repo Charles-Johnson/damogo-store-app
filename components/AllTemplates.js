@@ -96,9 +96,25 @@ export default class AllTemplates extends React.Component {
         this.setState({ numModalVisible: true, });
     }
 
+    validateSellByDate(sellByDate){
+        return new Date(sellByDate).getTime() > new Date().getTime() + 600000
+    }
+
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
 
+        // check if sell_by_date is at least 10 minutes from now
+        // if not, show an alert and hide the number modal
+        let isSellByDateValid = this.validateSellByDate(inItem.sell_by_date)
+        if(!isSellByDateValid){
+            Alert.alert(Config.i18n("alertCheckSellByDateTitle"), Config.i18n("alertCheckSellByDateText"),
+            [{
+                text: Config.i18n("alertOk"), onPress: () => {
+                    this.setState({numModalVisible : false})
+                }
+            }])
+            return;
+        }
         // this.closeNumModal();
 
         if (inNewNum > 0) {
@@ -112,6 +128,11 @@ export default class AllTemplates extends React.Component {
                     },
                     {
                         text: Config.i18n("alertSubmit"), onPress: () => {
+
+                            // if(!isSellByDateValid){
+                            //     this.setState({numModalVisible : false});
+                            //     return;
+                            // }
                             this.setState({ showLoading: true, numModalVisible: false, });
 
                             ApiConn.addOffers(inItem.product_id, inNewNum, inItem.sell_by_date)
@@ -137,7 +158,8 @@ export default class AllTemplates extends React.Component {
                                     Config.log(1, "AllTemplates: submitOffer: ERROR:", error);
                                 });
                         }
-                    },
+                    }
+                    ,
                 ]);
         }
         else {
