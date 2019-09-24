@@ -245,14 +245,18 @@ export default class AllOffers extends React.Component {
                     <DateTimePicker
                         isVisible={this.state.showDatePicker}
                         onConfirm={(newDate) => {
-                            this.setState({ showDatePicker: false, currentDate: newDate });  // Set the new date.
-                            this.refreshList();  // Then get all the data again from the API.
+                            this.setState({ showDatePicker: false, currentDate: newDate }, this.refreshList);  // Set the new date.
+                            
+                            // moved refreshList as a callback of this.setState above in order to make sure that you refresh
+                            // the list after the state is updated.
+                            // this.refreshList();  // Then get all the data again from the API. 
                         }}
                         onCancel={() => { this.setState({ showDatePicker: false, }); }}
                         mode={'date'}
                         is24Hour={false}
                         date={this.state.currentDate}
-                        maximumDate={this.state.currentDate}
+                        // maximumDate={this.state.currentDate} // Can't comeback to today's date after you pick a past date.
+                        maximumDate={new Date()}
                     />
                 </View>
                 <View style={Styles.common.filterToggleWrapper}>
