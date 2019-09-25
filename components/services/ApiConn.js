@@ -335,8 +335,8 @@ class ApiConn {
         });
     }
 
-    editOfferNum = function (inProductId, inQty, inDate) {
-        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate);
+    editOfferNum = function (inProductId, inQty, inDate, inSellByDate) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate, "inSellByDate", inSellByDate);
 
         const jsonObj = {
             route: 'change_offer_qty',
@@ -344,7 +344,8 @@ class ApiConn {
             params: {
                 product_id: inProductId,
                 offer_qty: inQty,
-                offer_date: inDate
+                offer_date: inDate,
+                sell_by_date : inSellByDate
             }
         }
 

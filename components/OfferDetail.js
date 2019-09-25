@@ -183,7 +183,7 @@ export default class OfferDetail extends React.Component {
     }
 
     renderSellByDate = (dateTimeString) =>{
-        const dateObj = new Date(dateTimeString)
+        const dateObj = new Date(dateTimeString.replace(' ', 'T'))
         const fullDateString = Config.getStandardDate(dateObj)
         const hour = dateObj.getHours();
         const minute = dateObj.getMinutes();

@@ -103,8 +103,8 @@ export default class AllTemplates extends React.Component {
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
 
-        // check if sell_by_date is at least 10 minutes from now
-        // if not, show an alert and hide the number modal
+        // Check if sell_by_date is at least 10 minutes from now.
+        // If not, show an alert and hide the number modal
         let isSellByDateValid = this.validateSellByDate(inItem.sell_by_date)
         if(!isSellByDateValid){
             Alert.alert(Config.i18n("alertCheckSellByDateTitle"), Config.i18n("alertCheckSellByDateText"),
