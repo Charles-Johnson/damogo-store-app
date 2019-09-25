@@ -351,16 +351,16 @@ export default class AllOffers extends React.Component {
         //     </React.Fragment>
         //     )
         // }
-        let sellByDate = 
-            (<React.Fragment>
+        let sellByDate = null
+        if(Config.exists('sell_by_date', thisItem.item)){
+            sellByDate=(<React.Fragment>
                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
                 <View style={styles.itemTextAvailableTimesTextWrapper}>
                     <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(Config.convertUTCDateToLocalDate(thisItem.item.sell_by_date))}</DGText>
                     {/*PICKUPTIME <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText> */}
                 </View>
             </React.Fragment>)
-        
-
+        }
 
         return (
             <View style={Styles.common.itemOuterView}>
