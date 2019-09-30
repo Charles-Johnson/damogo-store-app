@@ -169,7 +169,7 @@ export default class AllOffers extends React.Component {
                     text: Config.i18n("alertSubmit"), onPress: () => {
                         this.setState({ refreshing: true, numModalVisible: false, });
 
-                        ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date, inItem.sell_by_date)
+                        ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date, inItem.sell_by_date, inItem.pickup_start_time, inItem.pickup_end_time)
                             .then(() => {
                                 Config.log(5, "AllOffers: submitOffer: SUCCESS.");
                                 Alert.alert(Config.i18n("alertEditSuccessTitle"), Config.i18n("alertEditSuccessText"));
@@ -338,30 +338,6 @@ export default class AllOffers extends React.Component {
             }
         }
 
-        // let sellByDate = null
-        // if(thisItem.item.offer_state==='U'){
-        //     sellByDate =  
-        //     (
-        //     <React.Fragment>
-        //         <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
-        //         <View style={styles.itemTextAvailableTimesTextWrapper}>
-        //             <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(Config.convertUTCDateToLocalDate(thisItem.item.sell_by_date))}</DGText>
-        //             {/*PICKUPTIME <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText> */}
-        //         </View>
-        //     </React.Fragment>
-        //     )
-        // }
-        let sellByDate = null
-        if(Config.exists('sell_by_date', thisItem.item)){
-            sellByDate=(<React.Fragment>
-                <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
-                <View style={styles.itemTextAvailableTimesTextWrapper}>
-                    <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(Config.convertUTCDateToLocalDate(thisItem.item.sell_by_date))}</DGText>
-                    {/*PICKUPTIME <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText> */}
-                </View>
-            </React.Fragment>)
-        }
-
         return (
             <View style={Styles.common.itemOuterView}>
                 <View style={[Styles.common.itemSideMargin, itemStateStyle]}></View>
@@ -384,7 +360,7 @@ export default class AllOffers extends React.Component {
                                 <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
-                                {sellByDate}
+                                <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
                             </View>
                         </View>
                     </TouchableOpacity>

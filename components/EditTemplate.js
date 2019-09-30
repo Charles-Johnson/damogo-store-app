@@ -42,11 +42,9 @@ export default class EditTemplate extends React.Component {
         this.original_price = "";
         this.sale_price = "";
         this.discount = "";
-        //PICKUPTIME this.pickup_start_time = (Config.pickupStartTime !== "") ? Config.pickupStartTime : "18:00";
-        //PICKUPTIME this.pickup_end_time = (Config.pickupEndTime !== "") ? Config.pickupEndTime : "22:00";
+        this.pickup_start_time = (Config.pickupStartTime !== "") ? Config.pickupStartTime : "18:00";
+        this.pickup_end_time = (Config.pickupEndTime !== "") ? Config.pickupEndTime : "22:00";
 
-        // Default value for sell_by_date is today + 1 day(=86400000 milsecs)
-        this.sell_by_date = (new Date(new Date().getTime()+86400000)).toJSON(); 
         // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -64,7 +62,6 @@ export default class EditTemplate extends React.Component {
         this.state = {
             pickupStartTimePicker: false,
             pickupEndTimePicker: false,
-            sellByDatePicker : false,
             refreshing: false,  // For spinner while saving template.
             refreshToggle: true,
         }
@@ -104,9 +101,8 @@ export default class EditTemplate extends React.Component {
             this.discount = thisItem.discount;
             if (this.discount !== "") this.discountBackground = { backgroundColor: Styles.colors.backgroundWhite, };
         }
-        //PICKUPTIME if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
-        //PICKUPTIME if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
-        if (Config.exists('sell_by_date', thisItem)) this.sell_by_date = thisItem.sell_by_date;
+        if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
+        if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
 
         this.unitOptions = Config.i18n("unitOptions");
 
@@ -309,17 +305,14 @@ export default class EditTemplate extends React.Component {
     saveTemplate = async () => {
         Config.log(3, "EditTemplate: saveTemplate.");
 
-        // Offer period should be at least 10 minutes
-        let isSellByDateValid = new Date(this.sell_by_date).getTime() > new Date().getTime() + 600000
-
-        //PICKUPTIME if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
-        //     try {
-        //         await this.promptNewPickupTimes();
-        //     }
-        //     catch (err) {
-        //         Config.log(5, "EditTemplate: saveTemplate: ERROR: ", err);
-        //     }
-        // }
+        if (Config.pickupStartTime === null || Config.pickupStartTime === "" || Config.pickupEndTime === null || Config.pickupEndTime === "") {  // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
+            try {
+                await this.promptNewPickupTimes();
+            }
+            catch (err) {
+                Config.log(5, "EditTemplate: saveTemplate: ERROR: ", err);
+            }
+        }
 
         // Validation -- using hokey and fragile background colors, but does the business for now.
         if (
@@ -335,9 +328,6 @@ export default class EditTemplate extends React.Component {
         else if (parseInt(this.discount) < 50) {
             Config.log(5, "EditTemplate: saveTemplate: Insufficient Discount.");
             Alert.alert(Config.i18n("alertMoreDiscountTitle"), Config.i18n("alertMoreDiscountText"));
-        }else if (!isSellByDateValid){
-            Config.log(5, "EditTemplate: saveTemplate: Sell-By Date is too soon");
-            Alert.alert(Config.i18n("alertCheckSellByDateTitle"), Config.i18n("alertCheckSellByDateText"));
         }
         else {
             let tempObj = {
@@ -351,9 +341,8 @@ export default class EditTemplate extends React.Component {
                 original_price: this.original_price,
                 sale_price: this.sale_price,
                 discount: this.discount,
-                //PICKUPTIME pickup_start_time: this.pickup_start_time,
-                //PICKUPTIME pickup_end_time: this.pickup_end_time,
-                sell_by_date : this.sell_by_date,
+                pickup_start_time: this.pickup_start_time,
+                pickup_end_time: this.pickup_end_time,
                 image_path: this.image_path,
             }
 
@@ -632,25 +621,6 @@ export default class EditTemplate extends React.Component {
                             </View>
                         </View>
                         <View style={styles.inputTimeTitleWrapper}>
-                            <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesSellByDate")}</DGText>
-                        </View>
-                        <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ sellByDatePicker: true, }) }}>
-                            <DGText style={[Styles.common.textInput, styles.inputSellByDate]}>
-                            {Config.i18nDateTime(this.sell_by_date, true)}
-                            </DGText>
-                        </TouchableOpacity>
-                        <DateTimePicker
-                            isVisible={this.state.sellByDatePicker}
-                            onConfirm={(newDate) => {
-                                this.sell_by_date = newDate.toJSON();
-                                this.setState({ sellByDatePicker: false, });
-                            }}
-                            onCancel={() => { this.setState({ sellByDatePicker: false, }); }}
-                            mode={'datetime'}
-                            is24Hour={false}
-                            date={new Date(this.sell_by_date)}
-                        />
-                        {/*PICKUPTIME <View style={styles.inputTimeTitleWrapper}>
                             <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesPickupTimes")}</DGText>
                         </View>
                         <View style={styles.inputPickupTimeWrapper}>
@@ -687,7 +657,7 @@ export default class EditTemplate extends React.Component {
                                 is24Hour={false}
                                 date={Config.getDateWithTime(this.pickup_end_time)}
                             />
-                        </View> */}
+                        </View>
                         <TouchableOpacity
                             style={styles.submitButton}
                             onPress={this.saveTemplate}>
@@ -797,9 +767,6 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
     },
-    inputSellByDate : {
-        width : 300
-    },
     inputPickupTimeWrapper: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -826,7 +793,7 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
         color: Styles.colors.buttonTextColor,
-    }
+    },
 });
 
 const pickerSelectStyles = StyleSheet.create({

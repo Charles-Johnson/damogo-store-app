@@ -96,25 +96,9 @@ export default class AllTemplates extends React.Component {
         this.setState({ numModalVisible: true, });
     }
 
-    validateSellByDate(sellByDate){
-        return new Date(sellByDate).getTime() > new Date().getTime() + 600000
-    }
-
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
-
-        // Check if sell_by_date is at least 10 minutes from now.
-        // If not, show an alert and hide the number modal
-        let isSellByDateValid = this.validateSellByDate(inItem.sell_by_date)
-        if(!isSellByDateValid){
-            Alert.alert(Config.i18n("alertCheckSellByDateTitle"), Config.i18n("alertCheckSellByDateText"),
-            [{
-                text: Config.i18n("alertOk"), onPress: () => {
-                    this.setState({numModalVisible : false})
-                }
-            }])
-            return;
-        }
+        Config.log(3, "AllTemplates: submitOffer: Config.convertISO8601ToSQLDate:", Config.convertISO8601ToSQLDate(inItem.sell_by_date));
         // this.closeNumModal();
 
         if (inNewNum > 0) {
@@ -129,13 +113,10 @@ export default class AllTemplates extends React.Component {
                     {
                         text: Config.i18n("alertSubmit"), onPress: () => {
 
-                            // if(!isSellByDateValid){
-                            //     this.setState({numModalVisible : false});
-                            //     return;
-                            // }
                             this.setState({ showLoading: true, numModalVisible: false, });
-
-                            ApiConn.addOffers(inItem.product_id, inNewNum, inItem.sell_by_date)
+                            // test sell_by_date(1 minute from now) : new Date(new Date().getTime()+60000).toJSON()
+                            // inItem.sell_by_date
+                            ApiConn.addOffers(inItem.product_id, inNewNum, Config.convertISO8601ToSQLDate(inItem.sell_by_date), inItem.pickup_start_time, inItem.pickup_end_time)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
                                     // Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));
@@ -230,9 +211,7 @@ export default class AllTemplates extends React.Component {
                             <View style={styles.itemTextAvailableTimesWrapper}>
                                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
                                 <View style={styles.itemTextAvailableTimesTextWrapper}>
-                                    <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(thisItem.item.sell_by_date, true)}</DGText>
-                                    {/* <DGText style={styles.itemTextSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
-                                    {/*PICKUPTIME <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText> */}
+                                    <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
                                 </View>
                             </View>
                         </View>
@@ -269,6 +248,7 @@ export default class AllTemplates extends React.Component {
         let numItemsModal = null;
         if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
             <NumberModal
+                showSellByDate={true}
                 visible={this.state.numModalVisible}
                 close={() => this.closeNumModal()}
                 submit={this.submitOffer}
@@ -422,9 +402,6 @@ const styles = StyleSheet.create({
     },
     itemTextAvailableTimesText: {
         fontSize: 12,
-    },
-    itemTextSellByDateText : {
-        fontSize : 14
     },
     itemTextRight: {
         justifyContent: 'center',

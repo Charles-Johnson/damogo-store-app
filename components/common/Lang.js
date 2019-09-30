@@ -88,6 +88,7 @@ export default {
         alertCloseSuccessTitle: "Success!",
         alertCloseSuccessText: "Closing complete!",
         modalEditTotalQty: "How many TOTAL {{0}} to SELL? (1-99)",
+        modalEditSellBy : "Until what date is this offer available?", 
         // All Templates
         allTemplatesTitle: "Product Setup",
         allTemplatesPortion: "PORTION",
@@ -144,6 +145,7 @@ export default {
             sandwiches: "Sandwich(es)",
             custom: "Custom",
         },
+        today : "Sell-by date as today",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         offerDetailsMarkPickedupTitle: "Mark Picked Up",
@@ -367,6 +369,7 @@ export default {
         alertCloseSuccessTitle: "완료!",
         alertCloseSuccessText: "삭제 완료!",
         modalEditTotalQty: "{{0}} 몇 개를 판매할까요? (1-99)",
+        modalEditSellBy : "판매 종료 날짜을 설정해주세요",
         // All Templates
         allTemplatesTitle: "상품 설정",
         allTemplatesPortion: "1인분",
@@ -423,6 +426,7 @@ export default {
             sandwiches: "샌드위치",
             custom: "직접입력",
         },
+        today : "판매 기한 오늘로 설정하기",
         // Offer Details
         offerDetailsHeader: "상세 주문내역",
         offerDetailsMarkPickedupTitle: "픽업 완료",
