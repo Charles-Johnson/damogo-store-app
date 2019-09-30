@@ -184,10 +184,6 @@ class ApiConn {
 
         // Then, fill in the various lists.
         for (let i = 0; i < inTemplates.length; i++) {
-            // Datetime string from the server is in UTC but the app assumes it's local time
-            // You need to add time zone manually
-            // inTemplates[i].sell_by_date = Config.convertUTCDateToLocalDate(inTemplates[i].sell_by_date)
-
             if (inTemplates[i].product_type === 'P') Config.allPortions.push(inTemplates[i]);
             else if (inTemplates[i].product_type === 'S') Config.allSingles.push(inTemplates[i]);
             else Config.log(1, "ApiConn: _newTemplatesReceived: UNKNOWN PRODUCT TYPE:", inTemplates[i]);

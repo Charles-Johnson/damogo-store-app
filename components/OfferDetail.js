@@ -192,7 +192,6 @@ export default class OfferDetail extends React.Component {
 
         return(
             <Text style={styles.itemStandardText}>{timeString}, {fullDateString}</Text>
-            //<Text style={styles.itemStandardText}>{Config.i18nDateTime(this.sell_by_date, true)}</Text>
         )
     }
 
@@ -323,7 +322,6 @@ export default class OfferDetail extends React.Component {
                                 <Text style={styles.sectionTitleText}>{Config.i18n("offerSellByDate")}:</Text>
                             </View>
                             <View style={[styles.itemSectionTwoWide,{alignItems : 'flex-end'}]}>
-                                {/* {this.renderSellByDate(new Date())} */}
                                 {this.renderSellByDate(this.sell_by_date)}
                             </View>
                         </View>

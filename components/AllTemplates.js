@@ -115,6 +115,8 @@ export default class AllTemplates extends React.Component {
 
                             this.setState({ showLoading: true, numModalVisible: false, });
                             
+                            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+                            // Config.convertISO8601ToSQLDate does the work.
                             ApiConn.addOffers(inItem.product_id, inNewNum, Config.convertISO8601ToSQLDate(inItem.sell_by_date), inItem.pickup_start_time, inItem.pickup_end_time)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
