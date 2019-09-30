@@ -114,8 +114,7 @@ export default class AllTemplates extends React.Component {
                         text: Config.i18n("alertSubmit"), onPress: () => {
 
                             this.setState({ showLoading: true, numModalVisible: false, });
-                            // test sell_by_date(1 minute from now) : new Date(new Date().getTime()+60000).toJSON()
-                            // inItem.sell_by_date
+                            
                             ApiConn.addOffers(inItem.product_id, inNewNum, Config.convertISO8601ToSQLDate(inItem.sell_by_date), inItem.pickup_start_time, inItem.pickup_end_time)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
