@@ -567,6 +567,8 @@ class ApiConn {
                 open_hours: Config.exists('open_hours', inObj) ? inObj.open_hours : '',
                 open_days: Config.exists('open_days', inObj) ? inObj.open_days : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
+                pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
+                pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
             }
         }
 
