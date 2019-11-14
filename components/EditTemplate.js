@@ -44,6 +44,7 @@ export default class EditTemplate extends React.Component {
         this.discount = "";
         this.pickup_start_time = (Config.pickupStartTime !== "") ? Config.pickupStartTime : "18:00";
         this.pickup_end_time = (Config.pickupEndTime !== "") ? Config.pickupEndTime : "22:00";
+
         // this.unit_custom_val = "NONE";
 
         this.nameBackground = { backgroundColor: Styles.colors.lightGrey, }
@@ -381,7 +382,7 @@ export default class EditTemplate extends React.Component {
                     },
                     {
                         text: Config.i18n("alertSubmit"), onPress: () => {
-                            Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
+                            // Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
 
                             Config.setToStorage("pickupStartTime", this.pickup_start_time)  // Write to Config/Async one at a time...
                                 .then(() => {
@@ -522,6 +523,7 @@ export default class EditTemplate extends React.Component {
         // any displaying Views into a parent non-displaying wrapper, or wrap the entire normal View with the KeyboardAvoidingView. It will also shorten the
         // height of the Component (without flex: 1), so instead, put it on the parent Component and give it the same backgroundColor to avoid seeing the
         // bottom margins.
+
         return (
             // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
@@ -621,9 +623,9 @@ export default class EditTemplate extends React.Component {
                         <View style={styles.inputTimeTitleWrapper}>
                             <DGText style={styles.inputTimeTitle}>{Config.i18n("editTemplatesPickupTimes")}</DGText>
                         </View>
-                        <View style={styles.inputTimeWrapper}>
+                        <View style={styles.inputPickupTimeWrapper}>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupStartTimePicker: true, }) }}>
-                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_start_time)}</DGText>
+                                <DGText style={[Styles.common.textInput, styles.inputPickupTime]}>{Config.i18nTime(this.pickup_start_time)}</DGText>
                             </TouchableOpacity>
                             <DateTimePicker
                                 isVisible={this.state.pickupStartTimePicker}
@@ -640,7 +642,7 @@ export default class EditTemplate extends React.Component {
                             />
                             <DGText style={styles.inputTimeDivider}> - </DGText>
                             <TouchableOpacity style={Styles.common.textInputWrapper} onPress={() => { this.setState({ pickupEndTimePicker: true, }) }}>
-                                <DGText style={[Styles.common.textInput, styles.inputTime]}>{Config.i18nTime(this.pickup_end_time)}</DGText>
+                                <DGText style={[Styles.common.textInput, styles.inputPickupTime]}>{Config.i18nTime(this.pickup_end_time)}</DGText>
                             </TouchableOpacity>
                             <DateTimePicker
                                 isVisible={this.state.pickupEndTimePicker}
@@ -743,12 +745,6 @@ const styles = StyleSheet.create({
         // marginHorizontal: 5,
         // backgroundColor: 'pink',
     },
-    inputTimeWrapper: {
-        flexDirection: 'row',
-    },
-    inputTime: {
-        width: 125,
-    },
     inputLeftMargin: {
         fontFamily: Styles.fonts.mainFontBoldItalic,
         marginLeft: 10,
@@ -771,7 +767,7 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
     },
-    inputTimeWrapper: {
+    inputPickupTimeWrapper: {
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
@@ -779,7 +775,7 @@ const styles = StyleSheet.create({
     inputTimeDivider: {
         fontFamily: Styles.fonts.mainFontBoldItalic,
     },
-    inputTime: {
+    inputPickupTime: {
         width: 100,
         textAlign: 'center',
         backgroundColor: Styles.colors.backgroundWhite,
@@ -797,7 +793,7 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
         color: Styles.colors.buttonTextColor,
-    }
+    },
 });
 
 const pickerSelectStyles = StyleSheet.create({

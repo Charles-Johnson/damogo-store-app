@@ -80,7 +80,7 @@ class ApiConn {
         else {
             this.fetchJson('damogo_store/offer', 'POST', jsonObj)
                 .then((result) => {
-                    // Config.log(5, "ApiConn: getListOfOffers: result:", result);
+                    Config.log(5, "ApiConn: getListOfOffers: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
 
@@ -235,6 +235,7 @@ class ApiConn {
                 discount: Config.exists('discount', inObj) ? inObj.discount : '',
                 pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
                 pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
+                sell_by_date : Config.exists('sell_by_date', inObj) ? inObj.sell_by_date : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
         }
@@ -303,8 +304,8 @@ class ApiConn {
         });
     }
 
-    addOffers = function (inProductId, inQty) {
-        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty);
+    addOffers = function (inProductId, inQty, sellByDate, pickupStartTime, pickupEndTime) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "sellByDate", sellByDate);
 
         const jsonObj = {
             route: 'add_offers',
@@ -312,6 +313,9 @@ class ApiConn {
             params: {
                 product_id: inProductId,
                 offer_qty: inQty,
+                sell_by_date : sellByDate,
+                pickup_start_time : pickupStartTime,
+                pickup_end_time : pickupEndTime
             }
         }
 
@@ -329,8 +333,8 @@ class ApiConn {
         });
     }
 
-    editOfferNum = function (inProductId, inQty, inDate) {
-        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate);
+    editOfferNum = function (inProductId, inQty, inDate, inSellByDate, inPickupStartTime, inPickupEndTime) {
+        Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate, "inSellByDate", inSellByDate,"inPickupStartTime", inPickupStartTime,"inPickupEndTime", inPickupEndTime);
 
         const jsonObj = {
             route: 'change_offer_qty',
@@ -338,7 +342,10 @@ class ApiConn {
             params: {
                 product_id: inProductId,
                 offer_qty: inQty,
-                offer_date: inDate
+                offer_date: inDate,
+                sell_by_date : inSellByDate,
+                pickup_start_time : inPickupStartTime,
+                pickup_end_time : inPickupEndTime
             }
         }
 
@@ -560,6 +567,8 @@ class ApiConn {
                 open_hours: Config.exists('open_hours', inObj) ? inObj.open_hours : '',
                 open_days: Config.exists('open_days', inObj) ? inObj.open_days : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
+                pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
+                pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
             }
         }
 

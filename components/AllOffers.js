@@ -169,7 +169,7 @@ export default class AllOffers extends React.Component {
                     text: Config.i18n("alertSubmit"), onPress: () => {
                         this.setState({ refreshing: true, numModalVisible: false, });
 
-                        ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date)
+                        ApiConn.editOfferNum(inItem.product_id, inNewNum, inItem.offer_date, inItem.sell_by_date, inItem.pickup_start_time, inItem.pickup_end_time)
                             .then(() => {
                                 Config.log(5, "AllOffers: submitOffer: SUCCESS.");
                                 Alert.alert(Config.i18n("alertEditSuccessTitle"), Config.i18n("alertEditSuccessText"));
@@ -245,14 +245,18 @@ export default class AllOffers extends React.Component {
                     <DateTimePicker
                         isVisible={this.state.showDatePicker}
                         onConfirm={(newDate) => {
-                            this.setState({ showDatePicker: false, currentDate: newDate });  // Set the new date.
-                            this.refreshList();  // Then get all the data again from the API.
+                            this.setState({ showDatePicker: false, currentDate: newDate }, this.refreshList);  // Set the new date.
+                            
+                            // moved refreshList as a callback of this.setState above in order to make sure that you refresh
+                            // the list after the state is updated.
+                            // this.refreshList();  // Then get all the data again from the API. 
                         }}
                         onCancel={() => { this.setState({ showDatePicker: false, }); }}
                         mode={'date'}
                         is24Hour={false}
                         date={this.state.currentDate}
-                        maximumDate={this.state.currentDate}
+                        // maximumDate={this.state.currentDate} // Can't comeback to today's date after you pick a past date.
+                        maximumDate={new Date()}
                     />
                 </View>
                 <View style={Styles.common.filterToggleWrapper}>
@@ -356,7 +360,6 @@ export default class AllOffers extends React.Component {
                                 <DGText style={styles.itemTextDiscount}>({thisItem.item.discount}%)</DGText>
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
-                                <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
                                 <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
                             </View>
                         </View>
@@ -537,13 +540,19 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
+    itemTextAvailableTimesTextWrapper :{
+
+    },
     itemTextAvailableTimesIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 14,
         marginRight: 5,
     },
     itemTextAvailableTimesText: {
-        fontSize: 14,
+        fontSize: 12,
+    },
+    itemTextSellByDateText : {
+        fontSize : 14
     },
     itemTextAddOffer: {
 

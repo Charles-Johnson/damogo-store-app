@@ -20,6 +20,7 @@ export default {
         // currencySymbolPostfix: "₩",
         // currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
@@ -87,6 +88,7 @@ export default {
         alertCloseSuccessTitle: "Success!",
         alertCloseSuccessText: "Closing complete!",
         modalEditTotalQty: "How many TOTAL {{0}} to SELL? (1-99)",
+        modalEditSellBy : "Until what date is this offer available?", 
         // All Templates
         allTemplatesTitle: "Product Setup",
         allTemplatesPortion: "PORTION",
@@ -110,6 +112,7 @@ export default {
         editTemplatesDiscountPlaceholder: "Discount",
         editTemplatesCustomPlaceholder: "Please enter custom unit.",
         editTemplatesPickupTimes: "Pick Up Times",
+        editTemplatesSellByDate : "Sell-By Date",
         editTemplatesSaveButton: "SAVE TEMPLATE",
         editTemplatePickerPlaceholder: "Select a unit...",
         alertNewPickupTitle: "Pickup Times",
@@ -120,6 +123,8 @@ export default {
         alertDeleteTemplateText: "Are you sure you want to delete this template?",
         alertMoreDiscountTitle: "ERROR!",
         alertMoreDiscountText: "Discounted price must be 50% or more!",
+        alertCheckSellByDateTitle : "Sell-By Date",
+        alertCheckSellByDateText : "Sell-By date must be 10 minutes or more from now",
         unitOptions: {
             // orders: "Order(s)",
             grams: "Grams",
@@ -140,6 +145,7 @@ export default {
             sandwiches: "Sandwich(es)",
             custom: "Custom",
         },
+        today : "Sell-by date as today",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         offerDetailsMarkPickedupTitle: "Mark Picked Up",
@@ -157,6 +163,8 @@ export default {
         offerDetailSale: "SOLD!",
         offerDetailPickUp: "Pick Up",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "Offer Date",
+        offerSellByDate : "Sell-By Date",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
@@ -361,6 +369,7 @@ export default {
         alertCloseSuccessTitle: "완료!",
         alertCloseSuccessText: "삭제 완료!",
         modalEditTotalQty: "{{0}} 몇 개를 판매할까요? (1-99)",
+        modalEditSellBy : "판매 종료 날짜을 설정해주세요",
         // All Templates
         allTemplatesTitle: "상품 설정",
         allTemplatesPortion: "1인분",
@@ -384,8 +393,9 @@ export default {
         editTemplatesDiscountPlaceholder: "할인율",
         editTemplatesCustomPlaceholder: "직접입력",
         editTemplatesPickupTimes: "픽업 가능 시간 설정",
+        editTemplatesSellByDate : "판매 기한 설정",
         editTemplatesSaveButton: "저장",
-        editTemplatePickerPlaceholder: "수량 성정...",
+        editTemplatePickerPlaceholder: "수량 설정...",
         alertNewPickupTitle: "픽업 시간 설정",
         alertNewPickupText: "처음으로 픽업 시간을 입력하셨네요. 이 시간을 기본값으로 설정할까요 ?",
         alertCheckInputsTitle: "픽업 시간 확인.",
@@ -394,6 +404,8 @@ export default {
         alertDeleteTemplateText: "해당 상품을 정말 삭제하시겠어요?",
         alertMoreDiscountTitle: "불가능해요!",
         alertMoreDiscountText: "할인은 최소 50%이상만 가능해요!",
+        alertCheckSellByDateTitle : "판매 기한 확인",
+        alertCheckSellByDateText : "판매 기한은 최소 10분이에요!",
         unitOptions: {
             // orders: "수량 설정",
             grams: "그램(g)",
@@ -414,6 +426,7 @@ export default {
             sandwiches: "샌드위치",
             custom: "직접입력",
         },
+        today : "판매 기한 오늘로 설정하기",
         // Offer Details
         offerDetailsHeader: "상세 주문내역",
         offerDetailsMarkPickedupTitle: "픽업 완료",
@@ -431,6 +444,8 @@ export default {
         offerDetailSale: "구매 완료!!",
         offerDetailPickUp: "픽업",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "등록 일자",
+        offerSellByDate : "판매 기한",
         // Profile
         placeholderName: "매장명",
         placeholderPhone: "매장 연락처",
