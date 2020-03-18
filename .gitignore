@@ -70,3 +70,6 @@ buck-out/
 Pods/
 
 *.log
+
+# no need to track debug symbols
+*.dSYM.zip
