@@ -6,7 +6,7 @@
         "maintenance": 5
     },
     "debug": 5,
-    "apiUrl": "http://localhost:8080/",
+    "apiUrl": "https://stagingapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": true
 }
