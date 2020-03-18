@@ -18,7 +18,7 @@ readFilePromise('build.json').then(async (content) => {
     } else {
         jsonObj.version.maintenance += production ? 1 : 0;  // Bump up the version maintenance number.
         jsonObj.debug = production ? 0 : 5;
-        jsonObj.apiUrl = localhost ? `http://localhost:8080` : `https://${production ? 'damogo' : 'staging'}api.damogo.co.kr/`;
+        jsonObj.apiUrl = localhost ? `http://localhost/` : `https://${production ? 'damogo' : 'staging'}api.damogo.co.kr/`;
         jsonObj.errorAlerts = !production;
         await writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4));
         console.log("Finished configuring", cliArgument, "environment");
