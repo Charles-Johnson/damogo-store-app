@@ -20,6 +20,7 @@ export default {
         // currencySymbolPostfix: "₩",
         // currencySymbol: "₩",
         monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         itemStates: { S: "Sold", U: "Unsold", P: "Picked Up", },
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
@@ -87,6 +88,7 @@ export default {
         alertCloseSuccessTitle: "Success!",
         alertCloseSuccessText: "Closing complete!",
         modalEditTotalQty: "How many TOTAL {{0}} to SELL? (1-99)",
+        modalEditSellBy : "Until what date is this offer available?", 
         // All Templates
         allTemplatesTitle: "Product Setup",
         allTemplatesPortion: "PORTION",
@@ -110,6 +112,7 @@ export default {
         editTemplatesDiscountPlaceholder: "Discount",
         editTemplatesCustomPlaceholder: "Please enter custom unit.",
         editTemplatesPickupTimes: "Pick Up Times",
+        editTemplatesSellByDate : "Sell-By Date",
         editTemplatesSaveButton: "SAVE TEMPLATE",
         editTemplatePickerPlaceholder: "Select a unit...",
         alertNewPickupTitle: "Pickup Times",
@@ -120,6 +123,8 @@ export default {
         alertDeleteTemplateText: "Are you sure you want to delete this template?",
         alertMoreDiscountTitle: "ERROR!",
         alertMoreDiscountText: "Discounted price must be 50% or more!",
+        alertCheckSellByDateTitle : "Sell-By Date",
+        alertCheckSellByDateText : "Sell-By date must be 10 minutes or more from now",
         unitOptions: {
             // orders: "Order(s)",
             grams: "Grams",
@@ -140,6 +145,7 @@ export default {
             sandwiches: "Sandwich(es)",
             custom: "Custom",
         },
+        today : "Sell-by date as today",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         offerDetailsMarkPickedupTitle: "Mark Picked Up",
@@ -157,6 +163,8 @@ export default {
         offerDetailSale: "SOLD!",
         offerDetailPickUp: "Pick Up",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "Offer Date",
+        offerSellByDate : "Sell-By Date",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
@@ -264,6 +272,13 @@ export default {
         // howToUse: "1) Uploading an excess food item for DamoGO users to purchase:\n    a) Open the DamoGO app and click the food menu icon on the bottom right\n    b) Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n    c) Click “+” on the food item\n    d) Choose number of items available for upload\n    e) Click “ok” and confirm by clicking “submit”\n    f) You will see the item in the home screen/my uploads under “unsold”\n    g)If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes\n\n2) Creating a brand new item template with no pre-existing template:\n    a) Open app and click the food menu icon on the bottom right\n    b) Click “new template” at top\n    c)Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n    d) Save item and refer to #1 above\n\n3) When a customer makes a purchase of one of your items on the DamoGO app:\n    a) You will see the purchase under the “sold” section of the home screen\n    b) If necessary, prepare item for customer pick up \n\n4) When a customer comes into the store to pick up the purchased item\n    a) Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n    b) Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n    c) Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n    d) If necessary, input the transaction on your store POS\n    e) Give the customer your delicious food!\n\n5) Ordering new supplies (if necessary)\n    a) Go to the menu bar on top-left of app and click “Reorder Supplies”\n    b) Choose quantities of each item you want to order\n    c) Click “submit order” - you will see the order history under “Supplies Order History”\n",
         // Customer Service
         customerServiceText: "For any assistance, please don’t hesitate to contact us at",
+        updateDescriptionPrefix: " Description: ",
+        updateMandatoryContinueButtonLabel: "Continue",
+        updateMandatoryUpdateMessage: "An update is available that must be installed.",
+        updateOptionalIgnoreButtonLabel: "Ignore",
+        updateOptionalInstallButtonLabel: "Install",
+        updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
+        updateTitle: "Update available",
     },
 
     ko: {
@@ -354,6 +369,7 @@ export default {
         alertCloseSuccessTitle: "완료!",
         alertCloseSuccessText: "삭제 완료!",
         modalEditTotalQty: "{{0}} 몇 개를 판매할까요? (1-99)",
+        modalEditSellBy : "판매 종료 날짜을 설정해주세요",
         // All Templates
         allTemplatesTitle: "상품 설정",
         allTemplatesPortion: "1인분",
@@ -377,8 +393,9 @@ export default {
         editTemplatesDiscountPlaceholder: "할인율",
         editTemplatesCustomPlaceholder: "직접입력",
         editTemplatesPickupTimes: "픽업 가능 시간 설정",
+        editTemplatesSellByDate : "판매 기한 설정",
         editTemplatesSaveButton: "저장",
-        editTemplatePickerPlaceholder: "수량 성정...",
+        editTemplatePickerPlaceholder: "수량 설정...",
         alertNewPickupTitle: "픽업 시간 설정",
         alertNewPickupText: "처음으로 픽업 시간을 입력하셨네요. 이 시간을 기본값으로 설정할까요 ?",
         alertCheckInputsTitle: "픽업 시간 확인.",
@@ -387,6 +404,8 @@ export default {
         alertDeleteTemplateText: "해당 상품을 정말 삭제하시겠어요?",
         alertMoreDiscountTitle: "불가능해요!",
         alertMoreDiscountText: "할인은 최소 50%이상만 가능해요!",
+        alertCheckSellByDateTitle : "판매 기한 확인",
+        alertCheckSellByDateText : "판매 기한은 최소 10분이에요!",
         unitOptions: {
             // orders: "수량 설정",
             grams: "그램(g)",
@@ -407,6 +426,7 @@ export default {
             sandwiches: "샌드위치",
             custom: "직접입력",
         },
+        today : "판매 기한 오늘로 설정하기",
         // Offer Details
         offerDetailsHeader: "상세 주문내역",
         offerDetailsMarkPickedupTitle: "픽업 완료",
@@ -424,6 +444,8 @@ export default {
         offerDetailSale: "구매 완료!!",
         offerDetailPickUp: "픽업",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerDate : "등록 일자",
+        offerSellByDate : "판매 기한",
         // Profile
         placeholderName: "매장명",
         placeholderPhone: "매장 연락처",
@@ -528,5 +550,12 @@ export default {
         // howToUse: "1.DamoGO 사용자가 구매할 수 있는 제품 최대 수량 올리기:\n    a) DamoGO 앱을 열기 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 해당 항목에 대한 기존 템플릿 선택(기존 템플릿이 없는 새 항목인 경우 아래 #2로 이동)\n    c) 식품 항목에서 \"+\" 클릭\n    d) 업로드할 수 있는 항목 수 선택\n    e) \"확인\"을 클릭하고 \"확인\"을 클릭하여 확인하십시오.\n    f) 홈 스크린/내 업로드에 \"재고\" 항목이 표시됨\n    g) 픽업 시간, 가격 및/또는 할인 금액을 편집하려면 편집 아이콘을 클릭하십시오.\n\n2. 기존 템플릿이 없는 새 항목 템플릿 생성:\n    a) 앱을 열고 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 맨 위에 있는 \"새로운 제품 등록\" 클릭\n    c) 입력 항목 이름(\" 베이컨 치즈버거\", \"런치 뷔페\" 등), 측정 단위(옵션), 설명(옵션)을 선택하십시오. 원래 가격과 할인된 가격 중 하나를 입력하십시오(1개만 선택하십시오). 고객이 항목을 픽업할 시간 범위를 선택하십시오. 필요한 경우 일자별 입력 판매(선택 사항)\n    d) 항목 저장 및 위 #1 참조\n\n3. 고객이 DamoGO 앱에서 당신의 아이템 중 하나를 구매하는 경우:\n    a) 홈 스크린의 \"품절\" 섹션에서 구매 내역 확인\n    b) 필요한 경우 고객 픽업을 위한 아이템 준비 \n\n4. 고객이 구입한 품목을 픽업하기 위해 가게에 들어오면\n    a) 고객 스마트폰의 DamoGO 앱에서 QR 코드 영수증 확인\n    b) 스마트폰에서 앱을 사용하여 QR 코드 검색 - 앱 오른쪽 위에 있는 QR 코드 아이콘 클릭\n    c) 고객의 영수증이 앱에 \"픽업 완료\"로 표시되고, 아이템이 앱의 스토어 버전에서 \"픽업 완료\"으로 자동 표시됨\n    d)필요한 경우, 스토어 POS에 거래 입력\n    e) 손님에게 당신의 맛있는 음식을 주어라!\n\n5. 새 소모품 주문(필요한 경우)\n    a) 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 \"포장비품 주문하기\"를 클릭하십시오.\n    b) 주문할 각 품목의 수량 선택\n    c) \"비품 주문하기\" 클릭 - \"포장비품 주문내역\"에서 주문 내역 확인\n",
         // Customer Service
         customerServiceText: "도움이 필요하시면 아래로 연락 부탁드려요",
+        updateDescriptionPrefix: " Description: ",
+        updateMandatoryContinueButtonLabel: "Continue",
+        updateMandatoryUpdateMessage: "An update is available that must be installed.",
+        updateOptionalIgnoreButtonLabel: "Ignore",
+        updateOptionalInstallButtonLabel: "Install",
+        updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
+        updateTitle: "Update available",
     },
 }

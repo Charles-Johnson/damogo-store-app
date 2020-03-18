@@ -98,7 +98,7 @@ export default class AllTemplates extends React.Component {
 
     submitOffer = (inItem, inNewNum) => {
         Config.log(3, "AllTemplates: submitOffer: inItem:", inItem, "inNewNum:", inNewNum);
-
+        Config.log(3, "AllTemplates: submitOffer: Config.convertISO8601ToSQLDate:", Config.convertISO8601ToSQLDate(inItem.sell_by_date));
         // this.closeNumModal();
 
         if (inNewNum > 0) {
@@ -112,9 +112,12 @@ export default class AllTemplates extends React.Component {
                     },
                     {
                         text: Config.i18n("alertSubmit"), onPress: () => {
-                            this.setState({ showLoading: true, numModalVisible: false, });
 
-                            ApiConn.addOffers(inItem.product_id, inNewNum)
+                            this.setState({ showLoading: true, numModalVisible: false, });
+                            
+                            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+                            // Config.convertISO8601ToSQLDate does the work.
+                            ApiConn.addOffers(inItem.product_id, inNewNum, Config.convertISO8601ToSQLDate(inItem.sell_by_date), inItem.pickup_start_time, inItem.pickup_end_time)
                                 .then(() => {
                                     Config.log(5, "AllTemplates: submitOffer: SUCCESS.");
                                     // Alert.alert(Config.i18n("alertAddSuccessTitle"), Config.i18n("alertAddSuccessText"));
@@ -137,7 +140,8 @@ export default class AllTemplates extends React.Component {
                                     Config.log(1, "AllTemplates: submitOffer: ERROR:", error);
                                 });
                         }
-                    },
+                    }
+                    ,
                 ]);
         }
         else {
@@ -207,7 +211,9 @@ export default class AllTemplates extends React.Component {
                             </View>
                             <View style={styles.itemTextAvailableTimesWrapper}>
                                 <DGText style={styles.itemTextAvailableTimesIcon}>{'\uf017'}</DGText>
-                                <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
+                                <View style={styles.itemTextAvailableTimesTextWrapper}>
+                                    <DGText style={styles.itemTextAvailableTimesText}>{Config.i18nTime(thisItem.item.pickup_start_time)} - {Config.i18nTime(thisItem.item.pickup_end_time)}</DGText>
+                                </View>
                             </View>
                         </View>
                     </TouchableOpacity>
@@ -243,6 +249,7 @@ export default class AllTemplates extends React.Component {
         let numItemsModal = null;
         if (this.state.numModalVisible) numItemsModal = (  // Don't render if not needed, else we have to rerender when we have an item.
             <NumberModal
+                showSellByDate={true}
                 visible={this.state.numModalVisible}
                 close={() => this.closeNumModal()}
                 submit={this.submitOffer}
@@ -386,13 +393,16 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
+    itemTextAvailableTimesTextWrapper :{
+
+    },
     itemTextAvailableTimesIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 14,
         marginRight: 5,
     },
     itemTextAvailableTimesText: {
-        fontSize: 14,
+        fontSize: 12,
     },
     itemTextRight: {
         justifyContent: 'center',

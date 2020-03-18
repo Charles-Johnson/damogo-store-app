@@ -239,6 +239,20 @@ export default class SettingScreen extends React.Component {
                                         const hour = newDate.getHours();
                                         const minute = newDate.getMinutes();
                                         Config.pickupStartTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                        let storeProfileObj = {
+                                            store_name: Config.storeName,
+                                            owner_name: Config.owner_name,
+                                            description: Config.description,
+                                            postal_address: Config.postal_address,
+                                            phone_num: Config.phone_num,
+                                            homepage: Config.homepage,
+                                            open_hours: Config.open_hours,
+                                            open_days: Config.open_days,
+                                            image_path: Config.image_path,
+                                            pickup_start_time : Config.pickupStartTime,
+                                            pickup_end_time : Config.pickupEndTime
+                                        }
+                                        ApiConn.updateStoreProfile(storeProfileObj);
                                         this.setState({ pickupStartTimePicker: false, });
                                     }}
                                     onCancel={() => { this.setState({ pickupStartTimePicker: false, }); }}
@@ -256,6 +270,20 @@ export default class SettingScreen extends React.Component {
                                         const hour = newDate.getHours();
                                         const minute = newDate.getMinutes();
                                         Config.pickupEndTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                                        let storeProfileObj = {
+                                            store_name: Config.storeName,
+                                            owner_name: Config.owner_name,
+                                            description: Config.description,
+                                            postal_address: Config.postal_address,
+                                            phone_num: Config.phone_num,
+                                            homepage: Config.homepage,
+                                            open_hours: Config.open_hours,
+                                            open_days: Config.open_days,
+                                            image_path: Config.image_path,
+                                            pickup_start_time : Config.pickupStartTime,
+                                            pickup_end_time : Config.pickupEndTime
+                                        }
+                                        ApiConn.updateStoreProfile(storeProfileObj);
                                         this.setState({ pickupEndTimePicker: false, });
                                     }}
                                     onCancel={() => { this.setState({ pickupEndTimePicker: false, }); }}

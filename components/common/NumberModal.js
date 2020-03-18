@@ -12,11 +12,18 @@ import {
 import Styles from './Styles';
 import Config from './Config';
 import DGTextInput from './DGTextInput';
+import DGText from './DGText'
+
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 // Display component for choosing a number.
 export default class NumberModal extends React.Component {
 
-    state = { refreshToggle: true, }
+    state = {
+        refreshToggle: true,
+        sellByDatePicker : false,
+        sellByDate : new Date()
+    }
 
     numItems = "1";  // Starts at 1. Goes to... 99?
     inputBackground = { backgroundColor: Styles.colors.backgroundWhite, };
@@ -30,9 +37,24 @@ export default class NumberModal extends React.Component {
             if (Config.exists('offer_qty', this.props.item)) {
                 this.numItems = "" + this.props.item.offer_qty;
             }
-            this.setState({ refreshToggle: !this.state.refreshToggle, });
-        }
+            if(Config.exists('showSellByDate', this.props) && this.props.showSellByDate===true){
+                let newSellByDate = this.setHoursAsPickupEnd(new Date())
+                this.item.sell_by_date = newSellByDate.toJSON();
+                Config.log(5, "NumberModal: componentDidMount: this.props.item after:", this.props.item)
 
+                this.setState({ refreshToggle: !this.state.refreshToggle, sellByDate : new Date(newSellByDate) });
+            }
+        }
+    }
+
+    setHoursAsPickupEnd(dateObj){
+        // default pickup_end_time is 22:00
+        let hour = 22;
+        // parse hour from pickup_end_time in order to use it as a part of sell_by_date
+        if (Config.exists('pickup_end_time', this.props.item)) {
+            hour = this.item.pickup_end_time.split(':')[0];
+        }
+        return new Date(dateObj.setHours(hour, 0, 0));
     }
 
     incrementNum() {
@@ -87,6 +109,45 @@ export default class NumberModal extends React.Component {
         }
     }
 
+    renderSellByDatePicker(){
+        if(!Config.exists('showSellByDate', this.props) || (Config.exists('showSellByDate', this.props)) && this.props.showSellByDate===false){
+            return null;
+        }
+
+        // copy state. Date.toJSON() mutates the original Date object.
+        let newState = {...this.state};
+        let sellByDate = newState.sellByDate
+        let dateString = Config.i18nDate(sellByDate.getMonth(), sellByDate.getDate(), sellByDate.getFullYear(),true)
+        return(
+            <View style={styles.inputTimeWrapper}>
+                <View style={styles.directionsTextWrapper}>
+                    <Text style={styles.directionsText}>{Config.i18n('modalEditSellBy')}</Text>
+                </View>
+                <TouchableOpacity style={[Styles.common.textInputWrapper,styles.inputTimeButton]} onPress={() => { this.setState({ sellByDatePicker: true, }) }}>
+                    <DGText style={[Styles.common.textInput, styles.inputSellByDate]}>
+                        {dateString}
+                    </DGText>
+                </TouchableOpacity>
+                <DateTimePicker
+                    minimumDate={new Date()}
+                    isVisible={this.state.sellByDatePicker}
+                    onConfirm={(newDate) => {
+                        newDate = this.setHoursAsPickupEnd(newDate);
+                        this.item.sell_by_date = newDate.toJSON();
+                        this.setState({
+                            sellByDatePicker: false,
+                            sellByDate : newDate
+                        });
+                    }}
+                    onCancel={() => { this.setState({ sellByDatePicker: false, }); }}
+                    mode={'date'}
+                    is24Hour={false}
+                    date={this.state.sellByDate}
+                />
+            </View>
+        );
+    }
+
     render() {
         Config.log(3, "NumberModal: render: this.numItems:", this.numItems);
 
@@ -122,6 +183,7 @@ export default class NumberModal extends React.Component {
                                 <Text style={styles.adjustButtonText}>+</Text>
                             </TouchableOpacity>
                         </View>
+                        {this.renderSellByDatePicker()}
                         <View style={styles.submitArea}>
                             <TouchableOpacity style={[styles.submitButton, styles.cancelButton]} onPress={this.props.close}>
                                 <Text style={[styles.submitButtonText, styles.cancelButtonText]}>Cancel</Text>
@@ -146,7 +208,7 @@ const styles = StyleSheet.create({
     },
     modalView: {
         width: 250,
-        height: 300,
+        height: 'auto',
         backgroundColor: Styles.colors.backgroundWhite,
         justifyContent: 'center',
         alignItems: 'center',
@@ -236,5 +298,14 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
         color: Styles.colors.textWhite,
+    },
+    inputTimeWrapper :{
+        width : '100%'
+    },
+    inputTimeButton :{
+        marginBottom : 20
+    },
+    inputSellByDate : {
+        width : 300
     },
 });
