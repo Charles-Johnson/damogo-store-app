@@ -61,3 +61,5 @@ Pods/
 
 # Google API credentials
 google-play.json
+# no need to track debug symbols
+*.dSYM.zip
