@@ -29,6 +29,9 @@ platform :android do
     gradle(task: "bundleRelease")   
 
     # Upload to internal
-    supply(track: 'internal')
+    supply(
+      track: 'internal',
+      skip_upload_apk: true
+    )
   end
 end
