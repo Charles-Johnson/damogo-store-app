@@ -87,7 +87,7 @@ DEPENDENCIES:
   - Firebase/Messaging (~> 5.15.0)
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  trunk:
     - AppCenter
     - AppCenterReactNativeShared
     - Firebase
@@ -121,6 +121,6 @@ SPEC CHECKSUMS:
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   Protobuf: 1eb9700044745f00181c136ef21b8ff3ad5a0fd5
 
-PODFILE CHECKSUM: cb15921e0e7178462d55bfbcc4a5604e3e710241
+PODFILE CHECKSUM: b1438ebd87a5a8278f355578858899748f666d13
 
-COCOAPODS: 1.6.1
+COCOAPODS: 1.8.4
