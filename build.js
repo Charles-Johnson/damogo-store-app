@@ -1,26 +1,35 @@
-const fs = require('fs');
-const util = require('util');
-const readFilePromise = util.promisify(fs.readFile);
-const writeFilePromise = util.promisify(fs.writeFile);
+const fs = require('fs')
+const util = require('util')
+const readFilePromise = util.promisify(fs.readFile)
+const writeFilePromise = util.promisify(fs.writeFile)
 
-console.log("Starting build process.");
+console.log('Starting build process.')
 
-const cliArgument = process.argv.length > 2 && process.argv[2].toLowerCase();
+const cliArgument = process.argv.length > 2 && process.argv[2].toLowerCase()
 
-readFilePromise('build.json').then(async (content) => {
-    const jsonObj = JSON.parse(content);
+readFilePromise('build.json')
+  .then(async content => {
+    const jsonObj = JSON.parse(content)
 
-    const production = cliArgument === "production";
-    const staging = cliArgument === "staging";
-    const localhost = cliArgument === "localhost";
+    const production = cliArgument === 'production'
+    const staging = cliArgument === 'staging'
+    const localhost = cliArgument === 'localhost'
     if (!(production || staging || localhost)) {
-        throw new Error("Please specify environment as first argument as either production, staging or localhost");
+      throw new Error(
+        'Please specify environment as first argument as either production, staging or localhost'
+      )
     } else {
-        jsonObj.version.maintenance += production ? 1 : 0;  // Bump up the version maintenance number.
-        jsonObj.debug = production ? 0 : 5;
-        jsonObj.apiUrl = localhost ? `http://localhost/` : `https://${production ? 'damogo' : 'staging'}api.damogo.co.kr/`;
-        jsonObj.errorAlerts = !production;
-        await writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4));
-        console.log("Finished configuring", cliArgument, "environment");
+      jsonObj.version.maintenance += production ? 1 : 0 // Bump up the version maintenance number.
+      jsonObj.debug = production ? 0 : 5
+      jsonObj.apiUrl = localhost
+        ? 'http://localhost/'
+        : `https://${production ? 'damogo' : 'staging'}api.damogo.co.kr/`
+      jsonObj.errorAlerts = !production
+      await writeFilePromise(
+        'build.json',
+        JSON.stringify(jsonObj, undefined, 4)
+      )
+      console.log('Finished configuring', cliArgument, 'environment')
     }
-}).catch(console.error);
+  })
+  .catch(console.error)
