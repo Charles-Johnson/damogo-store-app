@@ -106,7 +106,7 @@ export default class StoreLogin extends React.Component {
           return
         } else {
           this.setState({requestLoading: false}) // Always close this box after doing our work.
-          throw new RuntimeException('Could not determine store name.')
+          throw new Error('Could not determine store name.')
         }
       } else {
         // User exists, but the login already exists?

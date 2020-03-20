@@ -1,15 +1,10 @@
 import React from 'react'
 import {
   View,
-  Text,
-  ScrollView,
-  RefreshControl,
   TouchableOpacity,
   TouchableWithoutFeedback,
   FlatList,
   StyleSheet,
-  Alert,
-  DatePickerAndroid,
   Modal
 } from 'react-native'
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, ScrollView, Text, StyleSheet} from 'react-native'
+import {View, Text, StyleSheet} from 'react-native'
 
 import Styles from './Styles'
 
@@ -9,8 +9,8 @@ export default class DGTable extends React.Component {
   }
 
   render() {
-    let rowsCount = parseInt(this.props.rows)
-    let columnsCount = parseInt(this.props.columns)
+    let rowsCount = parseInt(this.props.rows, 10)
+    let columnsCount = parseInt(this.props.columns, 10)
     let textList = this.props.text
     let rowView = []
     let listTextHandler = 0

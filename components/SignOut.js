@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, Alert} from 'react-native'
 
-import {NavigationActions, StackActions} from 'react-navigation'
+import {NavigationActions} from 'react-navigation'
 
 import Config from './common/Config'
 import Styles from './common/Styles'

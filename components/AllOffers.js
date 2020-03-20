@@ -19,7 +19,6 @@ import Header from './common/Header'
 import FilterButton from './common/FilterButton'
 import NumberModal from './common/NumberModal'
 import DGText from './common/DGText'
-import LoadingPopup from './common/LoadingPopup'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -271,7 +270,7 @@ export default class AllOffers extends React.Component {
     // Create an array of <TouchableOpacity> items for each of the filter items.
     let allItems = []
     let allStatesItems = Config.i18n('itemStates')
-    for (let key in allStatesItems) {
+    for (var key in allStatesItems) {
       // Config.log(5, "AllOffers: renderUnderHeader: key:", key);
 
       // Add the JSX snippets!

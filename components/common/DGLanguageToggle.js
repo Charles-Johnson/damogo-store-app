@@ -1,8 +1,7 @@
 import React from 'react'
-import {StyleSheet, TouchableOpacity, Text} from 'react-native'
+import {StyleSheet, TouchableOpacity} from 'react-native'
 
 import Config from './Config'
-import Styles from './Styles'
 import DGText from './DGText'
 
 export default class DGLanguageToggle extends React.Component {

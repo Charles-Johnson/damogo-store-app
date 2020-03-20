@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, ScrollView, Text, StyleSheet} from 'react-native'
+import {View, ScrollView, StyleSheet} from 'react-native'
 
 import Header from './common/Header'
 import Config from './common/Config'
@@ -14,7 +14,7 @@ export default class HowToUse extends React.Component {
 
     // const thisName = "How to Use";
     const thisName = this.props.navigation.state.params.name
-    renderList = [1, 2, 3, 4, 5]
+    const renderList = [1, 2, 3, 4, 5]
     let List = []
     for (let i = 0; i < renderList.length; i++) {
       List.push(

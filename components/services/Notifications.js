@@ -1,4 +1,3 @@
-import React from 'react'
 import {Alert, Platform} from 'react-native'
 
 import firebase from 'react-native-firebase'
@@ -45,7 +44,7 @@ class Notifications {
     }
 
     // Channel will be used by scheduled notifications. And maybe act as a default channel.
-    if (Platform.OS == 'android') {
+    if (Platform.OS === 'android') {
       const damogoChannel = new firebase.notifications.Android.Channel(
         'damogopartner-general',
         'Damogo Partner',
@@ -210,7 +209,7 @@ class Notifications {
   showNotification(inNotification) {
     Config.log(3, 'Notifications: showNotification:', inNotification)
 
-    if (Platform.OS == 'android') {
+    if (Platform.OS === 'android') {
       inNotification.android.setChannelId('damogo-general') // Android Only. Should match the channel created previously.
       inNotification.android.setSmallIcon('ic_launcher') // Android Only.
     }

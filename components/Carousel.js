@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, Image, StatusBar, Platform} from 'react-native'
+import {View, Text, Image, Platform} from 'react-native'
 
 import AppIntroSlider from 'react-native-app-intro-slider'
 
@@ -7,7 +7,6 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
-import DGButton from './common/DGButton'
 
 export default class Carousel extends React.Component {
   state = {
@@ -35,7 +34,6 @@ export default class Carousel extends React.Component {
       thisIcon = (
         <Image
           style={{
-            // width: 200,
             height: 200
           }}
           resizeMode="contain"
@@ -50,13 +48,8 @@ export default class Carousel extends React.Component {
           backgroundColor: props.backgroundColor,
           width: props.width,
           flex: 1,
-          // height: props.height,
-          // width: '100%',
-          // height: '100%',
           justifyContent: 'center',
           alignItems: 'center'
-          // backgroundColor: 'cyan',
-          // borderWidth: 1, borderColor: 'red',
         }}>
         <DGLanguageToggle
           textStyle={{
@@ -69,27 +62,19 @@ export default class Carousel extends React.Component {
         />
         <View
           style={{
-            // height: 250,
-            // marginTop: 100,
             marginBottom: 10,
             justifyContent: 'center',
             alignItems: 'center'
-            // borderWidth: 1, borderColor: 'red',
-            // backgroundColor: 'green',
           }}>
           {thisIcon}
         </View>
         <View
           style={{
-            // flex: 1,
             justifyContent: 'flex-start',
             alignItems: 'center'
-            // borderWidth: 1, borderColor: 'red',
           }}>
           <Text
             style={{
-              // fontFamily: Styles.fonts.mainFontBold,
-              // fontFamily: 'sans-serif',
               fontFamily:
                 Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
               fontSize: 35,
@@ -115,7 +100,7 @@ export default class Carousel extends React.Component {
   render() {
     // StatusBar.setTranslucent(true);
 
-    slides = [
+    const slides = [
       {
         key: 'carouselOne',
         title: Config.i18n('slideOneTitle'),

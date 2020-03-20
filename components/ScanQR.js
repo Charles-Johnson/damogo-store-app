@@ -2,10 +2,8 @@ import React from 'react'
 import {
   StyleSheet,
   View,
-  Image,
   Dimensions,
   Animated,
-  Text,
   Alert,
   Vibration
 } from 'react-native'
@@ -292,7 +290,7 @@ class SweepingLine extends React.Component {
       'SweepingLine: componentDidMount: this.props.maxHeight:',
       this.props.maxHeight
     )
-    this.startSweep(parseInt(this.props.maxHeight))
+    this.startSweep(parseInt(this.props.maxHeight, 10))
   }
 
   startSweep(inLimit) {
@@ -303,7 +301,7 @@ class SweepingLine extends React.Component {
       useNativeDriver: true // The react-native bridge is too slow!
     }).start(() => {
       if (inLimit === 1) {
-        this.startSweep(parseInt(this.props.maxHeight))
+        this.startSweep(parseInt(this.props.maxHeight, 10))
       } else {
         this.startSweep(1)
       }

@@ -1,4 +1,4 @@
-import {AsyncStorage, Alert} from 'react-native'
+import {AsyncStorage} from 'react-native'
 
 import codePush from 'react-native-code-push'
 
@@ -109,7 +109,7 @@ class Config {
       }
 
       if (this.exists('debug', BuildVersion)) {
-        this.LOG_LEVEL = parseInt(BuildVersion.debug)
+        this.LOG_LEVEL = parseInt(BuildVersion.debug, 10)
       }
 
       if (this.exists('apiUrl', BuildVersion)) {
@@ -235,7 +235,7 @@ class Config {
       this.exists('timePM', Lang[this.lang])
     ) {
       const timeArr = inString.split(':')
-      let hours = parseInt(timeArr[0])
+      let hours = parseInt(timeArr[0], 10)
 
       const marker = hours >= 12 ? this.i18n('timePM') : this.i18n('timeAM') // Determine AM/PM
       hours = ((hours + 11) % 12) + 1 // Convert into 12hr format, preserving noon at 12.
@@ -664,8 +664,8 @@ class Config {
       inTimeStr !== ''
     ) {
       const timeArr = inTimeStr.split(':')
-      const hour = parseInt(timeArr[0])
-      const minute = parseInt(timeArr[1])
+      const hour = parseInt(timeArr[0], 10)
+      const minute = parseInt(timeArr[1], 10)
 
       newDate.setHours(hour)
       newDate.setMinutes(minute)
@@ -797,7 +797,7 @@ class Config {
         product_name: 'Hot Dog',
         original_price: 5000,
         sale_price: 3000,
-        discount: parseInt((3000 / 5000) * 100),
+        discount: parseInt((3000 / 5000) * 100, 10),
         unit: '1',
         pickup_start_time: '19:00',
         pickup_end_time: '22:00',
@@ -809,7 +809,7 @@ class Config {
         product_name: 'Chocolate',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100),
+        discount: parseInt((6000 / 15000) * 100, 10),
         unit: '1 kg',
         pickup_start_time: '20:00',
         pickup_end_time: '22:00',
@@ -833,7 +833,7 @@ class Config {
         product_name: 'Hamburger',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100),
+        discount: parseInt((6000 / 15000) * 100, 10),
         unit: '1',
         pickup_start_time: '19:30',
         pickup_end_time: '22:00',
@@ -893,7 +893,7 @@ class Config {
         product_name: 'Hododuk',
         original_price: 5000,
         sale_price: 3000,
-        discount: parseInt((3000 / 5000) * 100),
+        discount: parseInt((3000 / 5000) * 100, 10),
         unit: '1',
         pickup_start_time: '19:00',
         pickup_end_time: '22:00',
@@ -905,7 +905,7 @@ class Config {
         product_name: 'Jokbal',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100),
+        discount: parseInt((6000 / 15000) * 100, 10),
         unit: '1 kg',
         pickup_start_time: '20:00',
         pickup_end_time: '22:00',
@@ -929,7 +929,7 @@ class Config {
         product_name: 'Dupbap',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100),
+        discount: parseInt((6000 / 15000) * 100, 10),
         unit: '1',
         pickup_start_time: '19:30',
         pickup_end_time: '22:00',

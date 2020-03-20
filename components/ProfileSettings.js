@@ -14,7 +14,6 @@ import {
 } from 'react-native'
 
 import {NavigationActions} from 'react-navigation'
-import ImagePicker from 'react-native-image-picker'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -224,12 +223,6 @@ export default class ProfileSettings extends React.Component {
     }
     if (typeof multiline === 'undefined' || multiline === '') {
       multiline = false
-    }
-    // if (typeof height === "undefined" || height === 0) height = true;
-
-    let editableBackground = {backgroundColor: Styles.colors.backgroundWhite}
-    if (!editable) {
-      editableBackground = {backgroundColor: Styles.colors.lightGrey}
     }
 
     return (

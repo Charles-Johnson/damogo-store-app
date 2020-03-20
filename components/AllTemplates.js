@@ -1,13 +1,10 @@
 import React from 'react'
 import {
   StyleSheet,
-  Text,
   View,
   FlatList,
   Image,
   TouchableOpacity,
-  ActivityIndicator,
-  RefreshControl,
   Modal,
   Alert
 } from 'react-native'
@@ -188,8 +185,6 @@ export default class AllTemplates extends React.Component {
   renderUnderHeader() {
     Config.log(3, 'AllTemplates: renderUnderHeader.')
 
-    const custStyle = StyleSheet.flatten(styles.filterToggleButton) // Flatten back to standard object to send to child.
-
     return (
       <View style={Styles.common.filterWrapper}>
         <View style={Styles.common.headerSeparator} />
@@ -205,10 +200,6 @@ export default class AllTemplates extends React.Component {
           </DGText>
           <DGText style={styles.addTemplateTextEditIcon}></DGText>
         </TouchableOpacity>
-        {/* <View style={Styles.common.filterToggleWrapper}>
-                    <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesPortion")} enabled={(this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                    <FilterButton custStyle={custStyle} value={Config.i18n("allTemplatesItem")} enabled={(!this.state.viewingPortions)} onPress={(inValue) => this.filterItemPressed(inValue)} />
-                </View> */}
       </View>
     )
   }
@@ -368,20 +359,6 @@ export default class AllTemplates extends React.Component {
                   this.refreshList()
                 }}
                 refreshing={this.state.refreshing}
-                // refreshControl={
-                //     <RefreshControl
-                //         refreshing={this.state.refreshing}
-                //         // refreshing={false}
-                //         // all properties must be transparent
-                //         tintColor="transparent"
-                //         colors={['transparent']}
-                //         style={{ backgroundColor: 'transparent' }}
-                //         progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
-                //         onRefresh={() => this.refreshList()}
-                //     />}
-                // onEndReached={() => { this.refreshList(); }}
-                // onEndReachedThreshold={0.1}
-                // ListFooterComponent={() => this.renderLoadingFooter()}
                 ItemSeparatorComponent={({highlighted}) => (
                   <View
                     style={[
@@ -413,37 +390,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    // paddingTop: 5,
     paddingVertical: 10
-    // backgroundColor: 'yellow',
   },
   addTemplateText: {
     fontSize: 20,
     color: Styles.colors.textWhite
-    // height: 30,
-    // backgroundColor: 'blue',
   },
   addTemplateTextEditIcon: {
-    // marginTop: 10,
     marginHorizontal: 10,
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
     color: Styles.colors.textWhite
-    // height: 30,
-    // backgroundColor: 'green',
   },
   filterToggleButton: {
     width: 150
   },
-  // addTemplateOpacity: {
-  //     flexDirection: 'row',
-  //     alignItems: 'center',
-  //     width: Dimensions.get('window').width - 20,
-  //     justifyContent: 'space-around',
-  //     backgroundColor: 'rgb(0, 117, 191)',
-  //     height: 50,
-  //     borderRadius: 10
-  // },
   itemTextTitle: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 16

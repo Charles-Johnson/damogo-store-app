@@ -49,14 +49,14 @@ export default class SuppliesReorder extends React.Component {
 
   negativeFilter = val => {
     if (val > 4) {
-      return (parseInt(val) - 5).toString()
+      return (parseInt(val, 10) - 5).toString()
     } else {
       return '0'
     }
   }
 
   positiveFilter = val => {
-    return (parseInt(val) + 5).toString()
+    return (parseInt(val, 10) + 5).toString()
   }
 
   accessToSubmitFunction() {
@@ -67,7 +67,7 @@ export default class SuppliesReorder extends React.Component {
     const stateKeys = Object.keys(this.state)
     for (let i = 0; i < stateKeys.length; i++) {
       if (this.state[stateKeys[i]] !== '0') {
-        itemsToOrder[stateKeys[i]] = parseInt(this.state[stateKeys[i]]) // Add the property and value to the itemsToOrder object.
+        itemsToOrder[stateKeys[i]] = parseInt(this.state[stateKeys[i]], 10) // Add the property and value to the itemsToOrder object.
       }
     }
 

@@ -2,7 +2,6 @@ import React from 'react'
 import {Text, TouchableOpacity} from 'react-native'
 
 import Styles from './Styles'
-import Config from './Config'
 
 // Display component for generating filter toggle buttons.
 export default class FilterButton extends React.Component {

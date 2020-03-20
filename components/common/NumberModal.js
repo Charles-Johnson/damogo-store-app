@@ -72,7 +72,7 @@ export default class NumberModal extends React.Component {
 
   incrementNum() {
     Config.log(3, 'NumberModal: incrementNum.')
-    let intNum = parseInt(this.numItems)
+    let intNum = parseInt(this.numItems, 10)
     if (!isNaN(intNum) && ++intNum < 100) {
       // Preincrement, before testing < 100.
       this.numItems = '' + intNum
@@ -82,7 +82,7 @@ export default class NumberModal extends React.Component {
 
   decrementNum() {
     Config.log(3, 'NumberModal: decrementNum.')
-    let intNum = parseInt(this.numItems)
+    let intNum = parseInt(this.numItems, 10)
     if (!isNaN(intNum) && --intNum >= 0) {
       // Predecrement, before testing > 0.
       this.numItems = '' + intNum
@@ -96,7 +96,7 @@ export default class NumberModal extends React.Component {
       if (inStr.match(Config.allowedNums)) {
         // All things going peachy if we got in here...
         if (!isNaN(inStr)) {
-          const intNum = parseInt(inStr) // Turn into number for range check.
+          const intNum = parseInt(inStr, 10) // Turn into number for range check.
           if (intNum >= 0 && intNum < 100) {
             this.inputBackground = {
               backgroundColor: Styles.colors.backgroundWhite
@@ -130,7 +130,7 @@ export default class NumberModal extends React.Component {
       // Kind of a hokey check for validation...
       // this.item.offer_qty = parseInt(this.numItems);  // Update the number of items. EDIT: Updating should be done by caller.
       // Config.log(5, "NumberModal: okButtonPressed: this.numItems:", this.numItems);
-      this.props.submit(this.item, parseInt(this.numItems)) // Send it back to the parent!
+      this.props.submit(this.item, parseInt(this.numItems, 10)) // Send it back to the parent!
     } else {
       Alert.alert('Bad Input', 'Please check the number and try again.')
     }

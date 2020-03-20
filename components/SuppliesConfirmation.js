@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, StyleSheet} from 'react-native'
+import {View, StyleSheet} from 'react-native'
 import Header from './common/Header'
 import ApiConn from './services/ApiConn'
 import Config from './common/Config'
@@ -23,7 +23,7 @@ export default class SuppliesConfirmation extends React.Component {
   async componentDidMount() {
     Config.log(3, 'SuppliesConfirmation: componentDidMount.')
     try {
-      cbdList = this.props.navigation.getParam('objForSend')
+      const cbdList = this.props.navigation.getParam('objForSend')
 
       let tmpOrderNum = 0
       await ApiConn.submitOrderSupply(cbdList)
@@ -58,7 +58,7 @@ export default class SuppliesConfirmation extends React.Component {
     // Config.log(3, "SuppliesConfirmation: render.");
 
     let allItemsComponents = []
-    for (thisKey in this.state.displayList) {
+    for (var thisKey in this.state.displayList) {
       allItemsComponents.push(
         <View style={styles.itemRowWrapper}>
           <DGText style={styles.itemNum}>

@@ -39,12 +39,8 @@ class Header extends React.Component {
         style={{
           height: '100%',
           width: 60,
-          // marginLeft: 10,
           justifyContent: 'center',
           alignItems: 'center',
-          // position: 'absolute',
-          // position: 'relative',
-          // borderWidth: 1, borderColor: 'red',
           ...side
         }}>
         {thisIcon}

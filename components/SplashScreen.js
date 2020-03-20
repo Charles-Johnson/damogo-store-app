@@ -1,5 +1,5 @@
 import React from 'react'
-import {StyleSheet, View, Text, Image, Alert} from 'react-native'
+import {StyleSheet, View, Image, Alert} from 'react-native'
 
 import {StackActions, NavigationActions} from 'react-navigation'
 
@@ -57,7 +57,7 @@ export default class SplashScreen extends React.Component {
       Config.log(1, 'SplashScreen: componentDidMount: CATCH: err:', err)
       try {
         const jsonObj = JSON.parse(err)
-        if (jsonObj !== null && jsonObj.status == 'ERR_06') {
+        if (jsonObj !== null && jsonObj.status === 'ERR_06') {
           Alert.alert(
             Config.i18n('alertSessionErrorTitle'),
             Config.i18n('alertSessionErrorText')
@@ -65,11 +65,11 @@ export default class SplashScreen extends React.Component {
           this.waitAndMoveTo('Login')
           return // Short-circuit return.
         }
-      } catch (err) {
+      } catch (e) {
         Config.log(
           1,
           'SplashScreen: componentDidMount: CATCH: JSON.parse: CATCH: err:',
-          err
+          e
         )
       }
     }

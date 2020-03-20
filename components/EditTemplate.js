@@ -4,14 +4,9 @@ import {
   View,
   ScrollView,
   Dimensions,
-  // KeyboardAvoidingView,
-  // Text,
-  // TextInput,
   Image,
   TouchableOpacity,
   Alert,
-  // TimePickerAndroid,
-  Picker,
   BackHandler
 } from 'react-native'
 
@@ -270,12 +265,12 @@ export default class EditTemplate extends React.Component {
             this[whichBack] = {backgroundColor: Styles.colors.backgroundWhite} // All good. Change background.
 
             // Then, do some automatic calculations.
-            const currOrig = parseInt(this.original_price)
+            const currOrig = parseInt(this.original_price, 10)
             if (whichBack === 'salePriceBackground') {
               this.discountBackground = {
                 backgroundColor: Styles.colors.backgroundWhite
               } // Also change background of discount field.
-              this.sale_price = parseInt(inStr)
+              this.sale_price = parseInt(inStr, 10)
               this.discount = 0
               console.log(
                 'currOrig:',
@@ -295,7 +290,7 @@ export default class EditTemplate extends React.Component {
               this.salePriceBackground = {
                 backgroundColor: Styles.colors.backgroundWhite
               } // Also change background of sale field.
-              this.discount = parseInt(inStr)
+              this.discount = parseInt(inStr, 10)
               this.sale_price = 0
               if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
                 this.sale_price =
@@ -424,7 +419,7 @@ export default class EditTemplate extends React.Component {
         Config.i18n('alertCheckInputsTitle'),
         Config.i18n('alertCheckInputsText')
       )
-    } else if (parseInt(this.discount) < 50) {
+    } else if (parseInt(this.discount, 10) < 50) {
       Config.log(5, 'EditTemplate: saveTemplate: Insufficient Discount.')
       Alert.alert(
         Config.i18n('alertMoreDiscountTitle'),
@@ -573,7 +568,7 @@ export default class EditTemplate extends React.Component {
       // );
 
       let allUnits = []
-      for (thisKey in this.unitOptions) {
+      for (var thisKey in this.unitOptions) {
         allUnits.push({
           label: this.unitOptions[thisKey],
           value: thisKey,

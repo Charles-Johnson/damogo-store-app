@@ -31,9 +31,9 @@ class ApiConn {
               // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
               if (bodyText !== null && bodyText !== '') {
                 try {
-                  let bodyObj = JSON.parse(bodyText)
-                  if (bodyObj.status === 'OK') {
-                    resolve(bodyObj.result)
+                  let body_obj = JSON.parse(bodyText)
+                  if (body_obj.status === 'OK') {
+                    resolve(body_obj.result)
                   }
                   // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
                   else {
@@ -268,7 +268,7 @@ class ApiConn {
         .then(result => {
           Config.log(5, 'ApiConn: getNumSoldOffers: result:', result)
 
-          Config.numNewSold = parseInt(result)
+          Config.numNewSold = parseInt(result, 10)
           Config.notifyNewSoldUpdatedListeners()
         })
         .catch(error => {
