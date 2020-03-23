@@ -18,6 +18,13 @@ dependencies:
   only:
     - merge_requests
 
+typescript:
+  stage: test
+  script:
+    - npx tsc --skipLibCheck
+  only:
+    - merge_requests
+
 eslint:
   stage: test
   script:
