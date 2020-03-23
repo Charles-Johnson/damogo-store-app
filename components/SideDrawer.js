@@ -204,7 +204,9 @@ export default class SideDrawer extends React.Component {
               <TouchableOpacity
                 style={styles.drawerItemWrapper}
                 onPress={() => {
-                  this.gotoLink(Config.i18n('PrivacyPolicyLink'))
+                  this.gotoLink(
+                    Config.apiUrl + Config.i18n('PrivacyPolicyLink')
+                  )
                 }}>
                 <View style={styles.drawerItemIconWrapper}>
                   <DGText style={styles.drawerItemIconText}>

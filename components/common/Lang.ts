@@ -345,8 +345,7 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
     privacyPolicy: 'Privacy Policy',
-    PrivacyPolicyLink:
-      'https://damogoapi.wcoding.com:8844/html/ENGPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: 'html/ENGPartnerDamoGOPrivacyPolicyV2.html',
     signupWith: 'Sign up with',
     viewWithoutLogin: 'View offers without logging in',
     alertSessionErrorTitle: 'Session Problem',
@@ -685,8 +684,7 @@ const lang: {
     termsAndConditions: '이용약관',
     disclaimer2b: '및',
     privacyPolicy: '개인정보처리방침',
-    PrivacyPolicyLink:
-      'https://damogoapi.wcoding.com:8844/html/KORPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: 'html/KORPartnerDamoGOPrivacyPolicyV2.html',
     signupWith: '가입하기',
     viewWithoutLogin: '로그인하지 않고 둘러보기',
     alertSessionErrorTitle: '로그인 오류',
