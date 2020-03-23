@@ -1,7 +1,290 @@
-export default {
+type SupportedLanguage = 'en' | 'ko'
+
+type StringKey =
+  | 'name'
+  | 'linkSNSFacebook'
+  | 'linkSNSInstagram'
+  // General
+  | 'alertCancel'
+  | 'alertDiscard'
+  | 'alertSave'
+  | 'alertSubmit'
+  | 'alertDelete'
+  | 'alertOk'
+  | 'timePM'
+  | 'timeAM'
+  | 'dateFormat'
+  | 'timeFormat'
+  | 'currencyFormat'
+  | 'alertServerErrorTitle'
+  | 'alertServerErrorText'
+  // Splash
+  | 'logoTagLine'
+  // Login
+  | 'signInText'
+  | 'placeholderId'
+  | 'placeholderEmail'
+  | 'placeholderPassword'
+  | 'forgotPassword'
+  | 'buttonSignin'
+  | 'disclaimer1'
+  | 'disclaimer2a'
+  | 'termsAndConditions'
+  | 'disclaimer2b'
+  | 'privacyPolicy'
+  | 'PrivacyPolicyLink'
+  | 'signupWith'
+  | 'viewWithoutLogin'
+  | 'alertSessionErrorTitle'
+  | 'alertSessionErrorText'
+  | 'alertAlreadyRegisteredTitle'
+  | 'alertAlreadyRegisteredText'
+  | 'alertBadLoginTitle'
+  | 'alertBadLoginText'
+  | 'alertLoginErrorTitle'
+  | 'alertLoginErrorText'
+  | 'loginPrivacyText1'
+  | 'loginPrivacyText2'
+  | 'loginPrivacyText3'
+  // Carousel
+  | 'slideOneTitle'
+  | 'slideOneText'
+  | 'slideTwoTitle'
+  | 'slideTwoText'
+  | 'slideThreeTitle'
+  | 'slideThreeText'
+  | 'slideFourTitle'
+  | 'slideFourText'
+  | 'slideSkip'
+  | 'slideDone'
+  // SlideDrawer
+  | 'drawerItemOffersTabs'
+  | 'drawerItemProfile'
+  | 'drawerItemSuppliesTitle'
+  | 'drawerItemSuppliesReorder'
+  | 'drawerItemSuppliesHistory'
+  | 'drawerItemSettings'
+  | 'drawerItemCustomerSupport'
+  | 'drawerItemHowToUse'
+  | 'drawerItemFaq'
+  | 'drawerItemTermsConditions'
+  | 'drawerItemCloseAll'
+  | 'drawerItemSignOut'
+  | 'drawerSNSTitle'
+  // All Offers
+  | 'offersNoUnsoldToday'
+  | 'alertEditConfirmTitle'
+  | 'alertEditConfirmText'
+  | 'alertEditSuccessTitle'
+  | 'alertEditSuccessText'
+  | 'alertConfirmCloseTitle'
+  | 'alertConfirmCloseText'
+  | 'alertCloseSuccessTitle'
+  | 'alertCloseSuccessText'
+  | 'modalEditTotalQty'
+  | 'modalEditSellBy'
+  // All Templates
+  | 'allTemplatesTitle'
+  | 'allTemplatesPortion'
+  | 'allTemplatesItem'
+  | 'allTemplatesNewTemplate'
+  | 'alertAddOfferTitle'
+  | 'alertAddOfferText'
+  | 'alertAddSuccessTitle'
+  | 'alertAddSuccessText'
+  | 'alertConfirmNoNewTitle'
+  | 'alertConfirmNoNewText'
+  // Edit Templates
+  | 'editTemplatesTitleNew'
+  | 'editTemplatesTitleEdit'
+  | 'editTemplatesTitlePortion'
+  | 'editTemplatesTitleItem'
+  | 'editTemplatesNamePlaceholder'
+  | 'editTemplatesDescPlaceholder'
+  | 'editTemplatesOriginalPlaceholder'
+  | 'editTemplatesSalePlaceholder'
+  | 'editTemplatesDiscountPlaceholder'
+  | 'editTemplatesCustomPlaceholder'
+  | 'editTemplatesPickupTimes'
+  | 'editTemplatesSellByDate'
+  | 'editTemplatesSaveButton'
+  | 'editTemplatePickerPlaceholder'
+  | 'alertNewPickupTitle'
+  | 'alertNewPickupText'
+  | 'alertCheckInputsTitle'
+  | 'alertCheckInputsText'
+  | 'alertDeleteTemplateTitle'
+  | 'alertDeleteTemplateText'
+  | 'alertMoreDiscountTitle'
+  | 'alertMoreDiscountText'
+  | 'alertCheckSellByDateTitle'
+  | 'alertCheckSellByDateText'
+  | 'today'
+  // Offer Details
+  | 'offerDetailsHeader'
+  | 'offerDetailsMarkPickedupTitle'
+  | 'offerDetailsMarkPickedupText'
+  | 'offerDetailCancelTitle'
+  | 'offerDetailCancelText'
+  | 'offerDetailCustomer'
+  | 'offerDetailSold'
+  | 'offerDetailPickedUp'
+  | 'offerDetailPickedUpButton'
+  | 'offerDetailCancelButton'
+  | 'offerDetailPrices'
+  | 'offerDetailOriginal'
+  | 'offerDetailDiscount'
+  | 'offerDetailSale'
+  | 'offerDetailPickUp'
+  | 'offerQtyAndPrice'
+  | 'offerDate'
+  | 'offerSellByDate'
+  // Profile
+  | 'placeholderName'
+  | 'placeholderPhone'
+  | 'buttonSaveProfile'
+  | 'selectImage'
+  | 'profileName'
+  | 'profileOwner'
+  | 'profileDesc'
+  | 'profileAddress'
+  | 'profilePhone'
+  | 'profileHomepage'
+  | 'profileOpenDays'
+  | 'profileOpenHours'
+  | 'profileNamePlaceholder'
+  | 'profileOwnerPlaceholder'
+  | 'profileAddressPlaceholder'
+  | 'profileDescPlaceholder'
+  | 'profilePhonePlaceholder'
+  | 'profileHomepagePlaceholder'
+  | 'profileOpenDaysPlaceholder'
+  | 'profileOpenHoursPlaceholder'
+  | 'alertChangesMadeTitle'
+  | 'alertChangesMadeText'
+  | 'alertProfileSavedTitle'
+  | 'alertProfileSavedText'
+  | 'alertProfileDescTooLongTitle'
+  | 'alertProfileDescTooLongText'
+  | 'alertNoChangesTitle'
+  | 'alertNoChangesText'
+  // DGUploadedImage
+  | 'popupTitleSelectImage'
+  // Sign Out
+  | 'signOutConfirmTitle'
+  | 'signOutConfirmText'
+  | 'signOutOK'
+  // Reorder Supplies
+  | 'reorderSuppliesTitle'
+  | 'reorderSubmitButton'
+  | 'alertSubmitOrderTitle'
+  | 'alertSubmitOrderText'
+  | 'alertSubmitEmptyTitle'
+  | 'alertSubmitEmptyText'
+  // Order Confirmation
+  | 'orderConfirmTitle'
+  | 'orderText'
+  | 'orderSupplyFiltersTitle'
+  | 'orderSupplyFiltersDate'
+  | 'orderSupplyFiltersType'
+  | 'orderSupplyFiltersForward'
+  | 'orderSupplyFiltersReverse'
+  | 'orderSupplyFiltersForks'
+  | 'orderSupplyFiltersSpoons'
+  | 'orderSupplyFiltersChopsticks'
+  | 'orderSupplyFiltersContainers'
+  | 'orderSupplyFiltersBags'
+  | 'orderSupplyFiltersBowls'
+  | 'alertCameraPermissionTitle'
+  | 'alertCameraPermissionText'
+  // Notifications
+  | 'notificationsSoldOfferTitle'
+  | 'notificationsSoldOfferText'
+  // Scan QR Code
+  | 'scanQRCodeTitle'
+  | 'scanQRInvalidCodeTitle'
+  | 'scanQRInvalidCodeText'
+  | 'scanQRSuccessTitle'
+  | 'scanQRSuccessText'
+  | 'scanQRPickupErrorTitle'
+  | 'scanQRPickupErrorText'
+  // Settings
+  | 'settingsLanguageTitle'
+  | 'settingsLanguageText'
+  | 'settingsNotificationsTitle'
+  | 'settingsNotificationsEnable'
+  | 'settingsNotificationsMute'
+  | 'settingsDefaultPickupTitle'
+  | 'settingsChangePasswordTitle'
+  | 'settingsChangePasswordText'
+  | 'settingsChangePasswordOld'
+  | 'settingsChangePasswordNew'
+  | 'settingsChangePasswordConfirm'
+  | 'settingsChangePasswordButton'
+  // Terms and Conditions
+  | 'howToUseQuestion1'
+  | 'howToUseAnswer1'
+  | 'howToUseQuestion2'
+  | 'howToUseAnswer2'
+  | 'howToUseQuestion3'
+  | 'howToUseAnswer3'
+  | 'howToUseQuestion4'
+  | 'howToUseAnswer4'
+  | 'howToUseQuestion5'
+  | 'howToUseAnswer5'
+  | 'signupCheckPasswordTitle'
+  | 'signupPasswordLength'
+  | 'signupPasswordMismatch'
+  // howToUse: "1) Uploading an excess food item for DamoGO users to purchase:\n    a) Open the DamoGO app and click the food menu icon on the bottom right\n    b) Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n    c) Click “+” on the food item\n    d) Choose number of items available for upload\n    e) Click “ok” and confirm by clicking “submit”\n    f) You will see the item in the home screen/my uploads under “unsold”\n    g)If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes\n\n2) Creating a brand new item template with no pre-existing template:\n    a) Open app and click the food menu icon on the bottom right\n    b) Click “new template” at top\n    c)Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n    d) Save item and refer to #1 above\n\n3) When a customer makes a purchase of one of your items on the DamoGO app:\n    a) You will see the purchase under the “sold” section of the home screen\n    b) If necessary, prepare item for customer pick up \n\n4) When a customer comes into the store to pick up the purchased item\n    a) Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n    b) Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n    c) Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n    d) If necessary, input the transaction on your store POS\n    e) Give the customer your delicious food!\n\n5) Ordering new supplies (if necessary)\n    a) Go to the menu bar on top-left of app and click “Reorder Supplies”\n    b) Choose quantities of each item you want to order\n    c) Click “submit order” - you will see the order history under “Supplies Order History”\n",
+  // Customer Service
+  | 'customerServiceText'
+  | 'updateDescriptionPrefix'
+  | 'updateMandatoryContinueButtonLabel'
+  | 'updateMandatoryUpdateMessage'
+  | 'updateOptionalIgnoreButtonLabel'
+  | 'updateOptionalInstallButtonLabel'
+  | 'updateOptionalUpdateMessage'
+  | 'updateTitle'
+
+type ArrayKey = 'monthNames' | 'shortMonthNames'
+
+const lang: {
+  [l in SupportedLanguage]: {[k in StringKey]: string} &
+    {[k in ArrayKey]: string[]} & {
+      itemStates: {[state in 'S' | 'U' | 'P']: string}
+      unitOptions: {
+        [unit in
+          | 'grams'
+          | 'small'
+          | 'medium'
+          | 'large'
+          | 'regular'
+          | 'ml'
+          | 'pieces'
+          | 'cups'
+          | 'bottles'
+          | 'packs'
+          | 'boxes'
+          | 'sets'
+          | 'portions'
+          | 'bunches'
+          | 'cake'
+          | 'sandwiches'
+          | 'custom']: string
+      }
+      allSupplies: {
+        [k in
+          | 'forks'
+          | 'spoons'
+          | 'chopsticks'
+          | 'foodContainers'
+          | 'bags'
+          | 'soupBowls']: string
+      }
+    }
+} = {
   en: {
     name: 'ENGLISH',
-    name_ko: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -16,9 +299,6 @@ export default {
     dateFormat: '{{0}} {{1}}, {{2}}',
     timeFormat: '{{0}}:{{1}} {{2}}',
     currencyFormat: '₩{{0}}',
-    // currencySymbolPrefix: "",
-    // currencySymbolPostfix: "₩",
-    // currencySymbol: "₩",
     monthNames: [
       'January',
       'February',
@@ -342,7 +622,6 @@ export default {
 
   ko: {
     name: '한국어',
-    name_en: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -361,6 +640,20 @@ export default {
     // currencySymbolPostfix: "₩",
     // currencySymbol: "₩",
     monthNames: [
+      '1월',
+      '2월',
+      '3월',
+      '4월',
+      '5월',
+      '6월',
+      '7월',
+      '8월',
+      '9월',
+      '10월',
+      '11월',
+      '12월'
+    ],
+    shortMonthNames: [
       '1월',
       '2월',
       '3월',
@@ -556,6 +849,8 @@ export default {
     alertProfileDescTooLongTitle: '매장 소개 입력이 실패했어요!',
     alertProfileDescTooLongText:
       '최대 200글자까지 입력이 가능해요. 변경 후 다시 시도해주세요.',
+    alertNoChangesTitle: '변화가 없습니다',
+    alertNoChangesText: '변화가 전혀 만들지 않았습니다',
     // DGUploadedImage
     popupTitleSelectImage: '이미지 선택하기',
     // Sign Out
@@ -652,3 +947,5 @@ export default {
     updateTitle: 'Update available'
   }
 }
+
+export default lang

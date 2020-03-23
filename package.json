@@ -41,7 +41,8 @@
     "eslint-plugin-standard": "^4.0.1",
     "jest": "23.6.0",
     "metro-react-native-babel-preset": "0.50.0",
-    "react-test-renderer": "16.3.1"
+    "react-test-renderer": "16.3.1",
+    "typescript": "=3.5.3"
   },
   "jest": {
     "preset": "react-native"

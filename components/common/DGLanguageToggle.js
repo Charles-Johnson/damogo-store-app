@@ -1,6 +1,7 @@
 import React from 'react'
 import {StyleSheet, TouchableOpacity} from 'react-native'
 
+import Lang from './Lang'
 import Config from './Config'
 import DGText from './DGText'
 
@@ -26,9 +27,7 @@ export default class DGLanguageToggle extends React.Component {
         style={styles.langWrapper}
         onPress={() => this.toggleLanguage()}>
         <DGText style={[styles.langText, this.props.textStyle]}>
-          {Config.lang === 'en'
-            ? Config.i18n('name_ko')
-            : Config.i18n('name_en')}
+          {(Config.lang === 'en' ? Lang.ko : Lang.en).name}
         </DGText>
       </TouchableOpacity>
     )
