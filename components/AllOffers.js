@@ -259,7 +259,6 @@ export default class AllOffers extends React.Component {
 
     // Create the date String to display in the header area.
     const thisDate = this.state.currentDate
-    // const dateString = Config.i18n("monthNames")[thisDate.getMonth()] + ' ' + thisDate.getDate() + ', ' + thisDate.getFullYear();
     // const dateString = Config.i18nDate(thisDate.getMonth(), thisDate.getDate(), thisDate.getFullYear());
     const dateString = Config.i18n('dateFormat', [
       Config.i18n('monthNames')[thisDate.getMonth()],

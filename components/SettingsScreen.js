@@ -22,6 +22,7 @@ import Styles from './common/Styles'
 import DGText from './common/DGText'
 import DGTextInput from './common/DGTextInput'
 import LoadingPopup from './common/LoadingPopup'
+import Lang from './common/Lang'
 
 import ApiConn from './services/ApiConn'
 
@@ -236,9 +237,7 @@ export default class SettingScreen extends React.Component {
                 </DGText>
                 <TouchableOpacity onPress={() => this.toggleLanguage()}>
                   <DGText style={styles.languageToggle}>
-                    {Config.lang === 'en'
-                      ? Config.i18n('name_ko')
-                      : Config.i18n('name_en')}
+                    {(Config.lang === 'en' ? Lang.ko : Lang.en).name}
                   </DGText>
                 </TouchableOpacity>
               </View>
