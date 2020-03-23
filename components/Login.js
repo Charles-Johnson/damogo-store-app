@@ -142,21 +142,7 @@ export default class StoreLogin extends React.Component {
   }
 
   showPrivacy(inLink) {
-    // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
-    //     index: 0,
-    //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-    // });
-    // this.props.navigation.dispatch(resetAction);
-
-    // const resetAction = StackActions.push({
-    //     routeName: 'PrivacyPolicy',
-    //     params: {
-    //         name: Config.i18n("privacyPolicy")
-    //     }
-    // });
-    // this.props.navigation.dispatch(resetAction);
-
-    Linking.openURL(inLink).catch(error =>
+    Linking.openURL(Config.apiUrl + inLink).catch(error =>
       Alert.alert(
         Config.i18n('alertBadLinkingTitle'),
         Config.i18n('alertBadLinkingText', inLink)

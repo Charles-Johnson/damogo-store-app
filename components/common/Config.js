@@ -9,9 +9,7 @@ import BuildVersion from '../../build.json'
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
   // Used by the ApiConn to point to the API server.
-  // apiUrl = "http://damogoapi.wcoding.com:8880/";
-  // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  // apiUrl = "http://192.168.1.101/";
+
   apiUrl = 'http://10.0.0.115/' // EDIT THIS VALUE IN batch.json!
 
   codePushVersion = ''
