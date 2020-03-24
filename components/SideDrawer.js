@@ -53,27 +53,6 @@ export default class SideDrawer extends React.Component {
     )
   }
 
-  // renderDrawerItems = () => {
-  //     let allItems = [];
-  //     for (let i = 0; i < inItems.length; i++) {
-  //         let thisKey = inItems[i].key;
-  //         let thisName = thisKey;
-  //         if (Config.exists('descriptors', this.props)
-  //             && Config.exists(thisKey, this.props.descriptors)
-  //             && Config.exists('options', this.props.descriptors[thisKey])
-  //             && Config.exists('descriptors', this.props.descriptors[thisKey].options)
-  //         ) {
-  //             this.props.descriptors[thisKey].options.drawerLabel
-  //         }
-  //         let thisIcon = null;
-  //         if (Config.exists(thisKey, this.drawerIcons)) thisIcon = this.drawerIcons[thisKey];
-
-  //         allItems.push(thisIcon, thisName);
-  //     }
-
-  //     return allItems;
-  // }
-
   renderDrawerItem(inName, routeEnabled) {
     if (typeof routeEnabled === 'undefined' || routeEnabled === null) {
       routeEnabled = true
@@ -81,10 +60,10 @@ export default class SideDrawer extends React.Component {
 
     let thisName = inName
     if (
-      Config.exists('descriptors', this.props) &&
-      Config.exists(inName, this.props.descriptors) &&
-      Config.exists('options', this.props.descriptors[inName]) &&
-      Config.exists('drawerLabel', this.props.descriptors[inName].options)
+      this.props.descriptors &&
+      this.props.descriptors[inName] &&
+      this.props.descriptors[inName].options &&
+      this.props.descriptors[inName].options.drawerLabel
     ) {
       thisName = this.props.descriptors[inName].options.drawerLabel
     }
@@ -95,7 +74,7 @@ export default class SideDrawer extends React.Component {
     } // Greying out of disabled items on SideDrawer.
 
     let thisIcon = null
-    if (Config.exists(inName, this.drawerIcons)) {
+    if (this.drawerIcons.inName) {
       if (typeof this.drawerIcons[inName] === 'string') {
         thisIcon = (
           <Text style={[styles.drawerItemIconText, gotoRouteClass]}>

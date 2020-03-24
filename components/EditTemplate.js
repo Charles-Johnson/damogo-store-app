@@ -37,10 +37,10 @@ export default class EditTemplate extends React.Component {
     this.original_price = ''
     this.sale_price = ''
     this.discount = ''
-    this.pickup_start_time =
-      Config.pickupStartTime !== '' ? Config.pickupStartTime : '18:00'
-    this.pickup_end_time =
-      Config.pickupEndTime !== '' ? Config.pickupEndTime : '22:00'
+    this.pickup_start_time = Config.pickupStartTime
+      ? Config.pickupStartTime
+      : '18:00'
+    this.pickup_end_time = Config.pickupEndTime ? Config.pickupEndTime : '22:00'
 
     // this.unit_custom_val = "NONE";
 
@@ -71,39 +71,39 @@ export default class EditTemplate extends React.Component {
     // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
     let thisItem = {} // Handle for cases of no item passed in.
     if (
-      Config.exists('navigation', this.props) &&
-      Config.exists('templateItem', this.props.navigation.state.params)
+      this.props.navigation &&
+      this.props.navigation.state.params.templateItem
     ) {
       // Handle for when something is passed in.
       thisItem = this.props.navigation.state.params.templateItem
     }
 
     Config.log(5, 'EditTemplate: componentDidMount: thisItem:', thisItem)
-    if (Config.exists('product_type', thisItem)) {
+    if (thisItem.product_type) {
       this.type = thisItem.product_type
     }
-    if (Config.exists('product_id', thisItem)) {
+    if (thisItem.product_id) {
       this.id = thisItem.product_id
     }
-    if (Config.exists('product_name', thisItem)) {
+    if (thisItem.product_name) {
       this.name = thisItem.product_name
       if (this.name !== '') {
         this.nameBackground = {backgroundColor: Styles.colors.backgroundWhite}
       }
     }
-    if (Config.exists('description', thisItem)) {
+    if (thisItem.description) {
       this.description = thisItem.description
       if (this.description) {
         this.descBackground = {backgroundColor: Styles.colors.backgroundWhite}
       }
     }
-    if (Config.exists('image_path', thisItem)) {
+    if (thisItem.image_path) {
       this.image_path = thisItem.image_path
     }
-    if (Config.exists('unit', thisItem)) {
+    if (thisItem.unit) {
       this.unit_value = thisItem.unit
     }
-    if (Config.exists('original_price', thisItem)) {
+    if (thisItem.original_price) {
       this.original_price = thisItem.original_price
       if (this.original_price !== '') {
         this.originalPriceBackground = {
@@ -111,7 +111,7 @@ export default class EditTemplate extends React.Component {
         }
       }
     }
-    if (Config.exists('sale_price', thisItem)) {
+    if (thisItem.sale_price) {
       this.sale_price = thisItem.sale_price
       if (this.sale_price !== '') {
         this.salePriceBackground = {
@@ -119,7 +119,7 @@ export default class EditTemplate extends React.Component {
         }
       }
     }
-    if (Config.exists('discount', thisItem)) {
+    if (thisItem.discount) {
       this.discount = thisItem.discount
       if (this.discount !== '') {
         this.discountBackground = {
@@ -127,10 +127,10 @@ export default class EditTemplate extends React.Component {
         }
       }
     }
-    if (Config.exists('pickup_start_time', thisItem)) {
+    if (thisItem.pickup_start_time) {
       this.pickup_start_time = thisItem.pickup_start_time
     }
-    if (Config.exists('pickup_end_time', thisItem)) {
+    if (thisItem.pickup_start_time) {
       this.pickup_end_time = thisItem.pickup_end_time
     }
 
@@ -390,13 +390,8 @@ export default class EditTemplate extends React.Component {
   saveTemplate = async () => {
     Config.log(3, 'EditTemplate: saveTemplate.')
 
-    if (
-      Config.pickupStartTime === null ||
-      Config.pickupStartTime === '' ||
-      Config.pickupEndTime === null ||
-      Config.pickupEndTime === ''
-    ) {
-      // Anytime the pickup times is null, write it into Config/AsyncStorage. (eg. first time)
+    if (!Config.pickupStartTime || !Config.pickupEndTime) {
+      // Anytime the pickup times is undefined, write it into Config/AsyncStorage. (eg. first time)
       try {
         await this.promptNewPickupTimes()
       } catch (err) {

@@ -209,7 +209,7 @@ export default class AllTemplates extends React.Component {
 
     let unitText = ''
     if (thisItem.item.unit !== '') {
-      if (Config.exists(thisItem.item.unit, Config.i18n('unitOptions'))) {
+      if (Config.i18n('unitOptions')[thisItem.item.unit]) {
         // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
         unitText = ' - ' + Config.i18n('unitOptions')[thisItem.item.unit]
       } else {
@@ -228,7 +228,7 @@ export default class AllTemplates extends React.Component {
             <Image
               style={Styles.common.itemPic}
               source={
-                Config.exists('image_path', thisItem.item)
+                thisItem.item.image_path
                   ? {uri: Config.apiUrl + thisItem.item.image_path}
                   : Config.images.noFoodPic
               }

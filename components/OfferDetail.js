@@ -63,82 +63,79 @@ export default class OfferDetail extends React.Component {
     // If something was passed in, let's start processing for local use!
     // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
     let thisItem = {} // Handle for cases of no item passed in.
-    if (
-      Config.exists('navigation', this.props) &&
-      Config.exists('item', this.props.navigation.state.params)
-    ) {
+    if (this.props.navigation && this.props.navigation.state.params.item) {
       // Handle for when something is passed in.
       thisItem = this.props.navigation.state.params.item
     }
 
     Config.log(5, 'OfferDetail: componentDidMount: thisItem:', thisItem)
-    if (Config.exists('product_type', thisItem)) {
+    if (thisItem.product_type) {
       this.product_type = thisItem.product_type
     }
-    if (Config.exists('product_id', thisItem)) {
+    if (thisItem.product_id) {
       this.product_id = thisItem.product_id
     }
-    if (Config.exists('product_name', thisItem)) {
+    if (thisItem.product_name) {
       this.product_name = thisItem.product_name
     }
-    if (Config.exists('description', thisItem)) {
+    if (thisItem.description) {
       this.description = thisItem.description
     }
-    if (Config.exists('image_path', thisItem)) {
+    if (thisItem.image_path) {
       this.image_path = thisItem.image_path
     }
-    if (Config.exists('unit', thisItem)) {
+    if (thisItem.unit) {
       this.unit = thisItem.unit
     }
-    if (Config.exists('original_price', thisItem)) {
+    if (thisItem.original_price) {
       this.original_price = thisItem.original_price
     }
-    if (Config.exists('sale_price', thisItem)) {
+    if (thisItem.sale_price) {
       this.sale_price = thisItem.sale_price
     }
-    if (Config.exists('discount', thisItem)) {
+    if (thisItem.discount) {
       this.discount = thisItem.discount
     }
-    if (Config.exists('pickup_start_time', thisItem)) {
+    if (thisItem.pickup_start_time) {
       this.pickup_start_time = thisItem.pickup_start_time
     }
-    if (Config.exists('pickup_end_time', thisItem)) {
+    if (thisItem.pickup_end_time) {
       this.pickup_end_time = thisItem.pickup_end_time
     }
-    if (Config.exists('sell_by_date', thisItem)) {
+    if (thisItem.sell_by_date) {
       this.sell_by_date = thisItem.sell_by_date
     }
-    if (Config.exists('offer_id', thisItem)) {
+    if (thisItem.offer_id) {
       this.offer_id = thisItem.offer_id
     }
-    if (Config.exists('offer_date', thisItem)) {
+    if (thisItem.offer_date) {
       this.offer_date = thisItem.offer_date
     }
-    if (Config.exists('offer_state', thisItem)) {
+    if (thisItem.offer_state) {
       this.offer_state = thisItem.offer_state
     }
-    if (Config.exists('sold_datetime', thisItem)) {
+    if (thisItem.sold_datetime) {
       this.sold_datetime = thisItem.sold_datetime
     }
-    if (Config.exists('pickedup_datetime', thisItem)) {
+    if (thisItem.pickedup_datetime) {
       this.pickedup_datetime = thisItem.pickedup_datetime
     }
-    if (Config.exists('name', thisItem)) {
+    if (thisItem.name) {
       this.customer_name = thisItem.name
     }
-    if (Config.exists('phone', thisItem)) {
+    if (thisItem.phone) {
       this.customer_phone = thisItem.phone
     }
-    if (Config.exists('customer_order_id', thisItem)) {
+    if (thisItem.customer_order_id) {
       this.customer_order_id = thisItem.customer_order_id
     }
-    if (Config.exists('receipt_code', thisItem)) {
+    if (thisItem.receipt_code) {
       this.receipt_code = thisItem.receipt_code
     }
-    if (Config.exists('offer_qty', thisItem)) {
+    if (thisItem.offer_qty) {
       this.offer_qty = thisItem.offer_qty
     }
-    if (Config.exists('total_price', thisItem)) {
+    if (thisItem.total_price) {
       this.total_price = thisItem.total_price
     }
 
@@ -353,7 +350,7 @@ export default class OfferDetail extends React.Component {
 
     let unitText = ''
     if (this.unit !== '') {
-      if (Config.exists(this.unit, Config.i18n('unitOptions'))) {
+      if (Config.i18n('unitOptions')[this.unit]) {
         // unitText = " (" + Config.i18n("unitOptions")[this.unit] + ")";
         unitText = ' - ' + Config.i18n('unitOptions')[this.unit]
       } else {

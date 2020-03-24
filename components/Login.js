@@ -69,26 +69,19 @@ export default class StoreLogin extends React.Component {
       var sessionReceived = await ApiConn.loginRequest(idTokenResult.token)
       Config.log(5, 'Login: onLogin: sessionReceived:', sessionReceived)
 
-      if (
-        sessionReceived !== null &&
-        Config.exists('session_id', sessionReceived)
-      ) {
+      if (sessionReceived !== null && sessionReceived.session_id) {
         // Assume successful login.
         await Config.setToStorage('sessionToken', sessionReceived.session_id) // Save the session_id to use later.
-        // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
         var profileData = await ApiConn.checkinAndGetStoreProfile()
-        if (
-          Config.exists('store_name', profileData) &&
-          profileData.store_name !== ''
-        ) {
+        if (profileData.store_name) {
           Config.log(
             5,
             'Login: onLogin: profileData.store_name:',
             profileData.store_name
           )
 
-          await Config.setToStorage(
+          await Config.setArrayToStorage(
             ['storeName', 'notification_enable'],
             [profileData.store_name, profileData.notification_enable]
           )
@@ -122,7 +115,7 @@ export default class StoreLogin extends React.Component {
       this.setState({requestLoading: false}) // Always close this box after doing our work.
 
       if (
-        Config.exists('message', err) &&
+        err.message &&
         (err.message.indexOf('email') !== -1 ||
           err.message.indexOf('user') !== -1)
       ) {

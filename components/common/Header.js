@@ -51,8 +51,7 @@ class Header extends React.Component {
   render() {
     // Icon on the left side.
     let leftIcon = null
-    // if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
-    if (Config.exists('left', this.props)) {
+    if (this.props.left) {
       // Then see if one was requested.
       if (typeof this.props.left === 'string') {
         if (this.props.left === 'back') {
@@ -78,7 +77,7 @@ class Header extends React.Component {
 
     // Icon on the right side.
     let rightIcon = null
-    if (Config.exists('right', this.props)) {
+    if (this.props.right) {
       // Then see if one was requested.
       rightIcon = this.renderNavIcon(
         this.props.right.icon,
@@ -90,7 +89,7 @@ class Header extends React.Component {
     }
 
     let centerTitle = null
-    if (Config.exists('title', this.props)) {
+    if (this.props.title) {
       if (typeof this.props.title === 'string') {
         centerTitle = (
           <DGText
@@ -133,9 +132,7 @@ class Header extends React.Component {
           {centerTitle}
           {rightIcon}
         </View>
-        {Config.exists('addUnderHeader', this.props)
-          ? this.props.addUnderHeader
-          : null}
+        {this.props.addUnderHeader || null}
       </View>
     )
   }

@@ -2,9 +2,29 @@ import {AsyncStorage} from 'react-native'
 
 import codePush from 'react-native-code-push'
 
-import Lang from './Lang'
+import Lang, {StringKey, SupportedLanguage} from './Lang'
 
 import BuildVersion from '../../build.json'
+
+type AllAsyncKeys =
+  | 'sessionToken'
+  | 'storeName'
+  | 'pickupStartTime' // Used by EditTemplate as default values for new templates.
+  | 'pickupEndTime' // Used by EditTemplate as default values for new templates.
+  | 'lang'
+  | 'notification_enable'
+
+type NonAsyncKeys =
+  | 'owner_name'
+  | 'description'
+  | 'postal_address'
+  | 'lat'
+  | 'long'
+  | 'phone_num'
+  | 'homepage'
+  | 'open_hours'
+  | 'open_days'
+  | 'image_path'
 
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
@@ -52,7 +72,7 @@ class Config {
   }
 
   // Set by Login. Used by SplashScreen to verify session. The initialize function will also put these into the Config.
-  allAsyncKeys = [
+  allAsyncKeys: AllAsyncKeys[] = [
     'sessionToken',
     'storeName',
     'pickupStartTime', // Used by EditTemplate as default values for new templates.
@@ -61,11 +81,18 @@ class Config {
     'notification_enable'
   ]
 
+  sessionToken?: string
+  storeName?: string
+  pickupStartTime?: string
+  pickupEndTime?: string
+  lang?: SupportedLanguage
+  notification_enable?: string
+
   // Set by Login and SplashScreen, after reading from Profile API.
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
   // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
   // Instead, we just write to the API, then navigate the app back to SplashScreen, which reloads these into Config.
-  nonAsyncKeys = [
+  nonAsyncKeys: NonAsyncKeys[] = [
     'owner_name',
     'description',
     'postal_address',
@@ -78,6 +105,17 @@ class Config {
     'image_path'
   ]
 
+  owner_name?: string
+  description?: string
+  postal_address?: string
+  lat?: string
+  long?: string
+  phone_num?: string
+  homepage?: string
+  open_hours?: string
+  open_days?: string
+  image_path?: string
+
   // Other data that's not part of the user data
   deviceToken = ''
 
@@ -86,7 +124,7 @@ class Config {
   // =======================================================================
 
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-  initializeConfig = function() {
+  initializeConfig = async (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
 
     // Get codepush version.
@@ -99,77 +137,58 @@ class Config {
     })
 
     // Read from build.json for build specific parameters.
-    if (typeof BuildVersion !== 'undefined' && BuildVersion !== null) {
-      if (this.exists('version', BuildVersion)) {
-        this.versionNum = `${BuildVersion.version.status}.${
-          BuildVersion.version.major
-        }.${BuildVersion.version.minor}.${BuildVersion.version.maintenance}`
+    this.versionNum = `${BuildVersion.version.status}.${
+      BuildVersion.version.major
+    }.${BuildVersion.version.minor}.${BuildVersion.version.maintenance}`
+
+    this.LOG_LEVEL = BuildVersion.debug
+    this.apiUrl = BuildVersion.apiUrl
+
+    this.STUB_DATA = BuildVersion.stub
+
+    this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts
+
+    try {
+      if (this.LOG_LEVEL >= 5) {
+        const allKeys = await AsyncStorage.getAllKeys()
+        this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
       }
 
-      if (this.exists('debug', BuildVersion)) {
-        this.LOG_LEVEL = parseInt(BuildVersion.debug, 10)
-      }
+      // Using await, since it makes sense to block while loading this stuff.
+      const results = await AsyncStorage.multiGet(this.allAsyncKeys)
 
-      if (this.exists('apiUrl', BuildVersion)) {
-        this.apiUrl = BuildVersion.apiUrl
-      }
-
-      if (this.exists('stub', BuildVersion)) {
-        this.STUB_DATA = BuildVersion.stub === 'true'
-      }
-
-      if (this.exists('errorAlerts', BuildVersion)) {
-        this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts === 'true'
-      }
-    }
-
-    return new Promise(async (resolve, reject) => {
-      // async function () {
-      // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
-
-      try {
-        // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
-        // await AsyncStorage.removeItem("@damogo-store:user_name");  // Removing old keys.
-        // await AsyncStorage.removeItem("user_name");  // Removing old keys.
-        // await AsyncStorage.removeItem("user_lang");  // Removing old keys.
-        // await AsyncStorage.removeItem("name");  // Removing old keys.
-        if (this.LOG_LEVEL >= 5) {
-          const allKeys = await AsyncStorage.getAllKeys()
-          this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
-        }
-
-        // Using await, since it makes sense to block while loading this stuff.
-        const results = await AsyncStorage.multiGet(this.allAsyncKeys)
-
-        this.log(5, 'Config: initializeConfig: results:', results)
-        for (let i = 0; i < this.allAsyncKeys.length; i++) {
-          this.log(
-            5,
-            'Config: initializeConfig: loading AsyncStorage key[' +
-              this.allAsyncKeys[i] +
-              '] value[' +
-              results[i][1] +
-              ']'
-          )
-          if (results[i][1] !== null) {
-            this[this.allAsyncKeys[i]] = results[i][1]
+      this.log(5, 'Config: initializeConfig: results:', results)
+      this.allAsyncKeys.forEach((asyncKey, i) => {
+        this.log(
+          5,
+          'Config: initializeConfig: loading AsyncStorage key[' +
+            asyncKey +
+            '] value[' +
+            results[i][1] +
+            ']'
+        )
+        if (results[i][1] !== null) {
+          if (asyncKey === 'lang') {
+            this[asyncKey] = results[i][1] as SupportedLanguage
           } else {
-            this[this.allAsyncKeys[i]] = ''
+            this[asyncKey] = results[i][1]
           }
+        } else {
+          this[asyncKey] = undefined
         }
+      })
 
-        resolve(this.sessionToken)
-      } catch (e) {
-        this.log(1, 'Config: initializeConfig: CATCH: e:', e)
-        reject()
-      }
-    })
+      return this.sessionToken
+    } catch (e) {
+      this.log(1, 'Config: initializeConfig: CATCH: e:', e)
+      throw new Error()
+    }
   }
 
-  logout = function() {
+  logout = () => {
     this.log(3, 'Config: logout.')
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, _reject) => {
       AsyncStorage.multiRemove(this.allAsyncKeys)
         .then(() => {
           this.log(5, 'Config: logout: removeItem: then: SUCCESS.')
@@ -186,52 +205,31 @@ class Config {
   // =======================================================================
 
   // Gets strings for the language of the given key.
-  i18n = function(inKey, inParams) {
-    if (
-      typeof this.lang === 'undefined' ||
-      this.lang === '' ||
-      this.lang === 'undefined'
-    ) {
+  i18n = (inKey: StringKey, inParams?: string[]) => {
+    if (typeof this.lang === 'undefined') {
       this.lang = 'ko'
     } // Set a default language.
 
-    if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang])) {
-      let currString = Lang[this.lang][inKey]
+    let currString = Lang[this.lang][inKey]
 
-      if (typeof inParams !== 'undefined' && Array.isArray(inParams)) {
-        for (let i = 0; i < inParams.length; i++) {
-          currString = currString.replace('{{' + i + '}}', inParams[i])
-        }
+    if (typeof inParams !== 'undefined' && Array.isArray(inParams)) {
+      for (let i = 0; i < inParams.length; i++) {
+        currString = currString.replace('{{' + i + '}}', inParams[i])
       }
-
-      return currString
-    } else {
-      this.log(
-        5,
-        'Config.i18n: STRING KEY NOT FOUND: this.lang:',
-        this.lang,
-        ' inKey:',
-        inKey
-      )
-      return ''
     }
+
+    return currString
   }
 
   // Formats time in the regional preference.
-  i18nTime = function(inString) {
+  i18nTime = (inString: any) => {
     let returnStr = inString
 
-    if (typeof this.lang === 'undefined' || this.lang === '') {
+    if (typeof this.lang === 'undefined') {
       this.lang = 'ko'
     } // Set a default language.
 
-    if (
-      inString !== null &&
-      inString !== '' &&
-      this.exists(this.lang, Lang) &&
-      this.exists('timeAM', Lang[this.lang]) &&
-      this.exists('timePM', Lang[this.lang])
-    ) {
+    if (typeof inString === 'string' && this.lang) {
       const timeArr = inString.split(':')
       let hours = parseInt(timeArr[0], 10)
 
@@ -244,7 +242,11 @@ class Config {
       // else if (this.lang === "ko") {
       //     returnStr = marker + " " + hours + ":" + timeArr[1];
       // }
-      returnStr = this.i18n('timeFormat', [hours, timeArr[1], marker])
+      returnStr = this.i18n('timeFormat', [
+        hours.toString(),
+        timeArr[1],
+        marker
+      ])
     } else {
       this.log(5, 'Config.i18n: TIME KEY NOT FOUND: this.lang:', this.lang)
     }
@@ -253,48 +255,30 @@ class Config {
   }
 
   // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-  i18nDate = function(inMonth, inDay, inYear, useShortMonthName = false) {
-    if (typeof this.lang === 'undefined' || this.lang === '') {
+  i18nDate = (
+    inMonth: number,
+    inDay: number,
+    inYear: number,
+    useShortMonthName = false
+  ) => {
+    if (typeof this.lang === 'undefined') {
       this.lang = 'ko'
     } // Set a default language.
 
-    if (
-      this.exists(this.lang, Lang) &&
-      this.exists('dateFormat', Lang[this.lang])
-    ) {
-      // if (this.lang === "en") {
+    // use shortened month names such as "Jan".
+    const inMonthString =
+      this.lang === 'en' && useShortMonthName
+        ? Lang[this.lang].shortMonthNames[inMonth]
+        : Lang[this.lang].monthNames[inMonth]
 
-      // use shortened month names such as "Jan".
-      if (this.lang === 'en' && useShortMonthName === true) {
-        inMonth = this.i18n('shortMonthNames')[inMonth]
-      } else {
-        inMonth = this.i18n('monthNames')[inMonth]
-      }
-      // }
-    }
-
-    let returnStr = this.i18n('dateFormat', [inMonth, inDay, inYear])
+    let returnStr = this.i18n('dateFormat', [
+      inMonthString,
+      inDay.toString(),
+      inYear.toString()
+    ])
 
     return returnStr
   }
-
-  // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-  // i18nCurrency = function (inString) {
-  //     let returnStr = inString;
-
-  //     if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
-
-  //     if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
-  //         if (this.lang === "ko") {
-  //             returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
-  //         }
-  //     }
-  //     else {
-  //         this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
-  //     }
-
-  //     return returnStr;
-  // }
 
   // Toggling between languages.
   toggleLanguage() {
@@ -310,7 +294,46 @@ class Config {
   // =======================================================================
 
   //Setting to AsyncStorage regardless of its existence
-  setToStorage = function(keyToUpdate, valToUpdate) {
+  setArrayToStorage = (
+    keysToUpdate: AllAsyncKeys[],
+    valsToUpdate: string[]
+  ) => {
+    this.log(
+      3,
+      'Config: setToStorage: keyToUpdate:',
+      keysToUpdate,
+      'valToUpdate:',
+      valsToUpdate
+    )
+
+    return new Promise((resolve, reject) => {
+      // Prep the data for the multiSet.
+      let newArr = []
+      for (let i = 0; i < keysToUpdate.length; i++) {
+        newArr.push([keysToUpdate[i], '' + valsToUpdate[i]])
+      }
+      AsyncStorage.multiSet(newArr)
+        .then(() => {
+          this.log(5, 'Config: setToStorage: multiSet: then: SUCCESS.')
+          // Once Async is finished, then set the Config values.
+          keysToUpdate.forEach((keyToUpdate, i) => {
+            if (keyToUpdate === 'lang') {
+              this.lang = valsToUpdate[i] as SupportedLanguage
+            } else {
+              this[keyToUpdate] = valsToUpdate[i]
+            }
+          })
+          resolve()
+        })
+        .catch(error => {
+          this.log(1, 'Config: setToStorage: multiSet: CATCH: error:', error)
+          reject()
+        })
+    })
+  }
+
+  //Setting to AsyncStorage regardless of its existence
+  setToStorage = (keyToUpdate: AllAsyncKeys, valToUpdate: string) => {
     this.log(
       3,
       'Config: setToStorage: keyToUpdate:',
@@ -320,43 +343,25 @@ class Config {
     )
 
     return new Promise((resolve, reject) => {
-      if (typeof keyToUpdate === 'string') {
-        AsyncStorage.setItem(keyToUpdate, '' + valToUpdate)
-          .then(() => {
+      AsyncStorage.setItem(keyToUpdate, '' + valToUpdate)
+        .then(() => {
+          if (keyToUpdate === 'lang') {
+            this.lang = valToUpdate as SupportedLanguage
+          } else {
             this[keyToUpdate] = valToUpdate
-            this.log(5, 'Config: setToStorage: setItem: then: SUCCESS.')
-            resolve()
-          })
-          .catch(error => {
-            this.log(1, 'Config: setToStorage: setItem: CATCH: error:', error)
-            reject()
-          })
-      } else {
-        // Prep the data for the multiSet.
-        let newArr = []
-        for (let i = 0; i < keyToUpdate.length; i++) {
-          // this.log(5, "Config: setToStorage: multiSet: then: keyToUpdate:", keyToUpdate[i], "valToUpdate:", valToUpdate[i]);
-          newArr.push([keyToUpdate[i], '' + valToUpdate[i]])
-        }
-        AsyncStorage.multiSet(newArr)
-          .then(() => {
-            this.log(5, 'Config: setToStorage: multiSet: then: SUCCESS.')
-            // Once Async is finished, then set the Config values.
-            for (let i = 0; i < keyToUpdate.length; i++) {
-              this[keyToUpdate[i]] = valToUpdate[i]
-            }
-            resolve()
-          })
-          .catch(error => {
-            this.log(1, 'Config: setToStorage: multiSet: CATCH: error:', error)
-            reject()
-          })
-      }
+          }
+          this.log(5, 'Config: setToStorage: setItem: then: SUCCESS.')
+          resolve()
+        })
+        .catch(error => {
+          this.log(1, 'Config: setToStorage: setItem: CATCH: error:', error)
+          reject()
+        })
     })
   }
 
   // Using the API supplied profile data, set the Config properties.
-  setNonAsyncKeys(inProfile) {
+  setNonAsyncKeys(inProfile: {[k in NonAsyncKeys]: string}) {
     for (let i = 0; i < this.nonAsyncKeys.length; i++) {
       let thisProfileKey = this.nonAsyncKeys[i]
 
@@ -389,10 +394,10 @@ class Config {
   allPickedup = []
 
   // Components that want to know when new things come in. Should be populated with callbacks.
-  offersListUpdated = []
+  offersListUpdated: (() => void)[] = []
 
   // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
-  addOffersUpdatedListener = function(newListener) {
+  addOffersUpdatedListener = (newListener: () => void) => {
     this.log(3, 'Config: addOffersUpdatedListener: newListener:', newListener)
     // Toggle the existence of a listener within the offersListUpdated array.
     const idxListener = this.offersListUpdated.indexOf(newListener) // Check to see if the newListener is already in the offersListUpdated list.
@@ -412,7 +417,7 @@ class Config {
   }
 
   // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
-  removeOffersUpdatedListener = function(newListener) {
+  removeOffersUpdatedListener = (newListener: () => void) => {
     this.log(
       3,
       'Config: removeOffersUpdatedListener: newListener:',
@@ -439,7 +444,7 @@ class Config {
   }
 
   // Convenience function to notify everyone on the offersListUpdated list.
-  notifyOffersUpdatedListeners = function() {
+  notifyOffersUpdatedListeners = () => {
     this.log(3, 'Config: notifyOffersUpdatedListeners.')
     for (let i = 0; i < this.offersListUpdated.length; i++) {
       if (typeof this.offersListUpdated[i] === 'function') {
@@ -457,10 +462,10 @@ class Config {
   allSingles = []
 
   // Components that want to know when new things come in. Should be populated with callbacks.
-  templatesListUpdated = []
+  templatesListUpdated: (() => void)[] = []
 
   // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-  addTemplatesUpdatedListener = function(newListener) {
+  addTemplatesUpdatedListener = (newListener: () => void) => {
     this.log(
       3,
       'Config: addTemplatesUpdatedListener: newListener:',
@@ -484,7 +489,7 @@ class Config {
   }
 
   // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
-  removeTemplatesUpdatedListener = function(newListener) {
+  removeTemplatesUpdatedListener = (newListener: () => void) => {
     this.log(
       3,
       'Config: removeTemplatesUpdatedListener: newListener:',
@@ -511,11 +516,11 @@ class Config {
   }
 
   // Convenience function to notify everyone on the templatesListUpdated list.
-  notifyTemplatesUpdatedListeners = function(listShouldReset) {
+  notifyTemplatesUpdatedListeners = () => {
     this.log(3, 'Config: notifyTemplatesUpdatedListeners.')
     for (let i = 0; i < this.templatesListUpdated.length; i++) {
       if (typeof this.templatesListUpdated[i] === 'function') {
-        this.templatesListUpdated[i](listShouldReset)
+        this.templatesListUpdated[i]()
       }
     }
   }
@@ -528,10 +533,10 @@ class Config {
   numNewSold = 0
 
   // Components that want to know when new things come in. Should be populated with callbacks.
-  newSoldListUpdated = []
+  newSoldListUpdated: (() => void)[] = []
 
   // Convenience function to add to newSoldListUpdated. The newListeners should be handlers (functions!).
-  addNewSoldUpdatedListener = function(newListener) {
+  addNewSoldUpdatedListener = (newListener: () => void) => {
     this.log(3, 'Config: addNewSoldUpdatedListener: newListener:', newListener)
     // Toggle the existence of a listener within the newSoldListUpdated array.
     const idxListener = this.newSoldListUpdated.indexOf(newListener) // Check to see if the newListener is already in the newSoldListUpdated list.
@@ -551,7 +556,7 @@ class Config {
   }
 
   // Convenience function to remove from newSoldListUpdated. The newListeners should be handlers (functions!).
-  removeNewSoldUpdatedListener = function(newListener) {
+  removeNewSoldUpdatedListener = (newListener: () => void) => {
     this.log(
       3,
       'Config: removeNewSoldUpdatedListener: newListener:',
@@ -578,7 +583,7 @@ class Config {
   }
 
   // Convenience function to notify everyone on the newSoldListUpdated list.
-  notifyNewSoldUpdatedListeners = function() {
+  notifyNewSoldUpdatedListeners = () => {
     this.log(3, 'Config: notifyNewSoldUpdatedListeners.')
     for (let i = 0; i < this.newSoldListUpdated.length; i++) {
       if (typeof this.newSoldListUpdated[i] === 'function') {
@@ -593,44 +598,14 @@ class Config {
 
   // Considating all logging here to allow for custom handling of logging.
   // TODO: Maybe add file logging for production? Maybe send errors to API for remote diagnosis?
-  log = function(inLevel, ...inMessage) {
+  log = (inLevel: 0 | 1 | 2 | 3 | 4 | 5, ...inMessage: any[]) => {
     if (inLevel <= this.LOG_LEVEL) {
       console.log(...inMessage)
     }
   }
 
-  // Simple existence checking for a property inside an object, and the property is not null.
-  // If the second parameter is left out, Config object is assumed.
-  exists(inProp, inObj) {
-    // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
-
-    if (arguments.length === 1) {
-      inObj = this
-    } // Default the second parameter, if it is missing.
-
-    if (
-      typeof inObj !== 'undefined' &&
-      inObj !== null &&
-      inObj.hasOwnProperty(inProp) &&
-      typeof inObj[inProp] !== 'undefined' &&
-      inObj[inProp] !== null
-    ) {
-      // Special check for strings -- make sure they have a non-blank value!
-      if (typeof inObj[inProp] === 'string') {
-        if (inObj[inProp] !== '') {
-          return true
-        }
-      } else {
-        return true
-      }
-    }
-
-    // Any other case...
-    return false
-  }
-
   // Just returns a date in the ISO (YYYY-MM-DD) format.
-  getStandardDate(inDate) {
+  getStandardDate(inDate?: Date) {
     if (typeof inDate === 'undefined') {
       inDate = new Date()
     }
@@ -653,7 +628,7 @@ class Config {
   }
 
   // Returns a date object with the time string specified.
-  getDateWithTime(inTimeStr) {
+  getDateWithTime(inTimeStr: any) {
     let newDate = new Date()
 
     if (
@@ -673,20 +648,10 @@ class Config {
   }
 
   /**
-   * @param {string} UTCTimeStr : "YYYY-MM-DD hh:mm:ss"
-   * @description : convert UTC time to local time
-   */
-  convertUTCDateToLocalDate(UTCTimeStr) {
-    // Datetime string from the server is in UTC but the app assumes it's local time
-    // So you have to add time zone first and then format it into ISO8601.
-    return new Date(UTCTimeStr.trim().replace(' ', 'T') + 'Z').toJSON()
-  }
-
-  /**
    * @param {string} dateString
    * @description : convert ISO8601 date to SQL format one
    */
-  convertISO8601ToSQLDate(dateString) {
+  convertISO8601ToSQLDate(dateString: any) {
     this.log(5, 'Config: convertISO8601ToSQLDate: dateString', dateString)
     let dateObj = new Date(dateString)
     return dateObj
@@ -795,7 +760,7 @@ class Config {
         product_name: 'Hot Dog',
         original_price: 5000,
         sale_price: 3000,
-        discount: parseInt((3000 / 5000) * 100, 10),
+        discount: (3000 / 5000) * 100,
         unit: '1',
         pickup_start_time: '19:00',
         pickup_end_time: '22:00',
@@ -807,7 +772,7 @@ class Config {
         product_name: 'Chocolate',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100, 10),
+        discount: (6000 / 15000) * 100,
         unit: '1 kg',
         pickup_start_time: '20:00',
         pickup_end_time: '22:00',
@@ -831,7 +796,7 @@ class Config {
         product_name: 'Hamburger',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100, 10),
+        discount: (6000 / 15000) * 100,
         unit: '1',
         pickup_start_time: '19:30',
         pickup_end_time: '22:00',
@@ -891,7 +856,7 @@ class Config {
         product_name: 'Hododuk',
         original_price: 5000,
         sale_price: 3000,
-        discount: parseInt((3000 / 5000) * 100, 10),
+        discount: (3000 / 5000) * 100,
         unit: '1',
         pickup_start_time: '19:00',
         pickup_end_time: '22:00',
@@ -903,7 +868,7 @@ class Config {
         product_name: 'Jokbal',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100, 10),
+        discount: (6000 / 15000) * 100,
         unit: '1 kg',
         pickup_start_time: '20:00',
         pickup_end_time: '22:00',
@@ -927,7 +892,7 @@ class Config {
         product_name: 'Dupbap',
         original_price: 15000,
         sale_price: 6000,
-        discount: parseInt((6000 / 15000) * 100, 10),
+        discount: (6000 / 15000) * 100,
         unit: '1',
         pickup_start_time: '19:30',
         pickup_end_time: '22:00',

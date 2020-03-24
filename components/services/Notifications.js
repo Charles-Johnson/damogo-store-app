@@ -225,76 +225,73 @@ class Notifications {
       inNotification
     )
     if (typeof inNotification !== 'undefined' && inNotification !== null) {
-      // Config.log(5, 'unpackNotification: Notification Received!');
       /* eslint no-underscore-dangle: 0 */
 
-      if (Config.exists('_data', inNotification)) {
-        if (Config.exists('type', inNotification._data)) {
-          if (inNotification._data.type === 'NEWORDER') {
-            Alert.alert(
-              Config.i18n('notificationsSoldOfferTitle'),
-              Config.i18n('notificationsSoldOfferText'),
-              [
-                {
-                  text: Config.i18n('alertCancel'),
-                  onPress: () => {
-                    Config.log(
-                      5,
-                      'Notifications: unpackNotification: alert: CANCELLED.'
-                    )
+      if (inNotification._data && inNotification._data.type) {
+        if (inNotification._data.type === 'NEWORDER') {
+          Alert.alert(
+            Config.i18n('notificationsSoldOfferTitle'),
+            Config.i18n('notificationsSoldOfferText'),
+            [
+              {
+                text: Config.i18n('alertCancel'),
+                onPress: () => {
+                  Config.log(
+                    5,
+                    'Notifications: unpackNotification: alert: CANCELLED.'
+                  )
 
-                    ApiConn.getNumSoldOffers()
-                  }
-                },
-                {
-                  text: Config.i18n('alertOk'),
-                  onPress: () => {
-                    ApiConn.getListOfOffers(new Date(), []) // Force getting new orders.
-
-                    Config.mainNavigation.navigate(
-                      'AllOffers'
-                      // "OrderDetail",
-                      // {
-                      //     store_id: inNotification._data.store_id,
-                      //     product_id: inNotification._data.product_id,
-                      //     order_id: inNotification._data.order_id,
-                      // }
-                    )
-                  }
+                  ApiConn.getNumSoldOffers()
                 }
-              ]
-            )
-          } // type === "NEWSALE"
-          // else if (inNotification._data.type === "CANCELLED") {
-          //     Alert.alert(
-          //         Config.i18n("notificationsCancelledTitle"),
-          //         Config.i18n("notificationsCancelledText"),
-          //         [
-          //             {
-          //                 text: Config.i18n("alertCancel"),
-          //                 onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-          //             },
-          //             {
-          //                 text: Config.i18n("notificationsCancelledButton"),
-          //                 onPress: () => {
-          //                     // console.log('what is going on?', this.props.navigation);
-          //                     // navigatorService.navigate('TalkOrAlarm', {
-          //                     //     imagePath,
-          //                     //     rtsp
-          //                     // })
-          //                     Config.mainNavigation.navigate(
-          //                         "OrderDetail",
-          //                         {
-          //                             store_id: inNotification._data.store_id,
-          //                             product_id: inNotification._data.product_id,
-          //                             order_id: inNotification._data.order_id,
-          //                         })
-          //                 }
-          //             }
-          //         ],
-          //     );
-          // }  // type === "CANCELLED"
-        } // type
+              },
+              {
+                text: Config.i18n('alertOk'),
+                onPress: () => {
+                  ApiConn.getListOfOffers(new Date(), []) // Force getting new orders.
+
+                  Config.mainNavigation.navigate(
+                    'AllOffers'
+                    // "OrderDetail",
+                    // {
+                    //     store_id: inNotification._data.store_id,
+                    //     product_id: inNotification._data.product_id,
+                    //     order_id: inNotification._data.order_id,
+                    // }
+                  )
+                }
+              }
+            ]
+          )
+        } // type === "NEWSALE"
+        // else if (inNotification._data.type === "CANCELLED") {
+        //     Alert.alert(
+        //         Config.i18n("notificationsCancelledTitle"),
+        //         Config.i18n("notificationsCancelledText"),
+        //         [
+        //             {
+        //                 text: Config.i18n("alertCancel"),
+        //                 onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+        //             },
+        //             {
+        //                 text: Config.i18n("notificationsCancelledButton"),
+        //                 onPress: () => {
+        //                     // console.log('what is going on?', this.props.navigation);
+        //                     // navigatorService.navigate('TalkOrAlarm', {
+        //                     //     imagePath,
+        //                     //     rtsp
+        //                     // })
+        //                     Config.mainNavigation.navigate(
+        //                         "OrderDetail",
+        //                         {
+        //                             store_id: inNotification._data.store_id,
+        //                             product_id: inNotification._data.product_id,
+        //                             order_id: inNotification._data.order_id,
+        //                         })
+        //                 }
+        //             }
+        //         ],
+        //     );
+        // }  // type === "CANCELLED"
       } // _data
     }
   }

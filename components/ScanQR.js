@@ -65,7 +65,7 @@ export default class ScanQR extends React.Component {
       // Quickly handle duplicate events.
       this.readyForNewBarCode = false
 
-      if (Config.exists('data', evt)) {
+      if (evt.data) {
         Config.log(5, 'ScanQR: handleBarCodeRead: data:', evt.data)
 
         this.setState({refreshing: true})
@@ -84,7 +84,7 @@ export default class ScanQR extends React.Component {
           )
         }
 
-        if (jsonObj !== null && Config.exists('receipt_code', jsonObj)) {
+        if (jsonObj !== null && jsonObj.receipt_code) {
           // QR Code needs to contain JSON and a receipt_code property.
           this.markPickedUp(jsonObj.receipt_code)
         } else {

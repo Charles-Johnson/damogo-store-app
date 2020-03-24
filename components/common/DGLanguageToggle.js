@@ -11,7 +11,7 @@ export default class DGLanguageToggle extends React.Component {
 
     Config.toggleLanguage()
       .then(() => {
-        if (Config.exists('onToggle', this.props)) {
+        if (this.props.onToggle) {
           this.props.onToggle()
         }
         // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
