@@ -1,4 +1,4 @@
-type SupportedLanguage = 'en' | 'ko'
+type SupportedLanguage = 'en' | 'ko' | 'id'
 
 type StringKey =
   | 'name'
@@ -943,6 +943,339 @@ const lang: {
     updateOptionalUpdateMessage:
       'An update is available. Would you like to install it?',
     updateTitle: 'Update available'
+  },
+  id: {
+    name: 'INDONESIAN',
+    linkSNSFacebook: 'https://www.facebook.com/DamoGOIndonesia/',
+    linkSNSInstagram: 'https://instagram.com/damogo_id',
+    // General
+    alertCancel: 'Batalkan',
+    alertDiscard: 'Discard',
+    alertSave: 'SIMPAN',
+    alertSubmit: 'SUBMIT',
+    alertDelete: 'HAPUS',
+    alertOk: 'OK',
+    timePM: 'PM',
+    timeAM: 'AM',
+    dateFormat: '{{0}} {{1}}, {{2}}',
+    timeFormat: '{{0}}:{{1}} {{2}}',
+    currencyFormat: '₩{{0}}',
+    monthNames: [
+      'Januari',
+      'Februari',
+      'Maret',
+      'April',
+      'Mei',
+      'Juni',
+      'Juli',
+      'Agustus',
+      'September',
+      'Oktober',
+      'November',
+      'Desember'
+    ],
+    shortMonthNames: [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Des'
+    ],
+    itemStates: {S: 'Terjual', U: 'Belum Laku', P: 'Picked Up'},
+    alertServerErrorTitle: 'Mohon maaf!',
+    alertServerErrorText:
+      'Saat ini kami mengalami masalah dengan server kami kak. Tolong coba lagi ya!',
+    // Splash
+    logoTagLine: 'Create taste, not waste.',
+    // Login
+    signInText: 'Masuk dengan akun saat ini',
+    placeholderId: 'ID',
+    placeholderEmail: 'Email',
+    placeholderPassword: 'Kata sandi',
+    forgotPassword: 'Lupa kata sandi kak?',
+    buttonSignin: 'MASUK',
+    disclaimer1: 'Dengan membuat akun DamoGO, kakak menyetujui',
+    disclaimer2a: 'ketentuan',
+    termsAndConditions: 'Terms of Use',
+    disclaimer2b: 'dan',
+    privacyPolicy: 'Privacy Policy kami',
+    signupWith: 'Daftar dengan',
+    viewWithoutLogin: 'Lihat makanan tanpa login',
+    alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',
+    alertSessionErrorText:
+      'Ada masalah dengan login atau sesi kakak deh. Tolong coba login kembali',
+    alertAlreadyRegisteredTitle: 'Sudah terdaftar dalam app kami?',
+    alertAlreadyRegisteredText:
+      'Tolong langsung menghubungi tim DamoGO untuk mengkonfirmasi akun kakak ya. \n For Debug: {{0}}',
+    alertBadLoginTitle: 'Kesalahan kata sandi atau nama akun kak!',
+    alertBadLoginText: 'Mohon coba lagi atau kontak customer support kami.',
+    alertLoginErrorTitle: 'Masalah dalam login!',
+    alertLoginErrorText: 'Yha, ga ada koneksi internet.. coba lagi deh kak.',
+    loginPrivacyText1: 'Dengan mendaftarkan akun ini kakak menyetujui ',
+    loginPrivacyText2: 'Privacy Policy kami',
+    loginPrivacyText3: '.',
+    // Carousel
+    slideOneTitle:
+      'TINGKATKAN PENJUALAN\ndan kurangi biaya tidak perlu yang terbuang!',
+    slideOneText:
+      'Jual kembali makanan belum laku\nyang hampir terbuang dan\nkurangi cost beserta food waste bersama kami!',
+    slideTwoTitle: 'RAIH CUSTOMER BARU',
+    slideTwoText:
+      'Tingkatkan exposure gerai dan\nuser menggunakan aplikasi kami.',
+    slideThreeTitle: 'FREE MARKETING',
+    slideThreeText:
+      'Dapatkan promosi lebih melalui akun sosial media kami\nadan channel media lain.\n\nPerkuat branding gerai kamu dengan\nmenunjukkan ke publik bahwa kamu\npeduli terhadap food waste dan sustainability,\nserta bertanggung jawab sebagai owner usaha F&B.',
+    slideFourTitle: 'TANPA RISK SAMA SEKALI',
+    slideFourText:
+      'Gratis biaya pendaftaran, tidak ada biaya bulanan, tidak\nada syarat minimum, tidak ada biaya yang tersembunyi,\ndan kamu bisa cancel kapanpun!',
+    slideSkip: 'Lewati',
+    slideDone: 'Selesai',
+    // SlideDrawer
+    drawerItemOffersTabs: 'Upload saya',
+    drawerItemProfile: 'Profil',
+    drawerItemSuppliesTitle: 'SUPPLIES',
+    drawerItemSuppliesReorder: 'Order Supplies kembali',
+    drawerItemSuppliesHistory: 'History pemesanan supplies',
+    drawerItemSettings: 'Settings',
+    drawerItemCustomerSupport: 'Customer Support',
+    drawerItemHowToUse: 'Cara memakai',
+    drawerItemFaq: 'FAQ',
+    drawerItemTermsConditions: 'Terms & Conditions',
+    drawerItemCloseAll: 'Sold Out',
+    drawerItemSignOut: 'Keluar',
+    drawerSNSTitle: 'Cari kami juga di...',
+    // All Offers
+    offersNoUnsoldToday: 'Dapatkan uang lebih dengan upload makanan kamu yuk!',
+    alertEditConfirmTitle: 'Konfirmasi jumlah item',
+    alertEditConfirmText:
+      'Apa kamu yakin akan menjual {{0}} ini sebanyak {{1}}?',
+    alertEditSuccessTitle: 'Berhasil!',
+    alertEditSuccessText: 'Jumlah item kakak berhasil ter-update!',
+    alertConfirmCloseTitle: 'Konfirmasi',
+    alertConfirmCloseText:
+      'Apa kamu yakin ingin MENGHAPUS DAN MEMBATALKAN semua menu yang belum laku?',
+    alertCloseSuccessTitle: 'Sukses!',
+    alertCloseSuccessText: 'Sudah dibatalkan ya kak!',
+    modalEditTotalQty: 'Berapa banyak TOTAL {{0}} untuk DIJUAL? (1-99)',
+    modalEditSellBy: 'Sampai tanggal berapa item ini akan available?',
+    // All Templates
+    allTemplatesTitle: 'Setup produk kamu',
+    allTemplatesPortion: 'PORSI',
+    allTemplatesItem: 'ITEM',
+    allTemplatesNewTemplate: 'Buat Template Baru',
+    alertAddOfferTitle: 'Konfirmasi',
+    alertAddOfferText: 'Apa kamu yakin akan menjual {{0}} ini sebanyak {{1}}?',
+    alertAddSuccessTitle: 'Sukses!',
+    alertAddSuccessText: 'Item baru kamu telah berhasil diupload!',
+    alertConfirmNoNewTitle: 'Konfirmasi',
+    alertConfirmNoNewText: 'Tidak ada item baru nih kak ☹.',
+    // Edit Templates
+    editTemplatesTitleNew: 'Buat Template Baru',
+    editTemplatesTitleEdit: 'Edit Template',
+    editTemplatesTitlePortion: 'Template',
+    editTemplatesTitleItem: 'Item',
+    editTemplatesNamePlaceholder: 'Nama',
+    editTemplatesDescPlaceholder: 'Deskripsi produk (max 200 karakter.)',
+    editTemplatesOriginalPlaceholder: 'Harga Asli',
+    editTemplatesSalePlaceholder: 'Harga Sale',
+    editTemplatesDiscountPlaceholder: 'Diskon',
+    editTemplatesCustomPlaceholder: 'Tolong masukkan custom unit.',
+    editTemplatesPickupTimes: 'Waktu Pick Up',
+    editTemplatesSellByDate: 'Sell-By Date',
+    editTemplatesSaveButton: 'SIMPAN TEMPLATE',
+    editTemplatePickerPlaceholder: 'Pilih unit...',
+    alertNewPickupTitle: 'Pickup Time',
+    alertNewPickupText:
+      ' Sepertinya ini pertama kalinya kakak memasukkan waktu pick up. Apakah kakak ingin menyimpan waktu ini dan menggunakannya sebagai nilai default di template selanjutnya?',
+    alertCheckInputsTitle: 'Tolong cek nilai input ya kak.',
+    alertCheckInputsText: 'Cek input kakak terus coba lagi ya.',
+    alertDeleteTemplateTitle: 'Hapus Template',
+    alertDeleteTemplateText: 'Kakak yakin ingin menghapus template ini?',
+    alertMoreDiscountTitle: 'ERROR!',
+    alertMoreDiscountText: 'Nilai diskon item harus 50% atau lebih ya!',
+    alertCheckSellByDateTitle: 'Sell-By Date',
+    alertCheckSellByDateText:
+      'Sell-By date harus di set minimal 10 menit atau lebih ya kak',
+    unitOptions: {
+      grams: 'Gram',
+      small: 'Kecil',
+      medium: 'Sedang',
+      large: 'Besar',
+      regular: 'Regular',
+      ml: 'mL',
+      pieces: 'Satuan(s)',
+      cups: 'Gelas(s)',
+      bottles: 'Botol(s)',
+      packs: 'Pack(s)',
+      boxes: 'Box(es)',
+      sets: 'Set(s)',
+      portions: 'Porsi(s)',
+      bunches: 'Slice(es)',
+      cake: 'Potong(s)',
+      sandwiches: 'Roti(es)',
+      custom: 'Buat sendiri'
+    },
+    today: 'Sell-by date hari ini',
+    // Offer Details
+    offerDetailsHeader: 'Detail Item',
+    offerDetailsMarkPickedupTitle: 'Picked Up',
+    offerDetailsMarkPickedupText:
+      'Kakak yakin untuk menandai item ini Picked Up?',
+    offerDetailCancelTitle: 'Batalkan Penjualan',
+    offerDetailCancelText:
+      'Kakak yakin ingin membatalkan dan menghapus item ini? Notifikasi makanan akan kami send ke customer.',
+    offerDetailCustomer: 'Customer',
+    offerDetailSold: 'TERJUAL',
+    offerDetailPickedUp: 'PICKED UP',
+    offerDetailPickedUpButton: 'Tandai Picked Up',
+    offerDetailCancelButton: 'Batalkan Penjualan',
+    offerDetailPrices: 'Harga',
+    offerDetailOriginal: 'Asli',
+    offerDetailDiscount: 'Diskon',
+    offerDetailSale: 'TERJUAL!',
+    offerDetailPickUp: 'Pick Up',
+    offerQtyAndPrice: 'Total Harga: {{0}}x {{1}} = {{2}}',
+    offerDate: 'Tanggal Offer',
+    offerSellByDate: 'Sell-By Date',
+    // Profile
+    placeholderName: 'Nama',
+    placeholderPhone: 'Phone',
+    buttonSaveProfile: 'SIMPAN PROFIL',
+    selectImage: 'Pilih gambar',
+    profileName: 'Nama',
+    profileOwner: 'Owner',
+    profileDesc: 'Deskripsi',
+    profileAddress: 'Alamat',
+    profilePhone: 'Phone',
+    profileHomepage: 'Web',
+    profileOpenDays: 'Hari',
+    profileOpenHours: 'Jam',
+    profileNamePlaceholder: 'Nama',
+    profileOwnerPlaceholder: 'Isi Nama Owner',
+    profileAddressPlaceholder: 'Isi Alamat Gerai',
+    profileDescPlaceholder: 'Tolong isi deskripsi item (max 200 karakter.)',
+    profilePhonePlaceholder: '(eg. +62 69696969)',
+    profileHomepagePlaceholder: 'Isi alamat homepage gerai.',
+    profileOpenDaysPlaceholder: '(eg. Senin-Sabtu, Kami dan Jumat)',
+    profileOpenHoursPlaceholder: '(eg. 10:00-22:00)',
+    alertChangesMadeTitle: 'Simpan perubahan?',
+    alertChangesMadeText:
+      'Perubahan berhasil tersimpan. Kakak yakin ingin kembali ke layar sebelumnya?',
+    alertProfileSavedTitle: 'Profil berhasil tersimpan',
+    alertProfileSavedText: 'Data kamu berhasil tersimpan kak!',
+    alertProfileDescTooLongTitle: 'Deskripsi produk terlalu panjang!',
+    alertProfileDescTooLongText:
+      'Deskripsi maksimal 200 karakter. Tolong edit dan coba kembali kak.',
+    alertNoChangesTitle: 'Tidak ada perubahan',
+    alertNoChangesText: 'Tidak ada perubahan dalam deskripsi.',
+    // DGUploadedImage
+    popupTitleSelectImage: 'Pilih gambar',
+    // Sign Out
+    signOutConfirmTitle: 'Keluar?',
+    signOutConfirmText: 'Kakak yakin ingin keluar dari merchant app?',
+    signOutOK: 'KELUAR',
+    // Reorder Supplies
+    reorderSuppliesTitle: 'Order Supplies kembali',
+    reorderSubmitButton: 'SUBMIT ORDER',
+    alertSubmitOrderTitle: 'Submit pemesanan produk?',
+    alertSubmitOrderText: 'Kakak yakin ingin memesan produk ini?',
+    alertSubmitEmptyTitle: 'Tidak ada order',
+    alertSubmitEmptyText:
+      'Tidak ada item terpilih untuk order. Tolong cek dan coba lagi ya kak',
+    allSupplies: {
+      forks: 'Garpu',
+      spoons: 'Sendok',
+      chopsticks: 'Sumpit',
+      foodContainers: 'Kontainer Makanan',
+      bags: 'Tas Belanja',
+      soupBowls: 'Mangkok Sup'
+    },
+    // Order Confirmation
+    orderConfirmTitle: 'Konfirmasi Order',
+    orderText: 'Order',
+    orderSupplyFiltersTitle: 'Filter',
+    orderSupplyFiltersDate: 'TANGGAL',
+    orderSupplyFiltersType: 'TIPE',
+    orderSupplyFiltersForward: 'URUTKAN TERTUA',
+    orderSupplyFiltersReverse: 'URUTKAN TERBARU',
+    orderSupplyFiltersForks: 'GARPU',
+    orderSupplyFiltersSpoons: 'SENDOK',
+    orderSupplyFiltersChopsticks: 'SUMPIT',
+    orderSupplyFiltersContainers: 'KONTAINER MAKANAN',
+    orderSupplyFiltersBags: 'TAS BELANJA',
+    orderSupplyFiltersBowls: 'MANGKOK SUP',
+    alertCameraPermissionTitle: 'Izin menggunakan kamera',
+    alertCameraPermissionText:
+      'Kami membutuhkan izin kakak untuk menggunakan kamera.',
+    // Notifications
+    notificationsSoldOfferTitle: 'Item Telah Terjual!',
+    notificationsSoldOfferText:
+      'Item berhasil terjual kak. Klik OK untuk melihat item.',
+    // Scan QR Code
+    scanQRCodeTitle: 'Scan QR Code',
+    scanQRInvalidCodeTitle: 'Invalid QR Code',
+    scanQRInvalidCodeText:
+      'Unfortunately, this is not a valid Damogo QR order code. Please try another code.',
+    scanQRSuccessTitle: 'SUCCESS!',
+    scanQRSuccessText: 'Order was successfully marked as picked up!',
+    scanQRPickupErrorTitle: 'SORRY!',
+    scanQRPickupErrorText: 'There are no open orders with this id.',
+    // Settings
+    settingsLanguageTitle: 'BAHASA',
+    settingsLanguageText: 'Ubah bahasa ke:',
+    settingsNotificationsTitle: 'NOTIFIKASI',
+    settingsNotificationsEnable: 'Mengirimkan notifikasi baru untuk customer.',
+    settingsNotificationsMute: 'Mute pemberitahuan notifikasi.',
+    settingsDefaultPickupTitle: 'DEFAULT JAM PICKUP',
+    settingsChangePasswordTitle: 'GANTI KATA SANDI',
+    settingsChangePasswordText: 'Kata sandi minimum 6 karakter.',
+    settingsChangePasswordOld: 'Kata sandi awal',
+    settingsChangePasswordNew: 'Kata sandi baru',
+    settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
+    settingsChangePasswordButton: 'SIMPAN PASSWORD',
+    // Terms and Conditions
+    howToUseQuestion1:
+      ' Mengunggah makanan belum laku untuk dibeli oleh pengguna app DamoGO:',
+    howToUseAnswer1:
+      '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Pilih template yang sudah ada untuk item itu (jika itu adalah item baru tanpa template yang sudah ada, masuk ke nomor 2 di bawah)\n3. Klik “+” dalam item makanan\n4. Pilih jumlah item yang tersedia untuk diunggah ke dalam app\n5. Klik “ok” dan konfirmasi dengan klik “submit”\n6. Kakak akan melihat item makanan di layar beranda/ unggahan dalam kolom “belum laku”\n7. Jika Anda perlu mengedit waktu pickup, harga dan / atau jumlah diskon, klik ikon edit untuk melakukan perubahan',
+    howToUseQuestion2:
+      ' Membuat template item baru tanpa template yang sudah dibuat sebelumnya:',
+    howToUseAnswer2:
+      '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Klik “new template” di kolom atas\n3. Input nama item makanan (ex. “bakso telur jumbo”, “nasi goreng sapi”, dll.), pilih unit measurement (opsional), dan deskripsi produk (opsional). Masukkan harga asli dan harga diskon EITHER% baru (pilih 1 saja). Pilih rentang waktu pengambilan yang Anda inginkan agar pelanggan mengambil item makanan. Masukkan penjualan berdasarkan tanggal jika perlu (opsional).\n4. Simpan item makanan dan lihat pada #1 di atas ',
+    howToUseQuestion3:
+      ' Ketika seorang pelanggan melakukan pembelian salah satu item Anda di aplikasi DamoGO:',
+    howToUseAnswer3:
+      '1. Anda akan melihat pembelian di bawah bagian "terjual" di layar beranda \n2. Jika perlu, siapkan barang untuk diambil oleh pelanggan ketika pick up ke gerai Anda ',
+    howToUseQuestion4:
+      ' Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli:',
+    howToUseAnswer4:
+      '1. Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli \n2. Mintalah untuk melihat tanda terima pelanggan di aplikasi DamoGO pada ponsel cerdas pelanggan\n3. Pada tanda terima, geser bilah penggeser yang bertuliskan "Geser-geser untuk mengonfirmasi pengambilan" ke kanan\n4. Jika perlu, masukkan transaksi pada POS toko Anda\n5 Berikan pelanggan makanan lezat Anda!',
+    howToUseQuestion5: 'Order supplies baru (jika dibutuhkan):',
+    howToUseAnswer5:
+      '1. Buka kolom menu di kiri atas aplikasi dan klik “Reorder Supplies”\n2. Pilih jumlah dari setiap item yang ingin Anda pesan \n3. Klik “submit order” - Anda akan melihat riwayat pesanan di bawah “Supplies Order History”',
+    signupCheckPasswordTitle: 'Cek kata sandi',
+    signupPasswordLength: 'Kata sandi tidak boleh lebih dari 8 karakter.',
+    signupPasswordMismatch: 'Kata sandi tidak match kak ☹.',
+    // howToUse: "1) Mengunggah item makanan berlebih untuk dibeli oleh pengguna DamoGO: \n    a) Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n    b) Pilih template yang ada untuk item itu (jika itu adalah item baru tanpa pra Template yang ada pergi ke kolom 2 di bawah) \n    c) Klik "+" pada item makanan \n    d) Pilih jumlah item yang tersedia untuk diunggah \n     e) Klik "ok" dan konfirmasikan dengan mengklik "kirim" \n    f) Anda akan melihat item di layar beranda / unggahan saya di bawah "tidak terjual" \n    g) Jika Anda perlu mengedit waktu penjemputan, harga dan / atau jumlah diskon, klik ikon edit untuk melakukan perubahan \n \n    2) Membuat merek templat item baru tanpa templat yang sudah ada sebelumnya: \n    a) Buka aplikasi dan klik ikon menu makanan di kanan bawah \n    b) Klik "templat baru" di atas \n    c) Masukkan nama item (misal "bakso jumbo super", "makan buffet daging sapi", dll.), pilih satuan pengukuran (opsional), dan deskripsi (opsional). Masukkan harga asli dan diskon EITHER% baru (pilih 1 saja). Pilih rentang waktu pengambilan yang Anda inginkan agar pelanggan mengambil item. Masukkan penjualan berdasarkan tanggal jika perlu (opsional). \n    d) Simpan item dan lihat # 1 di atas \ n \ n3) Ketika pelanggan melakukan pembelian salah satu item Anda di aplikasi DamoGO: \n    a) Anda akan melihat pembelian di bawah bagian "terjual" pada layar beranda \n    b) Jika perlu, siapkan barang untuk diambil pelanggan \n\n    4) Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli \n    a) Minta untuk melihat tanda terima kode QR di aplikasi DamoGO di smartphone pelanggan \n    b) Pindai kode QR menggunakan aplikasi Anda di smartphone Anda - klik ikon kode QR di kanan atas aplikasi \n    c) Tanda terima pelanggan akan ditandai "ditebus" pada aplikasi mereka dan item secara otomatis akan menjadi ditandai sebagai "diambil" pada versi toko aplikasi Anda \n    d) Jika perlu, masukkan transaksi di toko Anda POS \n    e) Berikan pelanggan makanan lezat Anda! \n\n    5) Memesan persediaan baru (jika perlu) \n    a ) Buka bilah menu di kiri atas aplikasi dan klik "Susun Ulang Persediaan" \n    b) Pilih jumlah setiap item yang Anda inginkan untuk memesan \n    c) Klik “kirim pesanan” - Anda akan melihat riwayat pesanan di bawah “Riwayat Pesanan Persediaan” \n
+    // Customer Service
+    customerServiceText:
+      'Jika membutuhkan bantuan jangan sungkan untuk menghubungi tim kami kak!',
+    updateDescriptionPrefix: ' Deskripsi produk: ',
+    updateMandatoryContinueButtonLabel: 'Continue',
+    updateMandatoryUpdateMessage:
+      'App kami sedang di update dan butuh install fitur baru ya.',
+    updateOptionalIgnoreButtonLabel: 'Abaikan',
+    updateOptionalInstallButtonLabel: 'Install',
+    updateOptionalUpdateMessage:
+      'Update baru ada nih. Install biar makin lancar ya?',
+    updateTitle: 'Update baru ditemukan kak!'
   }
 }
 

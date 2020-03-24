@@ -52,6 +52,7 @@ export default class Carousel extends React.Component {
           alignItems: 'center'
         }}>
         <DGLanguageToggle
+          style={{margin: 20}}
           textStyle={{
             color: Styles.colors.textBlue,
             borderColor: Styles.colors.textBlue

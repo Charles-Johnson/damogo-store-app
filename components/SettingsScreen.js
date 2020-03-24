@@ -25,6 +25,7 @@ import LoadingPopup from './common/LoadingPopup'
 import Lang from './common/Lang'
 
 import ApiConn from './services/ApiConn'
+import DGLanguageToggle from './common/DGLanguageToggle'
 
 export default class SettingScreen extends React.Component {
   static navigationOptions = {header: null}
@@ -227,7 +228,7 @@ export default class SettingScreen extends React.Component {
         <Header style={styles.headerText} title={thisName} left="back" />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={styles.body}>
-            <View style={styles.languageWrapper}>
+            <View style={{elevation: 10, zIndex: 10}}>
               <DGText style={styles.sectionText}>
                 {Config.i18n('settingsLanguageTitle')}
               </DGText>
@@ -235,11 +236,7 @@ export default class SettingScreen extends React.Component {
                 <DGText style={styles.settingsText}>
                   {Config.i18n('settingsLanguageText')}
                 </DGText>
-                <TouchableOpacity onPress={() => this.toggleLanguage()}>
-                  <DGText style={styles.languageToggle}>
-                    {(Config.lang === 'en' ? Lang.ko : Lang.en).name}
-                  </DGText>
-                </TouchableOpacity>
+                <DGLanguageToggle />
               </View>
             </View>
             <View style={styles.notificationWrapper}>
@@ -470,7 +467,8 @@ const styles = StyleSheet.create({
     // backgroundColor: 'yellow',
   },
   settingsText: {
-    fontSize: 14
+    fontSize: 14,
+    flex: 1
   },
   settingsSwitchWrapper: {
     width: 60,
