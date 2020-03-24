@@ -1,6 +1,6 @@
-type SupportedLanguage = 'en' | 'ko'
+export type SupportedLanguage = 'en' | 'ko'
 
-type StringKey =
+export type StringKey =
   | 'name'
   | 'linkSNSFacebook'
   | 'linkSNSInstagram'

@@ -109,31 +109,6 @@ export default class AllOffers extends React.Component {
     this.setState({showingItems: tempStatuses}) // Reset the state.
   }
 
-  // async datePressed() {
-  //     Config.log(3, "AllOffers: datePressed.");
-  //     try {
-  //         const { action, year, month, day } = await DatePickerAndroid.open({
-  //             date: this.state.currentDate,
-  //             maxDate: new Date(),
-  //             mode: 'calendar',
-  //         });
-  //         if (action !== DatePickerAndroid.dismissedAction) {
-  //             this.setState({ currentDate: new Date(year, month, day) });  // Set the new date.
-
-  //             this.refreshList();  // Then get all the data again from the API.
-  //         }
-  //     }
-  //     catch ({ code, message }) {
-  //         Config.log(1, 'AllOffers: datePressed: Cannot open date picker:', message);
-  //     }
-  // }
-
-  // cameraPressed() {
-  //     Config.log(3, "AllOffers: cameraPressed.");
-
-  //     if (Config.exists('navigation', this.props)) this.props.navigation.navigate('ScanQR');
-  // }
-
   openOfferNumModal(inItem) {
     Config.log(3, 'AllOffers: openOfferNumModal: inItem:', inItem)
 
@@ -150,7 +125,7 @@ export default class AllOffers extends React.Component {
   openDetail(inItem) {
     Config.log(3, 'AllOffers: openDetail: inItem:', inItem)
 
-    if (Config.exists('navigation', this.props)) {
+    if (this.props.navigation) {
       this.props.navigation.navigate('OfferDetail', {item: inItem})
     }
   }
@@ -410,7 +385,7 @@ export default class AllOffers extends React.Component {
 
     let unitText = ''
     if (thisItem.item.unit !== '') {
-      if (Config.exists(thisItem.item.unit, Config.i18n('unitOptions'))) {
+      if (Config.i18n('unitOptions')[thisItem.item.unit]) {
         // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
         unitText = ' - ' + Config.i18n('unitOptions')[thisItem.item.unit]
       } else {
@@ -431,7 +406,7 @@ export default class AllOffers extends React.Component {
               <Image
                 style={Styles.common.itemPic}
                 source={
-                  Config.exists('image_path', thisItem.item)
+                  thisItem.item.image_path
                     ? {uri: Config.apiUrl + thisItem.item.image_path}
                     : Config.images.noFoodPic
                 }

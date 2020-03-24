@@ -13,8 +13,7 @@ export default class SplashScreen extends React.Component {
   async componentDidMount() {
     Config.log(3, 'SplashScreen: componentDidMount.')
 
-    let sessionToken = ''
-
+    let sessionToken
     // Just catching Config errors -- go to SlideShow on errors.
     try {
       sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
@@ -25,7 +24,7 @@ export default class SplashScreen extends React.Component {
 
     // If user has a session_token, but the getStoreProfile failed, it's probably a token problem. Go back to login.
     try {
-      if (sessionToken !== null && sessionToken !== '') {
+      if (sessionToken) {
         // See if there's already a sessionToken.
         Config.log(
           5,

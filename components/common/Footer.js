@@ -59,7 +59,7 @@ class Footer extends React.Component {
     }
 
     let closeButton = null
-    if (Config.exists('onCloseAll', this.props)) {
+    if (this.props.onCloseAll) {
       closeButton = (
         <TouchableOpacity
           style={styles.iconTextWrapper}
