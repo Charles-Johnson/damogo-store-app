@@ -294,7 +294,7 @@ export default class SettingScreen extends React.Component {
                     this.setState({pickupStartTimePicker: true})
                   }}>
                   <DGText style={[Styles.common.textInput, styles.inputTime]}>
-                    {Config.pickupStartTime !== ''
+                    {Config.pickupStartTime
                       ? Config.i18nTime(Config.pickupStartTime)
                       : ' '}
                   </DGText>
@@ -338,7 +338,7 @@ export default class SettingScreen extends React.Component {
                     this.setState({pickupEndTimePicker: true})
                   }}>
                   <DGText style={[Styles.common.textInput, styles.inputTime]}>
-                    {Config.pickupEndTime !== ''
+                    {Config.pickupEndTime
                       ? Config.i18nTime(Config.pickupEndTime)
                       : ' '}
                   </DGText>

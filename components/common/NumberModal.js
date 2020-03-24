@@ -30,20 +30,17 @@ export default class NumberModal extends React.Component {
 
   componentDidMount() {
     Config.log(3, 'NumberModal: componentDidMount.')
-    if (Config.exists('item', this.props)) {
+    if (this.props.item) {
       Config.log(
         5,
         'NumberModal: componentDidMount: this.props.item:',
         this.props.item
       )
       this.item = this.props.item
-      if (Config.exists('offer_qty', this.props.item)) {
+      if (this.props.item.offer_qty) {
         this.numItems = '' + this.props.item.offer_qty
       }
-      if (
-        Config.exists('showSellByDate', this.props) &&
-        this.props.showSellByDate === true
-      ) {
+      if (this.props.showSellByDate && this.props.showSellByDate === true) {
         let newSellByDate = this.setHoursAsPickupEnd(new Date())
         this.item.sell_by_date = newSellByDate.toJSON()
         Config.log(
@@ -64,7 +61,7 @@ export default class NumberModal extends React.Component {
     // default pickup_end_time is 22:00
     let hour = 22
     // parse hour from pickup_end_time in order to use it as a part of sell_by_date
-    if (Config.exists('pickup_end_time', this.props.item)) {
+    if (this.props.item.pickup_end_time) {
       hour = this.item.pickup_end_time.split(':')[0]
     }
     return new Date(dateObj.setHours(hour, 0, 0))
@@ -137,11 +134,7 @@ export default class NumberModal extends React.Component {
   }
 
   renderSellByDatePicker() {
-    if (
-      !Config.exists('showSellByDate', this.props) ||
-      (Config.exists('showSellByDate', this.props) &&
-        this.props.showSellByDate === false)
-    ) {
+    if (!this.props.showSellByDate) {
       return null
     }
 

@@ -8,7 +8,7 @@ import Config from './Config'
 export default class DGTextInput extends React.Component {
   render() {
     let leftMarginWrapper = null
-    if (Config.exists('icon', this.props)) {
+    if (this.props.icon) {
       leftMarginWrapper = (
         <View style={styles.iconWrapper}>
           <Text style={styles.icon}>{this.props.icon}</Text>
@@ -16,7 +16,7 @@ export default class DGTextInput extends React.Component {
       )
     }
 
-    if (Config.exists('addLeftMargin', this.props)) {
+    if (this.props.addLeftMargin) {
       if (typeof this.props.addLeftMargin === 'function') {
         leftMarginWrapper = this.props.addLeftMargin()
       } else {
@@ -25,7 +25,7 @@ export default class DGTextInput extends React.Component {
     }
 
     let rightMarginWrapper = null
-    if (Config.exists('addRightMargin', this.props)) {
+    if (this.props.addRightMargin) {
       if (typeof this.props.rightMarginWrapper === 'function') {
         rightMarginWrapper = this.props.addRightMargin()
       } else {

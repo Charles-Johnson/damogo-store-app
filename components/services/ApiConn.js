@@ -291,34 +291,18 @@ class ApiConn {
       route: 'save_template',
       session_id: Config.sessionToken,
       params: {
-        product_id: Config.exists('product_id', inObj) ? inObj.product_id : '',
-        product_name: Config.exists('product_name', inObj)
-          ? inObj.product_name
-          : '',
-        description: Config.exists('description', inObj)
-          ? inObj.description
-          : '',
-        product_type: Config.exists('product_type', inObj)
-          ? inObj.product_type
-          : '',
-        product_unit: Config.exists('product_unit', inObj)
-          ? inObj.product_unit
-          : '',
-        original_price: Config.exists('original_price', inObj)
-          ? inObj.original_price
-          : '',
-        sale_price: Config.exists('sale_price', inObj) ? inObj.sale_price : '',
-        discount: Config.exists('discount', inObj) ? inObj.discount : '',
-        pickup_start_time: Config.exists('pickup_start_time', inObj)
-          ? inObj.pickup_start_time
-          : '',
-        pickup_end_time: Config.exists('pickup_end_time', inObj)
-          ? inObj.pickup_end_time
-          : '',
-        sell_by_date: Config.exists('sell_by_date', inObj)
-          ? inObj.sell_by_date
-          : '',
-        image_path: Config.exists('image_path', inObj) ? inObj.image_path : ''
+        product_id: inObj.product_id || '',
+        product_name: inObj.product_name || '',
+        description: inObj.description || '',
+        product_type: inObj.product_type || '',
+        product_unit: inObj.product_unit || '',
+        original_price: inObj.original_price || '',
+        sale_price: inObj.sale_price || '',
+        discount: inObj.discount || '',
+        pickup_start_time: inObj.pickup_start_time || '',
+        pickup_end_time: inObj.pickup_end_time || '',
+        sell_by_date: inObj.sell_by_date || '',
+        image_path: inObj.image_path || ''
       }
     }
 
@@ -754,25 +738,16 @@ class ApiConn {
       route: 'update_store_profile',
       session_id: Config.sessionToken,
       params: {
-        // store_name: Config.exists('store_name', inObj) ? inObj.store_name : '',
-        owner_name: Config.exists('owner_name', inObj) ? inObj.owner_name : '',
-        description: Config.exists('description', inObj)
-          ? inObj.description
-          : '',
-        postal_address: Config.exists('postal_address', inObj)
-          ? inObj.postal_address
-          : '',
-        phone_num: Config.exists('phone_num', inObj) ? inObj.phone_num : '',
-        homepage: Config.exists('homepage', inObj) ? inObj.homepage : '',
-        open_hours: Config.exists('open_hours', inObj) ? inObj.open_hours : '',
-        open_days: Config.exists('open_days', inObj) ? inObj.open_days : '',
-        image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
-        pickup_start_time: Config.exists('pickup_start_time', inObj)
-          ? inObj.pickup_start_time
-          : '',
-        pickup_end_time: Config.exists('pickup_end_time', inObj)
-          ? inObj.pickup_end_time
-          : ''
+        owner_name: inObj.owner_name || '',
+        description: inObj.description || '',
+        postal_address: inObj.postal_address || '',
+        phone_num: inObj.phone_num || '',
+        homepage: inObj.homepage || '',
+        open_hours: inObj.open_hours || '',
+        open_days: inObj.open_days || '',
+        image_path: inObj.image_path || '',
+        pickup_start_time: inObj.pickup_start_time || '',
+        pickup_end_time: inObj.pickup_end_time || ''
       }
     }
 
@@ -905,7 +880,7 @@ class ApiConn {
   logout = function() {
     Config.log(3, 'ApiConn: logout: Config.sessionToken:', Config.sessionToken)
 
-    if (Config.exists('sessionToken')) {
+    if (Config.sessionToken) {
       // Assuming there is a session to logout of...
       const jsonObj = {
         id_token: Config.sessionToken
@@ -1027,7 +1002,7 @@ class ApiConn {
       notification_enable
     )
 
-    if (Config.exists('sessionToken')) {
+    if (Config.sessionToken) {
       // Assuming there is a session...
       const jsonObj = {
         route: 'change_notification',
@@ -1053,7 +1028,7 @@ class ApiConn {
   changeLanguage = function() {
     Config.log(3, 'ApiConn: changeLanguage: Config.lang:', Config.lang)
 
-    if (Config.exists('sessionToken')) {
+    if (Config.sessionToken) {
       // Assuming there is a session...
       const jsonObj = {
         route: 'change_language',
