@@ -457,13 +457,6 @@ export default class AllOffers extends React.Component {
   }
 
   render() {
-    console.log('Config', Config)
-    console.log('Config.allSold', Config.allSold)
-    console.log('Config.allUnsold', Config.allUnsold)
-    console.log('Config.allPickedup', Config.allPickedup)
-    Config.log(3, 'AllOffers: render.')
-    // Config.log(5, "AllOffers: render. this.state:", this.state);
-
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
 
