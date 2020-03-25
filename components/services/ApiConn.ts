@@ -3,10 +3,13 @@ import {Alert} from 'react-native'
 import Config from '../common/Config'
 import Notifications from './Notifications'
 
+type Upload = {offer_state: 'S' | 'U' | 'P'}
+type Template = {product_type: 'S' | 'P'}
+
 class ApiConn {
   // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
   // Returns a Promise from the JS fetch.
-  fetchJson = function(address, type, bodyObj) {
+  fetchJson = function(address: string, type: 'POST', bodyObj: object) {
     Config.log(3, 'ApiConn: fetchJson: address:', address, 'bodyObj:', bodyObj)
 
     return new Promise((resolve, reject) => {
@@ -84,7 +87,7 @@ class ApiConn {
   // S: Sold items
   // U: Unsold items
   // P: Picked-up items
-  getListOfOffers = function(inDate, inFilters) {
+  getListOfOffers = (inDate: Date, inFilters: []) => {
     Config.log(
       3,
       'ApiConn: getListOfOffers: inDate:',
@@ -102,41 +105,35 @@ class ApiConn {
         filter: inFilters
       }
     }
+    this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+      .then(result => {
+        Config.log(5, 'ApiConn: getListOfOffers: result:', result)
+        // if (result.length > 0) this._newOffersReceived(result);
+        // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
 
-    if (Config.STUB_DATA) {
-      Config.log(5, 'ApiConn: getListOfOffers: STUB_DATA!')
-      this._newOffersReceived(Config.testData.get_offers)
-    } else {
-      this.fetchJson('damogo_store/offer', 'POST', jsonObj)
-        .then(result => {
-          Config.log(5, 'ApiConn: getListOfOffers: result:', result)
-          // if (result.length > 0) this._newOffersReceived(result);
-          // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
+        this._newOffersReceived(result as Upload[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
 
-          this._newOffersReceived(result) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+        if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
+          Config.numNewSold = Config.allSold.length
+          Config.notifyNewSoldUpdatedListeners()
+        }
+      })
+      .catch(error => {
+        // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
+          )
+        }
 
-          if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
-            Config.numNewSold = Config.allSold.length
-            Config.notifyNewSoldUpdatedListeners()
-          }
-        })
-        .catch(error => {
-          // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-          if (Config.SHOW_ERROR_ALERTS) {
-            Alert.alert('API ERROR', error)
-          } else {
-            Alert.alert(
-              Config.i18n('alertServerErrorTitle'),
-              Config.i18n('alertServerErrorText')
-            )
-          }
-
-          this._newOffersReceived()
-        })
-    }
+        this._newOffersReceived()
+      })
   }
 
-  _newOffersReceived = function(inUploads) {
+  _newOffersReceived = function(inUploads?: Upload[]) {
     Config.log(3, 'ApiConn: _newOffersReceived: inUploads:', inUploads)
 
     if (typeof inUploads === 'undefined' || inUploads === null) {
@@ -149,21 +146,21 @@ class ApiConn {
     Config.allPickedup = []
 
     // Then, fill in the various lists.
-    for (let i = 0; i < inUploads.length; i++) {
-      if (inUploads[i].offer_state === 'S') {
-        Config.allSold.push(inUploads[i])
-      } else if (inUploads[i].offer_state === 'U') {
-        Config.allUnsold.push(inUploads[i])
-      } else if (inUploads[i].offer_state === 'P') {
-        Config.allPickedup.push(inUploads[i])
+    inUploads.forEach(inUpload => {
+      if (inUpload.offer_state === 'S') {
+        Config.allSold.push(inUpload as {offer_state: 'S'})
+      } else if (inUpload.offer_state === 'U') {
+        Config.allUnsold.push(inUpload as {offer_state: 'U'})
+      } else if (inUpload.offer_state === 'P') {
+        Config.allPickedup.push(inUpload as {offer_state: 'P'})
       } else {
         Config.log(
           1,
           'ApiConn: _newOffersReceived: UNKNOWN RESULT ITEM:',
-          inUploads[i]
+          inUpload
         )
       }
-    }
+    })
 
     Config.notifyOffersUpdatedListeners() // Let everyone know there's new data!
   }
@@ -171,7 +168,7 @@ class ApiConn {
   // Used on the AllTemplates component to get a list of templates.
   // getListOfTemplates = function (limit, offset) {
   //     Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
-  getListOfTemplates = function() {
+  getListOfTemplates = () => {
     const jsonObj = {
       route: 'get_templates',
       session_id: Config.sessionToken,
@@ -180,50 +177,29 @@ class ApiConn {
         // offset: offset,
       }
     }
+    this.fetchJson('damogo_store/template', 'POST', jsonObj)
+      .then(result => {
+        // Config.log(5, "ApiConn: getListOfTemplates: result:", result);
+        // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
+        // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
+        this._newTemplatesReceived(result as Template[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+      })
+      .catch(error => {
+        // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
+          )
+        }
 
-    if (Config.STUB_DATA) {
-      Config.log(5, 'ApiConn: getListOfTemplates: STUB_DATA!')
-
-      // this._newTemplatesReceived(Config.testData.get_templates, true);
-
-      // Lazy-loading!
-      // let returnArr = [];
-      // for (var i = 0; i < limit && Config.testData.get_templates.length > (offset + i); i++) {  // Used var i to use after the loop.
-      //     returnArr.push(Config.testData.get_templates[offset + i]);
-      // }
-
-      // this._newTemplatesReceived(returnArr, (offset === 0));
-
-      this._newTemplatesReceived(Config.testData.get_templates)
-    } else {
-      this.fetchJson('damogo_store/template', 'POST', jsonObj)
-        .then(result => {
-          // Config.log(5, "ApiConn: getListOfTemplates: result:", result);
-          // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
-          // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
-          this._newTemplatesReceived(result) // Notify, regardlesss if empty, since some are waiting. (Spinners)
-        })
-        .catch(error => {
-          // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-          if (Config.SHOW_ERROR_ALERTS) {
-            Alert.alert('API ERROR', error)
-          } else {
-            Alert.alert(
-              Config.i18n('alertServerErrorTitle'),
-              Config.i18n('alertServerErrorText')
-            )
-          }
-
-          // this._newTemplatesReceived(null, false);
-          this._newTemplatesReceived(null)
-        })
-    }
+        this._newTemplatesReceived(null)
+      })
   }
 
-  // _newTemplatesReceived = function (inTemplates, listShouldReset) {
-  _newTemplatesReceived = function(inTemplates) {
-    // Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
-
+  _newTemplatesReceived = function(inTemplates: null | Template[]) {
     if (typeof inTemplates === 'undefined' || inTemplates === null) {
       inTemplates = []
     } // Check that inTemplates has a value.
@@ -237,9 +213,9 @@ class ApiConn {
     // Then, fill in the various lists.
     for (let i = 0; i < inTemplates.length; i++) {
       if (inTemplates[i].product_type === 'P') {
-        Config.allPortions.push(inTemplates[i])
+        Config.allPortions.push(inTemplates[i] as {product_type: 'P'})
       } else if (inTemplates[i].product_type === 'S') {
-        Config.allSingles.push(inTemplates[i])
+        Config.allSingles.push(inTemplates[i] as {product_type: 'S'})
       } else {
         Config.log(
           1,
@@ -252,7 +228,7 @@ class ApiConn {
     Config.notifyTemplatesUpdatedListeners() // Let everyone know there's new data!
   }
 
-  getNumSoldOffers = function() {
+  getNumSoldOffers = () => {
     Config.log(3, 'ApiConn: getNumSoldOffers.')
 
     const jsonObj = {
@@ -268,7 +244,7 @@ class ApiConn {
         .then(result => {
           Config.log(5, 'ApiConn: getNumSoldOffers: result:', result)
 
-          Config.numNewSold = parseInt(result, 10)
+          Config.numNewSold = result as number
           Config.notifyNewSoldUpdatedListeners()
         })
         .catch(error => {
@@ -284,7 +260,20 @@ class ApiConn {
     }
   }
 
-  saveTemplate = function(inObj) {
+  saveTemplate = (inObj: {
+    product_id: number
+    product_name: string
+    description: string
+    product_type: 'S' | 'P'
+    product_unit: string
+    original_price: number
+    sale_price: number
+    discount: number
+    pickup_start_time: string
+    pickup_end_time: string
+    sell_by_date: string
+    image_path: string
+  }) => {
     Config.log(3, 'ApiConn: saveTemplate: inObj:', inObj)
 
     const jsonObj = {
@@ -326,7 +315,7 @@ class ApiConn {
     })
   }
 
-  deleteTemplate = function(inTemplateId) {
+  deleteTemplate = (inTemplateId: number) => {
     Config.log(3, 'ApiConn: deleteTemplate: inObj:', inTemplateId)
 
     const jsonObj = {
@@ -357,7 +346,7 @@ class ApiConn {
     })
   }
 
-  getOfferByReceipt = function(inReceipt) {
+  getOfferByReceipt = (inReceipt: string) => {
     Config.log(3, 'ApiConn: getOfferByReceipt: inReceipt:', inReceipt)
 
     const jsonObj = {
@@ -388,13 +377,13 @@ class ApiConn {
     })
   }
 
-  addOffers = function(
-    inProductId,
-    inQty,
-    sellByDate,
-    pickupStartTime,
-    pickupEndTime
-  ) {
+  addOffers = (
+    inProductId: number,
+    inQty: number,
+    sellByDate: string,
+    pickupStartTime: string,
+    pickupEndTime: string
+  ) => {
     Config.log(
       3,
       'ApiConn: addOffers: inProductId:',
@@ -437,14 +426,14 @@ class ApiConn {
     })
   }
 
-  editOfferNum = function(
-    inProductId,
-    inQty,
-    inDate,
-    inSellByDate,
-    inPickupStartTime,
-    inPickupEndTime
-  ) {
+  editOfferNum = (
+    inProductId: number,
+    inQty: number,
+    inDate: string,
+    inSellByDate: string,
+    inPickupStartTime: string,
+    inPickupEndTime: string
+  ) => {
     Config.log(
       3,
       'ApiConn: addOffers: inProductId:',
@@ -494,7 +483,7 @@ class ApiConn {
     })
   }
 
-  cancelOffer = function(inOfferId) {
+  cancelOffer = (inOfferId: number) => {
     Config.log(3, 'ApiConn: cancelOffer: inOfferId:', inOfferId)
 
     const jsonObj = {
@@ -525,7 +514,7 @@ class ApiConn {
     })
   }
 
-  cancelOrderByReceiptCode = function(inReceiptCode) {
+  cancelOrderByReceiptCode = (inReceiptCode: string) => {
     Config.log(
       3,
       'ApiConn: cancelOrderByReceiptCode: inReceiptCode:',
@@ -560,7 +549,7 @@ class ApiConn {
     })
   }
 
-  soldOffer = function(inOfferId) {
+  soldOffer = (inOfferId: number) => {
     Config.log(3, 'ApiConn: soldOffer: inOfferId:', inOfferId)
 
     const jsonObj = {
@@ -591,7 +580,7 @@ class ApiConn {
     })
   }
 
-  pickupOffer = function(inOfferId) {
+  pickupOffer = (inOfferId: number) => {
     Config.log(3, 'ApiConn: pickupOffer: inOfferId:', inOfferId)
 
     const jsonObj = {
@@ -622,7 +611,7 @@ class ApiConn {
     })
   }
 
-  pickupOrderByReceiptCode = function(inReceiptCode) {
+  pickupOrderByReceiptCode = (inReceiptCode: string) => {
     Config.log(
       3,
       'ApiConn: pickupOrderByReceiptCode: inReceiptCode:',
@@ -651,7 +640,7 @@ class ApiConn {
     })
   }
 
-  closeAllOffers = function(inDate) {
+  closeAllOffers = (inDate: string) => {
     Config.log(3, 'ApiConn: closeAllOffers.')
 
     const jsonObj = {
@@ -683,7 +672,7 @@ class ApiConn {
   }
 
   // To get the store profile data. Only requires the sessionToken.
-  checkinAndGetStoreProfile = async function() {
+  checkinAndGetStoreProfile = async () => {
     Config.log(3, 'ApiConn: getStoreProfile.')
 
     try {
@@ -704,7 +693,7 @@ class ApiConn {
     }
 
     if (Config.STUB_DATA) {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve, _reject) => {
         resolve(Config.testData.get_storeProfile)
       })
     } else {
@@ -731,7 +720,18 @@ class ApiConn {
     }
   }
 
-  updateStoreProfile = function(inObj) {
+  updateStoreProfile = (inObj: {
+    owner_name: string
+    description: string
+    postal_address: string
+    phone_num: string
+    homepage: string
+    open_hours: string
+    open_days: string
+    image_path: string
+    pickup_start_time: string
+    pickup_end_time: string
+  }) => {
     Config.log(3, 'ApiConn: updateStoreProfile.')
 
     const jsonObj = {
@@ -753,7 +753,7 @@ class ApiConn {
 
     if (Config.STUB_DATA) {
       // Config.testData.get_storeProfile = jsonObj.params;
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve, _reject) => {
         resolve()
       })
     } else {
@@ -778,7 +778,7 @@ class ApiConn {
     }
   }
 
-  submitOrderSupply = function(listObj) {
+  submitOrderSupply = (listObj: any) => {
     Config.log(3, 'ApiConn: submitOrderSupply.')
 
     const jsonObj = {
@@ -809,7 +809,14 @@ class ApiConn {
     })
   }
 
-  getOrderHistory = function(filters, limit, offset) {
+  getOrderHistory = (
+    filters: {
+      date_desc: boolean
+      filter_word: string
+    },
+    limit: number,
+    offset: number
+  ) => {
     const jsonObj = {
       route: 'get_supply_list',
       session_id: Config.sessionToken,
@@ -821,7 +828,7 @@ class ApiConn {
     }
 
     if (Config.STUB_DATA) {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve, _reject) => {
         resolve(Config.testData.getOrderHistory)
       })
     } else {
@@ -847,7 +854,7 @@ class ApiConn {
   }
 
   // Use to do the login. Only requires an id_token.
-  loginRequest = async function(id_token) {
+  loginRequest = async (id_token: string) => {
     Config.log(3, 'ApiConn: loginRequest: id_token:', id_token)
 
     try {
@@ -868,7 +875,7 @@ class ApiConn {
 
     if (Config.STUB_DATA) {
       // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve, _reject) => {
         resolve(Config.testData.loginTest)
       })
     } else {
@@ -877,7 +884,7 @@ class ApiConn {
   }
 
   // Use to do the login. Only requires an id_token.
-  logout = function() {
+  logout = () => {
     Config.log(3, 'ApiConn: logout: Config.sessionToken:', Config.sessionToken)
 
     if (Config.sessionToken) {
@@ -888,7 +895,7 @@ class ApiConn {
 
       if (Config.STUB_DATA) {
         // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
           resolve()
         })
       } else {
@@ -898,8 +905,12 @@ class ApiConn {
   }
 
   // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
-  sendPic = function(inPic) {
+  sendPic = function(inPic: {uri: string; fileName: string}) {
     Config.log(3, 'ApiConn: sendPic: inPicUri:', inPic)
+
+    if (!Config.sessionToken) {
+      throw new Error('No sessionToken to send!')
+    }
 
     const formData = new FormData()
     formData.append('route', 'upload_pic')
@@ -908,19 +919,9 @@ class ApiConn {
       uri: inPic.uri,
       type: 'image/jpeg', // or photo.type
       name: inPic.fileName
-    })
+    } as any)
 
     const address = 'damogo_store/pic'
-    // formData.append('name', inPic.fileName);
-    // formData.append('data', {
-    //     route: 'upload_pic',
-    //     session_id: Config.sessionToken,
-    //     params: {
-    //         uri: inPic.uri,
-    //         type: 'image/jpeg', // or photo.type
-    //         name: inPic.fileName
-    //     }
-    // });
 
     return new Promise((resolve, reject) => {
       fetch(Config.apiUrl + address, {
@@ -995,7 +996,7 @@ class ApiConn {
   }
 
   // Change Notification Permissions
-  changeNotification = function(notification_enable) {
+  changeNotification = (notification_enable: 0 | 1) => {
     Config.log(
       3,
       'ApiConn: changeNotification: notification_enable:',
@@ -1015,7 +1016,7 @@ class ApiConn {
 
       if (Config.STUB_DATA) {
         // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
           resolve()
         })
       } else {
@@ -1025,7 +1026,7 @@ class ApiConn {
   }
 
   // Change language
-  changeLanguage = function() {
+  changeLanguage = () => {
     Config.log(3, 'ApiConn: changeLanguage: Config.lang:', Config.lang)
 
     if (Config.sessionToken) {
@@ -1039,7 +1040,7 @@ class ApiConn {
 
       if (Config.STUB_DATA) {
         // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
           resolve()
         })
       } else {
@@ -1047,31 +1048,6 @@ class ApiConn {
       }
     }
   }
-
-  // changeNotification = function (inNotify) {
-  //     Config.log(3, "ApiConn: changeNotification: inNotify:", inNotify);
-
-  //     const jsonObj = {
-  //         route: 'change_notification',
-  //         session_id: Config.sessionToken,
-  //         params: {
-  //             notification_enable: inNotify,
-  //         }
-  //     }
-
-  //     return new Promise((resolve, reject) => {
-  //         this.fetchJson('damogo_store/profile', 'POST', jsonObj)
-  //             .then((result) => {
-  //                 Config.log(5, "ApiConn: changeNotification: result:", result);
-  //                 resolve();
-  //             })
-  //             .catch((error) => {
-  //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-  //                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-  //                 reject(error);
-  //             });
-  //     });
-  // }
 }
 
 export default new ApiConn()
