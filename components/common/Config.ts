@@ -25,6 +25,7 @@ type NonAsyncKeys =
   | 'open_hours'
   | 'open_days'
   | 'image_path'
+  | 'cca2'
 
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
@@ -102,7 +103,8 @@ class Config {
     'homepage',
     'open_hours',
     'open_days',
-    'image_path'
+    'image_path',
+    'cca2'
   ]
 
   owner_name?: string
@@ -115,6 +117,7 @@ class Config {
   open_hours?: string
   open_days?: string
   image_path?: string
+  cca2?: 'ID' | 'KR'
 
   // Other data that's not part of the user data
   deviceToken = ''
