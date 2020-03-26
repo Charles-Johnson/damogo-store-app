@@ -25,7 +25,6 @@ type NonAsyncKeys =
   | 'open_hours'
   | 'open_days'
   | 'image_path'
-  | 'cca2'
 
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
@@ -103,8 +102,7 @@ class Config {
     'homepage',
     'open_hours',
     'open_days',
-    'image_path',
-    'cca2'
+    'image_path'
   ]
 
   owner_name?: string

@@ -406,8 +406,8 @@ const lang: {
     alertCloseSuccessText: 'Closing complete!',
     modalEditTotalQty: 'How many TOTAL {{0}} to SELL? (1-99)',
     modalEditSellBy: 'Until what date is this offer available?',
-    koreanWon: '₩',
-    indonesianRupiah: 'Rp',
+    koreanWon: '₩', // Normal to not have a space for ₩
+    indonesianRupiah: 'Rp ', // So that there a space between unit and amount
     // All Templates
     allTemplatesTitle: 'Product Setup',
     allTemplatesPortion: 'PORTION',
