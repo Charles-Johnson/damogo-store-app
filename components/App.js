@@ -53,7 +53,13 @@ YellowBox.ignoreWarnings([
   'Warning: isMounted(...) is deprecated' // This one might be a version thing within react-native and/or react-navigation.
   // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ])
-
+if (!__DEV__) {
+  // override console logs in production
+  console.log = (...args) => {}
+  console.error = (...args) => {}
+  console.info = (...args) => {}
+  console.warn = (...args) => {}
+}
 export default class App extends Component {
   componentDidMount() {
     Notifications.startListeners()

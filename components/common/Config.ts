@@ -115,6 +115,7 @@ class Config {
   open_hours?: string
   open_days?: string
   image_path?: string
+  cca2?: 'ID' | 'KR'
 
   // Other data that's not part of the user data
   deviceToken = ''
