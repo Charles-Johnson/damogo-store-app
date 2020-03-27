@@ -208,7 +208,7 @@ class Config {
   // Gets strings for the language of the given key.
   i18n = (inKey: StringKey, inParams?: string[]) => {
     if (typeof this.lang === 'undefined') {
-      this.lang = 'ko'
+      this.lang = 'id'
     } // Set a default language.
 
     let currString = Lang[this.lang][inKey]
@@ -227,7 +227,7 @@ class Config {
     let returnStr = inString
 
     if (typeof this.lang === 'undefined') {
-      this.lang = 'ko'
+      this.lang = 'id'
     } // Set a default language.
 
     if (typeof inString === 'string' && this.lang) {
@@ -263,7 +263,7 @@ class Config {
     useShortMonthName = false
   ) => {
     if (typeof this.lang === 'undefined') {
-      this.lang = 'ko'
+      this.lang = 'id'
     } // Set a default language.
 
     // use shortened month names such as "Jan".
