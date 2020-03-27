@@ -1,6 +1,8 @@
 export type SupportedLanguage = 'en' | 'ko' | 'id'
+export type currencyKey = 'koreanWon' | 'indonesianRupiah'
 
 export type StringKey =
+  | currencyKey
   | 'name'
   | 'linkSNSFacebook'
   | 'linkSNSInstagram'
@@ -298,7 +300,7 @@ const lang: {
     timeAM: 'AM',
     dateFormat: '{{0}} {{1}}, {{2}}',
     timeFormat: '{{0}}:{{1}} {{2}}',
-    currencyFormat: '₩{{0}}',
+    currencyFormat: '{{0}}{{1}}',
     monthNames: [
       'January',
       'February',
@@ -404,6 +406,8 @@ const lang: {
     alertCloseSuccessText: 'Closing complete!',
     modalEditTotalQty: 'How many TOTAL {{0}} to SELL? (1-99)',
     modalEditSellBy: 'Until what date is this offer available?',
+    koreanWon: '₩', // Normal to not have a space for ₩
+    indonesianRupiah: 'Rp ', // So that there a space between unit and amount
     // All Templates
     allTemplatesTitle: 'Product Setup',
     allTemplatesPortion: 'PORTION',
@@ -634,7 +638,7 @@ const lang: {
     timeAM: '오전',
     dateFormat: '{{0}} {{1}}일 {{2}}년',
     timeFormat: '{{2}} {{0}}:{{1}}',
-    currencyFormat: '{{0}}원',
+    currencyFormat: '{{1}}{{0}}',
     // currencySymbolPrefix: "",
     // currencySymbolPostfix: "₩",
     // currencySymbol: "₩",
@@ -741,6 +745,8 @@ const lang: {
     alertCloseSuccessText: '삭제 완료!',
     modalEditTotalQty: '{{0}} 몇 개를 판매할까요? (1-99)',
     modalEditSellBy: '판매 종료 날짜을 설정해주세요',
+    koreanWon: '원',
+    indonesianRupiah: '루피아',
     // All Templates
     allTemplatesTitle: '상품 설정',
     allTemplatesPortion: '1인분',
@@ -1066,6 +1072,8 @@ const lang: {
     alertCloseSuccessText: 'Sudah dibatalkan ya kak!',
     modalEditTotalQty: 'Berapa banyak TOTAL {{0}} untuk DIJUAL? (1-99)',
     modalEditSellBy: 'Sampai tanggal berapa item ini akan available?',
+    koreanWon: '₩',
+    indonesianRupiah: 'Rp ',
     // All Templates
     allTemplatesTitle: 'Setup produk kamu',
     allTemplatesPortion: 'PORSI',

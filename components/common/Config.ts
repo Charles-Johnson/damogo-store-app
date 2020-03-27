@@ -115,6 +115,7 @@ class Config {
   open_hours?: string
   open_days?: string
   image_path?: string
+  cca2?: 'ID' | 'KR'
 
   // Other data that's not part of the user data
   deviceToken = ''
@@ -194,7 +195,7 @@ class Config {
           this.log(5, 'Config: logout: removeItem: then: SUCCESS.')
           resolve()
         })
-        .catch(error => {
+        .catch((error: Error) => {
           this.log(1, 'Config: logout: removeItem: CATCH: error:', error)
         })
     })
@@ -325,7 +326,7 @@ class Config {
           })
           resolve()
         })
-        .catch(error => {
+        .catch((error: Error) => {
           this.log(1, 'Config: setToStorage: multiSet: CATCH: error:', error)
           reject()
         })
@@ -353,7 +354,7 @@ class Config {
           this.log(5, 'Config: setToStorage: setItem: then: SUCCESS.')
           resolve()
         })
-        .catch(error => {
+        .catch((error: Error) => {
           this.log(1, 'Config: setToStorage: setItem: CATCH: error:', error)
           reject()
         })
@@ -389,9 +390,9 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  allSold = []
-  allUnsold = []
-  allPickedup = []
+  allSold: {offer_state: 'S'}[] = []
+  allUnsold: {offer_state: 'U'}[] = []
+  allPickedup: {offer_state: 'P'}[] = []
 
   // Components that want to know when new things come in. Should be populated with callbacks.
   offersListUpdated: (() => void)[] = []
@@ -458,8 +459,8 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  allPortions = []
-  allSingles = []
+  allPortions: {product_type: 'P'}[] = []
+  allSingles: {product_type: 'S'}[] = []
 
   // Components that want to know when new things come in. Should be populated with callbacks.
   templatesListUpdated: (() => void)[] = []

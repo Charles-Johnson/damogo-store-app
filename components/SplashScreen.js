@@ -45,7 +45,7 @@ export default class SplashScreen extends React.Component {
         if (storeData.store_name === Config.storeName) {
           // See if profile cust names match up. Shallow test for session.
           Config.setNonAsyncKeys(storeData) // Set the store data into Config.
-
+          Config.cca2 = storeData.cca2 // Otherwise typescript complains
           // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
           this.waitAndMoveTo('MainDrawer')
 

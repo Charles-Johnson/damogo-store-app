@@ -18,6 +18,7 @@ import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGText'
 
 import ApiConn from './services/ApiConn'
+import {getCurrencySymbol} from '../utils'
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
@@ -265,14 +266,16 @@ export default class OfferDetail extends React.Component {
 
     let orderQtyAndPrice = null
 
+    const currencSymbol = getCurrencySymbol()
+
     if (this.offer_state !== 'U') {
       this_price = this.total_price
       orderQtyAndPrice = (
         <DGText style={styles.lowerBodyQtyAndPrice}>
           {Config.i18n('offerQtyAndPrice', [
             this.offer_qty,
-            Config.i18n('currencyFormat', [this.sale_price]),
-            Config.i18n('currencyFormat', [this.total_price])
+            Config.i18n('currencyFormat', [currencSymbol, this.sale_price]),
+            Config.i18n('currencyFormat', [currencSymbol, this.total_price])
           ])}
         </DGText>
       )

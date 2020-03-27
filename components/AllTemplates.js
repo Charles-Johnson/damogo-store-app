@@ -19,6 +19,7 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import DGText from './common/DGText'
+import {getCurrencySymbol} from '../utils'
 
 export default class AllTemplates extends React.Component {
   constructor(props) {
@@ -218,6 +219,8 @@ export default class AllTemplates extends React.Component {
       }
     }
 
+    const currencySymbol = getCurrencySymbol()
+
     return (
       <View style={Styles.common.itemOuterView}>
         <View style={Styles.common.itemSideMargin} />
@@ -241,11 +244,15 @@ export default class AllTemplates extends React.Component {
               <View style={styles.itemTextPrices}>
                 <DGText style={styles.itemTextOriginalPrice}>
                   {Config.i18n('currencyFormat', [
+                    currencySymbol,
                     thisItem.item.original_price
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextSalePrice}>
-                  {Config.i18n('currencyFormat', [thisItem.item.sale_price])}
+                  {Config.i18n('currencyFormat', [
+                    currencySymbol,
+                    thisItem.item.sale_price
+                  ])}
                 </DGText>
                 <DGText style={styles.itemTextDiscount}>
                   ({thisItem.item.discount}%)

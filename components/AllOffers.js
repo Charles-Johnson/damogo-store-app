@@ -23,6 +23,7 @@ import DGText from './common/DGText'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
+import {getCurrencySymbol} from '../utils'
 
 export default class AllOffers extends React.Component {
   constructor() {
@@ -393,6 +394,7 @@ export default class AllOffers extends React.Component {
         unitText = ' - ' + thisItem.item.unit
       }
     }
+    const currencySymbol = getCurrencySymbol()
 
     return (
       <View style={Styles.common.itemOuterView}>
@@ -423,11 +425,15 @@ export default class AllOffers extends React.Component {
               <View style={styles.itemTextPrices}>
                 <DGText style={styles.itemTextOriginalPrice}>
                   {Config.i18n('currencyFormat', [
+                    currencySymbol,
                     thisItem.item.original_price
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextSalePrice}>
-                  {Config.i18n('currencyFormat', [thisItem.item.sale_price])}
+                  {Config.i18n('currencyFormat', [
+                    currencySymbol,
+                    thisItem.item.sale_price
+                  ])}
                 </DGText>
                 <DGText style={styles.itemTextDiscount}>
                   ({thisItem.item.discount}%)
@@ -451,9 +457,6 @@ export default class AllOffers extends React.Component {
   }
 
   render() {
-    Config.log(3, 'AllOffers: render.')
-    // Config.log(5, "AllOffers: render. this.state:", this.state);
-
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
 
