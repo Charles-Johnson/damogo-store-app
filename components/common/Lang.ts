@@ -639,9 +639,6 @@ const lang: {
     dateFormat: '{{0}} {{1}}일 {{2}}년',
     timeFormat: '{{2}} {{0}}:{{1}}',
     currencyFormat: '{{1}}{{0}}',
-    // currencySymbolPrefix: "",
-    // currencySymbolPostfix: "₩",
-    // currencySymbol: "₩",
     monthNames: [
       '1월',
       '2월',
@@ -965,7 +962,7 @@ const lang: {
     timeAM: 'AM',
     dateFormat: '{{0}} {{1}}, {{2}}',
     timeFormat: '{{0}}:{{1}} {{2}}',
-    currencyFormat: '₩{{0}}',
+    currencyFormat: '{{0}}{{1}}',
     monthNames: [
       'Januari',
       'Februari',
