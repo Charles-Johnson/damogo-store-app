@@ -5,7 +5,7 @@ import AppIntroSlider from 'react-native-app-intro-slider'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
 
 export default class Carousel extends React.Component {

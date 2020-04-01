@@ -23,7 +23,7 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 
 import {StackActions, NavigationActions, Action} from 'react-navigation'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import DGTextInput from './common/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
