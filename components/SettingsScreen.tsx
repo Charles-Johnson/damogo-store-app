@@ -22,12 +22,28 @@ import Styles from './common/Styles'
 import DGText from './common/DGText'
 import DGTextInput from './common/DGTextInput'
 import LoadingPopup from './common/LoadingPopup'
-import Lang from './common/Lang'
 
 import ApiConn from './services/ApiConn'
 import DGLanguageToggle from './common/DGLanguageToggle'
+import {Navigation} from './Login'
 
-export default class SettingScreen extends React.Component {
+type Props = {
+  navigation: Navigation<{name: string}>
+}
+
+type State = {
+  enableNotifications: boolean
+  muteNotifications: boolean
+  pickupStartTimePicker: boolean
+  pickupEndTimePicker: boolean
+  oldPassword: string
+  newPassword: string
+  confirmPassword: string
+  refreshing: boolean
+  toggleRefresh: boolean
+}
+
+export default class SettingScreen extends React.Component<Props, State> {
   static navigationOptions = {header: null}
 
   state = {
@@ -50,7 +66,7 @@ export default class SettingScreen extends React.Component {
         this.setState({refreshing: false})
         // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
 
-        ApiConn.changeLanguage().catch(error => {
+        ApiConn.changeLanguage().catch((error: string) => {
           // this.setState({ refreshing: false, });
           Config.log(
             1,
@@ -61,7 +77,7 @@ export default class SettingScreen extends React.Component {
       })
       .catch(error => {
         this.setState({refreshing: false})
-        this.log(
+        Config.log(
           1,
           'SettingScreen: toggleLanguage: setToStorage: error:',
           error
@@ -98,18 +114,18 @@ export default class SettingScreen extends React.Component {
   //     }
   // }
 
-  changeNotification(enabled) {
+  changeNotification(enabled: boolean) {
     // For this one, seems better UX if the UI is updated before the backend.
     this.setState({enableNotifications: enabled}) // Update the UI
 
     // Update the backend.
-    let newVal = 1
+    let newVal: 0 | 1 = 1
     if (!enabled) {
       newVal = 0
     }
     Config.setToStorage('notification_enable', '' + newVal)
       .then(() => {
-        ApiConn.changeNotification(newVal).catch(error => {
+        ApiConn.changeNotification(newVal).catch((error: string) => {
           // this.setState({ refreshing: false, });
           Config.log(
             1,
@@ -153,16 +169,24 @@ export default class SettingScreen extends React.Component {
   // Per reac-native-firebase docs for updatePassword:
   // Important: this is a security sensitive operation that requires the user to have recently signed in.
   // If this requirement isn't met, ask the user to authenticate again and then call User#reauthenticateWithCredential.
-  reauthenticate = currentPassword => {
+  reauthenticate = (currentPassword: string) => {
     var user = firebase.auth().currentUser
-    var cred = firebase.auth.EmailAuthProvider.credential(
-      user.email,
-      currentPassword
-    )
-    return user.reauthenticateWithCredential(cred)
+    if (user) {
+      if (user.email) {
+        var cred = firebase.auth.EmailAuthProvider.credential(
+          user.email,
+          currentPassword
+        )
+        return user.reauthenticateWithCredential(cred)
+      } else {
+        throw new Error("User doesn't have an email address")
+      }
+    } else {
+      throw new Error('No user is logged in')
+    }
   }
 
-  changePassword = (currentPassword, newPassword) => {
+  changePassword = (currentPassword: string, newPassword: string) => {
     Config.log(3, 'SettingScreen: changePassword.')
 
     this.reauthenticate(currentPassword)
@@ -170,27 +194,28 @@ export default class SettingScreen extends React.Component {
         Config.log(5, 'SettingScreen: changePassword: reauthenticate: then.')
 
         var user = firebase.auth().currentUser
-        user
-          .updatePassword(newPassword)
-          .then(() => {
-            Config.log(
-              5,
-              'SettingScreen: changePassword: reauthenticate: updatePassword: SUCCESS.'
-            )
-            console.log('Password updated!')
-          })
-          .catch(error => {
-            // if (error.code)
-            Config.log(
-              1,
-              'SettingScreen: changePassword: reauthenticate: updatePassword: CATCH: error:',
-              error
-            )
-            Alert.alert(
-              'Password Error',
-              'There was a problem changing your password. Please check your new password and try again.'
-            )
-          })
+        user &&
+          user
+            .updatePassword(newPassword)
+            .then(() => {
+              Config.log(
+                5,
+                'SettingScreen: changePassword: reauthenticate: updatePassword: SUCCESS.'
+              )
+              console.log('Password updated!')
+            })
+            .catch(error => {
+              // if (error.code)
+              Config.log(
+                1,
+                'SettingScreen: changePassword: reauthenticate: updatePassword: CATCH: error:',
+                error
+              )
+              Alert.alert(
+                'Password Error',
+                'There was a problem changing your password. Please check your new password and try again.'
+              )
+            })
       })
       .catch(error => {
         Config.log(
@@ -224,8 +249,8 @@ export default class SettingScreen extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+      <View style={Styles.view.mainContainer}>
+        <Header title={thisName} left="back" />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={styles.body}>
             <View style={{elevation: 10, zIndex: 10}}>
@@ -289,11 +314,11 @@ export default class SettingScreen extends React.Component {
               </View>
               <View style={styles.inputTimeWrapper}>
                 <TouchableOpacity
-                  style={Styles.common.textInputWrapper}
+                  style={Styles.view.textInputWrapper}
                   onPress={() => {
                     this.setState({pickupStartTimePicker: true})
                   }}>
-                  <DGText style={[Styles.common.textInput, styles.inputTime]}>
+                  <DGText style={[Styles.text.textInput, styles.inputTime]}>
                     {Config.pickupStartTime
                       ? Config.i18nTime(Config.pickupStartTime)
                       : ' '}
@@ -304,24 +329,12 @@ export default class SettingScreen extends React.Component {
                   onConfirm={newDate => {
                     const hour = newDate.getHours()
                     const minute = newDate.getMinutes()
-                    Config.pickupStartTime =
+                    Config.setToStorage(
+                      'pickupStartTime',
                       (hour < 10 ? '0' + hour : hour) +
-                      ':' +
-                      (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
-                    let storeProfileObj = {
-                      store_name: Config.storeName,
-                      owner_name: Config.owner_name,
-                      description: Config.description,
-                      postal_address: Config.postal_address,
-                      phone_num: Config.phone_num,
-                      homepage: Config.homepage,
-                      open_hours: Config.open_hours,
-                      open_days: Config.open_days,
-                      image_path: Config.image_path,
-                      pickup_start_time: Config.pickupStartTime,
-                      pickup_end_time: Config.pickupEndTime
-                    }
-                    ApiConn.updateStoreProfile(storeProfileObj)
+                        ':' +
+                        (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+                    )
                     this.setState({pickupStartTimePicker: false})
                   }}
                   onCancel={() => {
@@ -331,13 +344,13 @@ export default class SettingScreen extends React.Component {
                   is24Hour={false}
                   date={Config.getDateWithTime(Config.pickupStartTime)}
                 />
-                <DGText style={styles.inputTimeDivider}> - </DGText>
+                <DGText> - </DGText>
                 <TouchableOpacity
-                  style={Styles.common.textInputWrapper}
+                  style={Styles.view.textInputWrapper}
                   onPress={() => {
                     this.setState({pickupEndTimePicker: true})
                   }}>
-                  <DGText style={[Styles.common.textInput, styles.inputTime]}>
+                  <DGText style={[Styles.text.textInput, styles.inputTime]}>
                     {Config.pickupEndTime
                       ? Config.i18nTime(Config.pickupEndTime)
                       : ' '}
@@ -348,24 +361,12 @@ export default class SettingScreen extends React.Component {
                   onConfirm={newDate => {
                     const hour = newDate.getHours()
                     const minute = newDate.getMinutes()
-                    Config.pickupEndTime =
+                    Config.setToStorage(
+                      'pickupEndTime',
                       (hour < 10 ? '0' + hour : hour) +
-                      ':' +
-                      (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
-                    let storeProfileObj = {
-                      store_name: Config.storeName,
-                      owner_name: Config.owner_name,
-                      description: Config.description,
-                      postal_address: Config.postal_address,
-                      phone_num: Config.phone_num,
-                      homepage: Config.homepage,
-                      open_hours: Config.open_hours,
-                      open_days: Config.open_days,
-                      image_path: Config.image_path,
-                      pickup_start_time: Config.pickupStartTime,
-                      pickup_end_time: Config.pickupEndTime
-                    }
-                    ApiConn.updateStoreProfile(storeProfileObj)
+                        ':' +
+                        (minute < 10 ? '0' + minute : minute)
+                    ) // Format as two digit hour and minutes.)
                     this.setState({pickupEndTimePicker: false})
                   }}
                   onCancel={() => {
@@ -390,7 +391,7 @@ export default class SettingScreen extends React.Component {
                 maxLength={36}
                 secureTextEntry={true} // Obscures the letters (*'s).
                 textContentType="password" // Allows autoentry of password from iOS keychain.
-                onChangeText={inStr => {
+                onChangeText={(inStr: string) => {
                   this.setState({oldPassword: inStr})
                 }}
                 value={this.state.oldPassword}
@@ -402,7 +403,7 @@ export default class SettingScreen extends React.Component {
                 maxLength={36}
                 secureTextEntry={true} // Obscures the letters (*'s).
                 textContentType="password" // Allows autoentry of password from iOS keychain.
-                onChangeText={inStr => {
+                onChangeText={(inStr: string) => {
                   this.setState({newPassword: inStr})
                 }}
                 value={this.state.newPassword}
@@ -414,7 +415,7 @@ export default class SettingScreen extends React.Component {
                 maxLength={36}
                 secureTextEntry={true} // Obscures the letters (*'s).
                 textContentType="password" // Allows autoentry of password from iOS keychain.
-                onChangeText={inStr => {
+                onChangeText={(inStr: string) => {
                   this.setState({confirmPassword: inStr})
                 }}
                 value={this.state.confirmPassword}
@@ -493,9 +494,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center'
-  },
-  inputTimeDivider: {
-    fontFamily: Styles.fonts.mainFontBoldItalic
   },
   inputTime: {
     width: 100,
