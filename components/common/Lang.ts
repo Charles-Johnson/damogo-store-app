@@ -1020,7 +1020,7 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'dan',
     privacyPolicy: 'Privacy Policy kami',
-    PrivacyPolicyLink: 'html/INDPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: 'pdf/idPartnerPrivacyPolicy.pdf',
     signupWith: 'Daftar dengan',
     viewWithoutLogin: 'Lihat makanan tanpa login',
     alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',
