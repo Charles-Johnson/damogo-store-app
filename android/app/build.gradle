@@ -99,7 +99,10 @@ android {
     // buildToolsVersion "23.0.1"
     // buildToolsVersion "25.0.2"  // For react-native-camera. Or completely comment out -- now part of gradle plugin.
     compileSdkVersion rootProject.ext.compileSdkVersion
-    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 
     defaultConfig {
         applicationId "com.damogostore"
