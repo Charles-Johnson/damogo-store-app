@@ -743,7 +743,7 @@ const lang: {
     alertCloseSuccessTitle: '완료!',
     alertCloseSuccessText: '삭제 완료!',
     modalEditTotalQty: '{{0}} 몇 개를 판매할까요? (1-99)',
-    modalEditSellBy: '판매 종료 날짜을 설정해주세요',
+    modalEditSellBy: '판매 종료 날짜를 설정해주세요',
     koreanWon: '원',
     indonesianRupiah: '루피아',
     // All Templates
