@@ -2,9 +2,11 @@ import {AsyncStorage} from 'react-native'
 
 import codePush from 'react-native-code-push'
 
-import Lang, {StringKey, SupportedLanguage} from './Lang'
+import Lang, {StringKey, SupportedLanguage, ArrayKey} from './Lang'
 
 import BuildVersion from '../../build.json'
+import {StoreProfile} from '../damogo-models/StoreProfile'
+import {Navigation} from '../Login'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -14,18 +16,6 @@ type AllAsyncKeys =
   | 'lang'
   | 'notification_enable'
 
-type NonAsyncKeys =
-  | 'owner_name'
-  | 'description'
-  | 'postal_address'
-  | 'lat'
-  | 'long'
-  | 'phone_num'
-  | 'homepage'
-  | 'open_hours'
-  | 'open_days'
-  | 'image_path'
-
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
   // Used by the ApiConn to point to the API server.
@@ -34,7 +24,7 @@ class Config {
 
   codePushVersion = ''
 
-  customerServiceEmail = 'cs@damogo.com'
+  customerServiceEmail = 'cs@damogo.co.kr'
 
   LOG_LEVEL = 5 // EDIT THIS VALUE IN batch.json!
   // STUB_DATA = true;
@@ -54,7 +44,7 @@ class Config {
   pageSize = 10
 
   // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-  mainNavigation = null
+  mainNavigation: Navigation<{}> | null = null
 
   // Default images.
   images = {
@@ -92,30 +82,8 @@ class Config {
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
   // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
   // Instead, we just write to the API, then navigate the app back to SplashScreen, which reloads these into Config.
-  nonAsyncKeys: NonAsyncKeys[] = [
-    'owner_name',
-    'description',
-    'postal_address',
-    'lat',
-    'long',
-    'phone_num',
-    'homepage',
-    'open_hours',
-    'open_days',
-    'image_path'
-  ]
 
-  owner_name?: string
-  description?: string
-  postal_address?: string
-  lat?: string
-  long?: string
-  phone_num?: string
-  homepage?: string
-  open_hours?: string
-  open_days?: string
-  image_path?: string
-  cca2?: 'ID' | 'KR'
+  profile?: StoreProfile
 
   // Other data that's not part of the user data
   deviceToken = ''
@@ -255,6 +223,10 @@ class Config {
     return returnStr
   }
 
+  i18nArray = (key: ArrayKey): string[] => {
+    return Lang[this.lang || 'id'][key]
+  }
+
   // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
   i18nDate = (
     inMonth: number,
@@ -359,30 +331,6 @@ class Config {
           reject()
         })
     })
-  }
-
-  // Using the API supplied profile data, set the Config properties.
-  setNonAsyncKeys(inProfile: {[k in NonAsyncKeys]: string}) {
-    for (let i = 0; i < this.nonAsyncKeys.length; i++) {
-      let thisProfileKey = this.nonAsyncKeys[i]
-
-      if (
-        inProfile[thisProfileKey] !== null &&
-        inProfile[thisProfileKey] !== ''
-      ) {
-        this[thisProfileKey] = inProfile[thisProfileKey] // Write the profile data into Config.
-      } else {
-        this[thisProfileKey] = ''
-      }
-      this.log(
-        5,
-        'Config: setNonAsyncKeys: Config[' +
-          thisProfileKey +
-          '] set to [' +
-          this[thisProfileKey] +
-          ']'
-      )
-    }
   }
 
   // =======================================================================

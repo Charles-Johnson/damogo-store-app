@@ -33,7 +33,7 @@ export default class CustomerSupport extends React.Component {
     const thisName = this.props.navigation.state.params.name
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header style={styles.headerText} title={thisName} left="back" />
         <ScrollView>
           <View style={styles.body}>

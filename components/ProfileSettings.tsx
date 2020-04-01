@@ -22,25 +22,66 @@ import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
 import DGTextInput from './common/DGTextInput'
+import {StoreProfile} from './damogo-models/StoreProfile'
+import {Navigation} from './Login'
+import {ZeroToSix} from './damogo-models/utils'
+import DGButton from './common/DGButton'
 
-export default class ProfileSettings extends React.Component {
+type StringKeys =
+  | 'store_name'
+  | 'postal_address'
+  | 'description'
+  | 'phone_num'
+  | 'homepage'
+  | 'open_hours'
+  | 'image_path'
+
+type Props = {
+  navigation: Navigation<{name: string}>
+}
+
+export type ProfileToUpdate = {[k in StringKeys]: string} & {
+  open_days: Set<ZeroToSix>
+}
+
+type State = {
+  profile: ProfileToUpdate
+  refreshing: boolean
+}
+
+const paddingHorizontal = 20
+// Need to use Dimensions for the ScrollView crappiness.
+const fullWidth = Dimensions.get('window').width //full width
+export default class ProfileSettings extends React.Component<Props, State> {
   static navigationOptions = {header: null}
-
-  constructor(props) {
+  changesMade: boolean
+  constructor(props: Props) {
     super(props)
 
     this.state = {
       // Fill with values from Config.
-      store_name: Config.storeName,
-      owner_name: Config.owner_name,
-      description: Config.description,
-      postal_address: Config.postal_address,
-      phone_num: Config.phone_num,
-      homepage: Config.homepage,
-      open_hours: Config.open_hours,
-      open_days: Config.open_days,
-      image_path: Config.image_path,
-
+      profile: (() => {
+        const {
+          store_name,
+          postal_address,
+          description,
+          phone_num,
+          homepage,
+          open_hours,
+          open_days,
+          image_path
+        } = Config.profile as StoreProfile
+        return {
+          store_name,
+          postal_address,
+          description,
+          phone_num,
+          homepage,
+          open_hours,
+          open_days,
+          image_path
+        }
+      })(),
       refreshing: false // For spinner while saving template.
     }
 
@@ -119,7 +160,7 @@ export default class ProfileSettings extends React.Component {
       this.state
     )
 
-    if (this.state.description.length > 200) {
+    if (this.state.profile.description.length > 200) {
       Alert.alert(
         Config.i18n('alertProfileDescTooLongTitle'),
         Config.i18n('alertProfileDescTooLongText')
@@ -129,7 +170,7 @@ export default class ProfileSettings extends React.Component {
 
     this.setState({refreshing: true}) // Start the spinner!
 
-    ApiConn.updateStoreProfile(this.state)
+    ApiConn.updateStoreProfile(this.state.profile)
       .then(() => {
         this.setState({refreshing: false}) // Stop the spinner!
 
@@ -137,11 +178,11 @@ export default class ProfileSettings extends React.Component {
           Config.i18n('alertProfileSavedTitle'),
           Config.i18n('alertProfileSavedText')
         )
-        // this.props.navigation.navigate("SplashScreen");
-        Config.mainNavigation.reset(
-          [NavigationActions.navigate({routeName: 'SplashScreen'})],
-          0
-        )
+        Config.mainNavigation &&
+          Config.mainNavigation.reset(
+            [NavigationActions.navigate({routeName: 'SplashScreen'})],
+            0
+          )
       })
       .catch(error => {
         Config.log(
@@ -197,13 +238,12 @@ export default class ProfileSettings extends React.Component {
   }
 
   renderStandardInput(
-    inLabel,
-    inPlaceholder,
-    inStateName,
-    editable,
-    maxLen,
-    multiline,
-    height
+    inLabel: string,
+    inPlaceholder: string,
+    inStateName: StringKeys,
+    editable: boolean,
+    maxLen: number,
+    multiline: boolean = false
   ) {
     Config.log(
       5,
@@ -215,16 +255,6 @@ export default class ProfileSettings extends React.Component {
       editable
     )
 
-    if (typeof editable === 'undefined' || editable === '') {
-      editable = true
-    }
-    if (typeof maxLen === 'undefined' || maxLen === 0) {
-      maxLen = 50
-    }
-    if (typeof multiline === 'undefined' || multiline === '') {
-      multiline = false
-    }
-
     return (
       <View style={styles.inputRowWrapper}>
         <View style={styles.inputLabelWrapper}>
@@ -235,18 +265,60 @@ export default class ProfileSettings extends React.Component {
           placeholder={inPlaceholder}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
           underlineColorAndroid="transparent"
-          onChangeText={inStr => {
+          onChangeText={(inStr: string) => {
             this.changesMade = true
-            let newState = {} // Awkward, but to make the assignment dynamic.
-            newState[inStateName] = inStr
-            this.setState(newState)
+            this.setState({
+              profile: {...this.state.profile, [inStateName]: inStr}
+            })
           }}
-          value={this.state[inStateName]}
+          value={this.state.profile[inStateName]}
           editable={editable}
           maxLength={maxLen}
           multiline={multiline}
         />
       </View>
+    )
+  }
+
+  renderOpenDaysSelector() {
+    const open_days = this.state.profile.open_days
+    console.log({open_days})
+    return (
+      <>
+        <View style={styles.openDayLabelWrapper}>
+          <Text style={styles.inputLabel}>
+            {Config.i18n('profileOpenDays')}
+          </Text>
+        </View>
+        <View style={styles.inputRowWrapper}>
+          {Config.i18nArray('daysOfTheWeek').map((text, index) => {
+            const dayOfTheWeek = index as ZeroToSix
+            const openDay = open_days.has(dayOfTheWeek)
+            return (
+              <DGButton
+                style={[
+                  styles.openDaySelectionButton,
+                  !openDay && styles.dayOff
+                ]}
+                text={text}
+                onPress={() => {
+                  if (openDay) {
+                    open_days.delete(dayOfTheWeek)
+                  } else {
+                    open_days.add(dayOfTheWeek)
+                  }
+                  this.setState({
+                    profile: {
+                      ...this.state.profile,
+                      open_days
+                    }
+                  })
+                }}
+              />
+            )
+          })}
+        </View>
+      </>
     )
   }
 
@@ -268,26 +340,22 @@ export default class ProfileSettings extends React.Component {
     Config.log(5, 'ProfileSettings: render: thisName:', thisName)
 
     let thisPic = Config.images.noFoodPic
-    if (this.state.image_path !== '') {
-      thisPic = {uri: Config.apiUrl + this.state.image_path}
-    } else if (Config.image_path !== null && Config.image_path !== '') {
-      thisPic = {uri: Config.apiUrl + Config.image_path}
+    if (this.state.profile.image_path !== '') {
+      thisPic = {uri: Config.apiUrl + this.state.profile.image_path}
+    } else if (Config.profile && Config.profile.image_path) {
+      thisPic = {uri: Config.apiUrl + Config.profile.image_path}
     }
     Config.log(5, 'ProfileSettings: render: thisPic:', thisPic)
 
-    // Need to use Dimensions for the ScrollView crappiness.
-    const fullWidth = Dimensions.get('window').width //full width
-
     return (
       // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
-      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+      <View style={Styles.view.mainContainer}>
         <Header
-          style={styles.headerText}
           title={thisName}
           left={{icon: '\uf053', onPress: this.handleBackPress}}
         />
-        <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          <View style={[Styles.common.mainBody, styles.mainBody]}>
+        <ScrollView contentContainerStyle={styles.scroll}>
+          <View style={Styles.view.mainBody}>
             <TouchableOpacity
               style={styles.profilePicWrapper}
               onPress={this.changeImage}>
@@ -308,7 +376,6 @@ export default class ProfileSettings extends React.Component {
                 false,
                 45
               )}
-              {/* {this.renderStandardInput(Config.i18n("profileOwner"), Config.i18n("profileOwnerPlaceholder"), "owner_name", false)} */}
               {this.renderStandardInput(
                 Config.i18n('profileAddress'),
                 Config.i18n('profileAddressPlaceholder'),
@@ -322,8 +389,7 @@ export default class ProfileSettings extends React.Component {
                 'description',
                 true,
                 200,
-                true,
-                50
+                true
               )}
               {this.renderStandardInput(
                 Config.i18n('profilePhone'),
@@ -340,19 +406,13 @@ export default class ProfileSettings extends React.Component {
                 255
               )}
               {this.renderStandardInput(
-                Config.i18n('profileOpenDays'),
-                Config.i18n('profileOpenDaysPlaceholder'),
-                'open_days',
-                true,
-                20
-              )}
-              {this.renderStandardInput(
                 Config.i18n('profileOpenHours'),
                 Config.i18n('profileOpenHoursPlaceholder'),
                 'open_hours',
                 true,
                 20
               )}
+              {this.renderOpenDaysSelector()}
               <TouchableOpacity
                 style={styles.buttonWrapper}
                 onPress={this.saveProfilePressed}>
@@ -371,8 +431,6 @@ export default class ProfileSettings extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  // mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
-  // mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
   profilePicWrapper: {
     marginTop: 20,
     marginBottom: 10,
@@ -410,7 +468,7 @@ const styles = StyleSheet.create({
   },
   twoColumnInputs: {
     width: '100%',
-    paddingHorizontal: 20
+    paddingHorizontal
   },
   inputRowWrapper: {
     flexDirection: 'row',
@@ -444,5 +502,18 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     color: Styles.colors.buttonTextColor,
     fontSize: 14
-  }
+  },
+  openDaySelectionButton: {
+    flex: 1,
+    width: (fullWidth - paddingHorizontal * 2) / 7
+  },
+  dayOff: {
+    backgroundColor: Styles.colors.disabledGrey
+  },
+  openDayLabelWrapper: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  scroll: {flexGrow: 1, width: fullWidth}
 })

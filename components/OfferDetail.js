@@ -363,14 +363,14 @@ export default class OfferDetail extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
           left="back"
           title={this.offer_qty + ' ' + this.product_name + unitText}
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          {/* <View style={[Styles.common.mainBody, styles.mainBody]}> */}
+          {/* <View style={[Styles.view.mainBody, styles.mainBody]}> */}
           <View style={styles.itemTitleWrapper}>
             {/* <Text style={styles.itemTitleText}>{this.offer_qty}{this.product_name} ({this.unit})</Text> */}
             {/* <Text style={styles.itemTitleSubText}>({this.unit}) - {(this.product_type === "P" ? "portion" : "item")}</Text> */}

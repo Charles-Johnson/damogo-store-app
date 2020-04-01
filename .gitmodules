@@ -1,0 +1,3 @@
+[submodule "components/damogo-models"]
+	path = components/damogo-models
+	url = ../damogo-models

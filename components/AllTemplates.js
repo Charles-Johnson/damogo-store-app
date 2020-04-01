@@ -187,8 +187,8 @@ export default class AllTemplates extends React.Component {
     Config.log(3, 'AllTemplates: renderUnderHeader.')
 
     return (
-      <View style={Styles.common.filterWrapper}>
-        <View style={Styles.common.headerSeparator} />
+      <View style={Styles.view.filterWrapper}>
+        <View style={Styles.view.headerSeparator} />
         <TouchableOpacity
           style={styles.addTemplateWrapper}
           onPress={() =>
@@ -222,21 +222,21 @@ export default class AllTemplates extends React.Component {
     const currencySymbol = getCurrencySymbol()
 
     return (
-      <View style={Styles.common.itemOuterView}>
-        <View style={Styles.common.itemSideMargin} />
-        <View style={Styles.common.itemInnerView}>
+      <View style={Styles.view.itemOuterView}>
+        <View style={Styles.view.itemSideMargin} />
+        <View style={Styles.view.itemInnerView}>
           <TouchableOpacity
-            style={Styles.common.itemTextLeft}
+            style={Styles.view.itemTextLeft}
             onPress={() => this.editTemplate(thisItem.item)}>
             <Image
-              style={Styles.common.itemPic}
+              style={Styles.view.itemPic}
               source={
                 thisItem.item.image_path
                   ? {uri: Config.apiUrl + thisItem.item.image_path}
                   : Config.images.noFoodPic
               }
             />
-            <View style={Styles.common.itemTextWrapper}>
+            <View style={Styles.view.itemTextWrapper}>
               <DGText style={styles.itemTextTitle}>
                 {thisItem.item.product_name}
                 {unitText}
@@ -274,10 +274,10 @@ export default class AllTemplates extends React.Component {
           <TouchableOpacity
             style={styles.itemTextRight}
             onPress={() => this.addOffer(thisItem.item)}>
-            <DGText style={Styles.common.itemTextRightIcon}>{'\uf067'}</DGText>
+            <DGText style={Styles.text.itemTextRightIcon}>{'\uf067'}</DGText>
           </TouchableOpacity>
         </View>
-        <View style={Styles.common.itemSideMargin} />
+        <View style={Styles.view.itemSideMargin} />
       </View>
     )
   }
@@ -342,16 +342,16 @@ export default class AllTemplates extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
           left="drawer"
           title={Config.i18n('allTemplatesTitle')}
           addUnderHeader={this.renderUnderHeader()}
         />
-        <View style={[Styles.common.mainBody, styles.mainBody]}>
-          <View style={Styles.common.outerListWrapper}>
-            <View style={Styles.common.itemsListWrapper}>
+        <View style={[Styles.view.mainBody, styles.mainBody]}>
+          <View style={Styles.view.outerListWrapper}>
+            <View style={Styles.view.itemsListWrapper}>
               <FlatList
                 style={styles.flatList}
                 data={
@@ -369,7 +369,7 @@ export default class AllTemplates extends React.Component {
                 ItemSeparatorComponent={({highlighted}) => (
                   <View
                     style={[
-                      Styles.common.separator,
+                      Styles.view.separator,
                       highlighted && {marginLeft: 0}
                     ]}
                   />

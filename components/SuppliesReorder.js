@@ -163,7 +163,7 @@ export default class SuppliesReorder extends React.Component {
     const fullWidth = Dimensions.get('window').width //full width
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header style={styles.headerText} title={thisName} left="back" />
         {/* {this.renderList("Forks","forksVal")} */}
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>

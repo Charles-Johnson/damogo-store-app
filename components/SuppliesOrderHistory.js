@@ -221,7 +221,7 @@ export default class SuppliesOrderHistory extends React.Component {
   // render for each item for FLatlist
   renderItemList(item) {
     return (
-      <View style={[styles.eachOrderWrapper, Styles.common.dropShadowShallow]}>
+      <View style={[styles.eachOrderWrapper, Styles.view.dropShadowShallow]}>
         <DGText style={styles.itemTitle}>
           {Config.i18n('orderText') + '# ' + item.item.order_num}
         </DGText>
@@ -244,7 +244,7 @@ export default class SuppliesOrderHistory extends React.Component {
     const listHeader = <View style={styles.listHeader} />
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Modal
           animationType="fade"
           visible={this.state.modalVisible}

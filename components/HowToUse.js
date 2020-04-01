@@ -29,7 +29,7 @@ export default class HowToUse extends React.Component {
       )
     }
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header style={styles.headerText} title={thisName} left="back" />
         <ScrollView>
           <View style={styles.body}>{List}</View>

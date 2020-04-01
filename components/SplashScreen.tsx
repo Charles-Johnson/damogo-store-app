@@ -8,8 +8,13 @@ import Styles from './common/Styles'
 import DGText from './common/DGText'
 
 import ApiConn from './services/ApiConn'
+import {Navigation} from './Login'
 
-export default class SplashScreen extends React.Component {
+type Props = {
+  navigation: Navigation<{}>
+}
+
+export default class SplashScreen extends React.Component<Props> {
   async componentDidMount() {
     Config.log(3, 'SplashScreen: componentDidMount.')
 
@@ -39,13 +44,12 @@ export default class SplashScreen extends React.Component {
           5,
           'SplashScreen: componentDidMount: storeData.store_name:',
           storeData.store_name,
-          'Config.storeName',
-          Config.storeName
+          'Config.profile.store_name',
+          Config.profile && Config.profile.store_name
         )
         if (storeData.store_name === Config.storeName) {
           // See if profile cust names match up. Shallow test for session.
-          Config.setNonAsyncKeys(storeData) // Set the store data into Config.
-          Config.cca2 = storeData.cca2 // Otherwise typescript complains
+          Config.profile = storeData // Set the store data into Config.
           // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
           this.waitAndMoveTo('MainDrawer')
 
@@ -76,7 +80,7 @@ export default class SplashScreen extends React.Component {
     this.waitAndMoveTo('SlideShow') // All is good -- probably first launch.
   }
 
-  waitAndMoveTo(nextScreen) {
+  waitAndMoveTo(nextScreen: 'SlideShow' | 'Login' | 'MainDrawer') {
     Config.log(3, 'SplashScreen: waitAndMoveTo: nextScreen:', nextScreen)
     // setTimeout(() => {
     // Config.log(5, "SplashScreen: componentDidMount: this.props.navigation:", this.props.navigation);

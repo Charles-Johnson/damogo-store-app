@@ -1,3 +1,5 @@
+import {ViewStyle, TextStyle} from 'react-native'
+
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
   mainFontRegular: 'GibsonRegular',
@@ -91,15 +93,12 @@ class Styles {
     splashTextColor: colors.midGrey1
   }
 
-  common = {
+  view: {[s: string]: ViewStyle} = {
     mainContainer: {
       flex: 1,
       alignItems: 'center',
       backgroundColor: colors.backgroundWhite,
       width: '100%'
-      // height: '100%',
-      // height: 100,
-      // borderWidth: 2, borderColor: 'pink',
     },
     mainBody: {
       paddingBottom: 20,
@@ -107,7 +106,6 @@ class Styles {
       justifyContent: 'flex-start',
       alignItems: 'center',
       width: '100%'
-      // borderWidth: 2, borderColor: 'green',
     },
     filterWrapper: {
       width: '100%'
@@ -122,30 +120,17 @@ class Styles {
     outerListWrapper: {
       width: '100%',
       marginTop: 10
-      // backgroundColor: 'pink',
-      // borderWidth: 1, borderColor: 'pink',
     },
     itemsListTitleWrapper: {
       justifyContent: 'center',
       alignItems: 'center',
-      // marginTop: 20,
       height: 40,
       width: '100%',
       backgroundColor: colors.backgroundWhite
-      // backgroundColor: 'green',
-    },
-    itemsListTitle: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 16
-      // backgroundColor: 'green',
     },
     itemsListWrapper: {
-      // flex: 1,
-      // marginTop: 10,
-      // marginBottom: 10,
       paddingHorizontal: 3,
       width: '100%'
-      // borderWidth: 1, borderColor: 'blue',
     },
     itemsList: {
       paddingHorizontal: 10,
@@ -153,30 +138,20 @@ class Styles {
       borderRadius: 10,
       overflow: 'hidden',
       width: '100%'
-      // borderWidth: 1, borderColor: 'green',
-      // borderWidth: 0, borderColor: 'transparent',
-      // backgroundColor: 'red',
     },
     itemOuterView: {
-      // paddingHorizontal: 20,
-      // flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
       position: 'relative',
       height: 75,
       width: '100%'
-      // backgroundColor: 'blue',
     },
     itemInnerView: {
       paddingHorizontal: 10,
       flexDirection: 'row',
-      // justifyContent: 'space-between',
       alignItems: 'center',
       width: '100%',
       height: '100%'
-      // borderBottomWidth: 1,
-      // borderBottomColor: colors.separatorGrey,
-      // backgroundColor: 'red',
     },
     itemSideMargin: {
       position: 'absolute',
@@ -191,17 +166,9 @@ class Styles {
     },
     itemTextWrapper: {
       flex: 1,
-      // flexDirection: 'row',
-      // justifyContent: 'space-between',
       paddingLeft: 10
     },
-    itemTextRightIcon: {
-      fontFamily: fonts.awesomeSolid,
-      fontSize: 22,
-      color: colors.textBlue
-    },
     itemPic: {
-      // marginTop: 1,
       height: 65,
       width: 100,
       alignSelf: 'center'
@@ -248,23 +215,8 @@ class Styles {
       backgroundColor: colors.disabledGrey,
       borderRadius: 20
     },
-    filterToggleClose: {
-      // fontFamily: fonts.mainFontRegular,
-      fontFamily: fonts.awesomeRegular,
-      fontSize: 12,
-      color: colors.disabledGreyClose,
-      marginHorizontal: 8
-    },
-    filterToggleText: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 12,
-      color: colors.textWhite
-    },
     filterToggleEnabled: {
       backgroundColor: colors.enabledBlue
-    },
-    filterToggleEnabledClose: {
-      // color: colors.enabledBlueClose,
     },
     textInputWrapper: {
       flexDirection: 'row',
@@ -274,14 +226,37 @@ class Styles {
       borderWidth: 1,
       borderColor: colors.textInputBorder,
       margin: 5
-    },
+    }
+  }
+  text: {[s: string]: TextStyle} = {
     textInput: {
       fontFamily: fonts.mainFontRegular,
       fontSize: 18,
       width: 200,
-      // // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
       borderRadius: 5,
       padding: 7
+    },
+    filterToggleText: {
+      fontFamily: fonts.mainFontBold,
+      fontSize: 12,
+      color: colors.textWhite
+    },
+    filterToggleClose: {
+      // fontFamily: fonts.mainFontRegular,
+      fontFamily: fonts.awesomeRegular,
+      fontSize: 12,
+      color: colors.disabledGreyClose,
+      marginHorizontal: 8
+    },
+    itemTextRightIcon: {
+      fontFamily: fonts.awesomeSolid,
+      fontSize: 22,
+      color: colors.textBlue
+    },
+    itemsListTitle: {
+      fontFamily: fonts.mainFontBold,
+      fontSize: 16
+      // backgroundColor: 'green',
     }
   }
 }

@@ -248,7 +248,7 @@ export type StringKey =
   | 'updateOptionalUpdateMessage'
   | 'updateTitle'
 
-type ArrayKey = 'monthNames' | 'shortMonthNames'
+export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'daysOfTheWeek'
 
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
@@ -286,6 +286,7 @@ const lang: {
     }
 } = {
   en: {
+    daysOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     name: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -499,7 +500,7 @@ const lang: {
     profileAddress: 'Address',
     profilePhone: 'Phone',
     profileHomepage: 'Web',
-    profileOpenDays: 'Days',
+    profileOpenDays: 'Open Days',
     profileOpenHours: 'Hours',
     profileNamePlaceholder: 'Name',
     profileOwnerPlaceholder: 'Enter Owner Name',
@@ -624,6 +625,7 @@ const lang: {
   },
 
   ko: {
+    daysOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
     name: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -948,7 +950,16 @@ const lang: {
     updateTitle: 'Update available'
   },
   id: {
-    name: 'INDONESIAN',
+    daysOfTheWeek: [
+      'Minggu',
+      'Senin',
+      'Selasa',
+      'Rabu',
+      'Kamis',
+      'Jumat',
+      'Sabtu'
+    ],
+    name: 'bahasa Indonesia',
     linkSNSFacebook: 'https://www.facebook.com/DamoGOIndonesia/',
     linkSNSInstagram: 'https://instagram.com/damogo_id',
     // General

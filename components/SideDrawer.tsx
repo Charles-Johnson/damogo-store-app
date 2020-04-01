@@ -6,8 +6,7 @@ import {
   ScrollView,
   Text,
   Image,
-  Linking,
-  Alert
+  Linking
 } from 'react-native'
 
 // import { DrawerItems } from 'react-navigation';
@@ -15,9 +14,36 @@ import {
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
+import {Navigation} from './Login'
+import {trackEvent} from 'appcenter-analytics'
 
-export default class SideDrawer extends React.Component {
-  drawerIcons = {
+export type DrawerIconKeys =
+  | 'Settings'
+  | 'SuppliesReorder'
+  | 'SuppliesOrderHistory'
+  | 'CustomerSupport'
+  | 'HowToUse'
+  | 'PrivacyPolicy'
+  | 'CloseAll'
+  | 'SignOut'
+
+type DrawI18nKey =
+  | 'drawerItemOffersTabs'
+  | 'drawerItemProfile'
+  | 'drawerItemSettings'
+  | 'drawerItemCustomerSupport'
+  | 'drawerItemHowToUse'
+  | 'drawerItemFaq'
+  | 'drawerItemCloseAll'
+  | 'drawerItemSignOut'
+
+type Props = {
+  descriptors: {[k in DrawerIconKeys]: {options: {drawerLabel: DrawI18nKey}}}
+  navigation: Navigation<{}>
+}
+
+export default class SideDrawer extends React.Component<Props> {
+  drawerIcons: {[k in DrawerIconKeys]: string | number} = {
     // OffersTabs: '\uf00b',
     Settings: '\uf013',
     SuppliesReorder: '\uf48b',
@@ -32,7 +58,7 @@ export default class SideDrawer extends React.Component {
   }
 
   // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
-  gotoDrawerRoute(inRoute, inName) {
+  gotoDrawerRoute(inRoute: DrawerIconKeys | 'ProfileSettings', inName: string) {
     Config.log(
       5,
       'SideDrawer: gotoDrawerRoute: inRoute:',
@@ -44,58 +70,31 @@ export default class SideDrawer extends React.Component {
     this.props.navigation.navigate(inRoute, {name: inName})
   }
 
-  gotoLink(inLink) {
+  gotoLink(inLink: string) {
     Linking.openURL(inLink).catch(error =>
-      Alert.alert(
-        Config.i18n('alertBadLinkingTitle'),
-        Config.i18n('alertBadLinkingText', inLink)
-      )
+      trackEvent('ERROR: SideDrawer: gotoLink', {message: error.message})
     )
   }
 
-  renderDrawerItem(inName, routeEnabled) {
-    if (typeof routeEnabled === 'undefined' || routeEnabled === null) {
-      routeEnabled = true
-    } // Default parameter value.
-
-    let thisName = inName
-    if (
-      this.props.descriptors &&
-      this.props.descriptors[inName] &&
-      this.props.descriptors[inName].options &&
-      this.props.descriptors[inName].options.drawerLabel
-    ) {
-      thisName = this.props.descriptors[inName].options.drawerLabel
-    }
+  renderDrawerItem(inName: DrawerIconKeys) {
+    const thisName = this.props.descriptors[inName].options.drawerLabel
 
     let gotoRouteClass = null
-    if (routeEnabled === false) {
-      gotoRouteClass = styles.drawerItemTextDisabled
-    } // Greying out of disabled items on SideDrawer.
-
-    let thisIcon = null
-    if (this.drawerIcons.inName) {
-      if (typeof this.drawerIcons[inName] === 'string') {
-        thisIcon = (
-          <Text style={[styles.drawerItemIconText, gotoRouteClass]}>
-            {this.drawerIcons[inName]}
-          </Text>
-        )
-      } else {
-        thisIcon = (
-          <Image
-            style={styles.drawerItemIconImage}
-            source={this.drawerIcons[inName]}
-            resizeMode="contain"
-          />
-        )
-      }
-    }
+    const iconSource = this.drawerIcons[inName]
+    const thisIcon =
+      typeof iconSource === 'string' ? (
+        <Text style={[styles.drawerItemIconText, gotoRouteClass]}>
+          {iconSource}
+        </Text>
+      ) : (
+        <Image
+          style={styles.drawerItemIconImage}
+          source={iconSource}
+          resizeMode="contain"
+        />
+      )
 
     let gotoRoute = () => this.gotoDrawerRoute(inName, Config.i18n(thisName))
-    if (routeEnabled === false) {
-      gotoRoute = () => {}
-    } // Disabling routing to specific components.
 
     return (
       <TouchableOpacity style={styles.drawerItemWrapper} onPress={gotoRoute}>
@@ -110,10 +109,10 @@ export default class SideDrawer extends React.Component {
   render() {
     // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
-    let profilePic = Config.images.noFoodPic
-    if (Config.image_path !== null && Config.image_path !== '') {
-      profilePic = {uri: Config.apiUrl + Config.image_path}
-    }
+    let profilePic =
+      Config.profile && Config.profile.image_path
+        ? {uri: Config.apiUrl + Config.profile.image_path}
+        : Config.images.noFoodPic
 
     return (
       <View style={styles.mainWrapper}>
@@ -133,31 +132,34 @@ export default class SideDrawer extends React.Component {
           <View style={styles.profileInfoWrapper}>
             <View style={styles.profileInfo}>
               <Text style={styles.profileName}>{Config.storeName}</Text>
-              {Config.postal_address !== '' ? (
-                <Text style={styles.profileOthers}>
-                  {Config.postal_address}
-                </Text>
-              ) : null}
-              {Config.phone_num !== '' ? (
-                <Text style={styles.profileOthers}>{Config.phone_num}</Text>
-              ) : null}
-              {Config.homepage !== '' ? (
-                <Text style={styles.profileOthers}>{Config.homepage}</Text>
-              ) : null}
-              <View style={styles.profileOpenWrapper}>
-                {Config.open_days !== '' ? (
-                  <Text
-                    style={[
-                      styles.profileOthers,
-                      styles.profileOpenMarginRight
-                    ]}>
-                    {Config.open_days}
+              {Config.profile ? (
+                <>
+                  <Text style={styles.profileOthers}>
+                    {Config.profile.postal_address}
                   </Text>
-                ) : null}
-                {Config.open_hours !== '' ? (
-                  <Text style={styles.profileOthers}>{Config.open_hours}</Text>
-                ) : null}
-              </View>
+                  <Text style={styles.profileOthers}>
+                    {Config.profile.phone_num}
+                  </Text>
+                  <Text style={styles.profileOthers}>
+                    {Config.profile.homepage}
+                  </Text>
+                  <View style={styles.profileOpenWrapper}>
+                    <Text
+                      style={[
+                        styles.profileOthers,
+                        styles.profileOpenMarginRight
+                      ]}>
+                      {Array.from(Config.profile.open_days)
+                        .sort()
+                        .map(i => Config.i18nArray('daysOfTheWeek')[i])
+                        .join(', ')}
+                    </Text>
+                    <Text style={styles.profileOthers}>
+                      {Config.profile.open_hours}
+                    </Text>
+                  </View>
+                </>
+              ) : null}
             </View>
             <View style={styles.profileEditWrapper}>
               <Text style={styles.profileEditIcon}>{'\uf303'}</Text>
@@ -167,19 +169,9 @@ export default class SideDrawer extends React.Component {
         <View style={styles.drawerAllItemsWrapper}>
           <ScrollView contentContainerStyle={{flexGrow: 1}}>
             <View style={styles.upperDrawers}>
-              {/* {this.renderDrawerItem('OffersTabs')} */}
-              <DGText style={[styles.drawerItemText, styles.supplyText]}>
-                {Config.i18n('drawerItemSuppliesTitle')}
-              </DGText>
-              <View style={styles.suppliesWrapper}>
-                {this.renderDrawerItem('SuppliesReorder', false)}
-                {this.renderDrawerItem('SuppliesOrderHistory', false)}
-              </View>
               {this.renderDrawerItem('Settings')}
               {this.renderDrawerItem('CustomerSupport')}
               {this.renderDrawerItem('HowToUse')}
-              {/* {this.renderDrawerItem('Faq')} */}
-              {/* {this.renderDrawerItem('TermsConditions')} */}
               <TouchableOpacity
                 style={styles.drawerItemWrapper}
                 onPress={() => {

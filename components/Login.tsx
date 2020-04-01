@@ -22,12 +22,46 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 
 import ApiConn from './services/ApiConn'
 
-import {StackActions, NavigationActions} from 'react-navigation'
+import {StackActions, NavigationActions, Action} from 'react-navigation'
 import DGText from './common/DGText'
 import DGTextInput from './common/DGTextInput'
+import {trackEvent} from 'appcenter-analytics'
+import {DrawerIconKeys} from './SideDrawer'
 
-export default class StoreLogin extends React.Component {
-  constructor(props) {
+export type Listener = {remove: () => void}
+export type Navigation<T> = {
+  state: {
+    params: T
+  }
+  navigate: (route: Route, params?: object) => void
+  addListener: (
+    event: 'willFocus' | 'didFocus' | 'willBlur' | 'didBlur',
+    callBack: () => void
+  ) => Listener
+  goBack: () => void
+  openDrawer: () => void
+  reset<U>(
+    actions: {type: 'Navigation/NAVIGATE'; routeName: string; params?: U}[],
+    key: number
+  ): void
+  dispatch<U>(action: Action<U>): void
+}
+
+type Route = DrawerIconKeys | 'ProfileSettings'
+
+type Props = {
+  navigation: Navigation<{}>
+}
+
+type State = {
+  toggleRefresh: boolean
+  requestLoading: boolean
+  email: string
+  pass: string
+}
+
+export default class StoreLogin extends React.Component<Props, State> {
+  constructor(props: Props) {
     super(props)
 
     this.state = {
@@ -86,7 +120,7 @@ export default class StoreLogin extends React.Component {
             [profileData.store_name, profileData.notification_enable]
           )
 
-          Config.setNonAsyncKeys(profileData) // Set the store data into Config.
+          Config.profile = profileData // Set the store data into Config.
 
           this.setState({requestLoading: false}) // Always close this box after doing our work.
           const resetAction = StackActions.reset({
@@ -134,12 +168,9 @@ export default class StoreLogin extends React.Component {
     // this.setState({ requestLoading: false });  // Always close this box after doing our work.
   }
 
-  showPrivacy(inLink) {
+  showPrivacy(inLink: string) {
     Linking.openURL(Config.apiUrl + inLink).catch(error =>
-      Alert.alert(
-        Config.i18n('alertBadLinkingTitle'),
-        Config.i18n('alertBadLinkingText', inLink)
-      )
+      trackEvent('ERROR: Login: showPrivacy', {message: error.message})
     )
   }
 
@@ -150,7 +181,7 @@ export default class StoreLogin extends React.Component {
       const keyboardAvoid = Platform.OS === 'ios' ? true : false
 
       return (
-        <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+        <View style={[Styles.view.mainContainer, styles.mainContainer]}>
           <DGLanguageToggle
             style={{margin: 20}}
             textStyle={{
@@ -171,7 +202,7 @@ export default class StoreLogin extends React.Component {
                 resizeMode="contain"
                 source={Config.images.damogoLogo}
               />
-              <Text style={styles.logoText}>{Config.i18n('logoTagLine')}</Text>
+              <Text>{Config.i18n('logoTagLine')}</Text>
             </View>
             <DGTextInput
               style={styles.inputEmail}
@@ -181,7 +212,7 @@ export default class StoreLogin extends React.Component {
               underlineColorAndroid="transparent"
               maxLength={50}
               // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-              onChangeText={inStr => {
+              onChangeText={(inStr: string) => {
                 this.setState({email: inStr.replace(/\s/g, '')})
               }}
               // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
@@ -199,7 +230,7 @@ export default class StoreLogin extends React.Component {
               secureTextEntry={true} // Obscures the letters (*'s).
               textContentType="password" // Allows autoentry of password from iOS keychain.
               // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-              onChangeText={inStr => {
+              onChangeText={(inStr: string) => {
                 this.setState({pass: inStr.trim()})
               }}
               // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
@@ -216,9 +247,6 @@ export default class StoreLogin extends React.Component {
                 })
               }}
             />
-            <DGText style={styles.privacyText}>
-              {Config.i18n('loginPrivacyText')}
-            </DGText>
 
             <View style={styles.privacyWrapper}>
               <DGText style={styles.privacyText}>
