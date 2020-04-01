@@ -77,7 +77,7 @@ export default class SuppliesConfirmation extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
           title={Config.i18n('orderConfirmTitle')}

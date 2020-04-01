@@ -260,8 +260,8 @@ export default class AllOffers extends React.Component {
     }
 
     return (
-      <View style={Styles.common.filterWrapper}>
-        <View style={Styles.common.headerSeparator} />
+      <View style={Styles.view.filterWrapper}>
+        <View style={Styles.view.headerSeparator} />
         <View style={styles.dateWrapper}>
           <TouchableOpacity
             style={styles.dateWrapper}
@@ -293,7 +293,7 @@ export default class AllOffers extends React.Component {
             maximumDate={new Date()}
           />
         </View>
-        <View style={Styles.common.filterToggleWrapper}>{allItems}</View>
+        <View style={Styles.view.filterToggleWrapper}>{allItems}</View>
       </View>
     )
   }
@@ -329,30 +329,27 @@ export default class AllOffers extends React.Component {
     }
 
     return (
-      <View style={Styles.common.outerListWrapper}>
+      <View style={Styles.view.outerListWrapper}>
         <View
           style={[
-            Styles.common.itemsListTitleWrapper,
+            Styles.view.itemsListTitleWrapper,
             styles.itemsListTitleWrapper
           ]}>
-          <DGText style={[Styles.common.itemsListTitle, styles.itemsListTitle]}>
+          <DGText style={[Styles.text.itemsListTitle, styles.itemsListTitle]}>
             {Config.i18n('itemStates')[inKey]}
           </DGText>
         </View>
-        <View style={Styles.common.itemsListWrapper}>
+        <View style={Styles.view.itemsListWrapper}>
           {reminderToOffer}
           <FlatList
-            style={[Styles.common.itemsList, Styles.common.dropShadow]}
+            style={[Styles.view.itemsList, Styles.view.dropShadow]}
             data={listArr}
             renderItem={item => this.renderListItem(item)}
             keyExtractor={(item, index) => index.toString()}
             extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
             ItemSeparatorComponent={({highlighted}) => (
               <View
-                style={[
-                  Styles.common.separator,
-                  highlighted && {marginLeft: 0}
-                ]}
+                style={[Styles.view.separator, highlighted && {marginLeft: 0}]}
               />
             )}
           />
@@ -397,16 +394,16 @@ export default class AllOffers extends React.Component {
     const currencySymbol = getCurrencySymbol()
 
     return (
-      <View style={Styles.common.itemOuterView}>
-        <View style={[Styles.common.itemSideMargin, itemStateStyle]} />
-        <View style={[Styles.common.itemInnerView, styles.itemInnerView]}>
+      <View style={Styles.view.itemOuterView}>
+        <View style={[Styles.view.itemSideMargin, itemStateStyle]} />
+        <View style={[Styles.view.itemInnerView, styles.itemInnerView]}>
           <TouchableOpacity
-            style={Styles.common.itemTextLeft}
+            style={Styles.view.itemTextLeft}
             onPress={itemRightHandler}>
-            {/* <Image style={Styles.common.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
+            {/* <Image style={Styles.view.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
             <View style={styles.itemPicWrapper}>
               <Image
-                style={Styles.common.itemPic}
+                style={Styles.view.itemPic}
                 source={
                   thisItem.item.image_path
                     ? {uri: Config.apiUrl + thisItem.item.image_path}
@@ -417,7 +414,7 @@ export default class AllOffers extends React.Component {
                 <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
               </View>
             </View>
-            <View style={Styles.common.itemTextWrapper}>
+            <View style={Styles.view.itemTextWrapper}>
               <DGText style={styles.itemTextTitle}>
                 {thisItem.item.product_name}
                 {unitText}
@@ -448,10 +445,10 @@ export default class AllOffers extends React.Component {
             </View>
           </TouchableOpacity>
           {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
-                        <DGText style={[Styles.common.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</DGText>
+                        <DGText style={[Styles.text.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</DGText>
                     </TouchableOpacity> */}
         </View>
-        {/* <View style={Styles.common.itemSideMargin}></View> */}
+        {/* <View style={Styles.view.itemSideMargin}></View> */}
       </View>
     )
   }
@@ -481,7 +478,7 @@ export default class AllOffers extends React.Component {
     // }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
           left="drawer"
@@ -517,7 +514,7 @@ export default class AllOffers extends React.Component {
           // onRefresh={() => { this.refreshList(); }}
           // refreshing={this.state.refreshing}
         >
-          <View style={Styles.common.mainBody}>
+          <View style={Styles.view.mainBody}>
             {this.state.showingItems.indexOf('S') !== -1
               ? this.renderList('S', Config.allSold)
               : null}

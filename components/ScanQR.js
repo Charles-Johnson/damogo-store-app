@@ -220,10 +220,10 @@ export default class ScanQR extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View style={Styles.view.mainContainer}>
         {/* <Header left="back" title={Config.i18n("scanQRCodeTitle")} /> */}
         <Header title={Config.i18n('scanQRCodeTitle')} />
-        <View style={[Styles.common.mainBody, styles.mainBody]}>
+        <View style={[Styles.view.mainBody, styles.mainBody]}>
           {/* <Image
                         style={styles.topLogo}
                         resizeMode='contain'

@@ -155,11 +155,11 @@ export default class NumberModal extends React.Component {
           </Text>
         </View>
         <TouchableOpacity
-          style={[Styles.common.textInputWrapper, styles.inputTimeButton]}
+          style={[Styles.view.textInputWrapper, styles.inputTimeButton]}
           onPress={() => {
             this.setState({sellByDatePicker: true})
           }}>
-          <DGText style={[Styles.common.textInput, styles.inputSellByDate]}>
+          <DGText style={[Styles.text.textInput, styles.inputSellByDate]}>
             {dateString}
           </DGText>
         </TouchableOpacity>

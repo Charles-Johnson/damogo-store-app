@@ -1,9 +1,7 @@
 import React from 'react'
 import {View, Text, TextInput, StyleSheet} from 'react-native'
 
-// import Config from './Config';
 import Styles from './Styles'
-import Config from './Config'
 
 export default class DGTextInput extends React.Component {
   render() {

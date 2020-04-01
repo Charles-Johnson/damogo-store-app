@@ -597,10 +597,10 @@ export default class EditTemplate extends React.Component {
       } // Reset, for when choosing 'custom' or typing in 'custom'.
 
       return (
-        // <View style={[Styles.common.textInputWrapper, this.unitCustomBackground]}>
+        // <View style={[Styles.view.textInputWrapper, this.unitCustomBackground]}>
         <DGTextInput
           ref={this.unit_custom_text}
-          style={[Styles.common.textInput, styles.inputName]}
+          style={[Styles.text.textInput, styles.inputName]}
           // label="Portion Name"
           placeholder={Config.i18n('editTemplatesCustomPlaceholder')}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
@@ -637,7 +637,7 @@ export default class EditTemplate extends React.Component {
       unitComponent = (
         <View
           style={[
-            Styles.common.textInputWrapper,
+            Styles.view.textInputWrapper,
             styles.inputPickerWrapper,
             this.unitCustomBackground
           ]}>
@@ -655,7 +655,6 @@ export default class EditTemplate extends React.Component {
     if (this.image_path !== '') {
       templatePic = {uri: Config.apiUrl + this.image_path}
     }
-    // else if (Config.image_path !== null && Config.image_path !== "") templatePic = { uri: Config.apiUrl + Config.image_path };
 
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
@@ -673,7 +672,7 @@ export default class EditTemplate extends React.Component {
 
     return (
       // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
-      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+      <View style={[Styles.view.mainContainer, styles.mainContainer]}>
         <Header
           style={styles.headerText}
           left={{icon: '\uf053', onPress: this.handleBackPress}}
@@ -698,7 +697,7 @@ export default class EditTemplate extends React.Component {
           }
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          <View style={[Styles.common.mainBody, styles.mainBody]}>
+          <View style={[Styles.view.mainBody, styles.mainBody]}>
             <TouchableOpacity
               style={styles.templatePicWrapper}
               onPress={this.changeImage}>
@@ -810,7 +809,7 @@ export default class EditTemplate extends React.Component {
                     styles.inputPrice,
                     this.discountBackground
                   ]}
-                  // style={[Styles.common.textInput, styles.inputPrice]}
+                  // style={[Styles.text.textInput, styles.inputPrice]}
                   // label="Portion Name"
                   placeholder={Config.i18n('editTemplatesDiscountPlaceholder')}
                   placeholderTextColor={Styles.colors.textInputPlaceholder}
@@ -837,12 +836,11 @@ export default class EditTemplate extends React.Component {
             </View>
             <View style={styles.inputPickupTimeWrapper}>
               <TouchableOpacity
-                style={Styles.common.textInputWrapper}
+                style={Styles.view.textInputWrapper}
                 onPress={() => {
                   this.setState({pickupStartTimePicker: true})
                 }}>
-                <DGText
-                  style={[Styles.common.textInput, styles.inputPickupTime]}>
+                <DGText style={[Styles.text.textInput, styles.inputPickupTime]}>
                   {Config.i18nTime(this.pickup_start_time)}
                 </DGText>
               </TouchableOpacity>
@@ -866,12 +864,11 @@ export default class EditTemplate extends React.Component {
               />
               <DGText style={styles.inputTimeDivider}> - </DGText>
               <TouchableOpacity
-                style={Styles.common.textInputWrapper}
+                style={Styles.view.textInputWrapper}
                 onPress={() => {
                   this.setState({pickupEndTimePicker: true})
                 }}>
-                <DGText
-                  style={[Styles.common.textInput, styles.inputPickupTime]}>
+                <DGText style={[Styles.text.textInput, styles.inputPickupTime]}>
                   {Config.i18nTime(this.pickup_end_time)}
                 </DGText>
               </TouchableOpacity>
