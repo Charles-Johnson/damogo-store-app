@@ -45,9 +45,7 @@ export type StringKey =
   | 'alertBadLoginText'
   | 'alertLoginErrorTitle'
   | 'alertLoginErrorText'
-  | 'loginPrivacyText1'
-  | 'loginPrivacyText2'
-  | 'loginPrivacyText3'
+  | 'disclaimer'
   // Carousel
   | 'slideOneTitle'
   | 'slideOneText'
@@ -361,9 +359,8 @@ const lang: {
     alertBadLoginText: 'Please try again or contact customer support.',
     alertLoginErrorTitle: 'Problem logging in!',
     alertLoginErrorText: 'Check your internet connection and please try again.',
-    loginPrivacyText1: 'By logging in you agree to our ',
-    loginPrivacyText2: 'Privacy Policy',
-    loginPrivacyText3: '.',
+    disclaimer:
+      'By logging in you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
     // Carousel
     slideOneTitle: 'INCREASE REVENUE\nand save on costs!',
     slideOneText:
@@ -699,9 +696,8 @@ const lang: {
     alertBadLoginText: '다시 시도하거나, 고객지원팀에게 문의해주세요.',
     alertLoginErrorTitle: '로그인 오류!',
     alertLoginErrorText: '인터넷 연결 상태를 확인 후 다시 시도해주세요.',
-    loginPrivacyText1: '로그인시 ',
-    loginPrivacyText2: '개인정보 처리방침',
-    loginPrivacyText3: '에 동의한 것으로 간주합니다',
+    disclaimer:
+      '로그인시 _다모고의 서비스 이용약관=terms_ 및 _개인정보 처리방침=privacy_에 동의하는 것으로 간주합니다.',
     // Carousel
     slideOneTitle: '추가 수익은 올리고,\n고정비는 낮추세요!',
     slideOneText:
@@ -1020,7 +1016,7 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'dan',
     privacyPolicy: 'Privacy Policy kami',
-    PrivacyPolicyLink: 'html/INDPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: 'pdf/idPartnerPrivacyPolicy.pdf',
     signupWith: 'Daftar dengan',
     viewWithoutLogin: 'Lihat makanan tanpa login',
     alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',
@@ -1033,9 +1029,8 @@ const lang: {
     alertBadLoginText: 'Mohon coba lagi atau kontak customer support kami.',
     alertLoginErrorTitle: 'Masalah dalam login!',
     alertLoginErrorText: 'Yha, ga ada koneksi internet.. coba lagi deh kak.',
-    loginPrivacyText1: 'Dengan mendaftarkan akun ini kakak menyetujui ',
-    loginPrivacyText2: 'Privacy Policy kami',
-    loginPrivacyText3: '.',
+    disclaimer:
+      'Dengan masuk, Anda menyetujui _Kebiajakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
     // Carousel
     slideOneTitle:
       'TINGKATKAN PENJUALAN\ndan kurangi biaya tidak perlu yang terbuang!',

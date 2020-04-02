@@ -15,7 +15,7 @@ import Styles from './common/Styles'
 import Config from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'

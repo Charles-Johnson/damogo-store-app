@@ -13,7 +13,7 @@ import {
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
 

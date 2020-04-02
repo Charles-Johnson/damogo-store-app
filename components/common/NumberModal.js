@@ -12,7 +12,7 @@ import {
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 
 import DateTimePicker from 'react-native-modal-datetime-picker'
 
