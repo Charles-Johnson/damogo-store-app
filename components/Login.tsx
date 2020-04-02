@@ -116,7 +116,7 @@ export default class StoreLogin extends React.Component<Props, State> {
 
           await Config.setArrayToStorage(
             ['storeName', 'notification_enable'],
-            [profileData.store_name, profileData.notification_enable]
+            [profileData.store_name, profileData.notification_enable.toString()]
           )
 
           Config.profile = profileData // Set the store data into Config.
