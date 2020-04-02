@@ -729,7 +729,6 @@ class ApiConn {
         description: inObj.description,
         phone_num: inObj.phone_num,
         homepage: inObj.homepage,
-        open_hours: inObj.open_hours,
         open_days: (() => {
           let string = ''
           inObj.open_days.forEach(n => (string += n.toString()))

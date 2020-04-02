@@ -33,7 +33,6 @@ type StringKeys =
   | 'description'
   | 'phone_num'
   | 'homepage'
-  | 'open_hours'
   | 'image_path'
 
 type Props = {
@@ -67,7 +66,6 @@ export default class ProfileSettings extends React.Component<Props, State> {
           description,
           phone_num,
           homepage,
-          open_hours,
           open_days,
           image_path
         } = Config.profile as StoreProfile
@@ -77,7 +75,6 @@ export default class ProfileSettings extends React.Component<Props, State> {
           description,
           phone_num,
           homepage,
-          open_hours,
           open_days,
           image_path
         }
@@ -404,13 +401,6 @@ export default class ProfileSettings extends React.Component<Props, State> {
                 'homepage',
                 true,
                 255
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileOpenHours'),
-                Config.i18n('profileOpenHoursPlaceholder'),
-                'open_hours',
-                true,
-                20
               )}
               {this.renderOpenDaysSelector()}
               <TouchableOpacity
