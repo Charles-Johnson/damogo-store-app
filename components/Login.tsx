@@ -5,7 +5,6 @@ import {
   View,
   Text,
   // TextInput,
-  TouchableOpacity,
   Alert,
   Linking,
   Platform,
@@ -23,10 +22,10 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 
 import {StackActions, NavigationActions, Action} from 'react-navigation'
-import DGText from './damogo-ui/DGText'
 import DGTextInput from './common/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
+import Disclaimer from './damogo-ui/Disclaimer'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -168,9 +167,9 @@ export default class StoreLogin extends React.Component<Props, State> {
     // this.setState({ requestLoading: false });  // Always close this box after doing our work.
   }
 
-  showPrivacy(inLink: string) {
+  showLegalDocument(inLink: string) {
     Linking.openURL(Config.apiUrl + inLink).catch(error =>
-      trackEvent('ERROR: Login: showPrivacy', {message: error.message})
+      trackEvent('ERROR: Login: showLegalDocument', {message: error.message})
     )
   }
 
@@ -247,23 +246,17 @@ export default class StoreLogin extends React.Component<Props, State> {
                 })
               }}
             />
-
-            <View style={styles.privacyWrapper}>
-              <DGText style={styles.privacyText}>
-                {Config.i18n('loginPrivacyText1')}
-              </DGText>
-              <TouchableOpacity
-                onPress={() => {
-                  this.showPrivacy(Config.i18n('PrivacyPolicyLink'))
-                }}>
-                <DGText style={styles.privacyLink}>
-                  {Config.i18n('loginPrivacyText2')}
-                </DGText>
-              </TouchableOpacity>
-              <DGText style={styles.privacyText}>
-                {Config.i18n('loginPrivacyText3')}
-              </DGText>
-            </View>
+            <Disclaimer
+              localizedDisclaimer={Config.i18n('disclaimer')}
+              privacyHandler={() =>
+                this.showLegalDocument(Config.i18n('PrivacyPolicyLink'))
+              }
+              termsHandler={() =>
+                this.showLegalDocument(
+                  `pdf/${Config.lang || 'id'}PartnerTermsAndConditions.pdf`
+                )
+              }
+            />
           </KeyboardAvoidingView>
         </View>
       )
