@@ -72,7 +72,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
         return {
           store_name,
           postal_address,
-          description,
+          description: description || '',
           phone_num,
           homepage,
           open_days,
