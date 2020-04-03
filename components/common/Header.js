@@ -1,7 +1,6 @@
 import React from 'react'
 import {View, Image, TouchableOpacity} from 'react-native'
 
-import Config from './Config'
 import Styles from './Styles'
 import DGText from '../damogo-ui/DGText'
 

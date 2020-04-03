@@ -10,8 +10,6 @@ import {
 } from 'react-native'
 
 import Header from './common/Header'
-// import Footer from './common/Footer';
-// import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal'
 import LoadingPopup from './common/LoadingPopup'
 
