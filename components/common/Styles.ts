@@ -204,14 +204,14 @@ class Styles {
     },
     filterToggleWrapper: {
       flexDirection: 'row',
-      justifyContent: 'space-around',
+      justifyContent: 'space-evenly',
       alignItems: 'center',
-      padding: 10,
+      paddingVertical: 10,
       width: '100%'
     },
     filterToggle: {
       flexDirection: 'row',
-      justifyContent: 'flex-start',
+      justifyContent: 'center',
       alignItems: 'center',
       width: 100,
       height: 30,
@@ -242,7 +242,8 @@ class Styles {
     filterToggleText: {
       fontFamily: fonts.mainFontBold,
       fontSize: 12,
-      color: colors.textWhite
+      color: colors.textWhite,
+      marginHorizontal: 8
     },
     filterToggleClose: {
       // fontFamily: fonts.mainFontRegular,

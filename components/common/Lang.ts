@@ -1000,7 +1000,12 @@ const lang: {
       'Nov',
       'Des'
     ],
-    itemStates: {S: 'Terjual', U: 'Belum Laku', P: 'Picked Up', R: 'Dipesan'},
+    itemStates: {
+      S: 'Terjual',
+      U: 'Belum Laku',
+      P: 'Picked Up',
+      R: 'Sedang Dipesan'
+    },
     alertServerErrorTitle: 'Mohon maaf!',
     alertServerErrorText:
       'Saat ini kami mengalami masalah dengan server kami kak. Tolong coba lagi ya!',

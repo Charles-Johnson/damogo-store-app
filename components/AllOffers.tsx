@@ -7,7 +7,6 @@ import {
   FlatList,
   TouchableOpacity,
   Alert,
-  // DatePickerAndroid,
   RefreshControl,
   Dimensions
 } from 'react-native'
@@ -15,7 +14,6 @@ import {
 import DateTimePicker from 'react-native-modal-datetime-picker'
 
 import Header from './common/Header'
-// import Footer from './common/Footer';
 import FilterButton from './common/FilterButton'
 import NumberModal from './common/NumberModal'
 import DGText from './damogo-ui/DGText'
@@ -43,6 +41,9 @@ type State = {
   numModalVisible: boolean
   showDatePicker?: boolean
 }
+
+// Need to use Dimensions for the ScrollView crappiness.
+const fullWidth = Dimensions.get('window').width //full width
 
 export default class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
@@ -265,6 +266,7 @@ export default class AllOffers extends React.Component<Props, State> {
           showingItems[i] = !this.state.showingItems[i]
           this.setState({showingItems})
         }}
+        custStyle={{width: fullWidth / 3.2}}
       />
     ))
 
@@ -451,9 +453,6 @@ export default class AllOffers extends React.Component<Props, State> {
   }
 
   render() {
-    // Need to use Dimensions for the ScrollView crappiness.
-    const fullWidth = Dimensions.get('window').width //full width
-
     let numItemsModal = null
     if (this.state.numModalVisible) {
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
