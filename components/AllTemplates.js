@@ -229,7 +229,7 @@ export default class AllTemplates extends React.Component {
             style={Styles.view.itemTextLeft}
             onPress={() => this.editTemplate(thisItem.item)}>
             <Image
-              style={Styles.view.itemPic}
+              style={Styles.image.itemPic}
               source={
                 thisItem.item.image_path
                   ? {uri: Config.apiUrl + thisItem.item.image_path}

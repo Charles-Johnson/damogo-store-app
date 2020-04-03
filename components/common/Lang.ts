@@ -248,30 +248,32 @@ export type StringKey =
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'daysOfTheWeek'
 
+export type OfferState = 'S' | 'U' | 'P' | 'R'
+
+export type Unit =
+  | 'grams'
+  | 'small'
+  | 'medium'
+  | 'large'
+  | 'regular'
+  | 'ml'
+  | 'pieces'
+  | 'cups'
+  | 'bottles'
+  | 'packs'
+  | 'boxes'
+  | 'sets'
+  | 'portions'
+  | 'bunches'
+  | 'cake'
+  | 'sandwiches'
+  | 'custom'
+
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in 'S' | 'U' | 'P']: string}
-      unitOptions: {
-        [unit in
-          | 'grams'
-          | 'small'
-          | 'medium'
-          | 'large'
-          | 'regular'
-          | 'ml'
-          | 'pieces'
-          | 'cups'
-          | 'bottles'
-          | 'packs'
-          | 'boxes'
-          | 'sets'
-          | 'portions'
-          | 'bunches'
-          | 'cake'
-          | 'sandwiches'
-          | 'custom']: string
-      }
+      itemStates: {[state in OfferState]: string}
+      unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
           | 'forks'
@@ -328,7 +330,7 @@ const lang: {
       'Nov',
       'Dec'
     ],
-    itemStates: {S: 'Sold', U: 'Unsold', P: 'Picked Up'},
+    itemStates: {S: 'Sold', U: 'Unsold', P: 'Picked Up', R: 'Reserved'},
     alertServerErrorTitle: 'Sorry!',
     alertServerErrorText:
       "We're experiencing temporary difficulty with our servers. Please try again, later!",
@@ -666,7 +668,7 @@ const lang: {
       '11월',
       '12월'
     ],
-    itemStates: {S: '품절', U: '재고', P: '픽업 완료'},
+    itemStates: {S: '품절', U: '재고', P: '픽업 완료', R: '예약'},
     alertServerErrorTitle: '죄송해요!',
     alertServerErrorText:
       '현재 서버에 일시적인 문제가 있어요. 다시 한번 시도해 주세요!',
@@ -998,7 +1000,7 @@ const lang: {
       'Nov',
       'Des'
     ],
-    itemStates: {S: 'Terjual', U: 'Belum Laku', P: 'Picked Up'},
+    itemStates: {S: 'Terjual', U: 'Belum Laku', P: 'Picked Up', R: 'Dipesan'},
     alertServerErrorTitle: 'Mohon maaf!',
     alertServerErrorText:
       'Saat ini kami mengalami masalah dengan server kami kak. Tolong coba lagi ya!',

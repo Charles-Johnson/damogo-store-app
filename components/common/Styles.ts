@@ -1,4 +1,4 @@
-import {ViewStyle, TextStyle} from 'react-native'
+import {ViewStyle, TextStyle, ImageStyle} from 'react-native'
 
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
@@ -93,6 +93,14 @@ class Styles {
     splashTextColor: colors.midGrey1
   }
 
+  image: {[s: string]: ImageStyle} = {
+    itemPic: {
+      height: 65,
+      width: 100,
+      alignSelf: 'center'
+    }
+  }
+
   view: {[s: string]: ViewStyle} = {
     mainContainer: {
       flex: 1,
@@ -167,11 +175,6 @@ class Styles {
     itemTextWrapper: {
       flex: 1,
       paddingLeft: 10
-    },
-    itemPic: {
-      height: 65,
-      width: 100,
-      alignSelf: 'center'
     },
     separator: {
       borderBottomWidth: 1,

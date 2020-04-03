@@ -24,20 +24,55 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'
+import {OfferState} from './common/Lang'
+import {Navigation} from './Login'
+import {OfferItem} from './OfferDetail'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
-export default class AllOffers extends React.Component {
-  constructor() {
-    super()
+type Props = {
+  navigation: Navigation<{}>
+}
+
+export type OfferFilter = [boolean, boolean, boolean]
+
+type State = {
+  refreshToggle: boolean
+  refreshing: boolean
+  currentDate: Date
+  showingItems: OfferFilter
+  numModalVisible: boolean
+  showDatePicker?: boolean
+}
+
+export default class AllOffers extends React.Component<Props, State> {
+  modalItem: OfferItem | null
+  offerFilters: OfferState[] = [
+    'U',
+    (Config.profile as StoreProfile).intermediateOfferState(),
+    'P'
+  ]
+  constructor(props: Props) {
+    super(props)
 
     this.state = {
       refreshToggle: true, // For refreshing on landscape/portrait rotations.
       refreshing: false, // For refreshing on pull-down of ScrollView.
       currentDate: new Date(),
-      showingItems: ['U', 'S', 'P'],
+      showingItems: [true, true, true],
       numModalVisible: false
     }
 
     this.modalItem = null
+  }
+
+  offerFilter = () => {
+    const array: OfferState[] = []
+    this.offerFilters.forEach((val, i) => {
+      if (this.state.showingItems[i]) {
+        array.push(val)
+      }
+    })
+    return array
   }
 
   componentDidMount() {
@@ -57,7 +92,7 @@ export default class AllOffers extends React.Component {
   componentWillUnmount() {
     Config.log(5, 'AllOffers: componentWillUnmount.')
     Config.removeOffersUpdatedListener(this.offersUpdatedHandler)
-    Dimensions.removeEventListener(this.dimensionsChangeHandler)
+    Dimensions.removeEventListener('change', this.dimensionsChangeHandler)
   }
 
   dimensionsChangeHandler = () => {
@@ -76,41 +111,10 @@ export default class AllOffers extends React.Component {
 
     this.setState({refreshing: true}) // Start the spinner!
 
-    ApiConn.getListOfOffers(this.state.currentDate, this.state.showingItems) // Get new list of uploads from the API server!
+    ApiConn.getListOfOffers(this.state.currentDate, this.offerFilter()) // Get new list of uploads from the API server!
   }
 
-  filterItemPressed(inValue) {
-    Config.log(3, 'AllOffers: filterItemPressed: inValue:', inValue)
-
-    // Buttons use full state names. Find the key that matches the state name (value) in Config.i18n("itemStates").
-    const thisKey = Object.keys(Config.i18n('itemStates')) // Get all the keys (properties) of the object in Config.i18n("itemStates")
-      .find(key => {
-        // Filter through the object (loop through)
-        return Config.i18n('itemStates')[key].toUpperCase() === inValue // Look for the key with a value matching the incoming value, using UPPERCASE.
-      })
-
-    // Toggle the existence of a offer_state within the this.state.showingItems.
-    const idxStatus = this.state.showingItems.indexOf(thisKey) // Check to see if the key is already in the status list.
-    Config.log(5, 'AllOffers: filterItemPressed: idxStatus:', idxStatus)
-
-    // Alex's way
-    let tempStatuses = this.state.showingItems // Have to use a temp, because splice and push changes in place and returns something else.
-
-    if (idxStatus !== -1) {
-      tempStatuses.splice(idxStatus, 1)
-    } // If it exists, remove it.
-    else {
-      tempStatuses.push(thisKey)
-    } // Else, add it.
-
-    // Ilya's pathetic try
-    // if (idxStatus !== -1) { this.setState({showingItems:this.state.showingItems.filter((item)=>item!==thisKey)}); }
-    // else { this.setState({showingItems:this.state.showingItems.push(thisKey)}); }
-
-    this.setState({showingItems: tempStatuses}) // Reset the state.
-  }
-
-  openOfferNumModal(inItem) {
+  openOfferNumModal(inItem: OfferItem) {
     Config.log(3, 'AllOffers: openOfferNumModal: inItem:', inItem)
 
     this.modalItem = inItem
@@ -123,7 +127,7 @@ export default class AllOffers extends React.Component {
     this.setState({numModalVisible: false})
   }
 
-  openDetail(inItem) {
+  openDetail(inItem: OfferItem) {
     Config.log(3, 'AllOffers: openDetail: inItem:', inItem)
 
     if (this.props.navigation) {
@@ -131,7 +135,7 @@ export default class AllOffers extends React.Component {
     }
   }
 
-  submitOfferNum = (inItem, inNewNum) => {
+  submitOfferNum = (inItem: OfferItem, inNewNum: number) => {
     Config.log(
       3,
       'AllOffers: submitOfferNum: inItem:',
@@ -144,7 +148,10 @@ export default class AllOffers extends React.Component {
 
     Alert.alert(
       Config.i18n('alertEditConfirmTitle'),
-      Config.i18n('alertEditConfirmText', [inNewNum, inItem.product_name]),
+      Config.i18n('alertEditConfirmText', [
+        inNewNum.toString(),
+        inItem.product_name
+      ]),
       [
         {
           text: Config.i18n('alertCancel'),
@@ -237,27 +244,29 @@ export default class AllOffers extends React.Component {
     const thisDate = this.state.currentDate
     // const dateString = Config.i18nDate(thisDate.getMonth(), thisDate.getDate(), thisDate.getFullYear());
     const dateString = Config.i18n('dateFormat', [
-      Config.i18n('monthNames')[thisDate.getMonth()],
-      thisDate.getDate(),
-      thisDate.getFullYear()
+      Config.i18nArray('monthNames')[thisDate.getMonth()],
+      thisDate.getDate().toString(),
+      thisDate.getFullYear().toString()
     ])
 
     // Create an array of <TouchableOpacity> items for each of the filter items.
-    let allItems = []
-    let allStatesItems = Config.i18n('itemStates')
-    for (var key in allStatesItems) {
-      // Config.log(5, "AllOffers: renderUnderHeader: key:", key);
-
-      // Add the JSX snippets!
-      allItems.push(
-        <FilterButton
-          key={key}
-          value={allStatesItems[key].toUpperCase()}
-          enabled={this.state.showingItems.indexOf(key) !== -1}
-          onPress={inValue => this.filterItemPressed(inValue)}
-        />
-      )
-    }
+    let allStatesItems = Config.i18nItemStates()
+    const allItems = this.state.showingItems.map((val, i) => (
+      <FilterButton
+        key={i}
+        value={allStatesItems[this.offerFilters[i]]}
+        enabled={val}
+        onPress={() => {
+          const showingItems = [...this.state.showingItems] as [
+            boolean,
+            boolean,
+            boolean
+          ]
+          showingItems[i] = !this.state.showingItems[i]
+          this.setState({showingItems})
+        }}
+      />
+    ))
 
     return (
       <View style={Styles.view.filterWrapper}>
@@ -298,12 +307,11 @@ export default class AllOffers extends React.Component {
     )
   }
 
-  renderList(inKey, listArr) {
-    // Config.log(3, "AllOffers: renderList: inKey:", inKey, "listArr:", listArr);
-
+  renderList(inKey: OfferState) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
+    const listArr = Config.getAllOfferItems(inKey)
     Config.log(
       5,
       'AllOffers: renderList: inKey:',
@@ -311,7 +319,7 @@ export default class AllOffers extends React.Component {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      listArr.length
+      Config.getAllOfferItems(inKey).length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {
@@ -335,8 +343,8 @@ export default class AllOffers extends React.Component {
             Styles.view.itemsListTitleWrapper,
             styles.itemsListTitleWrapper
           ]}>
-          <DGText style={[Styles.text.itemsListTitle, styles.itemsListTitle]}>
-            {Config.i18n('itemStates')[inKey]}
+          <DGText style={Styles.text.itemsListTitle}>
+            {Config.i18nItemStates()[inKey]}
           </DGText>
         </View>
         <View style={Styles.view.itemsListWrapper}>
@@ -358,7 +366,7 @@ export default class AllOffers extends React.Component {
     )
   }
 
-  renderListItem(thisItem) {
+  renderListItem(thisItem: {item: OfferItem}) {
     Config.log(3, 'AllOffers: renderListItem: thisItem:', thisItem)
 
     // Set the color of the left band on the item.
@@ -376,21 +384,10 @@ export default class AllOffers extends React.Component {
     } else if (thisItem.item.offer_state === 'U') {
       itemStateStyle = styles.itemLeftMarginUnsold
       itemQtyOverlay = styles.itemPicOverlayUnsold
-      // itemRightIcon = '\uf044';
-      // itemRightIcon = thisItem.item.offer_qty;
       itemRightHandler = () => this.openOfferNumModal(thisItem.item)
     }
 
-    let unitText = ''
-    if (thisItem.item.unit !== '') {
-      if (Config.i18n('unitOptions')[thisItem.item.unit]) {
-        // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
-        unitText = ' - ' + Config.i18n('unitOptions')[thisItem.item.unit]
-      } else {
-        // unitText = " (" + thisItem.item.unit + ")";
-        unitText = ' - ' + thisItem.item.unit
-      }
-    }
+    const unitText = Config.i18nUnit(thisItem.item.unit)
     const currencySymbol = getCurrencySymbol()
 
     return (
@@ -400,10 +397,10 @@ export default class AllOffers extends React.Component {
           <TouchableOpacity
             style={Styles.view.itemTextLeft}
             onPress={itemRightHandler}>
-            {/* <Image style={Styles.view.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
+            {/* <Image style={Styles.image.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
             <View style={styles.itemPicWrapper}>
               <Image
-                style={Styles.view.itemPic}
+                style={Styles.image.itemPic}
                 source={
                   thisItem.item.image_path
                     ? {uri: Config.apiUrl + thisItem.item.image_path}
@@ -423,13 +420,13 @@ export default class AllOffers extends React.Component {
                 <DGText style={styles.itemTextOriginalPrice}>
                   {Config.i18n('currencyFormat', [
                     currencySymbol,
-                    thisItem.item.original_price
+                    thisItem.item.original_price.toString()
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextSalePrice}>
                   {Config.i18n('currencyFormat', [
                     currencySymbol,
-                    thisItem.item.sale_price
+                    thisItem.item.sale_price.toString()
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextDiscount}>
@@ -466,30 +463,18 @@ export default class AllOffers extends React.Component {
           submit={this.submitOfferNum}
           item={this.modalItem}
           text={Config.i18n('modalEditTotalQty', [
-            this.modalItem !== null ? this.modalItem.product_name : 'items'
+            this.modalItem ? this.modalItem.product_name : 'items'
           ])}
         />
       )
     }
 
-    // let loadingIcon = null;
-    // if (this.state.refreshing) {
-    //     loadingIcon = (<LoadingPopup />);
-    // }
-
     return (
       <View style={Styles.view.mainContainer}>
         <Header
-          style={styles.headerText}
           left="drawer"
           title={Config.i18n('drawerItemOffersTabs')}
           addUnderHeader={this.renderUnderHeader()}
-          // navigation={this.props.navigation}
-          // right={{
-          //     icon: '\uf029',
-          //     onPress: () => this.cameraPressed(),
-          // }}
-          // filterFunction={() => Alert.alert("it calls, but no function yet,\n No modal for filter?(got deleted)")}
         />
         <ScrollView
           contentContainerStyle={{flexGrow: 1, width: fullWidth}}
@@ -498,45 +483,12 @@ export default class AllOffers extends React.Component {
               refreshing={this.state.refreshing}
               onRefresh={this.refreshList}
             />
-          }
-          // refreshControl={
-          //     <RefreshControl
-          //         refreshing={this.state.refreshing}
-          //         // refreshing={false}
-          //         // all properties must be transparent
-          //         tintColor="transparent"
-          //         colors={['transparent']}
-          //         style={{ backgroundColor: 'transparent' }}
-          //         progressViewOffset={-200}  // Kludgy way to get rid of the spinner, since colors above don't always work.
-          //         onRefresh={() => this.refreshList()}
-          //     />
-          // }
-          // onRefresh={() => { this.refreshList(); }}
-          // refreshing={this.state.refreshing}
-        >
+          }>
           <View style={Styles.view.mainBody}>
-            {this.state.showingItems.indexOf('S') !== -1
-              ? this.renderList('S', Config.allSold)
-              : null}
-            {this.state.showingItems.indexOf('U') !== -1
-              ? this.renderList('U', Config.allUnsold)
-              : null}
-            {this.state.showingItems.indexOf('P') !== -1
-              ? this.renderList('P', Config.allPickedup)
-              : null}
-            {this.state.showingItems.length === 0 ? (
-              <View>
-                <DGText> </DGText>
-              </View>
-            ) : null}
+            {this.offerFilter().map(val => this.renderList(val))}
           </View>
         </ScrollView>
-        {/* <Footer
-                    active="offers"
-                    onCloseAll={this.closeAllOffers}
-                /> */}
         {numItemsModal}
-        {/* {loadingIcon} */}
       </View>
     )
   }
@@ -549,22 +501,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     paddingTop: 5
-    // backgroundColor: 'yellow',
   },
   dateText: {
     fontSize: 20,
     color: Styles.colors.headerText
-    // height: 30,
-    // backgroundColor: 'blue',
   },
   dateTextEditIcon: {
-    // marginTop: 10,
     marginHorizontal: 10,
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
     color: Styles.colors.headerText
-    // height: 30,
-    // backgroundColor: 'green',
   },
   itemInnerView: {
     paddingHorizontal: 0,
@@ -572,15 +518,11 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontWeight: 'bold'
-    // borderWidth: 1, borderColor: 'red',
   },
   itemTextRight: {
     paddingLeft: 10,
-    // paddingVertical: 10,
     justifyContent: 'center',
     height: '100%'
-    // borderWidth: 1, borderColor: 'red',
-    // backgroundColor: 'red',
   },
   itemLeftMarginSold: {backgroundColor: Styles.colors.brightRed},
   itemLeftMarginUnsold: {backgroundColor: Styles.colors.darkBlue1},
@@ -663,11 +605,7 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   itemsListTitleWrapper: {
-    // backgroundColor: 'green',
     borderTopWidth: 5,
     borderTopColor: Styles.colors.separatorGrey
-  },
-  itemsListTitle: {
-    // backgroundColor: 'yellow',
   }
 })

@@ -46,7 +46,7 @@ export type Navigation<T> = {
   dispatch<U>(action: Action<U>): void
 }
 
-type Route = DrawerIconKeys | 'ProfileSettings'
+type Route = DrawerIconKeys | 'ProfileSettings' | 'OfferDetail' | 'AllTemplates'
 
 type Props = {
   navigation: Navigation<{}>

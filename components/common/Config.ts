@@ -2,11 +2,18 @@ import {AsyncStorage} from 'react-native'
 
 import codePush from 'react-native-code-push'
 
-import Lang, {StringKey, SupportedLanguage, ArrayKey} from './Lang'
+import Lang, {
+  StringKey,
+  SupportedLanguage,
+  ArrayKey,
+  Unit,
+  OfferState
+} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {Navigation} from '../Login'
+import {OfferItemWithState, OfferItem} from '../OfferDetail'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -15,6 +22,13 @@ type AllAsyncKeys =
   | 'pickupEndTime' // Used by EditTemplate as default values for new templates.
   | 'lang'
   | 'notification_enable'
+
+const emptyOfferItems = () => ({
+  S: [],
+  R: [],
+  U: [],
+  P: []
+})
 
 class Config {
   versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
@@ -190,6 +204,22 @@ class Config {
     return currString
   }
 
+  i18nItemStates = () => Lang[this.lang || 'id'].itemStates
+
+  i18nUnitOptions = () => Lang[this.lang || 'id'].unitOptions
+
+  i18nUnit = (unit: string) => {
+    let unitText = ''
+    if (unit !== '') {
+      if (this.i18nUnitOptions()[unit as Unit]) {
+        unitText = ' - ' + this.i18nUnitOptions()[unit as Unit]
+      } else {
+        unitText = ' - ' + unit
+      }
+    }
+    return unitText
+  }
+
   // Formats time in the regional preference.
   i18nTime = (inString: any) => {
     let returnStr = inString
@@ -338,9 +368,33 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  allSold: {offer_state: 'S'}[] = []
-  allUnsold: {offer_state: 'U'}[] = []
-  allPickedup: {offer_state: 'P'}[] = []
+  private allOfferItems: {
+    [k in OfferState]: OfferItemWithState<k>[]
+  } = emptyOfferItems()
+
+  getAllOfferItems<T extends OfferState>(
+    offer_state: T
+  ): OfferItemWithState<T>[] {
+    return this.allOfferItems[offer_state] as OfferItemWithState<T>[]
+  }
+
+  newOffersReceived = (inUploads?: OfferItem[]) => {
+    this.log(3, 'ApiConn: _newOffersReceived: inUploads:', inUploads)
+
+    if (typeof inUploads === 'undefined' || inUploads === null) {
+      inUploads = []
+    } // Check that inUploads has a value.
+
+    // First, empty out the existing lists.
+    this.allOfferItems = emptyOfferItems()
+
+    // Then, fill in the various lists.
+    inUploads.forEach(inUpload =>
+      this.getAllOfferItems(inUpload.offer_state).push(inUpload)
+    )
+
+    this.notifyOffersUpdatedListeners() // Let everyone know there's new data!
+  }
 
   // Components that want to know when new things come in. Should be populated with callbacks.
   offersListUpdated: (() => void)[] = []

@@ -6,8 +6,9 @@ import {typeCheckAPIData} from '../damogo-models'
 import {trackEvent} from 'appcenter-analytics'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {ProfileToUpdate} from '../ProfileSettings'
+import {OfferState} from '../common/Lang'
+import {OfferItem} from '../OfferDetail'
 
-type Upload = {offer_state: 'S' | 'U' | 'P'}
 type Template = {product_type: 'S' | 'P'}
 
 class ApiConn {
@@ -91,7 +92,7 @@ class ApiConn {
   // S: Sold items
   // U: Unsold items
   // P: Picked-up items
-  getListOfOffers = (inDate: Date, inFilters: []) => {
+  getListOfOffers = (inDate: Date, inFilters: (OfferState | undefined)[]) => {
     Config.log(
       3,
       'ApiConn: getListOfOffers: inDate:',
@@ -115,10 +116,10 @@ class ApiConn {
         // if (result.length > 0) this._newOffersReceived(result);
         // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
 
-        this._newOffersReceived(result as Upload[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+        Config.newOffersReceived(result as OfferItem[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
 
         if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
-          Config.numNewSold = Config.allSold.length
+          Config.numNewSold = Config.getAllOfferItems('S').length
           Config.notifyNewSoldUpdatedListeners()
         }
       })
@@ -132,40 +133,8 @@ class ApiConn {
           )
         }
 
-        this._newOffersReceived()
+        Config.newOffersReceived()
       })
-  }
-
-  _newOffersReceived = function(inUploads?: Upload[]) {
-    Config.log(3, 'ApiConn: _newOffersReceived: inUploads:', inUploads)
-
-    if (typeof inUploads === 'undefined' || inUploads === null) {
-      inUploads = []
-    } // Check that inUploads has a value.
-
-    // First, empty out the existing lists.
-    Config.allSold = []
-    Config.allUnsold = []
-    Config.allPickedup = []
-
-    // Then, fill in the various lists.
-    inUploads.forEach(inUpload => {
-      if (inUpload.offer_state === 'S') {
-        Config.allSold.push(inUpload as {offer_state: 'S'})
-      } else if (inUpload.offer_state === 'U') {
-        Config.allUnsold.push(inUpload as {offer_state: 'U'})
-      } else if (inUpload.offer_state === 'P') {
-        Config.allPickedup.push(inUpload as {offer_state: 'P'})
-      } else {
-        Config.log(
-          1,
-          'ApiConn: _newOffersReceived: UNKNOWN RESULT ITEM:',
-          inUpload
-        )
-      }
-    })
-
-    Config.notifyOffersUpdatedListeners() // Let everyone know there's new data!
   }
 
   // Used on the AllTemplates component to get a list of templates.
