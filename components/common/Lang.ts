@@ -84,6 +84,7 @@ export type StringKey =
   | 'modalEditTotalQty'
   | 'modalEditSellBy'
   | 'pickADate'
+  | 'pickATime'
   | 'datePickerConfirm'
   // All Templates
   | 'allTemplatesTitle'
@@ -409,6 +410,7 @@ const lang: {
     koreanWon: '₩', // Normal to not have a space for ₩
     indonesianRupiah: 'Rp ', // So that there a space between unit and amount
     pickADate: 'Pick a date', 
+    pickATime: 'Pick a time',
     datePickerConfirm: 'Confirm',
     // All Templates
     allTemplatesTitle: 'Product Setup',
@@ -746,7 +748,8 @@ const lang: {
     modalEditSellBy: '판매 종료 날짜를 설정해주세요',
     koreanWon: '원',
     indonesianRupiah: '루피아',
-    pickADate: 'Pick a date', 
+    pickADate: '날짜 선택', 
+    pickATime: '시간 선택',
     datePickerConfirm: '확인',
     // All Templates
     allTemplatesTitle: '상품 설정',
@@ -1083,7 +1086,8 @@ const lang: {
     modalEditSellBy: 'Sampai tanggal berapa item ini akan available?',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
-    pickADate: 'Pick a date', 
+    pickADate: 'Pilih tanggal', 
+    pickATime: 'Pilih waktu', 
     datePickerConfirm: 'Konfirmasi',
     // All Templates
     allTemplatesTitle: 'Setup produk kamu',
