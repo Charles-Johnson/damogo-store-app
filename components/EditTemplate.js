@@ -186,7 +186,10 @@ export default class EditTemplate extends React.Component {
     Config.log(3, 'EditTemplate: changeImage.')
 
     const options = {
-      title: 'Select Image',
+      title: Config.i18n('selectImage'),
+      cancelButtonTitle: Config.i18n('alertCancel'),
+      takePhotoButtonTitle: Config.i18n('takePhotoButtonTitle'),
+      chooseFromLibraryButtonTitle: Config.i18n('chooseFromLibraryButtonTitle'),
       // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
       storageOptions: {
         skipBackup: true,

@@ -123,6 +123,8 @@ export type StringKey =
   | 'alertCheckSellByDateTitle'
   | 'alertCheckSellByDateText'
   | 'today'
+  | 'takePhotoButtonTitle'
+  | 'chooseFromLibraryButtonTitle'
   // Offer Details
   | 'offerDetailsHeader'
   | 'offerDetailsMarkPickedupTitle'
@@ -471,6 +473,9 @@ const lang: {
       custom: 'Custom'
     },
     today: 'Sell-by date as today',
+    takePhotoButtonTitle: 'Take Photo ...',
+    chooseFromLibraryButtonTitle: 'Choose From Library ...',
+   
     // Offer Details
     offerDetailsHeader: 'Offer Details',
     offerDetailsMarkPickedupTitle: 'Mark Picked Up',
@@ -809,6 +814,8 @@ const lang: {
       custom: '직접입력'
     },
     today: '판매 기한 오늘로 설정하기',
+    takePhotoButtonTitle: 'Take Photo ...',
+    chooseFromLibraryButtonTitle: 'Choose From Library ...',
     // Offer Details
     offerDetailsHeader: '상세 주문내역',
     offerDetailsMarkPickedupTitle: '픽업 완료',
@@ -1147,6 +1154,8 @@ const lang: {
       custom: 'Buat sendiri'
     },
     today: 'Sell-by date hari ini',
+    takePhotoButtonTitle: 'Ambil gambar ...',
+    chooseFromLibraryButtonTitle: 'Pilih dari galeri foto ...',
     // Offer Details
     offerDetailsHeader: 'Detail Item',
     offerDetailsMarkPickedupTitle: 'Picked Up',
