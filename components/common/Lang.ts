@@ -814,8 +814,8 @@ const lang: {
       custom: '직접입력'
     },
     today: '판매 기한 오늘로 설정하기',
-    takePhotoButtonTitle: 'Take Photo ...',
-    chooseFromLibraryButtonTitle: 'Choose From Library ...',
+    takePhotoButtonTitle: '사진 촬영 ...',
+    chooseFromLibraryButtonTitle: '앨범에서 선택하기 ...',
     // Offer Details
     offerDetailsHeader: '상세 주문내역',
     offerDetailsMarkPickedupTitle: '픽업 완료',
