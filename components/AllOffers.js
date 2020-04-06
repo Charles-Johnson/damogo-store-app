@@ -12,7 +12,6 @@ import {
   Dimensions
 } from 'react-native'
 
-import DateTimePicker from 'react-native-modal-datetime-picker'
 
 import Header from './common/Header'
 // import Footer from './common/Footer';
@@ -24,6 +23,7 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'
+import DateTimePickerIntl from './common/DateTimePickerIntl'
 
 export default class AllOffers extends React.Component {
   constructor() {
@@ -271,7 +271,7 @@ export default class AllOffers extends React.Component {
             <DGText style={styles.dateText}>{dateString}</DGText>
             <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
           </TouchableOpacity>
-          <DateTimePicker
+          <DateTimePickerIntl
             isVisible={this.state.showDatePicker}
             onConfirm={newDate => {
               this.setState(
