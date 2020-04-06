@@ -12,7 +12,6 @@ import {
   Dimensions
 } from 'react-native'
 
-
 import Header from './common/Header'
 // import Footer from './common/Footer';
 import FilterButton from './common/FilterButton'
