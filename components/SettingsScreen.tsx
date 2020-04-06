@@ -253,6 +253,7 @@ export default class SettingScreen extends React.Component<Props, State> {
         <Header title={thisName} left="back" />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={styles.body}>
+            <DGLanguageToggle style={{top: 10, right: 10}}/>
             <View style={{elevation: 10, zIndex: 10}}>
               <DGText style={styles.sectionText}>
                 {Config.i18n('settingsLanguageTitle')}
@@ -261,7 +262,6 @@ export default class SettingScreen extends React.Component<Props, State> {
                 <DGText style={styles.settingsText}>
                   {Config.i18n('settingsLanguageText')}
                 </DGText>
-                <DGLanguageToggle />
               </View>
             </View>
             <View style={styles.notificationWrapper}>
