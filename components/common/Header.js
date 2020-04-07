@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Image, TouchableOpacity} from 'react-native'
+import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
 
 import Styles from './Styles'
 import DGText from '../damogo-ui/DGText'
@@ -10,19 +10,10 @@ class Header extends React.Component {
   renderNavIcon(inIcon, iconClickHandler, right) {
     let thisIcon = null
     if (typeof inIcon === 'string') {
-      thisIcon = (
-        <DGText
-          style={{
-            fontFamily: Styles.fonts.awesomeSolid,
-            fontSize: 25,
-            color: Styles.colors.headerText
-          }}>
-          {inIcon}
-        </DGText>
-      )
+      thisIcon = <DGText style={styles.navIconText}>{inIcon}</DGText>
     } else {
       thisIcon = (
-        <Image style={{width: 20}} resizeMode="contain" source={inIcon} />
+        <Image style={styles.navIconImg} resizeMode="contain" source={inIcon} />
       )
     }
 
@@ -35,13 +26,7 @@ class Header extends React.Component {
     return (
       <TouchableOpacity
         onPress={iconClickHandler}
-        style={{
-          height: '100%',
-          width: 60,
-          justifyContent: 'center',
-          alignItems: 'center',
-          ...side
-        }}>
+        style={[styles.navIconBtn, side]}>
         {thisIcon}
       </TouchableOpacity>
     )
@@ -95,16 +80,7 @@ class Header extends React.Component {
     if (this.props.title) {
       if (typeof this.props.title === 'string') {
         centerTitle = (
-          <DGText
-            style={[
-              {
-                color: Styles.colors.headerText,
-                fontSize: 20,
-                flex: 1,
-                textAlign: 'center'
-              },
-              this.props.titleStyle
-            ]}>
+          <DGText style={[styles.headerTitle, this.props.titleStyle]}>
             {this.props.title}
           </DGText>
         )
@@ -114,24 +90,8 @@ class Header extends React.Component {
     }
 
     return (
-      <View
-        style={{
-          width: '100%',
-          backgroundColor: Styles.colors.headerBackground,
-          justifyContent: 'center',
-          alignItems: 'center',
-          ...Styles.view.dropShadow
-        }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: 'red',
-            height: 50,
-            width: '100%',
-            position: 'relative'
-          }}>
+      <View style={styles.mainWrapper}>
+        <View style={styles.mainContent}>
           {leftIcon}
           {centerTitle}
           {rightIcon}
@@ -143,3 +103,38 @@ class Header extends React.Component {
 }
 
 export default withNavigation(Header)
+const styles = StyleSheet.create({
+  mainWrapper: {
+    width: '100%',
+    backgroundColor: Styles.colors.headerBackground,
+    justifyContent: 'center',
+    alignItems: 'center',
+    ...Styles.view.dropShadow
+  },
+  mainContent: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    width: '100%',
+    position: 'relative'
+  },
+  navIconText: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25,
+    color: Styles.colors.headerText
+  },
+  navIconImg: {width: 20},
+  navIconBtn: {
+    height: '100%',
+    width: 60,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  headerTitle: {
+    color: Styles.colors.headerText,
+    fontSize: 20,
+    flex: 1,
+    textAlign: 'center'
+  }
+})
