@@ -233,7 +233,7 @@ export default class SettingScreen extends React.Component<Props, State> {
   render() {
     Config.log(3, 'SettingScreen: render.')
 
-    const thisName = this.props.navigation.state.params.name
+    const thisName = Config.i18n('drawerItemSettings')
 
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
