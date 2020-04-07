@@ -6,10 +6,8 @@ import {typeCheckAPIData} from '../damogo-models'
 import {trackEvent} from 'appcenter-analytics'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {ProfileToUpdate} from '../ProfileSettings'
-import {OfferState} from '../common/Lang'
-import {OfferItem} from '../OfferDetail'
-
-type Template = {product_type: 'S' | 'P'}
+import {OfferState} from '../damogo-models/Offer'
+import {Template} from '../damogo-models/Template'
 
 class ApiConn {
   // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
@@ -36,7 +34,13 @@ class ApiConn {
           )
           if (response.status === 200) {
             response.text().then(bodyText => {
-              // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+              Config.log(
+                5,
+                'ApiConn: fetchJson: fetch: address:',
+                address,
+                'response: bodyText:',
+                bodyText
+              )
               if (bodyText !== null && bodyText !== '') {
                 try {
                   let body_obj = JSON.parse(bodyText)
@@ -116,7 +120,14 @@ class ApiConn {
         // if (result.length > 0) this._newOffersReceived(result);
         // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
 
-        Config.newOffersReceived(result as OfferItem[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+        Config.newOffersReceived(
+          typeCheckAPIData(
+            'damogo_store/offer/get_offers',
+            result,
+            null,
+            trackEvent
+          )
+        ) // Notify, regardlesss if empty, since some are waiting. (Spinners)
 
         if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
           Config.numNewSold = Config.getAllOfferItems('S').length
@@ -154,7 +165,14 @@ class ApiConn {
         // Config.log(5, "ApiConn: getListOfTemplates: result:", result);
         // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
         // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
-        this._newTemplatesReceived(result as Template[]) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+        this._newTemplatesReceived(
+          typeCheckAPIData(
+            'damogo_store/template/get_templates',
+            result,
+            null,
+            trackEvent
+          )
+        ) // Notify, regardlesss if empty, since some are waiting. (Spinners)
       })
       .catch((error: string) => {
         // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -185,9 +203,9 @@ class ApiConn {
     // Then, fill in the various lists.
     for (let i = 0; i < inTemplates.length; i++) {
       if (inTemplates[i].product_type === 'P') {
-        Config.allPortions.push(inTemplates[i] as {product_type: 'P'})
+        Config.allPortions.push(inTemplates[i])
       } else if (inTemplates[i].product_type === 'S') {
-        Config.allSingles.push(inTemplates[i] as {product_type: 'S'})
+        Config.allSingles.push(inTemplates[i])
       } else {
         Config.log(
           1,
@@ -243,7 +261,6 @@ class ApiConn {
     discount: number
     pickup_start_time: string
     pickup_end_time: string
-    sell_by_date: string
     image_path: string
   }) => {
     Config.log(3, 'ApiConn: saveTemplate: inObj:', inObj)
@@ -262,7 +279,6 @@ class ApiConn {
         discount: inObj.discount || '',
         pickup_start_time: inObj.pickup_start_time || '',
         pickup_end_time: inObj.pickup_end_time || '',
-        sell_by_date: inObj.sell_by_date || '',
         image_path: inObj.image_path || ''
       }
     }
@@ -858,7 +874,10 @@ class ApiConn {
   }
 
   // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
-  sendPic = function(inPic: {uri: string; fileName: string}) {
+  sendPic = function(inPic: {
+    uri: string
+    fileName?: string
+  }): Promise<[string]> {
     Config.log(3, 'ApiConn: sendPic: inPicUri:', inPic)
 
     if (!Config.sessionToken) {

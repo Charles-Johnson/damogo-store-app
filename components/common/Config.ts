@@ -2,18 +2,14 @@ import {AsyncStorage} from 'react-native'
 
 import codePush from 'react-native-code-push'
 
-import Lang, {
-  StringKey,
-  SupportedLanguage,
-  ArrayKey,
-  Unit,
-  OfferState
-} from './Lang'
+import Lang, {StringKey, SupportedLanguage, ArrayKey, Unit} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {Navigation} from '../Login'
-import {OfferItemWithState, OfferItem} from '../OfferDetail'
+import {OfferItem} from '../damogo-models/OfferItem'
+import {OfferState} from '../damogo-models/Offer'
+import {Template} from '../damogo-models/Template'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -368,14 +364,10 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  private allOfferItems: {
-    [k in OfferState]: OfferItemWithState<k>[]
-  } = emptyOfferItems()
+  private allOfferItems: {[k in OfferState]: OfferItem[]} = emptyOfferItems()
 
-  getAllOfferItems<T extends OfferState>(
-    offer_state: T
-  ): OfferItemWithState<T>[] {
-    return this.allOfferItems[offer_state] as OfferItemWithState<T>[]
+  getAllOfferItems<T extends OfferState>(offer_state: T): OfferItem[] {
+    return this.allOfferItems[offer_state]
   }
 
   newOffersReceived = (inUploads?: OfferItem[]) => {
@@ -461,8 +453,8 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  allPortions: {product_type: 'P'}[] = []
-  allSingles: {product_type: 'S'}[] = []
+  allPortions: Template[] = []
+  allSingles: Template[] = []
 
   // Components that want to know when new things come in. Should be populated with callbacks.
   templatesListUpdated: (() => void)[] = []
@@ -631,7 +623,7 @@ class Config {
   }
 
   // Returns a date object with the time string specified.
-  getDateWithTime(inTimeStr: any) {
+  getDateWithTime(inTimeStr: string | undefined | null): Date {
     let newDate = new Date()
 
     if (
