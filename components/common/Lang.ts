@@ -1,7 +1,13 @@
+import {OfferState} from '../damogo-models/Offer'
+
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
 
 export type StringKey =
+  | 'timeIntervalSeparator'
+  | 'Today'
+  | 'Tomorrow'
+  | 'now'
   | currencyKey
   | 'name'
   | 'linkSNSFacebook'
@@ -246,9 +252,7 @@ export type StringKey =
   | 'updateOptionalUpdateMessage'
   | 'updateTitle'
 
-export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'daysOfTheWeek'
-
-export type OfferState = 'S' | 'U' | 'P' | 'R'
+export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
 
 export type Unit =
   | 'grams'
@@ -286,7 +290,11 @@ const lang: {
     }
 } = {
   en: {
-    daysOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    now: 'Now',
+    Tomorrow: 'Tomorrow',
+    Today: 'Today',
+    timeIntervalSeparator: ' - ',
+    dayOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     name: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -624,7 +632,11 @@ const lang: {
   },
 
   ko: {
-    daysOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
+    now: '현재',
+    Tomorrow: '내일',
+    Today: '오늘',
+    timeIntervalSeparator: '~',
+    dayOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
     name: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -948,7 +960,11 @@ const lang: {
     updateTitle: 'Update available'
   },
   id: {
-    daysOfTheWeek: [
+    now: 'Sekarang',
+    Today: 'Hari ini',
+    Tomorrow: 'Besuk',
+    timeIntervalSeparator: ' - ',
+    dayOfTheWeek: [
       'Minggu',
       'Senin',
       'Selasa',

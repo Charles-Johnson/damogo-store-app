@@ -20,7 +20,7 @@ import DGText from './damogo-ui/DGText'
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
-import {OfferState} from './common/Lang'
+import {OfferState} from './damogo-models/Offer'
 
 type Props = {
   navigation: Navigation<{

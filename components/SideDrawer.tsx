@@ -151,7 +151,7 @@ export default class SideDrawer extends React.Component<Props> {
                       ]}>
                       {Array.from(Config.profile.open_days)
                         .sort()
-                        .map(i => Config.i18nArray('daysOfTheWeek')[i])
+                        .map(i => Config.i18nArray('dayOfTheWeek')[i])
                         .join(', ')}
                     </Text>
                   </View>

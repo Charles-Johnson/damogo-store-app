@@ -22,10 +22,11 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'
-import {OfferState} from './common/Lang'
 import {Navigation} from './Login'
-import {OfferItem} from './OfferDetail'
+import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
+import {OfferState} from './damogo-models/Offer'
+import {displayScheduledTime} from './damogo-models/Store'
 
 type Props = {
   navigation: Navigation<{}>
@@ -173,8 +174,8 @@ export default class AllOffers extends React.Component<Props, State> {
               inNewNum,
               inItem.offer_date,
               inItem.sell_by_date,
-              inItem.pickup_start_time,
-              inItem.pickup_end_time
+              inItem.pickup_start_time.toSQLTimeString(),
+              inItem.pickup_end_time.toSQLTimeString()
             )
               .then(() => {
                 Config.log(5, 'AllOffers: submitOffer: SUCCESS.')
@@ -389,7 +390,7 @@ export default class AllOffers extends React.Component<Props, State> {
       itemRightHandler = () => this.openOfferNumModal(thisItem.item)
     }
 
-    const unitText = Config.i18nUnit(thisItem.item.unit)
+    const unitText = Config.i18nUnit(thisItem.item.unit || '')
     const currencySymbol = getCurrencySymbol()
 
     return (
@@ -437,8 +438,12 @@ export default class AllOffers extends React.Component<Props, State> {
               </View>
               <View style={styles.itemTextAvailableTimesWrapper}>
                 <DGText style={styles.itemTextAvailableTimesText}>
-                  {Config.i18nTime(thisItem.item.pickup_start_time)} -{' '}
-                  {Config.i18nTime(thisItem.item.pickup_end_time)}
+                  {displayScheduledTime(
+                    (Config.profile as StoreProfile).pickupSchedule(
+                      thisItem.item
+                    ),
+                    Config
+                  )}
                 </DGText>
               </View>
             </View>
@@ -454,7 +459,7 @@ export default class AllOffers extends React.Component<Props, State> {
 
   render() {
     let numItemsModal = null
-    if (this.state.numModalVisible) {
+    if (this.state.numModalVisible && this.modalItem) {
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           visible={this.state.numModalVisible}
