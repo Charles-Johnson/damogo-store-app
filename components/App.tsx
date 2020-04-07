@@ -5,7 +5,8 @@ import {
   Image,
   SafeAreaView,
   Platform,
-  TouchableOpacity
+  TouchableOpacity,
+  StyleSheet
 } from 'react-native'
 
 import {
@@ -50,6 +51,7 @@ import DGSoldOffersBadge from './common/DGSoldOffersBadge'
 import DGText from './damogo-ui/DGText'
 
 import Notifications from './services/Notifications'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab', // This one is just annoying.
@@ -92,7 +94,7 @@ export default class App extends Component {
       )
     } else {
       return (
-        <View style={{flex: 1, backgroundColor: Styles.colors.backgroundWhite}}>
+        <View style={styles.androidWrapper}>
           <MainStack
             ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
               Config.mainNavigation = navigatorRef && navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
@@ -122,12 +124,7 @@ const HomeStack = createBottomTabNavigator(
         // tabBarLabel: '\uf015',
         tabBarIcon: ({tintColor}: {tintColor: string}) => (
           <View>
-            <DGText
-              style={{
-                fontFamily: Styles.fonts.awesomeSolid,
-                fontSize: 20,
-                color: tintColor
-              }}>
+            <DGText style={[styles.allOffers, {color: tintColor}]}>
               {'\uf015'}
             </DGText>
             <DGSoldOffersBadge />
@@ -146,25 +143,11 @@ const HomeStack = createBottomTabNavigator(
         return {
           tabBarIcon: ({tintColor}: {tintColor: string}) => (
             <TouchableOpacity
-              style={{
-                backgroundColor: Styles.colors.lightBlue1,
-                width: 80,
-                height: 80,
-                borderRadius: 40,
-                borderWidth: 2,
-                borderColor: Styles.colors.backgroundWhite,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
+              style={styles.scanButton}
               onPress={() => {
                 navigation && navigation.navigate('ScanQR')
               }}>
-              <DGText
-                style={{
-                  fontFamily: Styles.fonts.awesomeSolid,
-                  fontSize: 25,
-                  color: tintColor
-                }}>
+              <DGText style={[styles.scanButtonText, {color: tintColor}]}>
                 {'\uf029'}
               </DGText>
             </TouchableOpacity>
@@ -175,10 +158,6 @@ const HomeStack = createBottomTabNavigator(
     AllTemplates: {
       screen: AllTemplates,
       navigationOptions: {
-        // tabBarLabel: '\uf067',
-        // tabBarIcon: ({ focused, tintColor }) => (
-        //     <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
-        // ),
         tabBarIcon: ({focused}: {focused: boolean}) => {
           let thisIcon = Config.images.tabBarMenuWhite
           if (focused) {
@@ -186,7 +165,7 @@ const HomeStack = createBottomTabNavigator(
           }
           return (
             <Image
-              style={{width: 30, height: 30}}
+              style={styles.allTemplatesImg}
               source={thisIcon}
               resizeMode="contain"
             />
@@ -201,6 +180,7 @@ const HomeStack = createBottomTabNavigator(
       activeTintColor: Styles.colors.darkBlue2,
       inactiveTintColor: Styles.colors.textWhite,
       showLabel: false,
+      safeAreaInset: {bottom: 'never', top: 'never'},
       // showIcon: false,
       labelStyle: {
         fontFamily: Styles.fonts.awesomeSolid,
@@ -214,6 +194,7 @@ const HomeStack = createBottomTabNavigator(
         // backgroundColor: 'red',
       },
       style: {
+        height: scaledSize(80, {maxDiff: 6}),
         backgroundColor: Styles.colors.headerBackground
       }
     }
@@ -323,3 +304,28 @@ const MainStack = createStackNavigator(
     headerMode: 'none'
   }
 )
+const styles = StyleSheet.create({
+  androidWrapper: {flex: 1, backgroundColor: Styles.colors.backgroundWhite},
+  allOffers: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 20
+  },
+  scanButton: {
+    backgroundColor: Styles.colors.lightBlue1,
+    width: scaledSize(70, {maxDiff: 6}),
+    height: scaledSize(70, {maxDiff: 6}),
+    borderRadius: scaledSize(35, {maxDiff: 3}),
+    borderWidth: 2,
+    borderColor: Styles.colors.backgroundWhite,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  scanButtonText: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25
+  },
+  allTemplatesImg: {
+    width: scaledSize(30, {maxDiff: 4}),
+    height: scaledSize(30, {maxDiff: 4})
+  }
+})
