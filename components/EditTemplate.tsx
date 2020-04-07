@@ -7,7 +7,8 @@ import {
   Image,
   TouchableOpacity,
   Alert,
-  BackHandler
+  BackHandler,
+  ViewStyle
 } from 'react-native'
 
 import ImagePicker from 'react-native-image-picker'
@@ -22,14 +23,54 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import DGText from './damogo-ui/DGText'
 import DGTextInput from './common/DGTextInput'
+import {Template, ProductType} from './damogo-models/Template'
+import {Navigation} from './Login'
+import {Unit} from './common/Lang'
 
-export default class EditTemplate extends React.Component {
-  constructor() {
+type NewOrExistingTemplate = {product_type: ProductType} | Template
+
+type Props = {
+  navigation: Navigation<{templateItem: NewOrExistingTemplate}>
+}
+
+const isExistingTemplate = (obj: NewOrExistingTemplate): obj is Template => {
+  return !!(obj as Template).product_id
+}
+
+type State = {
+  pickupStartTimePicker: boolean
+  pickupEndTimePicker: boolean
+  refreshing: boolean // For spinner while saving template.
+  refreshToggle: boolean
+}
+
+export default class EditTemplate extends React.Component<Props, State> {
+  type: ProductType
+  id: number
+  name: string
+  description: string
+  image_path: string
+  unit_value: string
+  original_price: string
+  sale_price: string
+  discount: string
+  pickup_start_time: string
+  pickup_end_time: string
+  nameBackground: ViewStyle
+  descBackground: ViewStyle
+  originalPriceBackground: ViewStyle
+  salePriceBackground: ViewStyle
+  discountBackground: ViewStyle
+  unitCustomBackground: ViewStyle
+  unitOptions: {[s in Unit]: string}
+  unit_custom_text: React.Ref<DGTextInput>
+  changesMade: boolean
+  constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
-    super()
+    super(props)
 
-    this.type = ''
-    this.id = ''
+    this.type = 'P'
+    this.id = 0
     this.name = ''
     this.description = ''
     this.image_path = ''
@@ -51,7 +92,7 @@ export default class EditTemplate extends React.Component {
     this.discountBackground = {backgroundColor: Styles.colors.lightGrey}
     this.unitCustomBackground = {backgroundColor: Styles.colors.backgroundWhite}
 
-    this.unitOptions = {}
+    this.unitOptions = Config.i18nUnitOptions()
     this.unit_custom_text = React.createRef()
 
     this.changesMade = false
@@ -67,74 +108,44 @@ export default class EditTemplate extends React.Component {
   componentDidMount() {
     BackHandler.addEventListener('hardwareBackPress', this.handleBackPress)
 
-    // If something was passed in, let's start processing for local use!
-    // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
-    let thisItem = {} // Handle for cases of no item passed in.
-    if (
-      this.props.navigation &&
-      this.props.navigation.state.params.templateItem
-    ) {
-      // Handle for when something is passed in.
-      thisItem = this.props.navigation.state.params.templateItem
-    }
+    // Handle for when something is passed in.
+    const thisItem = this.props.navigation.state.params.templateItem
 
     Config.log(5, 'EditTemplate: componentDidMount: thisItem:', thisItem)
-    if (thisItem.product_type) {
+    if (isExistingTemplate(thisItem)) {
       this.type = thisItem.product_type
-    }
-    if (thisItem.product_id) {
       this.id = thisItem.product_id
-    }
-    if (thisItem.product_name) {
       this.name = thisItem.product_name
       if (this.name !== '') {
         this.nameBackground = {backgroundColor: Styles.colors.backgroundWhite}
       }
-    }
-    if (thisItem.description) {
       this.description = thisItem.description
       if (this.description) {
         this.descBackground = {backgroundColor: Styles.colors.backgroundWhite}
       }
-    }
-    if (thisItem.image_path) {
       this.image_path = thisItem.image_path
-    }
-    if (thisItem.unit) {
       this.unit_value = thisItem.unit
-    }
-    if (thisItem.original_price) {
-      this.original_price = thisItem.original_price
+      this.original_price = thisItem.original_price.toString()
       if (this.original_price !== '') {
         this.originalPriceBackground = {
           backgroundColor: Styles.colors.backgroundWhite
         }
       }
-    }
-    if (thisItem.sale_price) {
-      this.sale_price = thisItem.sale_price
+      this.sale_price = thisItem.sale_price.toString()
       if (this.sale_price !== '') {
         this.salePriceBackground = {
           backgroundColor: Styles.colors.backgroundWhite
         }
       }
-    }
-    if (thisItem.discount) {
-      this.discount = thisItem.discount
+      this.discount = thisItem.discount.toString()
       if (this.discount !== '') {
         this.discountBackground = {
           backgroundColor: Styles.colors.backgroundWhite
         }
       }
+      this.pickup_start_time = thisItem.pickup_start_time.toSQLTimeString()
+      this.pickup_end_time = thisItem.pickup_end_time.toSQLTimeString()
     }
-    if (thisItem.pickup_start_time) {
-      this.pickup_start_time = thisItem.pickup_start_time
-    }
-    if (thisItem.pickup_start_time) {
-      this.pickup_end_time = thisItem.pickup_end_time
-    }
-
-    this.unitOptions = Config.i18n('unitOptions')
 
     this.setState({refreshToggle: !this.state.refreshToggle}) // Force refresh after setting all the values.
   }
@@ -238,7 +249,7 @@ export default class EditTemplate extends React.Component {
             // this.props.navigation.goBack();  // Go back to the template list!
             // ApiConn.getListOfTemplates();  // Force new list of templates!
           })
-          .catch(error => {
+          .catch((error: any) => {
             // this.setState({ refreshing: false, });
             Config.log(1, 'EditTemplate: changeImage: ERROR:', error)
           })
@@ -247,7 +258,16 @@ export default class EditTemplate extends React.Component {
   }
 
   // Change background color, depending on the status of the input.
-  validateInputString(inStr, allowedRe, whichBack) {
+  validateInputString(
+    inStr: string,
+    allowedRe: RegExp,
+    whichBack:
+      | 'nameBackground'
+      | 'descBackground'
+      | 'originalPriceBackground'
+      | 'salePriceBackground'
+      | 'discountBackground'
+  ) {
     // Config.log(3, "EditTemplate: validateInputString: inStr", inStr);
 
     this.changesMade = true
@@ -261,7 +281,8 @@ export default class EditTemplate extends React.Component {
           whichBack === 'originalPriceBackground' ||
           whichBack === 'discountBackground'
         ) {
-          if (!isNaN(inStr)) {
+          const numberfiedString = Number(inStr)
+          if (!isNaN(numberfiedString)) {
             this[whichBack] = {backgroundColor: Styles.colors.backgroundWhite} // All good. Change background.
 
             // Then, do some automatic calculations.
@@ -270,46 +291,40 @@ export default class EditTemplate extends React.Component {
               this.discountBackground = {
                 backgroundColor: Styles.colors.backgroundWhite
               } // Also change background of discount field.
-              this.sale_price = parseInt(inStr, 10)
-              this.discount = 0
               console.log(
                 'currOrig:',
                 currOrig,
                 'this.sale_price:',
-                this.sale_price
+                numberfiedString
               )
-              if (!isNaN(currOrig) && !isNaN(this.sale_price) && currOrig > 0) {
-                this.discount =
-                  '' + Math.round((1 - this.sale_price / currOrig) * 100) // Set the discount price.
-                if (this.discount < 0) {
-                  this.discount = 0
-                }
+              if (!isNaN(currOrig) && currOrig > 0) {
+                const discount = Math.round(
+                  (1 - numberfiedString / currOrig) * 100
+                ) // Set the discount price.
+                this.discount = discount < 0 ? '0' : discount.toString()
               }
-              // this.discountValue = this.discount;
             } else if (whichBack === 'discountBackground') {
               this.salePriceBackground = {
                 backgroundColor: Styles.colors.backgroundWhite
               } // Also change background of sale field.
-              this.discount = parseInt(inStr, 10)
-              this.sale_price = 0
-              if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
-                this.sale_price =
-                  '' + Math.round(currOrig * ((100 - this.discount) / 100)) // Set the sale price.
-                if (this.sale_price < 0) {
-                  this.sale_price = 0
-                }
+              if (!isNaN(currOrig) && currOrig > 0) {
+                const sale_price = Math.round(
+                  currOrig * ((100 - numberfiedString) / 100)
+                ) // Set the sale price.
+                this.sale_price = sale_price < 0 ? '0' : sale_price.toString()
               }
-              // this.saleValue = this.sale_price;
             } else if (whichBack === 'originalPriceBackground') {
               if (this.discount !== '' && this.sale_price !== '') {
-                // this.discount = parseInt(inStr);
-                this.sale_price = 0
-                if (!isNaN(currOrig) && !isNaN(this.discount) && currOrig > 0) {
-                  this.sale_price =
-                    '' + Math.round(currOrig * ((100 - this.discount) / 100)) // Set the sale price.
-                  if (this.sale_price < 0) {
-                    this.sale_price = 0
-                  }
+                const numberfiedDiscount = Number(this.discount)
+                if (
+                  !isNaN(currOrig) &&
+                  !isNaN(numberfiedDiscount) &&
+                  currOrig > 0
+                ) {
+                  const sale_price = Math.round(
+                    currOrig * ((100 - numberfiedDiscount) / 100)
+                  ) // Set the sale price.
+                  this.sale_price = sale_price < 0 ? '0' : sale_price.toString()
                 }
               }
             }
@@ -367,7 +382,7 @@ export default class EditTemplate extends React.Component {
             Config.log(5, 'EditTemplate: deletePressed: Delete selected.')
 
             this.setState({refreshing: true})
-            ApiConn.deleteTemplate(this.id)
+            ApiConn.deleteTemplate(this.id as number)
               .then(() => {
                 Config.log(5, 'EditTemplate: deletePressed: SUCCESS.')
 
@@ -429,9 +444,9 @@ export default class EditTemplate extends React.Component {
         // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
         // product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
         product_unit: this.unit_value === 'NONE' ? '' : this.unit_value, // If never assigned a value, just take the first one in the list.
-        original_price: this.original_price,
-        sale_price: this.sale_price,
-        discount: this.discount,
+        original_price: Number(this.original_price),
+        sale_price: Number(this.sale_price),
+        discount: Number(this.discount),
         pickup_start_time: this.pickup_start_time,
         pickup_end_time: this.pickup_end_time,
         image_path: this.image_path
@@ -453,7 +468,7 @@ export default class EditTemplate extends React.Component {
           this.props.navigation.goBack() // Go back to the template list!
           ApiConn.getListOfTemplates() // Force new list of templates!
         })
-        .catch(error => {
+        .catch((error: any) => {
           this.setState({refreshing: false})
           Config.log(1, 'EditTemplate: saveTemplate: ERROR:', error)
         })
@@ -563,9 +578,9 @@ export default class EditTemplate extends React.Component {
       // );
 
       let allUnits = []
-      for (var thisKey in this.unitOptions) {
+      for (const thisKey in this.unitOptions) {
         allUnits.push({
-          label: this.unitOptions[thisKey],
+          label: this.unitOptions[thisKey as Unit],
           value: thisKey,
           color: 'black'
         })
@@ -580,7 +595,7 @@ export default class EditTemplate extends React.Component {
           value={this.unit_value}
           items={allUnits}
           style={pickerSelectStyles}
-          onValueChange={(itemValue, itemIndex) => {
+          onValueChange={itemValue => {
             this.unit_value = itemValue
             this.setState({refreshToggle: !this.state.refreshToggle})
           }}
@@ -605,13 +620,12 @@ export default class EditTemplate extends React.Component {
           placeholder={Config.i18n('editTemplatesCustomPlaceholder')}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
           underlineColorAndroid="transparent"
-          // onChangeText={(inStr) => { this.unit_value = inStr; this.validateInputString(inStr, Config.allowedChars, 'unitCustomBackground'); }}
-          onChangeText={inStr => {
+          onChangeText={(inStr: string) => {
             this.unit_value = inStr
             this.changesMade = true
             this.setState({refreshToggle: !this.state.refreshToggle})
           }}
-          onEndEditing={evt => {
+          onEndEditing={(evt: {nativeEvent: {text: string}}) => {
             this.unit_value = evt.nativeEvent.text
             if (this.unit_value === '') {
               this.unit_value = 'NONE'
@@ -688,7 +702,7 @@ export default class EditTemplate extends React.Component {
             // )
           }
           right={
-            this.id !== ''
+            this.id
               ? {
                   icon: '\uf2ed',
                   onPress: this.deletePressed
@@ -723,7 +737,7 @@ export default class EditTemplate extends React.Component {
               placeholder={Config.i18n('editTemplatesNamePlaceholder')}
               placeholderTextColor={Styles.colors.textInputPlaceholder}
               // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-              onChangeText={inStr => {
+              onChangeText={(inStr: string) => {
                 this.name = inStr
                 this.validateInputString(
                   inStr,
@@ -731,7 +745,9 @@ export default class EditTemplate extends React.Component {
                   'nameBackground'
                 )
               }}
-              onEndEditing={evt => (this.name = evt.nativeEvent.text)}
+              onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                (this.name = evt.nativeEvent.text)
+              }
               // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
               value={this.name}
               maxLength={255}
@@ -741,7 +757,7 @@ export default class EditTemplate extends React.Component {
               styleWrapper={[styles.inputWrapper, this.descBackground]}
               placeholder={Config.i18n('editTemplatesDescPlaceholder')}
               placeholderTextColor={Styles.colors.textInputPlaceholder}
-              onChangeText={inStr => {
+              onChangeText={(inStr: string) => {
                 this.description = inStr
                 this.validateInputString(
                   inStr,
@@ -749,7 +765,9 @@ export default class EditTemplate extends React.Component {
                   'descBackground'
                 )
               }}
-              onEndEditing={evt => (this.description = evt.nativeEvent.text)}
+              onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                (this.description = evt.nativeEvent.text)
+              }
               value={this.description}
               maxLength={255}
               multiline
@@ -765,7 +783,7 @@ export default class EditTemplate extends React.Component {
                 // label="Portion Name"
                 placeholder={Config.i18n('editTemplatesOriginalPlaceholder')}
                 placeholderTextColor={Styles.colors.textInputPlaceholder}
-                onChangeText={inStr => {
+                onChangeText={(inStr: string) => {
                   this.original_price = inStr
                   this.validateInputString(
                     inStr,
@@ -773,7 +791,7 @@ export default class EditTemplate extends React.Component {
                     'originalPriceBackground'
                   )
                 }}
-                onEndEditing={evt =>
+                onEndEditing={(evt: {nativeEvent: {text: string}}) =>
                   (this.original_price = evt.nativeEvent.text)
                 }
                 keyboardType="numeric"
@@ -790,7 +808,7 @@ export default class EditTemplate extends React.Component {
                   // label="Portion Name"
                   placeholder={Config.i18n('editTemplatesSalePlaceholder')}
                   placeholderTextColor={Styles.colors.textInputPlaceholder}
-                  onChangeText={inStr => {
+                  onChangeText={(inStr: string) => {
                     this.sale_price = inStr
                     this.validateInputString(
                       inStr,
@@ -798,7 +816,9 @@ export default class EditTemplate extends React.Component {
                       'salePriceBackground'
                     )
                   }}
-                  onEndEditing={evt => (this.sale_price = evt.nativeEvent.text)}
+                  onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                    (this.sale_price = evt.nativeEvent.text)
+                  }
                   keyboardType="numeric"
                   value={'' + this.sale_price}
                   maxLength={10}
@@ -813,7 +833,7 @@ export default class EditTemplate extends React.Component {
                   // label="Portion Name"
                   placeholder={Config.i18n('editTemplatesDiscountPlaceholder')}
                   placeholderTextColor={Styles.colors.textInputPlaceholder}
-                  onChangeText={inStr => {
+                  onChangeText={(inStr: string) => {
                     this.discount = inStr
                     this.validateInputString(
                       inStr,
@@ -821,7 +841,9 @@ export default class EditTemplate extends React.Component {
                       'discountBackground'
                     )
                   }}
-                  onEndEditing={evt => (this.discount = evt.nativeEvent.text)}
+                  onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                    (this.discount = evt.nativeEvent.text)
+                  }
                   keyboardType="numeric"
                   value={'' + this.discount}
                   maxLength={4}
@@ -862,7 +884,7 @@ export default class EditTemplate extends React.Component {
                 is24Hour={false}
                 date={Config.getDateWithTime(this.pickup_start_time)}
               />
-              <DGText style={styles.inputTimeDivider}> - </DGText>
+              <DGText> - </DGText>
               <TouchableOpacity
                 style={Styles.view.textInputWrapper}
                 onPress={() => {
@@ -982,7 +1004,6 @@ const styles = StyleSheet.create({
     // backgroundColor: 'pink',
   },
   inputLeftMargin: {
-    fontFamily: Styles.fonts.mainFontBoldItalic,
     marginLeft: 10
   },
   inputRightMarginWrapper: {
@@ -990,7 +1011,6 @@ const styles = StyleSheet.create({
     paddingLeft: 10
   },
   inputRightMargin: {
-    fontFamily: Styles.fonts.mainFontBoldItalic,
     marginRight: 10
   },
   inputTimeTitleWrapper: {
@@ -1007,9 +1027,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center'
-  },
-  inputTimeDivider: {
-    fontFamily: Styles.fonts.mainFontBoldItalic
   },
   inputPickupTime: {
     width: 100,
