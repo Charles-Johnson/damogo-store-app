@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, Image, Platform} from 'react-native'
+import {View, Text, Image, Platform, StyleSheet} from 'react-native'
 
 import AppIntroSlider from 'react-native-app-intro-slider'
 
@@ -7,7 +7,38 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './damogo-ui/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
+const slides = [
+  {
+    key: 'carouselOne',
+    title: Config.i18n('slideOneTitle'),
+    text: Config.i18n('slideOneText'),
+    icon: Config.images.carouselIcon1,
+    backgroundColor: Styles.colors.carouselSlide1Background
+  },
+  {
+    key: 'carouselTwo',
+    title: Config.i18n('slideTwoTitle'),
+    text: Config.i18n('slideTwoText'),
+    icon: Config.images.carouselIcon2,
+    backgroundColor: Styles.colors.carouselSlide2Background
+  },
+  {
+    key: 'carouselThree',
+    title: Config.i18n('slideThreeTitle'),
+    text: Config.i18n('slideThreeText'),
+    icon: Config.images.carouselIcon3,
+    backgroundColor: Styles.colors.carouselSlide3Background
+  },
+  {
+    key: 'carouselFour',
+    title: Config.i18n('slideFourTitle'),
+    text: Config.i18n('slideFourText'),
+    icon: Config.images.carouselIcon4,
+    backgroundColor: Styles.colors.carouselSlide4Background
+  }
+]
 export default class Carousel extends React.Component {
   state = {
     toggleRefresh: false
@@ -20,37 +51,22 @@ export default class Carousel extends React.Component {
   _renderItem = props => {
     let thisIcon = null
     if (typeof this.icon === 'string') {
-      thisIcon = (
-        <Text
-          style={{
-            fontFamily: Styles.fonts.awesomeSolid,
-            fontSize: 100,
-            color: Styles.colors.textBlue
-          }}>
-          {props.icon}
-        </Text>
-      )
+      thisIcon = <Text style={styles.iconText}>{props.icon}</Text>
     } else {
       thisIcon = (
         <Image
-          style={{
-            height: 200
-          }}
+          style={styles.iconImg}
           resizeMode="contain"
           source={props.icon}
         />
       )
     }
-
     return (
       <View
-        style={{
-          backgroundColor: props.backgroundColor,
-          width: props.width,
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}>
+        style={[
+          styles.itemWrapper,
+          {backgroundColor: props.backgroundColor, width: props.width}
+        ]}>
         <DGLanguageToggle
           style={{margin: 20}}
           textStyle={{
@@ -61,77 +77,16 @@ export default class Carousel extends React.Component {
             this.setState({toggleRefresh: !this.state.toggleRefresh})
           }}
         />
-        <View
-          style={{
-            marginBottom: 10,
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}>
-          {thisIcon}
-        </View>
-        <View
-          style={{
-            justifyContent: 'flex-start',
-            alignItems: 'center'
-          }}>
-          <Text
-            style={{
-              fontFamily:
-                Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
-              fontSize: 35,
-              fontWeight: '900',
-              color: Styles.colors.textBlue,
-              marginBottom: 15,
-              textAlign: 'center'
-            }}>
-            {props.title}
-          </Text>
-          <DGText
-            style={{
-              color: Styles.colors.darkBlue2,
-              textAlign: 'center'
-            }}>
-            {props.text}
-          </DGText>
+        <View style={styles.thisIcon}>{thisIcon}</View>
+        <View style={styles.textSection}>
+          <Text style={styles.titleText}>{props.title}</Text>
+          <DGText style={styles.infoText}>{props.text}</DGText>
         </View>
       </View>
     )
   }
 
   render() {
-    // StatusBar.setTranslucent(true);
-
-    const slides = [
-      {
-        key: 'carouselOne',
-        title: Config.i18n('slideOneTitle'),
-        text: Config.i18n('slideOneText'),
-        icon: Config.images.carouselIcon1,
-        backgroundColor: Styles.colors.carouselSlide1Background
-      },
-      {
-        key: 'carouselTwo',
-        title: Config.i18n('slideTwoTitle'),
-        text: Config.i18n('slideTwoText'),
-        icon: Config.images.carouselIcon2,
-        backgroundColor: Styles.colors.carouselSlide2Background
-      },
-      {
-        key: 'carouselThree',
-        title: Config.i18n('slideThreeTitle'),
-        text: Config.i18n('slideThreeText'),
-        icon: Config.images.carouselIcon3,
-        backgroundColor: Styles.colors.carouselSlide3Background
-      },
-      {
-        key: 'carouselFour',
-        title: Config.i18n('slideFourTitle'),
-        text: Config.i18n('slideFourText'),
-        icon: Config.images.carouselIcon4,
-        backgroundColor: Styles.colors.carouselSlide4Background
-      }
-    ]
-
     return (
       <AppIntroSlider
         slides={slides}
@@ -141,34 +96,64 @@ export default class Carousel extends React.Component {
         showSkipButton={true}
         onSkip={this._onDone}
         bottomButton={true}
-        // buttonStyle={{ borderRadius: 10, backgroundColor: 'transparent', borderWidth: 1, borderColor: Styles.colors.textBlue, }}
-        // buttonStyle={{ borderRadius: 10, }}
-        // buttonTextStyle={{ fontSize: 14, color: Styles.colors.textBlue, }}
         renderSkipButton={() => (
-          <Text
-            style={{
-              fontSize: 14,
-              textAlign: 'center',
-              color: Styles.colors.textBlue
-            }}>
-            {Config.i18n('slideSkip')}
-          </Text>
+          <Text style={styles.skipText}>{Config.i18n('slideSkip')}</Text>
         )}
         renderDoneButton={() => (
-          <Text
-            style={{
-              fontSize: 14,
-              textAlign: 'center',
-              marginHorizontal: 30,
-              paddingVertical: 10,
-              borderRadius: 10,
-              color: Styles.colors.textWhite,
-              backgroundColor: Styles.colors.backgroundBlue
-            }}>
-            {Config.i18n('slideDone')}
-          </Text>
+          <Text style={styles.doneText}>{Config.i18n('slideDone')}</Text>
         )}
       />
     )
   }
 }
+const styles = StyleSheet.create({
+  itemWrapper: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  iconText: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: scaledSize(100),
+    color: Styles.colors.textBlue
+  },
+  iconImg: {
+    height: scaledSize(200)
+  },
+  thisIcon: {
+    marginBottom: 10,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  textSection: {
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  titleText: {
+    fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
+    fontSize: scaledSize(35),
+    fontWeight: '900',
+    color: Styles.colors.textBlue,
+    marginBottom: scaledSize(15),
+    textAlign: 'center'
+  },
+  infoText: {
+    color: Styles.colors.darkBlue2,
+    fontSize: scaledSize(16, {minSize: 13}),
+    textAlign: 'center'
+  },
+  skipText: {
+    fontSize: 14,
+    textAlign: 'center',
+    color: Styles.colors.textBlue
+  },
+  doneText: {
+    fontSize: 14,
+    textAlign: 'center',
+    marginHorizontal: scaledSize(30, {maxDiff: 5}),
+    paddingVertical: 10,
+    borderRadius: 10,
+    color: Styles.colors.textWhite,
+    backgroundColor: Styles.colors.backgroundBlue
+  }
+})
