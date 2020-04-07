@@ -9,8 +9,11 @@ import {
 } from 'react-native'
 
 import {
+  // @ts-ignore
   createDrawerNavigator,
+  // @ts-ignore
   createStackNavigator,
+  // @ts-ignore
   createBottomTabNavigator
 } from 'react-navigation'
 // import firebase from 'react-native-firebase';
@@ -20,7 +23,7 @@ import Styles from './common/Styles'
 
 // For MainStack
 import SplashScreen from './SplashScreen'
-import Login from './Login'
+import Login, {Navigation} from './Login'
 import SlideShow from './Carousel'
 import SideDrawer from './SideDrawer'
 import EditTemplate from './EditTemplate'
@@ -55,10 +58,10 @@ YellowBox.ignoreWarnings([
 ])
 if (!__DEV__) {
   // override console logs in production
-  console.log = (...args) => {}
-  console.error = (...args) => {}
-  console.info = (...args) => {}
-  console.warn = (...args) => {}
+  console.log = (..._args: any) => {}
+  console.error = (..._args: any) => {}
+  console.info = (..._args: any) => {}
+  console.warn = (..._args: any) => {}
 }
 export default class App extends Component {
   componentDidMount() {
@@ -70,7 +73,7 @@ export default class App extends Component {
   }
 
   // Trying to catch errors... not sure if this works?
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(error: Error) {
     Config.log(3, 'App: componentDidCatch: error:', error)
   }
 
@@ -81,8 +84,8 @@ export default class App extends Component {
       return (
         <SafeAreaView style={{flex: 1}}>
           <MainStack
-            ref={navigatorRef => {
-              Config.mainNavigation = navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
+            ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
+              Config.mainNavigation = navigatorRef && navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
             }}
           />
         </SafeAreaView>
@@ -91,8 +94,8 @@ export default class App extends Component {
       return (
         <View style={{flex: 1, backgroundColor: Styles.colors.backgroundWhite}}>
           <MainStack
-            ref={navigatorRef => {
-              Config.mainNavigation = navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
+            ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
+              Config.mainNavigation = navigatorRef && navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
             }}
           />
         </View>
@@ -117,7 +120,7 @@ const HomeStack = createBottomTabNavigator(
       screen: AllOffers,
       navigationOptions: {
         // tabBarLabel: '\uf015',
-        tabBarIcon: ({focused, tintColor}) => (
+        tabBarIcon: ({tintColor}: {tintColor: string}) => (
           <View>
             <DGText
               style={{
@@ -134,10 +137,14 @@ const HomeStack = createBottomTabNavigator(
     },
     ScanQR: {
       screen: ScanQR,
-      navigationOptions: ({navigation}) => {
+      navigationOptions: ({
+        navigation
+      }: {
+        navigation: Navigation<{}> | null | undefined
+      }) => {
         // tabBarLabel: '\uf029',
         return {
-          tabBarIcon: ({focused, tintColor}) => (
+          tabBarIcon: ({tintColor}: {tintColor: string}) => (
             <TouchableOpacity
               style={{
                 backgroundColor: Styles.colors.lightBlue1,
@@ -150,9 +157,7 @@ const HomeStack = createBottomTabNavigator(
                 alignItems: 'center'
               }}
               onPress={() => {
-                if (typeof navigation !== 'undefined' && navigation !== null) {
-                  navigation.navigate('ScanQR')
-                }
+                navigation && navigation.navigate('ScanQR')
               }}>
               <DGText
                 style={{
@@ -174,7 +179,7 @@ const HomeStack = createBottomTabNavigator(
         // tabBarIcon: ({ focused, tintColor }) => (
         //     <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
         // ),
-        tabBarIcon: ({focused, tintColor}) => {
+        tabBarIcon: ({focused}: {focused: boolean}) => {
           let thisIcon = Config.images.tabBarMenuWhite
           if (focused) {
             thisIcon = Config.images.tabBarMenuBlack
