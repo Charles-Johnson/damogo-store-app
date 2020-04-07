@@ -83,6 +83,9 @@ export type StringKey =
   | 'alertCloseSuccessText'
   | 'modalEditTotalQty'
   | 'modalEditSellBy'
+  | 'pickADate'
+  | 'pickATime'
+  | 'datePickerConfirm'
   // All Templates
   | 'allTemplatesTitle'
   | 'allTemplatesPortion'
@@ -120,6 +123,8 @@ export type StringKey =
   | 'alertCheckSellByDateTitle'
   | 'alertCheckSellByDateText'
   | 'today'
+  | 'takePhotoButtonTitle'
+  | 'chooseFromLibraryButtonTitle'
   // Offer Details
   | 'offerDetailsHeader'
   | 'offerDetailsMarkPickedupTitle'
@@ -406,6 +411,9 @@ const lang: {
     modalEditSellBy: 'Until what date is this offer available?',
     koreanWon: '₩', // Normal to not have a space for ₩
     indonesianRupiah: 'Rp ', // So that there a space between unit and amount
+    pickADate: 'Pick a date',
+    pickATime: 'Pick a time',
+    datePickerConfirm: 'Confirm',
     // All Templates
     allTemplatesTitle: 'Product Setup',
     allTemplatesPortion: 'PORTION',
@@ -465,6 +473,9 @@ const lang: {
       custom: 'Custom'
     },
     today: 'Sell-by date as today',
+    takePhotoButtonTitle: 'Take Photo ...',
+    chooseFromLibraryButtonTitle: 'Choose From Library ...',
+
     // Offer Details
     offerDetailsHeader: 'Offer Details',
     offerDetailsMarkPickedupTitle: 'Mark Picked Up',
@@ -742,6 +753,9 @@ const lang: {
     modalEditSellBy: '판매 종료 날짜를 설정해주세요',
     koreanWon: '원',
     indonesianRupiah: '루피아',
+    pickADate: '날짜 선택',
+    pickATime: '시간 선택',
+    datePickerConfirm: '확인',
     // All Templates
     allTemplatesTitle: '상품 설정',
     allTemplatesPortion: '1인분',
@@ -800,6 +814,8 @@ const lang: {
       custom: '직접입력'
     },
     today: '판매 기한 오늘로 설정하기',
+    takePhotoButtonTitle: '사진 촬영 ...',
+    chooseFromLibraryButtonTitle: '앨범에서 선택하기 ...',
     // Offer Details
     offerDetailsHeader: '상세 주문내역',
     offerDetailsMarkPickedupTitle: '픽업 완료',
@@ -1077,6 +1093,9 @@ const lang: {
     modalEditSellBy: 'Sampai tanggal berapa item ini akan available?',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
+    pickADate: 'Pilih tanggal',
+    pickATime: 'Pilih waktu',
+    datePickerConfirm: 'Konfirmasi',
     // All Templates
     allTemplatesTitle: 'Setup produk kamu',
     allTemplatesPortion: 'PORSI',
@@ -1135,6 +1154,8 @@ const lang: {
       custom: 'Buat sendiri'
     },
     today: 'Sell-by date hari ini',
+    takePhotoButtonTitle: 'Ambil gambar ...',
+    chooseFromLibraryButtonTitle: 'Pilih dari galeri foto ...',
     // Offer Details
     offerDetailsHeader: 'Detail Item',
     offerDetailsMarkPickedupTitle: 'Picked Up',

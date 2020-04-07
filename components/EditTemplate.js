@@ -12,7 +12,6 @@ import {
 
 import ImagePicker from 'react-native-image-picker'
 import RNPickerSelect from 'react-native-picker-select'
-import DateTimePicker from 'react-native-modal-datetime-picker'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -22,6 +21,7 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import DGText from './damogo-ui/DGText'
 import DGTextInput from './common/DGTextInput'
+import DateTimePickerIntl from './common/DateTimePickerIntl'
 
 export default class EditTemplate extends React.Component {
   constructor() {
@@ -186,7 +186,10 @@ export default class EditTemplate extends React.Component {
     Config.log(3, 'EditTemplate: changeImage.')
 
     const options = {
-      title: 'Select Image',
+      title: Config.i18n('selectImage'),
+      cancelButtonTitle: Config.i18n('alertCancel'),
+      takePhotoButtonTitle: Config.i18n('takePhotoButtonTitle'),
+      chooseFromLibraryButtonTitle: Config.i18n('chooseFromLibraryButtonTitle'),
       // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
       storageOptions: {
         skipBackup: true,
@@ -844,7 +847,7 @@ export default class EditTemplate extends React.Component {
                   {Config.i18nTime(this.pickup_start_time)}
                 </DGText>
               </TouchableOpacity>
-              <DateTimePicker
+              <DateTimePickerIntl
                 isVisible={this.state.pickupStartTimePicker}
                 onConfirm={newDate => {
                   const hour = newDate.getHours()
@@ -872,7 +875,7 @@ export default class EditTemplate extends React.Component {
                   {Config.i18nTime(this.pickup_end_time)}
                 </DGText>
               </TouchableOpacity>
-              <DateTimePicker
+              <DateTimePickerIntl
                 isVisible={this.state.pickupEndTimePicker}
                 onConfirm={newDate => {
                   const hour = newDate.getHours()

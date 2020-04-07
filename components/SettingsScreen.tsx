@@ -14,7 +14,6 @@ import {
 } from 'react-native'
 
 import firebase from 'react-native-firebase'
-import DateTimePicker from 'react-native-modal-datetime-picker'
 
 import Header from './common/Header'
 import Config from './common/Config'
@@ -26,6 +25,7 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import {Navigation} from './Login'
+import DateTimePickerIntl from './common/DateTimePickerIntl'
 
 type Props = {
   navigation: Navigation<{name: string}>
@@ -329,7 +329,7 @@ export default class SettingScreen extends React.Component<Props, State> {
                       : ' '}
                   </DGText>
                 </TouchableOpacity>
-                <DateTimePicker
+                <DateTimePickerIntl
                   isVisible={this.state.pickupStartTimePicker}
                   onConfirm={newDate => {
                     const hour = newDate.getHours()
@@ -361,7 +361,7 @@ export default class SettingScreen extends React.Component<Props, State> {
                       : ' '}
                   </DGText>
                 </TouchableOpacity>
-                <DateTimePicker
+                <DateTimePickerIntl
                   isVisible={this.state.pickupEndTimePicker}
                   onConfirm={newDate => {
                     const hour = newDate.getHours()
