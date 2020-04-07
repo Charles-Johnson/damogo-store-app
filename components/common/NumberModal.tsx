@@ -57,6 +57,7 @@ export default class NumberModal<
       this.item = this.props.item
       if (this.props.item.offer_qty) {
         this.numItems = '' + this.props.item.offer_qty
+        this.setState({refreshToggle: !this.state.refreshToggle})
       }
       if (this.props.showSellByDate && this.props.showSellByDate === true) {
         let newSellByDate = this.setHoursAsPickupEnd(new Date())
