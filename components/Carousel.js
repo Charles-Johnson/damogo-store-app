@@ -9,36 +9,6 @@ import DGText from './damogo-ui/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import {scaledSize} from './damogo-ui/sizeUtils'
 
-const slides = [
-  {
-    key: 'carouselOne',
-    title: Config.i18n('slideOneTitle'),
-    text: Config.i18n('slideOneText'),
-    icon: Config.images.carouselIcon1,
-    backgroundColor: Styles.colors.carouselSlide1Background
-  },
-  {
-    key: 'carouselTwo',
-    title: Config.i18n('slideTwoTitle'),
-    text: Config.i18n('slideTwoText'),
-    icon: Config.images.carouselIcon2,
-    backgroundColor: Styles.colors.carouselSlide2Background
-  },
-  {
-    key: 'carouselThree',
-    title: Config.i18n('slideThreeTitle'),
-    text: Config.i18n('slideThreeText'),
-    icon: Config.images.carouselIcon3,
-    backgroundColor: Styles.colors.carouselSlide3Background
-  },
-  {
-    key: 'carouselFour',
-    title: Config.i18n('slideFourTitle'),
-    text: Config.i18n('slideFourText'),
-    icon: Config.images.carouselIcon4,
-    backgroundColor: Styles.colors.carouselSlide4Background
-  }
-]
 export default class Carousel extends React.Component {
   state = {
     toggleRefresh: false
@@ -87,6 +57,36 @@ export default class Carousel extends React.Component {
   }
 
   render() {
+    const slides = [
+      {
+        key: 'carouselOne',
+        title: Config.i18n('slideOneTitle'),
+        text: Config.i18n('slideOneText'),
+        icon: Config.images.carouselIcon1,
+        backgroundColor: Styles.colors.carouselSlide1Background
+      },
+      {
+        key: 'carouselTwo',
+        title: Config.i18n('slideTwoTitle'),
+        text: Config.i18n('slideTwoText'),
+        icon: Config.images.carouselIcon2,
+        backgroundColor: Styles.colors.carouselSlide2Background
+      },
+      {
+        key: 'carouselThree',
+        title: Config.i18n('slideThreeTitle'),
+        text: Config.i18n('slideThreeText'),
+        icon: Config.images.carouselIcon3,
+        backgroundColor: Styles.colors.carouselSlide3Background
+      },
+      {
+        key: 'carouselFour',
+        title: Config.i18n('slideFourTitle'),
+        text: Config.i18n('slideFourText'),
+        icon: Config.images.carouselIcon4,
+        backgroundColor: Styles.colors.carouselSlide4Background
+      }
+    ]
     return (
       <AppIntroSlider
         slides={slides}
@@ -140,6 +140,7 @@ const styles = StyleSheet.create({
   infoText: {
     color: Styles.colors.darkBlue2,
     fontSize: scaledSize(16, {minSize: 13}),
+    lineHeight: scaledSize(20, {minSize: 17}),
     textAlign: 'center'
   },
   skipText: {
