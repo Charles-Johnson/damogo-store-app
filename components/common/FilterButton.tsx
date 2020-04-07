@@ -1,10 +1,18 @@
 import React from 'react'
-import {Text, TouchableOpacity} from 'react-native'
+import {Text, TouchableOpacity, StyleProp, ViewStyle} from 'react-native'
 
 import Styles from './Styles'
 
+type Props<T> = {
+  enabled: boolean
+  value: T
+  onPress: (value: T) => void
+  custStyle?: StyleProp<ViewStyle>
+  textStyle?: StyleProp<ViewStyle>
+}
+
 // Display component for generating filter toggle buttons.
-export default class FilterButton extends React.Component {
+export default class FilterButton<T> extends React.Component<Props<T>> {
   render() {
     // Config.log(3, "FilterButton: render.", this.props.custStyle);
     // Defaults.

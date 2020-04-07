@@ -15,9 +15,27 @@ import DGTextInput from './DGTextInput'
 import DGText from '../damogo-ui/DGText'
 
 import DateTimePickerIntl from './DateTimePickerIntl'
+import {TimeOfDay} from '../damogo-models/utils'
+
+interface NumberModalItem {
+  offer_qty?: number
+  sell_by_date?: string
+  pickup_end_time: TimeOfDay
+}
+
+type Props<T> = {
+  item: T
+  showSellByDate?: boolean
+  submit: (item: T, qty: number) => void
+  visible: boolean
+  close: () => void
+  text: string
+}
 
 // Display component for choosing a number.
-export default class NumberModal extends React.Component {
+export default class NumberModal<
+  T extends NumberModalItem
+> extends React.Component<Props<T>> {
   state = {
     refreshToggle: true,
     sellByDatePicker: false,
@@ -26,7 +44,7 @@ export default class NumberModal extends React.Component {
 
   numItems = '1' // Starts at 1. Goes to... 99?
   inputBackground = {backgroundColor: Styles.colors.backgroundWhite}
-  item = null
+  item: T = this.props.item
 
   componentDidMount() {
     Config.log(3, 'NumberModal: componentDidMount.')
@@ -57,12 +75,12 @@ export default class NumberModal extends React.Component {
     }
   }
 
-  setHoursAsPickupEnd(dateObj) {
+  setHoursAsPickupEnd(dateObj: Date) {
     // default pickup_end_time is 22:00
     let hour = 22
     // parse hour from pickup_end_time in order to use it as a part of sell_by_date
     if (this.props.item.pickup_end_time) {
-      hour = this.item.pickup_end_time.split(':')[0]
+      hour = this.item.pickup_end_time.hour
     }
     return new Date(dateObj.setHours(hour, 0, 0))
   }
@@ -87,12 +105,12 @@ export default class NumberModal extends React.Component {
     }
   }
 
-  validateInputString(inStr) {
+  validateInputString(inStr: string) {
     Config.log(3, 'NumberModal: validateInputString: inStr:', inStr)
     if (inStr.length > 0) {
       if (inStr.match(Config.allowedNums)) {
         // All things going peachy if we got in here...
-        if (!isNaN(inStr)) {
+        if (!isNaN(Number(inStr))) {
           const intNum = parseInt(inStr, 10) // Turn into number for range check.
           if (intNum >= 0 && intNum < 100) {
             this.inputBackground = {

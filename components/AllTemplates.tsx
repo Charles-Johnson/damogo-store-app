@@ -10,8 +10,6 @@ import {
 } from 'react-native'
 
 import Header from './common/Header'
-// import Footer from './common/Footer';
-// import FilterButton from './common/FilterButton';
 import NumberModal from './common/NumberModal'
 import LoadingPopup from './common/LoadingPopup'
 
@@ -20,9 +18,27 @@ import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import DGText from './damogo-ui/DGText'
 import {getCurrencySymbol} from '../utils'
+import {Navigation} from './Login'
+import {Template, ProductType} from './damogo-models/Template'
+import {StoreProfile} from './damogo-models/StoreProfile'
+import {displayScheduledTime} from './damogo-models/Store'
 
-export default class AllTemplates extends React.Component {
-  constructor(props) {
+type Props = {
+  navigation: Navigation<{}>
+}
+
+type State = {
+  refreshToggle: boolean
+  refreshing: boolean
+  showLoading: boolean
+  numModalVisible: boolean
+  successModalVisible: boolean
+  viewingPortions: boolean
+}
+
+export default class AllTemplates extends React.Component<Props, State> {
+  numModalItem: null | Template
+  constructor(props: Props) {
     super(props)
     this.state = {
       refreshToggle: true, // For tracking when to refresh the FlatList.
@@ -71,26 +87,14 @@ export default class AllTemplates extends React.Component {
     ApiConn.getListOfTemplates() // Get new list of uploads from the API server!
   }
 
-  // filterItemPressed(inValue) {
-  //     Config.log(3, "AllTemplates: filterItemPressed: inValue:", inValue);
-
-  //     // If the button pressed is different than the one currently being shown.
-  //     if ((inValue === 'ITEM' && this.state.viewingPortions) || (inValue === 'PORTION' && !this.state.viewingPortions)) {
-  //         Config.log(5, "AllTemplates: filterItemPressed: resetting the currrentOffset -- inValue:", inValue, " this.state.viewingPortions:", this.state.viewingPortions);
-  //         // this.currentOffset = 0;
-
-  //         this.setState({ viewingPortions: (inValue === 'PORTION') });  // Reset state for refresh.
-  //     }
-  // }
-
-  editTemplate(inItem) {
+  editTemplate(inItem: {product_type: ProductType} | Template) {
     Config.log(3, 'AllTemplates: editTemplate: inItem:', inItem)
 
     // Go to the EditTemplate page, passing the item to display.
     this.props.navigation.navigate('EditTemplate', {templateItem: inItem})
   }
 
-  addOffer(inItem) {
+  addOffer(inItem: Template) {
     Config.log(3, 'AllTemplates: addOffer: inItem:', inItem)
 
     // Alert.alert("Add Offer", "Are you sure you want to add an offer?");
@@ -98,7 +102,10 @@ export default class AllTemplates extends React.Component {
     this.setState({numModalVisible: true})
   }
 
-  submitOffer = (inItem, inNewNum) => {
+  submitOffer = (
+    inItem: Template & {sell_by_date?: string; offer_qty?: number},
+    inNewNum: number
+  ) => {
     Config.log(
       3,
       'AllTemplates: submitOffer: inItem:',
@@ -116,7 +123,10 @@ export default class AllTemplates extends React.Component {
     if (inNewNum > 0) {
       Alert.alert(
         Config.i18n('alertAddOfferTitle'),
-        Config.i18n('alertAddOfferText', [inNewNum, inItem.product_name]),
+        Config.i18n('alertAddOfferText', [
+          inNewNum.toString(),
+          inItem.product_name
+        ]),
         [
           {
             text: Config.i18n('alertCancel'),
@@ -137,8 +147,8 @@ export default class AllTemplates extends React.Component {
                 inItem.product_id,
                 inNewNum,
                 Config.convertISO8601ToSQLDate(inItem.sell_by_date),
-                inItem.pickup_start_time,
-                inItem.pickup_end_time
+                inItem.pickup_start_time.toSQLTimeString(),
+                inItem.pickup_end_time.toSQLTimeString()
               )
                 .then(() => {
                   Config.log(5, 'AllTemplates: submitOffer: SUCCESS.')
@@ -205,19 +215,10 @@ export default class AllTemplates extends React.Component {
     )
   }
 
-  renderListItem(thisItem) {
+  renderListItem(thisItem: {item: Template}) {
     Config.log(3, 'AllTemplates: renderListItem: thisItem:', thisItem)
 
-    let unitText = ''
-    if (thisItem.item.unit !== '') {
-      if (Config.i18n('unitOptions')[thisItem.item.unit]) {
-        // unitText = " (" + Config.i18n("unitOptions")[thisItem.item.unit] + ")";
-        unitText = ' - ' + Config.i18n('unitOptions')[thisItem.item.unit]
-      } else {
-        // unitText = " (" + thisItem.item.unit + ")";
-        unitText = ' - ' + thisItem.item.unit
-      }
-    }
+    const unitText = Config.i18nUnit(thisItem.item.unit)
 
     const currencySymbol = getCurrencySymbol()
 
@@ -229,7 +230,7 @@ export default class AllTemplates extends React.Component {
             style={Styles.view.itemTextLeft}
             onPress={() => this.editTemplate(thisItem.item)}>
             <Image
-              style={Styles.view.itemPic}
+              style={Styles.image.itemPic}
               source={
                 thisItem.item.image_path
                   ? {uri: Config.apiUrl + thisItem.item.image_path}
@@ -245,13 +246,13 @@ export default class AllTemplates extends React.Component {
                 <DGText style={styles.itemTextOriginalPrice}>
                   {Config.i18n('currencyFormat', [
                     currencySymbol,
-                    thisItem.item.original_price
+                    thisItem.item.original_price.toString()
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextSalePrice}>
                   {Config.i18n('currencyFormat', [
                     currencySymbol,
-                    thisItem.item.sale_price
+                    thisItem.item.sale_price.toString()
                   ])}
                 </DGText>
                 <DGText style={styles.itemTextDiscount}>
@@ -264,8 +265,12 @@ export default class AllTemplates extends React.Component {
                 </DGText>
                 <View style={styles.itemTextAvailableTimesTextWrapper}>
                   <DGText style={styles.itemTextAvailableTimesText}>
-                    {Config.i18nTime(thisItem.item.pickup_start_time)} -{' '}
-                    {Config.i18nTime(thisItem.item.pickup_end_time)}
+                    {displayScheduledTime(
+                      (Config.profile as StoreProfile).pickupSchedule(
+                        thisItem.item
+                      ),
+                      Config
+                    )}
                   </DGText>
                 </View>
               </View>
@@ -303,7 +308,7 @@ export default class AllTemplates extends React.Component {
     Config.log(3, 'AllTemplates: render.')
 
     let numItemsModal = null
-    if (this.state.numModalVisible) {
+    if (this.state.numModalVisible && this.numModalItem) {
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           showSellByDate={true}
@@ -313,7 +318,7 @@ export default class AllTemplates extends React.Component {
           item={this.numModalItem}
           // text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
           text={Config.i18n('modalEditTotalQty', [
-            this.numModalItem.product_name
+            this.numModalItem ? this.numModalItem.product_name : '?'
           ])}
         />
       )
@@ -344,7 +349,6 @@ export default class AllTemplates extends React.Component {
     return (
       <View style={Styles.view.mainContainer}>
         <Header
-          style={styles.headerText}
           left="drawer"
           title={Config.i18n('allTemplatesTitle')}
           addUnderHeader={this.renderUnderHeader()}

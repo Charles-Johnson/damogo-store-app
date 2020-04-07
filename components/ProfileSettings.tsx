@@ -288,7 +288,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
           </Text>
         </View>
         <View style={styles.inputRowWrapper}>
-          {Config.i18nArray('daysOfTheWeek').map((text, index) => {
+          {Config.i18nArray('dayOfTheWeek').map((text, index) => {
             const dayOfTheWeek = index as ZeroToSix
             const openDay = open_days.has(dayOfTheWeek)
             return (

@@ -1,7 +1,13 @@
+import {OfferState} from '../damogo-models/Offer'
+
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
 
 export type StringKey =
+  | 'timeIntervalSeparator'
+  | 'Today'
+  | 'Tomorrow'
+  | 'now'
   | currencyKey
   | 'name'
   | 'linkSNSFacebook'
@@ -251,32 +257,32 @@ export type StringKey =
   | 'updateOptionalUpdateMessage'
   | 'updateTitle'
 
-export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'daysOfTheWeek'
+export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
+
+export type Unit =
+  | 'grams'
+  | 'small'
+  | 'medium'
+  | 'large'
+  | 'regular'
+  | 'ml'
+  | 'pieces'
+  | 'cups'
+  | 'bottles'
+  | 'packs'
+  | 'boxes'
+  | 'sets'
+  | 'portions'
+  | 'bunches'
+  | 'cake'
+  | 'sandwiches'
+  | 'custom'
 
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in 'S' | 'U' | 'P']: string}
-      unitOptions: {
-        [unit in
-          | 'grams'
-          | 'small'
-          | 'medium'
-          | 'large'
-          | 'regular'
-          | 'ml'
-          | 'pieces'
-          | 'cups'
-          | 'bottles'
-          | 'packs'
-          | 'boxes'
-          | 'sets'
-          | 'portions'
-          | 'bunches'
-          | 'cake'
-          | 'sandwiches'
-          | 'custom']: string
-      }
+      itemStates: {[state in OfferState]: string}
+      unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
           | 'forks'
@@ -289,7 +295,11 @@ const lang: {
     }
 } = {
   en: {
-    daysOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    now: 'Now',
+    Tomorrow: 'Tomorrow',
+    Today: 'Today',
+    timeIntervalSeparator: ' - ',
+    dayOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     name: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -333,7 +343,7 @@ const lang: {
       'Nov',
       'Dec'
     ],
-    itemStates: {S: 'Sold', U: 'Unsold', P: 'Picked Up'},
+    itemStates: {S: 'Sold', U: 'Unsold', P: 'Picked Up', R: 'Reserved'},
     alertServerErrorTitle: 'Sorry!',
     alertServerErrorText:
       "We're experiencing temporary difficulty with our servers. Please try again, later!",
@@ -633,7 +643,11 @@ const lang: {
   },
 
   ko: {
-    daysOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
+    now: '현재',
+    Tomorrow: '내일',
+    Today: '오늘',
+    timeIntervalSeparator: '~',
+    dayOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
     name: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
@@ -677,7 +691,7 @@ const lang: {
       '11월',
       '12월'
     ],
-    itemStates: {S: '품절', U: '재고', P: '픽업 완료'},
+    itemStates: {S: '품절', U: '재고', P: '픽업 완료', R: '예약'},
     alertServerErrorTitle: '죄송해요!',
     alertServerErrorText:
       '현재 서버에 일시적인 문제가 있어요. 다시 한번 시도해 주세요!',
@@ -962,7 +976,11 @@ const lang: {
     updateTitle: 'Update available'
   },
   id: {
-    daysOfTheWeek: [
+    now: 'Sekarang',
+    Today: 'Hari ini',
+    Tomorrow: 'Besuk',
+    timeIntervalSeparator: ' - ',
+    dayOfTheWeek: [
       'Minggu',
       'Senin',
       'Selasa',
@@ -1014,7 +1032,12 @@ const lang: {
       'Nov',
       'Des'
     ],
-    itemStates: {S: 'Terjual', U: 'Belum Laku', P: 'Picked Up'},
+    itemStates: {
+      S: 'Terjual',
+      U: 'Belum Laku',
+      P: 'Picked Up',
+      R: 'Sedang Dipesan'
+    },
     alertServerErrorTitle: 'Mohon maaf!',
     alertServerErrorText:
       'Saat ini kami mengalami masalah dengan server kami kak. Tolong coba lagi ya!',

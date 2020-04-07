@@ -1,9 +1,25 @@
 import React from 'react'
-import {View, Text, TextInput, StyleSheet} from 'react-native'
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+  TextInputProps
+} from 'react-native'
 
 import Styles from './Styles'
 
-export default class DGTextInput extends React.Component {
+type Props = {
+  icon?: string
+  addLeftMargin?: (() => JSX.Element) | JSX.Element
+  addRightMargin?: (() => JSX.Element) | JSX.Element
+  styleWrapper?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>
+} & TextInputProps
+
+export default class DGTextInput extends React.Component<Props> {
   render() {
     let leftMarginWrapper = null
     if (this.props.icon) {
@@ -24,7 +40,7 @@ export default class DGTextInput extends React.Component {
 
     let rightMarginWrapper = null
     if (this.props.addRightMargin) {
-      if (typeof this.props.rightMarginWrapper === 'function') {
+      if (typeof this.props.addRightMargin === 'function') {
         rightMarginWrapper = this.props.addRightMargin()
       } else {
         rightMarginWrapper = this.props.addRightMargin

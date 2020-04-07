@@ -1,4 +1,4 @@
-import {ViewStyle, TextStyle} from 'react-native'
+import {ViewStyle, TextStyle, ImageStyle} from 'react-native'
 
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
@@ -93,6 +93,14 @@ class Styles {
     splashTextColor: colors.midGrey1
   }
 
+  image: {[s: string]: ImageStyle} = {
+    itemPic: {
+      height: 65,
+      width: 100,
+      alignSelf: 'center'
+    }
+  }
+
   view: {[s: string]: ViewStyle} = {
     mainContainer: {
       flex: 1,
@@ -168,11 +176,6 @@ class Styles {
       flex: 1,
       paddingLeft: 10
     },
-    itemPic: {
-      height: 65,
-      width: 100,
-      alignSelf: 'center'
-    },
     separator: {
       borderBottomWidth: 1,
       borderBottomColor: colors.separatorGrey
@@ -201,14 +204,14 @@ class Styles {
     },
     filterToggleWrapper: {
       flexDirection: 'row',
-      justifyContent: 'space-around',
+      justifyContent: 'space-evenly',
       alignItems: 'center',
-      padding: 10,
+      paddingVertical: 10,
       width: '100%'
     },
     filterToggle: {
       flexDirection: 'row',
-      justifyContent: 'flex-start',
+      justifyContent: 'center',
       alignItems: 'center',
       width: 100,
       height: 30,
@@ -239,7 +242,8 @@ class Styles {
     filterToggleText: {
       fontFamily: fonts.mainFontBold,
       fontSize: 12,
-      color: colors.textWhite
+      color: colors.textWhite,
+      marginHorizontal: 8
     },
     filterToggleClose: {
       // fontFamily: fonts.mainFontRegular,
