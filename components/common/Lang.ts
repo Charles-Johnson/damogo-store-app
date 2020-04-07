@@ -411,7 +411,7 @@ const lang: {
     modalEditSellBy: 'Until what date is this offer available?',
     koreanWon: '₩', // Normal to not have a space for ₩
     indonesianRupiah: 'Rp ', // So that there a space between unit and amount
-    pickADate: 'Pick a date', 
+    pickADate: 'Pick a date',
     pickATime: 'Pick a time',
     datePickerConfirm: 'Confirm',
     // All Templates
@@ -475,7 +475,7 @@ const lang: {
     today: 'Sell-by date as today',
     takePhotoButtonTitle: 'Take Photo ...',
     chooseFromLibraryButtonTitle: 'Choose From Library ...',
-   
+
     // Offer Details
     offerDetailsHeader: 'Offer Details',
     offerDetailsMarkPickedupTitle: 'Mark Picked Up',
@@ -753,7 +753,7 @@ const lang: {
     modalEditSellBy: '판매 종료 날짜를 설정해주세요',
     koreanWon: '원',
     indonesianRupiah: '루피아',
-    pickADate: '날짜 선택', 
+    pickADate: '날짜 선택',
     pickATime: '시간 선택',
     datePickerConfirm: '확인',
     // All Templates
@@ -1093,8 +1093,8 @@ const lang: {
     modalEditSellBy: 'Sampai tanggal berapa item ini akan available?',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
-    pickADate: 'Pilih tanggal', 
-    pickATime: 'Pilih waktu', 
+    pickADate: 'Pilih tanggal',
+    pickATime: 'Pilih waktu',
     datePickerConfirm: 'Konfirmasi',
     // All Templates
     allTemplatesTitle: 'Setup produk kamu',

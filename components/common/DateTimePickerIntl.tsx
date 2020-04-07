@@ -1,9 +1,10 @@
-import DateTimePicker, { DateTimePickerProps } from 'react-native-modal-datetime-picker'
-import React, {ReactNode} from 'react'
+import DateTimePicker, {
+  DateTimePickerProps
+} from 'react-native-modal-datetime-picker'
+import React from 'react'
 import Config from './Config'
 
 const DateTimePickerIntl = (props: DateTimePickerProps) => {
-
   return (
     <DateTimePicker
       titleIOS={Config.i18n('pickADate')}
