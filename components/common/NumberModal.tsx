@@ -18,8 +18,8 @@ import DateTimePicker from 'react-native-modal-datetime-picker'
 import {TimeOfDay} from '../damogo-models/utils'
 
 interface NumberModalItem {
-  offer_qty: number
-  sell_by_date: string
+  offer_qty?: number
+  sell_by_date?: string
   pickup_end_time: TimeOfDay
 }
 

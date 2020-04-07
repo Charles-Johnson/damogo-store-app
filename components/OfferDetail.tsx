@@ -20,41 +20,14 @@ import DGText from './damogo-ui/DGText'
 import ApiConn from './services/ApiConn'
 import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
-import {OfferState} from './damogo-models/Offer'
+import {OfferItem} from './damogo-models/OfferItem'
+import {Unit} from './common/Lang'
 
 type Props = {
   navigation: Navigation<{
     item: OfferItem
   }>
 }
-
-export type OfferItemWithState<T> = {
-  product_type: ''
-  product_id: number
-  product_name: string
-  description: string
-  image_path: string
-  unit: string
-  original_price: number
-  sale_price: number
-  discount: number
-  pickup_start_time: string
-  pickup_end_time: string
-  sell_by_date: string
-  offer_id: number
-  offer_date: string
-  offer_state: T
-  sold_datetime: string
-  pickedup_datetime: string
-  name: string
-  phone: string
-  customer_order_id: ''
-  receipt_code: string
-  offer_qty: number
-  total_price: number
-}
-
-export type OfferItem = OfferItemWithState<OfferState>
 
 type State = {
   refreshing: boolean
@@ -306,7 +279,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
 
-    const unitText = Config.i18nUnit(unit)
+    const unitText = Config.i18nUnit(unit as Unit)
 
     return (
       <View style={Styles.view.mainContainer}>

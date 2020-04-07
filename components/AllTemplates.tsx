@@ -102,7 +102,10 @@ export default class AllTemplates extends React.Component<Props, State> {
     this.setState({numModalVisible: true})
   }
 
-  submitOffer = (inItem: Template, inNewNum: number) => {
+  submitOffer = (
+    inItem: Template & {sell_by_date?: string; offer_qty?: number},
+    inNewNum: number
+  ) => {
     Config.log(
       3,
       'AllTemplates: submitOffer: inItem:',
