@@ -14,7 +14,7 @@ import Config from './Config'
 import DGTextInput from './DGTextInput'
 import DGText from '../damogo-ui/DGText'
 
-import DateTimePicker from 'react-native-modal-datetime-picker'
+import DateTimePickerIntl from './DateTimePickerIntl'
 import {TimeOfDay} from '../damogo-models/utils'
 
 interface NumberModalItem {
@@ -181,7 +181,7 @@ export default class NumberModal<
             {dateString}
           </DGText>
         </TouchableOpacity>
-        <DateTimePicker
+        <DateTimePickerIntl
           minimumDate={new Date()}
           isVisible={this.state.sellByDatePicker}
           onConfirm={newDate => {

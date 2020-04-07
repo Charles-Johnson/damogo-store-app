@@ -11,8 +11,6 @@ import {
   Dimensions
 } from 'react-native'
 
-import DateTimePicker from 'react-native-modal-datetime-picker'
-
 import Header from './common/Header'
 import FilterButton from './common/FilterButton'
 import NumberModal from './common/NumberModal'
@@ -27,6 +25,7 @@ import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {OfferState} from './damogo-models/Offer'
 import {displayScheduledTime} from './damogo-models/Store'
+import DateTimePickerIntl from './common/DateTimePickerIntl'
 
 type Props = {
   navigation: Navigation<{}>
@@ -283,7 +282,7 @@ export default class AllOffers extends React.Component<Props, State> {
             <DGText style={styles.dateText}>{dateString}</DGText>
             <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
           </TouchableOpacity>
-          <DateTimePicker
+          <DateTimePickerIntl
             isVisible={this.state.showDatePicker}
             onConfirm={newDate => {
               this.setState(
