@@ -70,6 +70,9 @@ class Header extends React.Component {
           this.props.left.onPress
         )
       }
+    } else if (this.props.right) {
+      //if right icon exists, allocate width for left icon so that title is centered
+      leftIcon = this.renderNavIcon('', () => {}, true)
     }
     // }
     // else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
@@ -83,7 +86,8 @@ class Header extends React.Component {
         this.props.right.onPress,
         true
       )
-    } else {
+    } else if (this.props.left) {
+      //if left icon exists, allocate width for right icon so that title is centered
       rightIcon = this.renderNavIcon('', () => {}, true)
     }
 
@@ -123,6 +127,7 @@ class Header extends React.Component {
             flexDirection: 'row',
             justifyContent: 'center',
             alignItems: 'center',
+            backgroundColor: 'red',
             height: 50,
             width: '100%',
             position: 'relative'
