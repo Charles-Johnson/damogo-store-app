@@ -28,7 +28,7 @@ class DGSoldOffersBadge extends React.Component {
     Config.log(3, 'DGSoldOffersBadge: fetchCountBadge.')
     // Config.log(5, "DGSoldOffersBadge: fetchCoundBadge: numNewSold:", Config.numNewSold);
 
-    this.setState({count: Config.numNewSold})
+    this.setState({count: Config.reservedCount})
 
     // connectApi.item(URL)
     //     .then(number => {
