@@ -194,7 +194,7 @@ const HomeStack = createBottomTabNavigator(
         // backgroundColor: 'red',
       },
       style: {
-        height: scaledSize(80, {maxDiff: 6}),
+        height: scaledSize(55, {maxDiff: 6}),
         backgroundColor: Styles.colors.headerBackground
       }
     }
@@ -312,10 +312,11 @@ const styles = StyleSheet.create({
   },
   scanButton: {
     backgroundColor: Styles.colors.lightBlue1,
-    width: scaledSize(70, {maxDiff: 6}),
-    height: scaledSize(70, {maxDiff: 6}),
-    borderRadius: scaledSize(35, {maxDiff: 3}),
+    width: scaledSize(80, {maxDiff: 6}),
+    height: scaledSize(80, {maxDiff: 6}),
+    borderRadius: scaledSize(40, {maxDiff: 3}),
     borderWidth: 2,
+    // transform: [{translateY: -10}],
     borderColor: Styles.colors.backgroundWhite,
     justifyContent: 'center',
     alignItems: 'center'
