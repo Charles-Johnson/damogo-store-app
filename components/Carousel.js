@@ -127,7 +127,8 @@ const styles = StyleSheet.create({
   },
   textSection: {
     justifyContent: 'flex-start',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginHorizontal: 10
   },
   titleText: {
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
