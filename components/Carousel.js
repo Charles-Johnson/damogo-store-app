@@ -7,7 +7,7 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './damogo-ui/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
-import {scaledSize} from './utils/sizeUtils'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 export default class Carousel extends React.Component {
   state = {

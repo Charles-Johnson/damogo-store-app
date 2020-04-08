@@ -51,7 +51,7 @@ import DGSoldOffersBadge from './common/DGSoldOffersBadge'
 import DGText from './damogo-ui/DGText'
 
 import Notifications from './services/Notifications'
-import {scaledSize} from './utils/sizeUtils'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab', // This one is just annoying.
