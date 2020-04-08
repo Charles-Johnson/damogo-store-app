@@ -330,6 +330,7 @@ export default class AllOffers extends React.Component<Props, State> {
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {
       reminderToOffer = (
         <TouchableOpacity
+          key={inKey}
           style={styles.reminderWrapper}
           onPress={() => {
             this.props.navigation.navigate('AllTemplates')
@@ -342,7 +343,7 @@ export default class AllOffers extends React.Component<Props, State> {
     }
 
     return (
-      <View style={Styles.view.outerListWrapper}>
+      <View style={Styles.view.outerListWrapper} key={inKey}>
         <View
           style={[
             Styles.view.itemsListTitleWrapper,
