@@ -25,7 +25,7 @@ import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {OfferState} from './damogo-models/Offer'
 import {displayScheduledTime} from './damogo-models/Store'
-import DateTimePickerIntl from './common/DateTimePickerIntl'
+// import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {isDateToday} from './utils/dateUtils'
 
 type Props = {
@@ -277,13 +277,15 @@ export default class AllOffers extends React.Component<Props, State> {
         <View style={styles.dateWrapper}>
           <TouchableOpacity
             style={styles.dateWrapper}
-            onPress={() => {
-              this.setState({showDatePicker: true})
-            }}>
+            disabled
+            // onPress={() => {
+            //   this.setState({showDatePicker: true})
+            // }}
+          >
             <DGText style={styles.dateText}>{dateString}</DGText>
-            <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText>
+            {/* <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText> */}
           </TouchableOpacity>
-          <DateTimePickerIntl
+          {/* <DateTimePickerIntl
             isVisible={this.state.showDatePicker}
             onConfirm={newDate => {
               this.setState(
@@ -303,7 +305,7 @@ export default class AllOffers extends React.Component<Props, State> {
             date={this.state.currentDate}
             // maximumDate={this.state.currentDate} // Can't comeback to today's date after you pick a past date.
             maximumDate={new Date()}
-          />
+          /> */}
         </View>
         <View style={Styles.view.filterToggleWrapper}>{allItems}</View>
       </View>
