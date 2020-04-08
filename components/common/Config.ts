@@ -526,6 +526,7 @@ class Config {
 
   // Storage for all things coming in.
   numNewSold = 0
+  reservedCount = 0
 
   // Components that want to know when new things come in. Should be populated with callbacks.
   newSoldListUpdated: (() => void)[] = []

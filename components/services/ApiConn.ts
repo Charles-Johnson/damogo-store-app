@@ -131,6 +131,7 @@ class ApiConn {
 
         if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
           Config.numNewSold = Config.getAllOfferItems('S').length
+          Config.reservedCount = Config.getAllOfferItems('R').length
           Config.notifyNewSoldUpdatedListeners()
         }
       })
