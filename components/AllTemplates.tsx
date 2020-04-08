@@ -20,8 +20,6 @@ import DGText from './damogo-ui/DGText'
 import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {Template, ProductType} from './damogo-models/Template'
-import {StoreProfile} from './damogo-models/StoreProfile'
-import {displayScheduledTime} from './damogo-models/Store'
 
 type Props = {
   navigation: Navigation<{}>
@@ -265,12 +263,9 @@ export default class AllTemplates extends React.Component<Props, State> {
                 </DGText>
                 <View style={styles.itemTextAvailableTimesTextWrapper}>
                   <DGText style={styles.itemTextAvailableTimesText}>
-                    {displayScheduledTime(
-                      (Config.profile as StoreProfile).pickupSchedule(
-                        thisItem.item
-                      ),
-                      Config
-                    )}
+                    {thisItem.item.pickup_start_time.display() +
+                      Config.i18n('timeIntervalSeparator') +
+                      thisItem.item.pickup_end_time.display()}
                   </DGText>
                 </View>
               </View>

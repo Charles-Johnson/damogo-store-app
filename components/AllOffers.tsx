@@ -26,6 +26,7 @@ import {StoreProfile} from './damogo-models/StoreProfile'
 import {OfferState} from './damogo-models/Offer'
 import {displayScheduledTime} from './damogo-models/Store'
 import DateTimePickerIntl from './common/DateTimePickerIntl'
+import {isDateToday} from './utils/dateUtils'
 
 type Props = {
   navigation: Navigation<{}>
@@ -392,6 +393,21 @@ export default class AllOffers extends React.Component<Props, State> {
     const unitText = Config.i18nUnit(thisItem.item.unit || '')
     const currencySymbol = getCurrencySymbol()
 
+    const getSchedule = () => {
+      const isToday = isDateToday(this.state.currentDate)
+      if (isToday) {
+        return displayScheduledTime(
+          (Config.profile as StoreProfile).pickupSchedule(thisItem.item),
+          Config
+        )
+      }
+      return (
+        thisItem.item.pickup_start_time.display() +
+        Config.i18n('timeIntervalSeparator') +
+        thisItem.item.pickup_end_time.display()
+      )
+    }
+
     return (
       <View style={Styles.view.itemOuterView}>
         <View style={[Styles.view.itemSideMargin, itemStateStyle]} />
@@ -437,12 +453,7 @@ export default class AllOffers extends React.Component<Props, State> {
               </View>
               <View style={styles.itemTextAvailableTimesWrapper}>
                 <DGText style={styles.itemTextAvailableTimesText}>
-                  {displayScheduledTime(
-                    (Config.profile as StoreProfile).pickupSchedule(
-                      thisItem.item
-                    ),
-                    Config
-                  )}
+                  {getSchedule()}
                 </DGText>
               </View>
             </View>
