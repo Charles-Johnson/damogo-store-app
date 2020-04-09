@@ -26,6 +26,7 @@ import {Template, ProductType} from './damogo-models/Template'
 import {Navigation} from './Login'
 import {Unit} from './common/Lang'
 import DateTimePickerIntl from './common/DateTimePickerIntl'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
 type NewOrExistingTemplate = {product_type: ProductType} | Template
 
@@ -416,7 +417,7 @@ export default class EditTemplate extends React.Component<Props, State> {
         Config.log(5, 'EditTemplate: saveTemplate: ERROR: ', err)
       }
     }
-
+    const minDisc = (Config.profile as StoreProfile).minimumPercentageDiscount()
     // Validation -- using hokey and fragile background colors, but does the business for now.
     if (
       this.nameBackground.backgroundColor !== Styles.colors.backgroundWhite ||
@@ -432,11 +433,11 @@ export default class EditTemplate extends React.Component<Props, State> {
         Config.i18n('alertCheckInputsTitle'),
         Config.i18n('alertCheckInputsText')
       )
-    } else if (parseInt(this.discount, 10) < 50) {
+    } else if (parseInt(this.discount, 10) < minDisc) {
       Config.log(5, 'EditTemplate: saveTemplate: Insufficient Discount.')
       Alert.alert(
         Config.i18n('alertMoreDiscountTitle'),
-        Config.i18n('alertMoreDiscountText')
+        Config.i18n('alertMoreDiscountText', [minDisc.toString()])
       )
     } else {
       let tempObj = {
