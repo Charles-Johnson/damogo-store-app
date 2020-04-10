@@ -22,6 +22,8 @@ import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
+import {StoreProfile} from './damogo-models/StoreProfile'
+import {displayScheduledTime} from './damogo-models/Store'
 
 type Props = {
   navigation: Navigation<{
@@ -186,6 +188,8 @@ export default class OfferDetail extends React.Component<Props, State> {
       pickup_start_time
     } = this.offerItem()
     let this_price = sale_price
+    console.log('pickup_end_time', pickup_end_time)
+    console.log('pickup_start_time', pickup_start_time)
 
     let orderQtyAndPrice = null
 
@@ -241,7 +245,10 @@ export default class OfferDetail extends React.Component<Props, State> {
       status_section = (
         <View style={styles.statusWrapper}>
           <Text style={styles.itemStandardText}>
-            {Config.i18n('offerDetailSold')}: {sold_datetime}
+            {offer_state === 'R'
+              ? Config.i18n('offerDetailReserved')
+              : Config.i18n('offerDetailSold')}
+            : {sold_datetime}
           </Text>
           <Text style={styles.itemStandardText}>
             {Config.i18n('offerDetailPickedUp')}: {pickedup_datetime}
@@ -278,7 +285,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
-
+    const currencySymbol = getCurrencySymbol()
     const unitText = Config.i18nUnit(unit as Unit)
 
     return (
@@ -317,7 +324,10 @@ export default class OfferDetail extends React.Component<Props, State> {
                       styles.itemStandardText,
                       styles.itemPriceOriginalStrike
                     ]}>
-                    {original_price.toLocaleString()}
+                    {Config.i18n('currencyFormat', [
+                      currencySymbol,
+                      original_price.toString()
+                    ])}
                   </Text>
                 </View>
                 <View style={styles.itemPriceDiscountWrapper}>
@@ -329,10 +339,15 @@ export default class OfferDetail extends React.Component<Props, State> {
               </View>
               <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
                 <Text style={styles.itemSaleText}>
-                  {Config.i18n('offerDetailSale')}
+                  {offer_state === 'R'
+                    ? Config.i18n('offerDetailSaleReserved')
+                    : Config.i18n('offerDetailSale')}
                 </Text>
                 <Text style={styles.itemPriceSale}>
-                  {Config.i18n('currencyFormat', [this_price.toString()])}
+                  {Config.i18n('currencyFormat', [
+                    currencySymbol,
+                    this_price.toString()
+                  ])}
                 </Text>
               </View>
             </View>
@@ -366,8 +381,14 @@ export default class OfferDetail extends React.Component<Props, State> {
                 </Text>
               </View>
               <Text style={styles.itemStandardText}>
-                {Config.i18nTime(pickup_start_time)} -{' '}
-                {Config.i18nTime(pickup_end_time)}
+                {displayScheduledTime(
+                  (Config.profile as StoreProfile).pickupSchedule(
+                    this.offerItem()
+                  ),
+                  Config
+                )}
+                {/* {Config.i18nTime(pickup_start_time)} -{' '}
+                {Config.i18nTime(pickup_end_time)} */}
               </Text>
             </View>
             {customer_section}
