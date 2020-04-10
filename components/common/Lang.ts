@@ -139,6 +139,7 @@ export type StringKey =
   | 'offerDetailCancelText'
   | 'offerDetailCustomer'
   | 'offerDetailSold'
+  | 'offerDetailReserved'
   | 'offerDetailPickedUp'
   | 'offerDetailPickedUpButton'
   | 'offerDetailCancelButton'
@@ -146,6 +147,7 @@ export type StringKey =
   | 'offerDetailOriginal'
   | 'offerDetailDiscount'
   | 'offerDetailSale'
+  | 'offerDetailSaleReserved'
   | 'offerDetailPickUp'
   | 'offerQtyAndPrice'
   | 'offerDate'
@@ -496,6 +498,7 @@ const lang: {
       'Are you sure you want to cancel and remove this sold offer? A notification will be sent to the customer.',
     offerDetailCustomer: 'Customer',
     offerDetailSold: 'SOLD',
+    offerDetailReserved: 'RESERVED',
     offerDetailPickedUp: 'PICKED UP',
     offerDetailPickedUpButton: 'Mark Picked Up',
     offerDetailCancelButton: 'Cancel Sale',
@@ -503,6 +506,7 @@ const lang: {
     offerDetailOriginal: 'Orig',
     offerDetailDiscount: 'Disc',
     offerDetailSale: 'SOLD!',
+    offerDetailSaleReserved: 'RESERVED!',
     offerDetailPickUp: 'Pick Up',
     offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
     offerDate: 'Offer Date',
@@ -839,6 +843,7 @@ const lang: {
       '등록된 메뉴를 취소할까요? 고객이 취소 알림을 수신하게 됩니다.',
     offerDetailCustomer: '고객',
     offerDetailSold: '구매 완료',
+    offerDetailReserved: '문 완료',
     offerDetailPickedUp: '픽업',
     offerDetailPickedUpButton: '픽업 완료',
     offerDetailCancelButton: '판매 취소',
@@ -846,6 +851,7 @@ const lang: {
     offerDetailOriginal: '기존가격',
     offerDetailDiscount: '할인율',
     offerDetailSale: '구매 완료!!',
+    offerDetailSaleReserved: '주문 완료!',
     offerDetailPickUp: '픽업',
     offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
     offerDate: '등록 일자',
@@ -1189,6 +1195,7 @@ const lang: {
       'Kakak yakin ingin membatalkan dan menghapus item ini? Notifikasi makanan akan kami send ke customer.',
     offerDetailCustomer: 'Customer',
     offerDetailSold: 'TERJUAL',
+    offerDetailReserved: 'BERHASIL DIPESAN',
     offerDetailPickedUp: 'PICKED UP',
     offerDetailPickedUpButton: 'Tandai Picked Up',
     offerDetailCancelButton: 'Batalkan Penjualan',
@@ -1196,6 +1203,7 @@ const lang: {
     offerDetailOriginal: 'Asli',
     offerDetailDiscount: 'Diskon',
     offerDetailSale: 'TERJUAL!',
+    offerDetailSaleReserved: 'BERHASIL DIPESAN!',
     offerDetailPickUp: 'Pick Up',
     offerQtyAndPrice: 'Total Harga: {{0}}x {{1}} = {{2}}',
     offerDate: 'Tanggal Offer',
