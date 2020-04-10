@@ -8,14 +8,16 @@ import {
   Image,
   Linking
 } from 'react-native'
-
-// import { DrawerItems } from 'react-navigation';
+import Lang from './common/Lang'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './damogo-ui/DGText'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
+import {getStoreLocalLangKey} from '../utils'
+
+const storeLocalLang = Lang[getStoreLocalLangKey()]
 
 export type DrawerIconKeys =
   | 'Settings'
@@ -195,14 +197,14 @@ export default class SideDrawer extends React.Component<Props> {
               <TouchableOpacity
                 style={styles.snsLinkWrapper}
                 onPress={() => {
-                  this.gotoLink(Config.i18n('linkSNSFacebook'))
+                  this.gotoLink(storeLocalLang.linkSNSFacebook)
                 }}>
                 <DGText style={styles.snsLink}>{'\uf082'}</DGText>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.snsLinkWrapper}
                 onPress={() => {
-                  this.gotoLink(Config.i18n('linkSNSInstagram'))
+                  this.gotoLink(storeLocalLang.linkSNSInstagram)
                 }}>
                 <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
               </TouchableOpacity>
