@@ -24,6 +24,7 @@ import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {displayScheduledTime} from './damogo-models/Store'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 type Props = {
   navigation: Navigation<{
@@ -292,6 +293,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
+          mainContentStyles={{height: scaledSize(50)}}
           left="back"
           title={offer_qty + ' ' + product_name + unitText}
         />
@@ -314,7 +316,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   {Config.i18n('offerDetailPrices')}:
                 </Text>
               </View>
-              <View style={styles.itemSectionOneWide}>
+              <View style={[styles.itemSectionOneWide, {flex: 1.7}]}>
                 <View style={styles.itemPriceOriginalWrapper}>
                   <Text style={styles.itemsSmallText}>
                     {Config.i18n('offerDetailOriginal')}:{' '}
@@ -428,12 +430,12 @@ const styles = StyleSheet.create({
     // borderWidth: 1, borderColor: 'green',
   },
   itemImage: {
-    height: 150,
+    height: scaledSize(150, {minSize: 140, maxSize: 160}),
     width: '100%'
   },
   itemInfoWrapper: {
     width: '100%',
-    paddingHorizontal: 20,
+    paddingHorizontal: scaledSize(20),
     paddingVertical: 10
   },
   itemSectionWrapper: {
@@ -448,7 +450,7 @@ const styles = StyleSheet.create({
   },
   sectionTitleText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 18
+    fontSize: scaledSize(18)
   },
   itemSectionOneWide: {
     flex: 1
@@ -471,40 +473,42 @@ const styles = StyleSheet.create({
   itemPriceRight: {
     backgroundColor: Styles.colors.brightRed,
     alignItems: 'flex-end',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10
+    paddingHorizontal: scaledSize(10),
+    paddingVertical: scaledSize(5),
+    borderRadius: 10,
+    flex: 1.2
   },
   lowerBodyQtyAndPrice: {
     marginVertical: 10,
-    fontSize: 20,
+    fontSize: scaledSize(20),
     textAlign: 'center'
   },
   itemsSmallText: {
-    fontFamily: Styles.fonts.mainFontRegular
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12})
   },
   itemStandardText: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: 16
+    fontSize: scaledSize(16, {minSize: 12})
   },
   itemBoldText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
+    fontSize: scaledSize(16, {minSize: 12})
   },
   itemLinkText: {
     color: Styles.colors.textBlue
   },
   itemIconText: {
     fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 20
+    fontSize: scaledSize(20)
   },
   itemSaleText: {
-    fontSize: 18,
+    fontSize: scaledSize(18),
     color: Styles.colors.textWhite
   },
   itemPriceSale: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 24,
+    fontSize: scaledSize(20, {maxDiff: 4}),
     color: Styles.colors.textWhite
   },
   itemCustomerPhoneWrapper: {
@@ -522,8 +526,8 @@ const styles = StyleSheet.create({
   },
   markPickedUpButton: {
     marginTop: 10,
-    width: 250,
-    height: 40,
+    width: scaledSize(250),
+    height: scaledSize(40),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -531,13 +535,13 @@ const styles = StyleSheet.create({
   },
   markPickedUpText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
+    fontSize: scaledSize(20),
     color: Styles.colors.buttonTextColor
   },
   cancelSaleButton: {
     marginTop: 15,
-    width: 200,
-    height: 40,
+    width: scaledSize(200),
+    height: scaledSize(40),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -547,7 +551,7 @@ const styles = StyleSheet.create({
   },
   cancelSaleText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
+    fontSize: scaledSize(20),
     color: Styles.colors.textBlue
   }
 })
