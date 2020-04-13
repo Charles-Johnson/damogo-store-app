@@ -91,7 +91,7 @@ class Header extends React.Component {
 
     return (
       <View style={styles.mainWrapper}>
-        <View style={styles.mainContent}>
+        <View style={[styles.mainContent, this.props.mainContentStyles]}>
           {leftIcon}
           {centerTitle}
           {rightIcon}
