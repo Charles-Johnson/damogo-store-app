@@ -253,7 +253,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         </View>
       )
 
-      if (offer_state === 'S') {
+      if (offer_state === 'S' || offer_state === 'R') {
         button_section = (
           <View style={styles.buttonWrapper}>
             <TouchableOpacity

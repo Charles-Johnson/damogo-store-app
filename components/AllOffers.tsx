@@ -384,7 +384,10 @@ export default class AllOffers extends React.Component<Props, State> {
     let itemRightHandler = () => this.openDetail(thisItem.item)
     let itemQtyOverlay = null
 
-    if (thisItem.item.offer_state === 'S') {
+    if (
+      thisItem.item.offer_state === 'S' ||
+      thisItem.item.offer_state === 'R'
+    ) {
       itemStateStyle = styles.itemLeftMarginSold
       itemQtyOverlay = styles.itemPicOverlaySold
     } else if (thisItem.item.offer_state === 'U') {

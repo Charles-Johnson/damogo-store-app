@@ -493,7 +493,7 @@ const lang: {
     offerDetailsMarkPickedupTitle: 'Mark Picked Up',
     offerDetailsMarkPickedupText:
       'Are you sure you want to mark this offer as Picked Up?',
-    offerDetailCancelTitle: 'Cancel Sale',
+    offerDetailCancelTitle: 'Cancel Order',
     offerDetailCancelText:
       'Are you sure you want to cancel and remove this sold offer? A notification will be sent to the customer.',
     offerDetailCustomer: 'Customer',
@@ -501,7 +501,7 @@ const lang: {
     offerDetailReserved: 'RESERVED',
     offerDetailPickedUp: 'PICKED UP',
     offerDetailPickedUpButton: 'Mark Picked Up',
-    offerDetailCancelButton: 'Cancel Sale',
+    offerDetailCancelButton: 'Cancel Order',
     offerDetailPrices: 'Prices',
     offerDetailOriginal: 'Orig',
     offerDetailDiscount: 'Disc',
@@ -838,7 +838,7 @@ const lang: {
     offerDetailsHeader: '상세 주문내역',
     offerDetailsMarkPickedupTitle: '픽업 완료',
     offerDetailsMarkPickedupText: '이 제품을 픽업으로 표시할까요?',
-    offerDetailCancelTitle: '판매 취소',
+    offerDetailCancelTitle: '주문 취소',
     offerDetailCancelText:
       '등록된 메뉴를 취소할까요? 고객이 취소 알림을 수신하게 됩니다.',
     offerDetailCustomer: '고객',
@@ -846,7 +846,7 @@ const lang: {
     offerDetailReserved: '문 완료',
     offerDetailPickedUp: '픽업',
     offerDetailPickedUpButton: '픽업 완료',
-    offerDetailCancelButton: '판매 취소',
+    offerDetailCancelButton: '주문 취소',
     offerDetailPrices: '가격',
     offerDetailOriginal: '기존가격',
     offerDetailDiscount: '할인율',
@@ -1190,7 +1190,7 @@ const lang: {
     offerDetailsMarkPickedupTitle: 'Picked Up',
     offerDetailsMarkPickedupText:
       'Kakak yakin untuk menandai item ini Picked Up?',
-    offerDetailCancelTitle: 'Batalkan Penjualan',
+    offerDetailCancelTitle: 'Batalkan order',
     offerDetailCancelText:
       'Kakak yakin ingin membatalkan dan menghapus item ini? Notifikasi makanan akan kami send ke customer.',
     offerDetailCustomer: 'Customer',
@@ -1198,7 +1198,7 @@ const lang: {
     offerDetailReserved: 'BERHASIL DIPESAN',
     offerDetailPickedUp: 'PICKED UP',
     offerDetailPickedUpButton: 'Tandai Picked Up',
-    offerDetailCancelButton: 'Batalkan Penjualan',
+    offerDetailCancelButton: 'Batalkan order',
     offerDetailPrices: 'Harga',
     offerDetailOriginal: 'Asli',
     offerDetailDiscount: 'Diskon',
