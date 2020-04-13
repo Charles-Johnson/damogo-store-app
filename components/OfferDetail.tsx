@@ -22,8 +22,6 @@ import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
-import {StoreProfile} from './damogo-models/StoreProfile'
-import {displayScheduledTime} from './damogo-models/Store'
 import {scaledSize} from './damogo-ui/sizeUtils'
 
 type Props = {
@@ -189,8 +187,6 @@ export default class OfferDetail extends React.Component<Props, State> {
       pickup_start_time
     } = this.offerItem()
     let this_price = sale_price
-    console.log('pickup_end_time', pickup_end_time)
-    console.log('pickup_start_time', pickup_start_time)
 
     let orderQtyAndPrice = null
 
@@ -383,14 +379,15 @@ export default class OfferDetail extends React.Component<Props, State> {
                 </Text>
               </View>
               <Text style={styles.itemStandardText}>
-                {displayScheduledTime(
+                {/* {displayScheduledTime(
                   (Config.profile as StoreProfile).pickupSchedule(
                     this.offerItem()
                   ),
                   Config
-                )}
-                {/* {Config.i18nTime(pickup_start_time)} -{' '}
-                {Config.i18nTime(pickup_end_time)} */}
+                )} */}
+                {pickup_start_time.display() +
+                  Config.i18n('timeIntervalSeparator') +
+                  pickup_end_time.display()}
               </Text>
             </View>
             {customer_section}
