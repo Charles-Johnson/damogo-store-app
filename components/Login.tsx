@@ -8,8 +8,10 @@ import {
   Alert,
   Linking,
   Platform,
-  KeyboardAvoidingView
+  KeyboardAvoidingView,
+  Dimensions
 } from 'react-native'
+const fullWidth = Dimensions.get('window').width //full width
 
 import firebase from 'react-native-firebase'
 
@@ -282,8 +284,10 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   logoImg: {
-    height: 60,
-    width: 200
+    // height: 100,
+    height: (fullWidth / 10) * 6.5,
+    width: (fullWidth / 10) * 6.5,
+    marginBottom: 10
   },
   loginSection: {
     justifyContent: 'center',

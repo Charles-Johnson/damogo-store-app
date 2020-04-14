@@ -182,8 +182,11 @@ const styles = StyleSheet.create({
     // borderWidth: 1, borderColor: 'green',
   },
   lowerImage: {
-    height: 30,
-    width: 150
+    // height: 30,
+    bottom: -150,
+    right: 50,
+    position: 'absolute',
+    width: 100
     // borderWidth: 1, borderColor: 'red',
   }
 })
