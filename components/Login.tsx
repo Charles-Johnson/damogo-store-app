@@ -66,7 +66,6 @@ type State = {
   pass: string
   visibleDialogType: DialogeType
 }
-const options: Array<string> = ['South Korea', 'Indonesia']
 
 export default class StoreLogin extends React.Component<Props, State> {
   constructor(props: Props) {
@@ -207,6 +206,11 @@ export default class StoreLogin extends React.Component<Props, State> {
   }
 
   render() {
+    const options: Array<string> = [
+      Config.i18n('korea'),
+      Config.i18n('indonesia')
+    ]
+
     if (this.state.requestLoading) {
       return <LoadingPopup />
     } else {

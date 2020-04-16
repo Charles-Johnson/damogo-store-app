@@ -53,6 +53,8 @@ export type StringKey =
   | 'alertLoginErrorTitle'
   | 'alertLoginErrorText'
   | 'disclaimer'
+  | 'indonesia'
+  | 'korea'
   // Carousel
   | 'slideOneTitle'
   | 'slideOneText'
@@ -380,6 +382,8 @@ const lang: {
     alertLoginErrorText: 'Check your internet connection and please try again.',
     disclaimer:
       'By logging in you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
+    indonesia: 'Indonesia',
+    korea: 'South Korea',
     // Carousel
     slideOneTitle: 'INCREASE REVENUE\nand save on costs!',
     slideOneText:
@@ -730,6 +734,8 @@ const lang: {
     alertLoginErrorText: '인터넷 연결 상태를 확인 후 다시 시도해주세요.',
     disclaimer:
       '로그인시 _다모고의 서비스 이용약관=terms_ 및 _개인정보 처리방침=privacy_에 동의하는 것으로 간주합니다.',
+    indonesia: '인도네시아',
+    korea: '대한민국',
     // Carousel
     slideOneTitle: '추가 수익은 올리고,\n고정비는 낮추세요!',
     slideOneText:
@@ -1080,6 +1086,8 @@ const lang: {
     alertLoginErrorText: 'Yha, ga ada koneksi internet.. coba lagi deh kak.',
     disclaimer:
       'Dengan masuk, Anda menyetujui _Kebiajakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
+    indonesia: 'Indonesia',
+    korea: 'Korea Selatan',
     // Carousel
     slideOneTitle:
       'TINGKATKAN PENJUALAN\ndan kurangi biaya tidak perlu yang terbuang!',
