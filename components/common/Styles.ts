@@ -2,11 +2,11 @@ import {ViewStyle, TextStyle, ImageStyle} from 'react-native'
 
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
-  mainFontRegular: 'GibsonRegular',
+  mainFontRegular: 'NotoSans-Regular',
   // mainFontRegular: 'GibsonLight',
   // mainFontRegular: 'GothicA1-Regular',
   // mainFontRegularItalic: 'Gibson-RegularItalic',
-  mainFontBold: 'GibsonSemibold',
+  mainFontBold: 'NotoSans-SemiBold',
   // mainFontBold: 'GibsonRegular',
   // mainFontBold: 'GothicA1-SemiBold',
   // mainFontBold: 'GothicA1-Bold',
