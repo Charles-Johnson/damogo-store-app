@@ -63,6 +63,8 @@
 		F417D865220C3DB60090F6A4 /* libCodePush.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6B0220BF76B0090F6A4 /* libCodePush.a */; };
 		F417D866220C3DB70090F6A4 /* libRNCamera.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6BC220BF76D0090F6A4 /* libRNCamera.a */; };
 		F449A0AE220DB08000BC748B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		152BB5B59BB2495D84B01F2F /* NotoSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EE42A3A3CFE44CF830DCC9D /* NotoSans-Regular.ttf */; };
+		E7936AD774D74E219285E6A1 /* NotoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A662377B85CF4657B17D11A3 /* NotoSans-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -458,6 +460,8 @@
 		F417D85E220C3DB60090F6A4 /* libFirebaseCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F417D860220C3DB60090F6A4 /* libFirebaseMessaging.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseMessaging.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F449A0AD220D93C600BC748B /* damogoStore.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = damogoStore.entitlements; path = damogoStore/damogoStore.entitlements; sourceTree = "<group>"; };
+		0EE42A3A3CFE44CF830DCC9D /* NotoSans-Regular.ttf */ = {isa = PBXFileReference; name = "NotoSans-Regular.ttf"; path = "../assets/fonts/NotoSans-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A662377B85CF4657B17D11A3 /* NotoSans-SemiBold.ttf */ = {isa = PBXFileReference; name = "NotoSans-SemiBold.ttf"; path = "../assets/fonts/NotoSans-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -756,6 +760,8 @@
 				1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */,
 				E7C9162CDD69460FBD25BDED /* GibsonRegular.otf */,
 				6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */,
+				0EE42A3A3CFE44CF830DCC9D /* NotoSans-Regular.ttf */,
+				A662377B85CF4657B17D11A3 /* NotoSans-SemiBold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -1400,6 +1406,8 @@
 				39B2A34B8E2A44ACBBD03774 /* GibsonLight.otf in Resources */,
 				A9EF6112E4E446C991344321 /* GibsonRegular.otf in Resources */,
 				BB1C213329254C5E8E4E5965 /* GibsonSemibold.otf in Resources */,
+				152BB5B59BB2495D84B01F2F /* NotoSans-Regular.ttf in Resources */,
+				E7936AD774D74E219285E6A1 /* NotoSans-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
