@@ -10,14 +10,16 @@ import {
 } from 'react-native'
 import DGText from '../damogo-ui/DGText'
 import Styles from './Styles'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 type Props = {
   visible: boolean
   onCancel: () => void
   onSelect: (btnIndex: number) => void
   options: Array<string>
+  title?: string
 }
 const ActionSheet = (props: Props) => {
-  const {visible, onCancel, onSelect, options} = props
+  const {visible, onCancel, onSelect, options, title = ''} = props
   const cancelText = 'Cancel'
 
   const onIosSelect = (btnIndex: number) => {
@@ -32,6 +34,7 @@ const ActionSheet = (props: Props) => {
     ActionSheetIOS.showActionSheetWithOptions(
       {
         options: [cancelText, ...options],
+        title,
         cancelButtonIndex: 0
       },
       onIosSelect
@@ -53,6 +56,11 @@ const ActionSheet = (props: Props) => {
             style={styles.modalContent}>
             <TouchableWithoutFeedback>
               <View style={styles.optionsContainer}>
+                {title ? (
+                  <DGText style={[styles.optionBtn, styles.modalTitleAndroid]}>
+                    {title}
+                  </DGText>
+                ) : null}
                 {options.map((item, index) => {
                   return (
                     <TouchableOpacity
@@ -113,6 +121,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 10,
     justifyContent: 'center'
+  },
+  modalTitleAndroid: {
+    height: 35,
+    lineHeight: 35,
+    padding: 0,
+    fontSize: scaledSize(14, {maxDiff: 2}),
+    textAlign: 'center'
   },
   cancelBtnTextAndroid: {color: 'red'}
 })
