@@ -41,6 +41,7 @@ export type StringKey =
   | 'disclaimer2b'
   | 'privacyPolicy'
   | 'PrivacyPolicyLink'
+  | 'termsAndConditionsLink'
   | 'signupWith'
   | 'viewWithoutLogin'
   | 'alertSessionErrorTitle'
@@ -363,7 +364,8 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
     privacyPolicy: 'Privacy Policy',
-    PrivacyPolicyLink: 'html/ENGPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: 'Sign up with',
     viewWithoutLogin: 'View offers without logging in',
     alertSessionErrorTitle: 'Session Problem',
@@ -713,7 +715,8 @@ const lang: {
     termsAndConditions: '이용약관',
     disclaimer2b: '및',
     privacyPolicy: '개인정보처리방침',
-    PrivacyPolicyLink: 'html/KORPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: '가입하기',
     viewWithoutLogin: '로그인하지 않고 둘러보기',
     alertSessionErrorTitle: '로그인 오류',
@@ -1061,7 +1064,8 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'dan',
     privacyPolicy: 'Privacy Policy kami',
-    PrivacyPolicyLink: 'pdf/idPartnerPrivacyPolicy.pdf',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: 'Daftar dengan',
     viewWithoutLogin: 'Lihat makanan tanpa login',
     alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',
