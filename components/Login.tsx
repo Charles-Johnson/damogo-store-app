@@ -26,6 +26,7 @@ import DGTextInput from './common/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from './damogo-ui/Disclaimer'
+import ActionSheet from './common/ActionSheet'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -57,13 +58,15 @@ type Route =
 type Props = {
   navigation: Navigation<{}>
 }
-
+type DialogeType = 'PP' | 'TC' | ''
 type State = {
   toggleRefresh: boolean
   requestLoading: boolean
   email: string
   pass: string
+  visibleDialogType: DialogeType
 }
+const options: Array<string> = ['South Korea', 'Indonesia']
 
 export default class StoreLogin extends React.Component<Props, State> {
   constructor(props: Props) {
@@ -73,12 +76,19 @@ export default class StoreLogin extends React.Component<Props, State> {
       toggleRefresh: false,
       requestLoading: false, // Loading spinner.
       email: '',
-      pass: ''
+      pass: '',
+      visibleDialogType: ''
       // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
       // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
     }
   }
-
+  getCountry = () => {
+    let country = 'Indonesia'
+    if (Config.profile && Config.profile.cca2 === 'KR') {
+      country = 'Korea'
+    }
+    return country
+  }
   onLogin = async () => {
     Config.log(3, 'Login: onLogin.')
 
@@ -173,10 +183,27 @@ export default class StoreLogin extends React.Component<Props, State> {
     // this.setState({ requestLoading: false });  // Always close this box after doing our work.
   }
 
-  showLegalDocument(inLink: string) {
-    Linking.openURL(Config.apiUrl + inLink).catch(error =>
-      trackEvent('ERROR: Login: showLegalDocument', {message: error.message})
-    )
+  showLegalDocument(inLink: string, type: DialogeType) {
+    this.setState({visibleDialogType: type})
+  }
+  onSelect = (index: number) => {
+    let country = 'Indonesia'
+    if (index === 0) {
+      country = 'Korea'
+    }
+    const key =
+      this.state.visibleDialogType === 'PP'
+        ? 'PrivacyPolicyLink'
+        : 'termsAndConditionsLink'
+
+    Linking.openURL(Config.apiUrl + Config.i18n(key, [country]))
+      .then(() => {
+        this.setState({visibleDialogType: ''})
+      })
+      .catch(error => {
+        this.setState({visibleDialogType: ''})
+        trackEvent('ERROR: Login: showLegalDocument', {message: error.message})
+      })
   }
 
   render() {
@@ -254,14 +281,14 @@ export default class StoreLogin extends React.Component<Props, State> {
             />
             <Disclaimer
               localizedDisclaimer={Config.i18n('disclaimer')}
-              privacyHandler={() =>
-                this.showLegalDocument(Config.i18n('PrivacyPolicyLink'))
-              }
-              termsHandler={() =>
-                this.showLegalDocument(
-                  `pdf/${Config.lang || 'id'}PartnerTermsAndConditions.pdf`
-                )
-              }
+              privacyHandler={() => this.setState({visibleDialogType: 'PP'})}
+              termsHandler={() => this.setState({visibleDialogType: 'TC'})}
+            />
+            <ActionSheet
+              visible={!!this.state.visibleDialogType}
+              options={options}
+              onCancel={() => this.setState({visibleDialogType: ''})}
+              onSelect={this.onSelect}
             />
           </KeyboardAvoidingView>
         </View>
