@@ -465,6 +465,7 @@ export default class EditTemplate extends React.Component<Props, State> {
       )
       ApiConn.saveTemplate(tempObj)
         .then(() => {
+          ApiConn.getListOfOffers(new Date(), ['P', 'R', 'S', 'U'])
           Config.log(5, 'EditTemplate: saveTemplate: SUCCESS.')
 
           this.setState({refreshing: false})
