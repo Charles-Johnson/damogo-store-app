@@ -66,6 +66,7 @@ export type StringKey =
   | 'slideFourText'
   | 'slideSkip'
   | 'slideDone'
+  | 'chooseYourRegion'
   // SlideDrawer
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
@@ -399,6 +400,7 @@ const lang: {
       'Signup is free, no monthly charges, no\nminimum terms, no hidden fees,\nand you can cancel anytime!',
     slideSkip: 'Skip',
     slideDone: 'Done',
+    chooseYourRegion: 'Please choose your region',
     // SlideDrawer
     drawerItemOffersTabs: 'My Uploads',
     drawerItemProfile: 'Profile',
@@ -751,6 +753,7 @@ const lang: {
       '가입비 무료, 월 사용료,\n최소 사용 기간, 숨겨진 수수료는 없어요,\n취소는 언제든지 할 수 있어요!',
     slideSkip: '건너뛰기',
     slideDone: '완료',
+    chooseYourRegion: '지역을 선택해주세요',
     // SlideDrawer
     drawerItemOffersTabs: '전체 주문내역',
     drawerItemProfile: '프로필',
@@ -1104,6 +1107,7 @@ const lang: {
       'Gratis biaya pendaftaran, tidak ada biaya bulanan, tidak\nada syarat minimum, tidak ada biaya yang tersembunyi,\ndan kamu bisa cancel kapanpun!',
     slideSkip: 'Lewati',
     slideDone: 'Selesai',
+    chooseYourRegion: 'Pilih negara kamu dong kak!',
     // SlideDrawer
     drawerItemOffersTabs: 'Upload saya',
     drawerItemProfile: 'Profil',
