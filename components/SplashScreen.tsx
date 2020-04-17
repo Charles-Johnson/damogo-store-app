@@ -5,7 +5,7 @@ import {StackActions, NavigationActions} from 'react-navigation'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 import ApiConn from './services/ApiConn'
 import {Navigation} from './Login'

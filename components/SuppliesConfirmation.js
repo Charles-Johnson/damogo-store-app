@@ -4,7 +4,7 @@ import Header from './common/Header'
 import ApiConn from './services/ApiConn'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import LoadingPopup from './common/LoadingPopup'
 
 export default class SuppliesConfirmation extends React.Component {

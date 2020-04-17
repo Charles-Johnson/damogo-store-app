@@ -18,7 +18,7 @@ import firebase from 'react-native-firebase'
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import DGTextInput from './common/DGTextInput'
 import LoadingPopup from './common/LoadingPopup'
 

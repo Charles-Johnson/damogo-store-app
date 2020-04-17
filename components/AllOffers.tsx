@@ -14,7 +14,7 @@ import {
 import Header from './common/Header'
 import FilterButton from './common/FilterButton'
 import NumberModal from './common/NumberModal'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 import Config from './common/Config'
 import Styles from './common/Styles'

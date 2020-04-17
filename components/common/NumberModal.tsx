@@ -12,7 +12,7 @@ import {
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGTextStore'
 
 import DateTimePickerIntl from './DateTimePickerIntl'
 import {TimeOfDay} from '../damogo-models/utils'

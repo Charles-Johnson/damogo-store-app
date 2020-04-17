@@ -48,7 +48,7 @@ import AllTemplates from './AllTemplates'
 import CloseAll from './CloseAll'
 
 import DGSoldOffersBadge from './common/DGSoldOffersBadge'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 import Notifications from './services/Notifications'
 import {scaledSize} from './damogo-ui/sizeUtils'

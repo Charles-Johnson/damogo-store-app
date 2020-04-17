@@ -5,7 +5,7 @@ import AppIntroSlider from 'react-native-app-intro-slider'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import {scaledSize} from './damogo-ui/sizeUtils'
 

@@ -12,7 +12,7 @@ import Lang from './common/Lang'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
 import {getStoreLocalLangKey} from '../utils'
