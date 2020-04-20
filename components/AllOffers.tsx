@@ -19,7 +19,6 @@ import DGText from './damogo-ui/DGText'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
@@ -27,6 +26,7 @@ import {OfferState} from './damogo-models/Offer'
 import {displayScheduledTime} from './damogo-models/Store'
 // import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {isDateToday} from './utils/dateUtils'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{}>

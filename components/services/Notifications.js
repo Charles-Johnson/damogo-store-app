@@ -5,6 +5,8 @@ import firebase from 'react-native-firebase'
 import Config from '../common/Config'
 
 import ApiConn from '../services/ApiConn'
+import {toNumber} from '../utils/numberUtils'
+import {isPilot} from '../utils/isPilot'
 
 class Notifications {
   async getDeviceToken() {
@@ -224,44 +226,56 @@ class Notifications {
       'Notifications: unpackNotification: inNotification:',
       inNotification
     )
+    console.log('Config profile ', Config.profile)
     if (typeof inNotification !== 'undefined' && inNotification !== null) {
       /* eslint no-underscore-dangle: 0 */
 
       if (inNotification._data && inNotification._data.type) {
         if (inNotification._data.type === 'NEWORDER') {
-          Alert.alert(
-            Config.i18n('notificationsSoldOfferTitle'),
-            Config.i18n('notificationsSoldOfferText'),
-            [
-              {
-                text: Config.i18n('alertCancel'),
-                onPress: () => {
-                  Config.log(
-                    5,
-                    'Notifications: unpackNotification: alert: CANCELLED.'
-                  )
-
-                  ApiConn.getNumSoldOffers()
-                }
-              },
-              {
-                text: Config.i18n('alertOk'),
-                onPress: () => {
-                  ApiConn.getListOfOffers(new Date(), []) // Force getting new orders.
-
-                  Config.mainNavigation.navigate(
-                    'AllOffers'
-                    // "OrderDetail",
-                    // {
-                    //     store_id: inNotification._data.store_id,
-                    //     product_id: inNotification._data.product_id,
-                    //     order_id: inNotification._data.order_id,
-                    // }
-                  )
-                }
-              }
-            ]
+          const totalOrdersQty = toNumber(
+            inNotification._data.total_order_qty,
+            Config.reservedCount
           )
+          if (isPilot) {
+            Config.reservedCount = totalOrdersQty
+          } else {
+            Config.numNewSold = totalOrdersQty
+          }
+          const titleKey = isPilot
+            ? 'notificationsReservedOfferTitle'
+            : 'notificationsSoldOfferTitle'
+          const textKey = isPilot
+            ? 'notificationsReservedOfferText'
+            : 'notificationsSoldOfferText'
+          Alert.alert(Config.i18n(titleKey), Config.i18n(textKey), [
+            {
+              text: Config.i18n('alertCancel'),
+              onPress: () => {
+                Config.log(
+                  5,
+                  'Notifications: unpackNotification: alert: CANCELLED.'
+                )
+                Config.notifyNewSoldUpdatedListeners()
+                // ApiConn.getNumSoldOffers()
+              }
+            },
+            {
+              text: Config.i18n('alertOk'),
+              onPress: () => {
+                ApiConn.getListOfOffers(new Date(), []) // Force getting new orders.
+
+                Config.mainNavigation.navigate(
+                  'AllOffers'
+                  // "OrderDetail",
+                  // {
+                  //     store_id: inNotification._data.store_id,
+                  //     product_id: inNotification._data.product_id,
+                  //     order_id: inNotification._data.order_id,
+                  // }
+                )
+              }
+            }
+          ])
         } // type === "NEWSALE"
         // else if (inNotification._data.type === "CANCELLED") {
         //     Alert.alert(

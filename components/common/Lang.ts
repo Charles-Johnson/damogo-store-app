@@ -216,7 +216,9 @@ export type StringKey =
   | 'alertCameraPermissionText'
   // Notifications
   | 'notificationsSoldOfferTitle'
+  | 'notificationsReservedOfferTitle'
   | 'notificationsSoldOfferText'
+  | 'notificationsReservedOfferText'
   // Scan QR Code
   | 'scanQRCodeTitle'
   | 'scanQRInvalidCodeTitle'
@@ -591,8 +593,11 @@ const lang: {
       'We need your permission to use your camera phone.',
     // Notifications
     notificationsSoldOfferTitle: 'New Sold Offer!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       'An offer was sold. Click OK to see sold offers.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',
@@ -938,8 +943,11 @@ const lang: {
     alertCameraPermissionText: '카메라 사용을 위해 접근 허용하기.',
     // Notifications
     notificationsSoldOfferTitle: '신규고객 구매 요청 알림!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       '제품이 판매됐어요. 판매된 항목을 보려면 확인을 클릭해주세요.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'QR 코드 스캔하기',
     scanQRInvalidCodeTitle: 'QR 코드 에러',
@@ -1296,8 +1304,11 @@ const lang: {
       'Kami membutuhkan izin kakak untuk menggunakan kamera.',
     // Notifications
     notificationsSoldOfferTitle: 'Item Telah Terjual!',
+    notificationsReservedOfferTitle: 'Item baru berhasil dipesan!',
     notificationsSoldOfferText:
       'Item berhasil terjual kak. Klik OK untuk melihat item.',
+    notificationsReservedOfferText:
+      'Item kamu sudah dipesan. Klik OK untuk lihat detail pemesanan.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',
