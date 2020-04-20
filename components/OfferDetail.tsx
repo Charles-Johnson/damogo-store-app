@@ -23,7 +23,6 @@ import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
-import {trackEvent} from 'appcenter-analytics'
 
 type Props = {
   navigation: Navigation<{
@@ -47,9 +46,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     }
   }
 
-  offerItem = () => {
-    return new OfferItem(this.props.navigation.state.params.item, trackEvent)
-  }
+  offerItem = () => this.props.navigation.state.params.item
 
   markPickedUp = () => {
     Config.log(3, 'OfferDetail: markPickedUp.')
