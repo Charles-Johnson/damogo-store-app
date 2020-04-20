@@ -18,11 +18,11 @@ import LoadingPopup from './common/LoadingPopup'
 import DGText from './damogo-ui/DGText'
 
 import ApiConn from './services/ApiConn'
-import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{
