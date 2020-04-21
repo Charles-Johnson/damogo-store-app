@@ -324,7 +324,8 @@ const styles = StyleSheet.create({
   },
   loginSection: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: 50
   },
   inputEmail: {
     width: 275
