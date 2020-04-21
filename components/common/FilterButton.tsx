@@ -28,7 +28,7 @@ export default class FilterButton<T> extends React.Component<Props<T>> {
 
     // If the current state processed is a displayed state.
     if (this.props.enabled) {
-      enabledFilter = Styles.view.filterToggleEnabled
+      enabledFilter = styles.filterToggleEnabled
       closeIcon = '\uf14a'
     }
 
@@ -69,5 +69,8 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(12, {maxDiff: 2}),
     color: Styles.colors.textWhite,
     marginHorizontal: scaledSize(6, {maxDiff: 2})
+  },
+  filterToggleEnabled: {
+    backgroundColor: Styles.colors.enabledBlue
   }
 })
