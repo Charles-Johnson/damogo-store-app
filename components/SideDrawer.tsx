@@ -15,7 +15,7 @@ import Config from './common/Config'
 import DGText from './common/DGTextStore'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
-import {getStoreLocalLangKey} from '../utils'
+import {getStoreLocalLangKey} from './utils/getCurrencySymbol'
 
 const storeLocalLang = Lang[getStoreLocalLangKey()]
 

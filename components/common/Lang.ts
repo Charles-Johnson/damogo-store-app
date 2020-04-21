@@ -66,6 +66,7 @@ export type StringKey =
   | 'slideFourText'
   | 'slideSkip'
   | 'slideDone'
+  | 'chooseYourRegion'
   // SlideDrawer
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
@@ -215,7 +216,9 @@ export type StringKey =
   | 'alertCameraPermissionText'
   // Notifications
   | 'notificationsSoldOfferTitle'
+  | 'notificationsReservedOfferTitle'
   | 'notificationsSoldOfferText'
+  | 'notificationsReservedOfferText'
   // Scan QR Code
   | 'scanQRCodeTitle'
   | 'scanQRInvalidCodeTitle'
@@ -286,7 +289,7 @@ export type Unit =
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in OfferState]: string}
+      itemStates: {[state in Exclude<OfferState, 'C'>]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
@@ -399,6 +402,7 @@ const lang: {
       'Signup is free, no monthly charges, no\nminimum terms, no hidden fees,\nand you can cancel anytime!',
     slideSkip: 'Skip',
     slideDone: 'Done',
+    chooseYourRegion: 'Please choose your region',
     // SlideDrawer
     drawerItemOffersTabs: 'My Uploads',
     drawerItemProfile: 'Profile',
@@ -589,8 +593,11 @@ const lang: {
       'We need your permission to use your camera phone.',
     // Notifications
     notificationsSoldOfferTitle: 'New Sold Offer!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       'An offer was sold. Click OK to see sold offers.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',
@@ -751,6 +758,7 @@ const lang: {
       '가입비 무료, 월 사용료,\n최소 사용 기간, 숨겨진 수수료는 없어요,\n취소는 언제든지 할 수 있어요!',
     slideSkip: '건너뛰기',
     slideDone: '완료',
+    chooseYourRegion: '지역을 선택해주세요',
     // SlideDrawer
     drawerItemOffersTabs: '전체 주문내역',
     drawerItemProfile: '프로필',
@@ -935,8 +943,11 @@ const lang: {
     alertCameraPermissionText: '카메라 사용을 위해 접근 허용하기.',
     // Notifications
     notificationsSoldOfferTitle: '신규고객 구매 요청 알림!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       '제품이 판매됐어요. 판매된 항목을 보려면 확인을 클릭해주세요.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'QR 코드 스캔하기',
     scanQRInvalidCodeTitle: 'QR 코드 에러',
@@ -1104,6 +1115,7 @@ const lang: {
       'Gratis biaya pendaftaran, tidak ada biaya bulanan, tidak\nada syarat minimum, tidak ada biaya yang tersembunyi,\ndan kamu bisa cancel kapanpun!',
     slideSkip: 'Lewati',
     slideDone: 'Selesai',
+    chooseYourRegion: 'Pilih negara kamu dong kak!',
     // SlideDrawer
     drawerItemOffersTabs: 'Upload saya',
     drawerItemProfile: 'Profil',
@@ -1292,8 +1304,11 @@ const lang: {
       'Kami membutuhkan izin kakak untuk menggunakan kamera.',
     // Notifications
     notificationsSoldOfferTitle: 'Item Telah Terjual!',
+    notificationsReservedOfferTitle: 'Item baru berhasil dipesan!',
     notificationsSoldOfferText:
       'Item berhasil terjual kak. Klik OK untuk melihat item.',
+    notificationsReservedOfferText:
+      'Item kamu sudah dipesan. Klik OK untuk lihat detail pemesanan.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',

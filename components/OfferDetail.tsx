@@ -18,11 +18,11 @@ import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGTextStore'
 
 import ApiConn from './services/ApiConn'
-import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{
@@ -186,6 +186,9 @@ export default class OfferDetail extends React.Component<Props, State> {
       pickup_end_time,
       pickup_start_time
     } = this.offerItem()
+    console.log('pickup_start_time ', pickup_start_time)
+    console.log('pickup_end_time ', pickup_end_time)
+    console.log('this.offerItem() ', this.offerItem())
     let this_price = sale_price
 
     let orderQtyAndPrice = null

@@ -16,10 +16,10 @@ import LoadingPopup from './common/LoadingPopup'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import DGText from './common/DGTextStore'
-import {getCurrencySymbol} from '../utils'
+import DGText from './damogo-ui/DGText'
 import {Navigation} from './Login'
 import {Template, ProductType} from './damogo-models/Template'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{}>

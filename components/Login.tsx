@@ -294,7 +294,7 @@ export default class StoreLogin extends React.Component<Props, State> {
               options={options}
               onCancel={() => this.setState({visibleDialogType: ''})}
               onSelect={this.onSelect}
-              title="Please choose your region"
+              title={Config.i18n('chooseYourRegion')}
             />
           </KeyboardAvoidingView>
         </View>

@@ -19,7 +19,6 @@ import DGText from './common/DGTextStore'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
@@ -27,6 +26,7 @@ import {OfferState} from './damogo-models/Offer'
 import {displayScheduledTime} from './damogo-models/Store'
 // import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {isDateToday} from './utils/dateUtils'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{}>
@@ -48,7 +48,7 @@ const fullWidth = Dimensions.get('window').width //full width
 
 export default class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
-  offerFilters: OfferState[] = [
+  offerFilters: Exclude<OfferState, 'C'>[] = [
     'U',
     (Config.profile as StoreProfile).intermediateOfferState(),
     'P'
@@ -68,7 +68,7 @@ export default class AllOffers extends React.Component<Props, State> {
   }
 
   offerFilter = () => {
-    const array: OfferState[] = []
+    const array: Exclude<OfferState, 'C'>[] = []
     this.offerFilters.forEach((val, i) => {
       if (this.state.showingItems[i]) {
         array.push(val)
@@ -312,7 +312,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderList(inKey: OfferState) {
+  renderList(inKey: Exclude<OfferState, 'C'>) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
