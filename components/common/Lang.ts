@@ -289,7 +289,7 @@ export type Unit =
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in OfferState]: string}
+      itemStates: {[state in Exclude<OfferState, 'C'>]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
