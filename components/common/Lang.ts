@@ -883,7 +883,7 @@ const lang: {
     profileDesc: '매장소개',
     profileAddress: '주소',
     profilePhone: '연락처',
-    profileHomepage: '홈페이지/SNS',
+    profileHomepage: '홈페이지',
     profileOpenDays: '영업일',
     profileOpenHours: '영업시간',
     profileNamePlaceholder: '매장명',

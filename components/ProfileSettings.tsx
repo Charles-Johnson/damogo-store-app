@@ -253,12 +253,12 @@ export default class ProfileSettings extends React.Component<Props, State> {
     )
 
     return (
-      <View style={styles.inputRowWrapper}>
+      <View style={[styles.inputRowWrapper, !editable && {opacity: 0.6}]}>
         <View style={styles.inputLabelWrapper}>
           <Text style={styles.inputLabel}>{inLabel}</Text>
         </View>
         <DGTextInput
-          style={styles.inputText}
+          style={[styles.inputText]}
           placeholder={inPlaceholder}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
           underlineColorAndroid="transparent"
@@ -279,43 +279,46 @@ export default class ProfileSettings extends React.Component<Props, State> {
 
   renderOpenDaysSelector() {
     const open_days = this.state.profile.open_days
-    console.log({open_days})
+    const split_index = 4
+    const first = Config.i18nArray('dayOfTheWeek').slice(0, split_index)
+    const second = Config.i18nArray('dayOfTheWeek').slice(split_index)
+
+    const renderDay = (text: string, index: number) => {
+      const dayOfTheWeek = index as ZeroToSix
+      const openDay = open_days.has(dayOfTheWeek)
+      return (
+        <DGButton
+          style={[styles.openDaySelectionButton, !openDay && styles.dayOff]}
+          text={text}
+          onPress={() => {
+            if (openDay) {
+              open_days.delete(dayOfTheWeek)
+            } else {
+              open_days.add(dayOfTheWeek)
+            }
+            this.setState({
+              profile: {
+                ...this.state.profile,
+                open_days
+              }
+            })
+          }}
+        />
+      )
+    }
+
     return (
-      <>
+      <View style={{marginVertical: 30}}>
         <View style={styles.openDayLabelWrapper}>
           <Text style={styles.inputLabel}>
             {Config.i18n('profileOpenDays')}
           </Text>
         </View>
+        <View style={styles.inputRowWrapper}>{first.map(renderDay)}</View>
         <View style={styles.inputRowWrapper}>
-          {Config.i18nArray('dayOfTheWeek').map((text, index) => {
-            const dayOfTheWeek = index as ZeroToSix
-            const openDay = open_days.has(dayOfTheWeek)
-            return (
-              <DGButton
-                style={[
-                  styles.openDaySelectionButton,
-                  !openDay && styles.dayOff
-                ]}
-                text={text}
-                onPress={() => {
-                  if (openDay) {
-                    open_days.delete(dayOfTheWeek)
-                  } else {
-                    open_days.add(dayOfTheWeek)
-                  }
-                  this.setState({
-                    profile: {
-                      ...this.state.profile,
-                      open_days
-                    }
-                  })
-                }}
-              />
-            )
-          })}
+          {second.map((text, index) => renderDay(text, index + split_index))}
         </View>
-      </>
+      </View>
     )
   }
 
@@ -361,47 +364,46 @@ export default class ProfileSettings extends React.Component<Props, State> {
                 resizeMode="cover"
                 source={thisPic}
               />
-              {/* <View style={styles.profilePicEditWrapper}>
-                                <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
-                            </View> */}
             </TouchableOpacity>
             <View style={styles.twoColumnInputs}>
-              {this.renderStandardInput(
-                Config.i18n('profileName'),
-                Config.i18n('profileNamePlaceholder'),
-                'store_name',
-                false,
-                45
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileAddress'),
-                Config.i18n('profileAddressPlaceholder'),
-                'postal_address',
-                false,
-                250
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileDesc'),
-                Config.i18n('profileDescPlaceholder'),
-                'description',
-                true,
-                200,
-                true
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profilePhone'),
-                Config.i18n('profilePhonePlaceholder'),
-                'phone_num',
-                true,
-                20
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileHomepage'),
-                Config.i18n('profileHomepagePlaceholder'),
-                'homepage',
-                true,
-                255
-              )}
+              <View>
+                {this.renderStandardInput(
+                  Config.i18n('profileName'),
+                  Config.i18n('profileNamePlaceholder'),
+                  'store_name',
+                  false,
+                  45
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileAddress'),
+                  Config.i18n('profileAddressPlaceholder'),
+                  'postal_address',
+                  false,
+                  250
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileDesc'),
+                  Config.i18n('profileDescPlaceholder'),
+                  'description',
+                  true,
+                  200,
+                  true
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profilePhone'),
+                  Config.i18n('profilePhonePlaceholder'),
+                  'phone_num',
+                  true,
+                  20
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileHomepage'),
+                  Config.i18n('profileHomepagePlaceholder'),
+                  'homepage',
+                  true,
+                  255
+                )}
+              </View>
               {this.renderOpenDaysSelector()}
               <TouchableOpacity
                 style={styles.buttonWrapper}
@@ -462,12 +464,15 @@ const styles = StyleSheet.create({
   },
   inputRowWrapper: {
     flexDirection: 'row',
+    justifyContent: 'center',
     width: '100%'
     // justifyContent: 'space-between',
     // borderWidth: 1, borderColor: 'blue',
   },
   inputLabelWrapper: {
-    flex: 1,
+    // flex: 1,
+    width: 70,
+    paddingRight: 5,
     justifyContent: 'center',
     alignItems: 'flex-end'
     // borderWidth: 1, borderColor: 'red',
@@ -495,6 +500,7 @@ const styles = StyleSheet.create({
   },
   openDaySelectionButton: {
     flex: 1,
+    marginVertical: 12,
     width: (fullWidth - paddingHorizontal * 2) / 7
   },
   dayOff: {

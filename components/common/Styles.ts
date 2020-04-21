@@ -209,18 +209,6 @@ class Styles {
       paddingVertical: 10,
       width: '100%'
     },
-    filterToggle: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      width: 100,
-      height: 30,
-      backgroundColor: colors.disabledGrey,
-      borderRadius: 20
-    },
-    filterToggleEnabled: {
-      backgroundColor: colors.enabledBlue
-    },
     textInputWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -238,19 +226,6 @@ class Styles {
       width: 200,
       borderRadius: 5,
       padding: 7
-    },
-    filterToggleText: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 12,
-      color: colors.textWhite,
-      marginHorizontal: 8
-    },
-    filterToggleClose: {
-      // fontFamily: fonts.mainFontRegular,
-      fontFamily: fonts.awesomeRegular,
-      fontSize: 12,
-      color: colors.disabledGreyClose,
-      marginHorizontal: 8
     },
     itemTextRightIcon: {
       fontFamily: fonts.awesomeSolid,
