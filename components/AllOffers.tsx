@@ -48,7 +48,7 @@ const fullWidth = Dimensions.get('window').width //full width
 
 export default class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
-  offerFilters: OfferState[] = [
+  offerFilters: Exclude<OfferState, 'C'>[] = [
     'U',
     (Config.profile as StoreProfile).intermediateOfferState(),
     'P'
@@ -68,7 +68,7 @@ export default class AllOffers extends React.Component<Props, State> {
   }
 
   offerFilter = () => {
-    const array: OfferState[] = []
+    const array: Exclude<OfferState, 'C'>[] = []
     this.offerFilters.forEach((val, i) => {
       if (this.state.showingItems[i]) {
         array.push(val)
@@ -312,7 +312,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderList(inKey: OfferState) {
+  renderList(inKey: Exclude<OfferState, 'C'>) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
