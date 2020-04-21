@@ -361,47 +361,46 @@ export default class ProfileSettings extends React.Component<Props, State> {
                 resizeMode="cover"
                 source={thisPic}
               />
-              {/* <View style={styles.profilePicEditWrapper}>
-                                <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
-                            </View> */}
             </TouchableOpacity>
             <View style={styles.twoColumnInputs}>
-              {this.renderStandardInput(
-                Config.i18n('profileName'),
-                Config.i18n('profileNamePlaceholder'),
-                'store_name',
-                false,
-                45
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileAddress'),
-                Config.i18n('profileAddressPlaceholder'),
-                'postal_address',
-                false,
-                250
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileDesc'),
-                Config.i18n('profileDescPlaceholder'),
-                'description',
-                true,
-                200,
-                true
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profilePhone'),
-                Config.i18n('profilePhonePlaceholder'),
-                'phone_num',
-                true,
-                20
-              )}
-              {this.renderStandardInput(
-                Config.i18n('profileHomepage'),
-                Config.i18n('profileHomepagePlaceholder'),
-                'homepage',
-                true,
-                255
-              )}
+              <View>
+                {this.renderStandardInput(
+                  Config.i18n('profileName'),
+                  Config.i18n('profileNamePlaceholder'),
+                  'store_name',
+                  false,
+                  45
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileAddress'),
+                  Config.i18n('profileAddressPlaceholder'),
+                  'postal_address',
+                  false,
+                  250
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileDesc'),
+                  Config.i18n('profileDescPlaceholder'),
+                  'description',
+                  true,
+                  200,
+                  true
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profilePhone'),
+                  Config.i18n('profilePhonePlaceholder'),
+                  'phone_num',
+                  true,
+                  20
+                )}
+                {this.renderStandardInput(
+                  Config.i18n('profileHomepage'),
+                  Config.i18n('profileHomepagePlaceholder'),
+                  'homepage',
+                  true,
+                  255
+                )}
+              </View>
               {this.renderOpenDaysSelector()}
               <TouchableOpacity
                 style={styles.buttonWrapper}
@@ -462,12 +461,15 @@ const styles = StyleSheet.create({
   },
   inputRowWrapper: {
     flexDirection: 'row',
+    justifyContent: 'center',
     width: '100%'
     // justifyContent: 'space-between',
     // borderWidth: 1, borderColor: 'blue',
   },
   inputLabelWrapper: {
-    flex: 1,
+    // flex: 1,
+    width: 70,
+    paddingRight: 5,
     justifyContent: 'center',
     alignItems: 'flex-end'
     // borderWidth: 1, borderColor: 'red',
