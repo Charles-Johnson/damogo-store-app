@@ -116,6 +116,7 @@ android {
         ndk {
             abiFilters "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
         }
+        missingDimensionStrategy 'react-native-camera', 'general'
     }
     signingConfigs {
         release {
@@ -170,16 +171,7 @@ dependencies {
     implementation project(':react-native-image-picker')  // For react-native-image-picker.
 
     // For react-native-camera.
-    implementation (project(':react-native-camera')) {
-        exclude group: "com.google.android.gms"
-        implementation 'com.android.support:exifinterface:27.+'
-        implementation ('com.google.android.gms:play-services-vision:12.0.1') {
-            force = true
-        }
-        implementation ("com.android.support:support-v4:26.0.1") {
-            force = true //<-- force dependency resolution to 26.0.1 in my case
-        }
-    }
+    implementation project(':react-native-camera')
 
     // For react-native-firebase. (Core)
     implementation project(':react-native-firebase')
