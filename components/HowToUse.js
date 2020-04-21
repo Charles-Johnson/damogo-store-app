@@ -4,7 +4,7 @@ import {View, ScrollView, StyleSheet} from 'react-native'
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 export default class HowToUse extends React.Component {
   static navigationOptions = {header: null}
 

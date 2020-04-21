@@ -287,6 +287,7 @@ export default class StoreLogin extends React.Component<Props, State> {
               localizedDisclaimer={Config.i18n('disclaimer')}
               privacyHandler={() => this.setState({visibleDialogType: 'PP'})}
               termsHandler={() => this.setState({visibleDialogType: 'TC'})}
+              textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
             />
             <ActionSheet
               visible={!!this.state.visibleDialogType}

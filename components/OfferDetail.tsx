@@ -15,7 +15,7 @@ import Styles from './common/Styles'
 import Config from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 import ApiConn from './services/ApiConn'
 import {Navigation} from './Login'

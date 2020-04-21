@@ -14,7 +14,7 @@ import FilterButton from './common/FilterButton'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 export default class SuppliesOrderHistory extends React.Component {
   static navigationOptions = {header: null}

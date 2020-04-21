@@ -8,7 +8,7 @@ import {
   TouchableWithoutFeedback,
   StyleSheet
 } from 'react-native'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGTextStore'
 import Styles from './Styles'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 type Props = {

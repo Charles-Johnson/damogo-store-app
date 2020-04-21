@@ -5,7 +5,7 @@ import {withNavigation} from 'react-navigation'
 
 import Config from './Config'
 import Styles from './Styles'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGTextStore'
 
 class Footer extends React.Component {
   state = {

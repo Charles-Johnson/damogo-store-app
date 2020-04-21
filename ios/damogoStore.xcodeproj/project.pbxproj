@@ -37,7 +37,6 @@
 		2DF0FFEE2056DD460020B375 /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAD3EA31DF850E9000B6D8A /* libReact.a */; };
 		32C8BF3CADF544D397DA8055 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C6AE04997AD408F8FA80D4A /* libz.tbd */; };
 		37C98D642423697800936538 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 37C98D362423697800936538 /* JavaScriptCore.framework */; };
-		39B2A34B8E2A44ACBBD03774 /* GibsonLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */; };
 		3D63D89F3DA7983695C5B99A /* libPods-damogoStore-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B67F7B2547E5FE1ECD2B0272 /* libPods-damogoStore-tvOSTests.a */; };
 		41729755BF874DBE94ED0E33 /* FontAwesome5BrandsRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 030FF85FF6AE4828BBB70723 /* FontAwesome5BrandsRegular.otf */; };
 		59A8626CC70A4DD19C935788 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D05C26E81B1A457BB6AC381D /* FontAwesome.ttf */; };
@@ -46,9 +45,7 @@
 		6F0C8E6E00D94314A143EB24 /* FontAwesome5FreeSolid.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84A1F27F3FF14EE59C9155CE /* FontAwesome5FreeSolid.otf */; };
 		832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 832341B51AAA6A8300B99B32 /* libRCTText.a */; };
 		A6549EA421944F1288EE74CF /* FontAwesome5FreeRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = E70653E31DDF40398B43D6E7 /* FontAwesome5FreeRegular.otf */; };
-		A9EF6112E4E446C991344321 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = E7C9162CDD69460FBD25BDED /* GibsonRegular.otf */; };
 		ADBDB9381DFEBF1600ED6528 /* libRCTBlob.a in Frameworks */ = {isa = PBXBuildFile; fileRef = ADBDB9271DFEBF0700ED6528 /* libRCTBlob.a */; };
-		BB1C213329254C5E8E4E5965 /* GibsonSemibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */; };
 		CB7509439BE447DD8DCB1341 /* AppCenter-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = EEC5598B707F401B9459D670 /* AppCenter-Config.plist */; };
 		D2EDD46719A984910960E0B4 /* libPods-damogoStoreTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EEB4156922C6D5ABF35DAB53 /* libPods-damogoStoreTests.a */; };
 		E6D9BA9E4DF29C1DD35BE011 /* libPods-damogoStore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 705C1481C320AAD620FF5437 /* libPods-damogoStore.a */; };
@@ -1418,9 +1415,6 @@
 				41729755BF874DBE94ED0E33 /* FontAwesome5BrandsRegular.otf in Resources */,
 				A6549EA421944F1288EE74CF /* FontAwesome5FreeRegular.otf in Resources */,
 				6F0C8E6E00D94314A143EB24 /* FontAwesome5FreeSolid.otf in Resources */,
-				39B2A34B8E2A44ACBBD03774 /* GibsonLight.otf in Resources */,
-				A9EF6112E4E446C991344321 /* GibsonRegular.otf in Resources */,
-				BB1C213329254C5E8E4E5965 /* GibsonSemibold.otf in Resources */,
 				152BB5B59BB2495D84B01F2F /* NotoSans-Regular.ttf in Resources */,
 				E7936AD774D74E219285E6A1 /* NotoSans-SemiBold.ttf in Resources */,
 			);
