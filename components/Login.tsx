@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
   mainContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: 'white'
   },
   logoBannerWrapper: {
     justifyContent: 'center',
