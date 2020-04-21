@@ -2,7 +2,7 @@ import React from 'react'
 import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
 
 import Styles from './Styles'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGTextStore'
 
 import {withNavigation} from 'react-navigation'
 

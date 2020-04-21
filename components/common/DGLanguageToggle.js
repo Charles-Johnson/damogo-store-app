@@ -4,7 +4,7 @@ import Analytics from 'appcenter-analytics'
 
 import Config from './Config'
 import Styles from './Styles'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGTextStore'
 import OutsideClickWrapper from './OutsideClickWrapper'
 
 const languages = {

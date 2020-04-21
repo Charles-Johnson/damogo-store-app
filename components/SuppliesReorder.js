@@ -13,7 +13,7 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGTextInput from './common/DGTextInput'
 
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import DGButton from './common/DGButton'
 
 export default class SuppliesReorder extends React.Component {

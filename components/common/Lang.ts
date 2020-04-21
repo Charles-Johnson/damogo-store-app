@@ -41,6 +41,7 @@ export type StringKey =
   | 'disclaimer2b'
   | 'privacyPolicy'
   | 'PrivacyPolicyLink'
+  | 'termsAndConditionsLink'
   | 'signupWith'
   | 'viewWithoutLogin'
   | 'alertSessionErrorTitle'
@@ -52,6 +53,8 @@ export type StringKey =
   | 'alertLoginErrorTitle'
   | 'alertLoginErrorText'
   | 'disclaimer'
+  | 'indonesia'
+  | 'korea'
   // Carousel
   | 'slideOneTitle'
   | 'slideOneText'
@@ -63,6 +66,7 @@ export type StringKey =
   | 'slideFourText'
   | 'slideSkip'
   | 'slideDone'
+  | 'chooseYourRegion'
   // SlideDrawer
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
@@ -212,7 +216,9 @@ export type StringKey =
   | 'alertCameraPermissionText'
   // Notifications
   | 'notificationsSoldOfferTitle'
+  | 'notificationsReservedOfferTitle'
   | 'notificationsSoldOfferText'
+  | 'notificationsReservedOfferText'
   // Scan QR Code
   | 'scanQRCodeTitle'
   | 'scanQRInvalidCodeTitle'
@@ -283,7 +289,7 @@ export type Unit =
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in OfferState]: string}
+      itemStates: {[state in Exclude<OfferState, 'C'>]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
@@ -363,7 +369,8 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
     privacyPolicy: 'Privacy Policy',
-    PrivacyPolicyLink: 'html/ENGPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: 'Sign up with',
     viewWithoutLogin: 'View offers without logging in',
     alertSessionErrorTitle: 'Session Problem',
@@ -378,6 +385,8 @@ const lang: {
     alertLoginErrorText: 'Check your internet connection and please try again.',
     disclaimer:
       'By logging in you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
+    indonesia: 'Indonesia',
+    korea: 'South Korea',
     // Carousel
     slideOneTitle: 'INCREASE REVENUE\nand save on costs!',
     slideOneText:
@@ -393,6 +402,7 @@ const lang: {
       'Signup is free, no monthly charges, no\nminimum terms, no hidden fees,\nand you can cancel anytime!',
     slideSkip: 'Skip',
     slideDone: 'Done',
+    chooseYourRegion: 'Please choose your region',
     // SlideDrawer
     drawerItemOffersTabs: 'My Uploads',
     drawerItemProfile: 'Profile',
@@ -583,8 +593,11 @@ const lang: {
       'We need your permission to use your camera phone.',
     // Notifications
     notificationsSoldOfferTitle: 'New Sold Offer!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       'An offer was sold. Click OK to see sold offers.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',
@@ -713,7 +726,8 @@ const lang: {
     termsAndConditions: '이용약관',
     disclaimer2b: '및',
     privacyPolicy: '개인정보처리방침',
-    PrivacyPolicyLink: 'html/KORPartnerDamoGOPrivacyPolicyV2.html',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: '가입하기',
     viewWithoutLogin: '로그인하지 않고 둘러보기',
     alertSessionErrorTitle: '로그인 오류',
@@ -727,6 +741,8 @@ const lang: {
     alertLoginErrorText: '인터넷 연결 상태를 확인 후 다시 시도해주세요.',
     disclaimer:
       '로그인시 _다모고의 서비스 이용약관=terms_ 및 _개인정보 처리방침=privacy_에 동의하는 것으로 간주합니다.',
+    indonesia: '인도네시아',
+    korea: '대한민국',
     // Carousel
     slideOneTitle: '추가 수익은 올리고,\n고정비는 낮추세요!',
     slideOneText:
@@ -742,6 +758,7 @@ const lang: {
       '가입비 무료, 월 사용료,\n최소 사용 기간, 숨겨진 수수료는 없어요,\n취소는 언제든지 할 수 있어요!',
     slideSkip: '건너뛰기',
     slideDone: '완료',
+    chooseYourRegion: '지역을 선택해주세요',
     // SlideDrawer
     drawerItemOffersTabs: '전체 주문내역',
     drawerItemProfile: '프로필',
@@ -866,7 +883,7 @@ const lang: {
     profileDesc: '매장소개',
     profileAddress: '주소',
     profilePhone: '연락처',
-    profileHomepage: '홈페이지/SNS',
+    profileHomepage: '홈페이지',
     profileOpenDays: '영업일',
     profileOpenHours: '영업시간',
     profileNamePlaceholder: '매장명',
@@ -926,8 +943,11 @@ const lang: {
     alertCameraPermissionText: '카메라 사용을 위해 접근 허용하기.',
     // Notifications
     notificationsSoldOfferTitle: '신규고객 구매 요청 알림!',
+    notificationsReservedOfferTitle: 'New Reserved Offer!',
     notificationsSoldOfferText:
       '제품이 판매됐어요. 판매된 항목을 보려면 확인을 클릭해주세요.',
+    notificationsReservedOfferText:
+      'An offer was reserved. Click OK to see reserved offers.',
     // Scan QR Code
     scanQRCodeTitle: 'QR 코드 스캔하기',
     scanQRInvalidCodeTitle: 'QR 코드 에러',
@@ -1061,7 +1081,8 @@ const lang: {
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'dan',
     privacyPolicy: 'Privacy Policy kami',
-    PrivacyPolicyLink: 'pdf/idPartnerPrivacyPolicy.pdf',
+    PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
+    termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
     signupWith: 'Daftar dengan',
     viewWithoutLogin: 'Lihat makanan tanpa login',
     alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',
@@ -1076,6 +1097,8 @@ const lang: {
     alertLoginErrorText: 'Yha, ga ada koneksi internet.. coba lagi deh kak.',
     disclaimer:
       'Dengan masuk, Anda menyetujui _Kebiajakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
+    indonesia: 'Indonesia',
+    korea: 'Korea Selatan',
     // Carousel
     slideOneTitle:
       'TINGKATKAN PENJUALAN\ndan kurangi biaya tidak perlu yang terbuang!',
@@ -1092,6 +1115,7 @@ const lang: {
       'Gratis biaya pendaftaran, tidak ada biaya bulanan, tidak\nada syarat minimum, tidak ada biaya yang tersembunyi,\ndan kamu bisa cancel kapanpun!',
     slideSkip: 'Lewati',
     slideDone: 'Selesai',
+    chooseYourRegion: 'Pilih negara kamu dong kak!',
     // SlideDrawer
     drawerItemOffersTabs: 'Upload saya',
     drawerItemProfile: 'Profil',
@@ -1280,8 +1304,11 @@ const lang: {
       'Kami membutuhkan izin kakak untuk menggunakan kamera.',
     // Notifications
     notificationsSoldOfferTitle: 'Item Telah Terjual!',
+    notificationsReservedOfferTitle: 'Item baru berhasil dipesan!',
     notificationsSoldOfferText:
       'Item berhasil terjual kak. Klik OK untuk melihat item.',
+    notificationsReservedOfferText:
+      'Item kamu sudah dipesan. Klik OK untuk lihat detail pemesanan.',
     // Scan QR Code
     scanQRCodeTitle: 'Scan QR Code',
     scanQRInvalidCodeTitle: 'Invalid QR Code',

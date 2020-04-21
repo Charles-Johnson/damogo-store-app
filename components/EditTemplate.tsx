@@ -20,7 +20,7 @@ import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import DGTextInput from './common/DGTextInput'
 import {Template, ProductType} from './damogo-models/Template'
 import {Navigation} from './Login'
@@ -465,6 +465,7 @@ export default class EditTemplate extends React.Component<Props, State> {
       )
       ApiConn.saveTemplate(tempObj)
         .then(() => {
+          ApiConn.getListOfOffers(new Date(), ['P', 'R', 'S', 'U'])
           Config.log(5, 'EditTemplate: saveTemplate: SUCCESS.')
 
           this.setState({refreshing: false})

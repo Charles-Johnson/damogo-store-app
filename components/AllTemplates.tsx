@@ -17,9 +17,9 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import DGText from './damogo-ui/DGText'
-import {getCurrencySymbol} from '../utils'
 import {Navigation} from './Login'
 import {Template, ProductType} from './damogo-models/Template'
+import {getCurrencySymbol} from './utils/getCurrencySymbol'
 
 type Props = {
   navigation: Navigation<{}>

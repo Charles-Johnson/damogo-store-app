@@ -39,7 +39,7 @@ import SettingsScreen from './SettingsScreen'
 import CustomerSupport from './CustomerSupport'
 import HowToUse from './HowToUse'
 import Faq from './Faq'
-// import TermsConditions from './TermsConditions';
+import TermsConditions from './TermsConditions'
 import SignOut from './SignOut'
 
 // For HomeStack
@@ -48,7 +48,7 @@ import AllTemplates from './AllTemplates'
 import CloseAll from './CloseAll'
 
 import DGSoldOffersBadge from './common/DGSoldOffersBadge'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 
 import Notifications from './services/Notifications'
 import {scaledSize} from './damogo-ui/sizeUtils'
@@ -264,12 +264,12 @@ const MainDrawer = createDrawerNavigator(
         drawerLabel: 'drawerItemFaq'
       }
     },
-    // TermsConditions: {
-    //     screen: TermsConditions,
-    //     navigationOptions: {
-    //         drawerLabel: "drawerItemTermsConditions",
-    //     }
-    // },
+    TermsConditions: {
+      screen: TermsConditions,
+      navigationOptions: {
+        drawerLabel: 'drawerItemTermsConditions'
+      }
+    },
     CloseAll: {
       screen: CloseAll,
       navigationOptions: {

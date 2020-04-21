@@ -12,10 +12,10 @@ import Lang from './common/Lang'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGTextStore'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
-import {getStoreLocalLangKey} from '../utils'
+import {getStoreLocalLangKey} from './utils/getCurrencySymbol'
 
 const storeLocalLang = Lang[getStoreLocalLangKey()]
 
@@ -25,6 +25,7 @@ export type DrawerIconKeys =
   | 'SuppliesOrderHistory'
   | 'CustomerSupport'
   | 'HowToUse'
+  | 'TermsConditions'
   | 'PrivacyPolicy'
   | 'CloseAll'
   | 'SignOut'
@@ -53,7 +54,7 @@ export default class SideDrawer extends React.Component<Props> {
     CustomerSupport: '\uf590',
     HowToUse: '\uf51c',
     // Faq: '\uf059',
-    // TermsConditions: '\uf058',
+    TermsConditions: '\uf058',
     PrivacyPolicy: '\uf3ed',
     CloseAll: Config.images.closeAllIcon,
     SignOut: '\uf2f5'
@@ -71,7 +72,13 @@ export default class SideDrawer extends React.Component<Props> {
 
     this.props.navigation.navigate(inRoute, {name: inName})
   }
-
+  getCountry = () => {
+    let country = 'Indonesia'
+    if (Config.profile && Config.profile.cca2 === 'KR') {
+      country = 'Korea'
+    }
+    return country
+  }
   gotoLink(inLink: string) {
     Linking.openURL(inLink).catch(error =>
       trackEvent('ERROR: SideDrawer: gotoLink', {message: error.message})
@@ -175,7 +182,8 @@ export default class SideDrawer extends React.Component<Props> {
                 style={styles.drawerItemWrapper}
                 onPress={() => {
                   this.gotoLink(
-                    Config.apiUrl + Config.i18n('PrivacyPolicyLink')
+                    Config.apiUrl +
+                      Config.i18n('PrivacyPolicyLink', [this.getCountry()])
                   )
                 }}>
                 <View style={styles.drawerItemIconWrapper}>
@@ -186,6 +194,24 @@ export default class SideDrawer extends React.Component<Props> {
                 </View>
                 <DGText style={styles.drawerItemText}>
                   {Config.i18n('privacyPolicy')}
+                </DGText>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.drawerItemWrapper}
+                onPress={() => {
+                  this.gotoLink(
+                    Config.apiUrl +
+                      Config.i18n('termsAndConditionsLink', [this.getCountry()])
+                  )
+                }}>
+                <View style={styles.drawerItemIconWrapper}>
+                  <DGText style={styles.drawerItemIconText}>
+                    {' '}
+                    {this.drawerIcons.TermsConditions}
+                  </DGText>
+                </View>
+                <DGText style={styles.drawerItemText}>
+                  {Config.i18n('drawerItemTermsConditions')}
                 </DGText>
               </TouchableOpacity>
               {this.renderDrawerItem('CloseAll')}

@@ -63,3 +63,7 @@ Pods/
 google-play.json
 # no need to track debug symbols
 *.dSYM.zip
+
+# enviroment files
+.env
+.env.ci

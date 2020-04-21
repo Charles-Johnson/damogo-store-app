@@ -8,6 +8,7 @@ import {StoreProfile} from '../damogo-models/StoreProfile'
 import {ProfileToUpdate} from '../ProfileSettings'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
+import {OfferItem} from '../damogo-models/OfferItem'
 
 class ApiConn {
   // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
@@ -335,7 +336,7 @@ class ApiConn {
     })
   }
 
-  getOfferByReceipt = (inReceipt: string) => {
+  getOfferByReceipt = (inReceipt: string): Promise<OfferItem> => {
     Config.log(3, 'ApiConn: getOfferByReceipt: inReceipt:', inReceipt)
 
     const jsonObj = {
@@ -346,24 +347,27 @@ class ApiConn {
       }
     }
 
-    return new Promise((resolve, reject) => {
-      this.fetchJson('damogo_store/offer', 'POST', jsonObj)
-        .then((result: any) => {
-          Config.log(5, 'ApiConn: getOfferByReceipt: result:', result)
-          resolve(result)
-        })
-        .catch((error: string) => {
-          if (Config.SHOW_ERROR_ALERTS) {
-            Alert.alert('API ERROR', error)
-          } else {
-            Alert.alert(
-              Config.i18n('alertServerErrorTitle'),
-              Config.i18n('alertServerErrorText')
-            )
-          }
-          reject(error)
-        })
-    })
+    return this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+      .then((result: any) => {
+        Config.log(5, 'ApiConn: getOfferByReceipt: result:', result)
+        return typeCheckAPIData(
+          'damogo_store/offer/get_offer_by_receipt',
+          result,
+          null,
+          trackEvent
+        )
+      })
+      .catch((error: string) => {
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
+          )
+        }
+        throw error
+      })
   }
 
   addOffers = (

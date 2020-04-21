@@ -9,6 +9,16 @@ stages:
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
+  
+upstream:
+  script:
+    - cd components/damogo-models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - npm install
+    - npx tsc --skipLibCheck
+  rules:
+    - if: $MODELS_BRANCH
+      when: always
+
 
 dependencies:
   stage: dependencies
