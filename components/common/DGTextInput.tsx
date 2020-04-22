@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import Styles from './Styles'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 type Props = {
   icon?: string
@@ -80,16 +81,16 @@ const styles = StyleSheet.create({
   },
   icon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 18,
+    fontSize: scaledSize(18, {maxDiff: 4}),
     color: Styles.colors.textBlue
   },
   textInput: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: 18,
+    fontSize: scaledSize(18, {maxDiff: 4}),
     width: '100%',
     // width: 200,
     // borderRadius: 5,
-    padding: 7
+    padding: scaledSize(7, {maxDiff: 3})
     // backgroundColor: 'green',
   }
 })
