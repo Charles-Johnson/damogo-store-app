@@ -8,7 +8,7 @@ import DGText from './DGTextStore'
 import OutsideClickWrapper from './OutsideClickWrapper'
 
 const languages = {
-  id: 'Indonesian',
+  id: 'Bahasa Indonesia',
   en: 'English',
   ko: '한국어'
 }
