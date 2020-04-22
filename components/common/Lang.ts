@@ -42,6 +42,7 @@ export type StringKey =
   | 'privacyPolicy'
   | 'PrivacyPolicyLink'
   | 'termsAndConditionsLink'
+  | 'signup'
   | 'signupWith'
   | 'viewWithoutLogin'
   | 'alertSessionErrorTitle'
@@ -371,6 +372,7 @@ const lang: {
     privacyPolicy: 'Privacy Policy',
     PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
     termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
+    signup: 'Sign Up',
     signupWith: 'Sign up with',
     viewWithoutLogin: 'View offers without logging in',
     alertSessionErrorTitle: 'Session Problem',
@@ -728,6 +730,7 @@ const lang: {
     privacyPolicy: '개인정보처리방침',
     PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
     termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
+    signup: '회원가입',
     signupWith: '가입하기',
     viewWithoutLogin: '로그인하지 않고 둘러보기',
     alertSessionErrorTitle: '로그인 오류',
@@ -1083,6 +1086,7 @@ const lang: {
     privacyPolicy: 'Privacy Policy kami',
     PrivacyPolicyLink: '/pdf/{{0}}_partner_PP.pdf',
     termsAndConditionsLink: '/pdf/{{0}}_partner_TC.pdf',
+    signup: 'Daftar',
     signupWith: 'Daftar dengan',
     viewWithoutLogin: 'Lihat makanan tanpa login',
     alertSessionErrorTitle: 'Masalah dengan sesi kakak ☹',

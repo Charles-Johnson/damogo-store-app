@@ -9,7 +9,8 @@ import {
   Linking,
   Platform,
   KeyboardAvoidingView,
-  Dimensions
+  Dimensions,
+  ScrollView
 } from 'react-native'
 const fullWidth = Dimensions.get('window').width //full width
 
@@ -29,6 +30,7 @@ import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from './damogo-ui/Disclaimer'
 import ActionSheet from './common/ActionSheet'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -220,85 +222,96 @@ export default class StoreLogin extends React.Component<Props, State> {
 
       return (
         <View style={[Styles.view.mainContainer, styles.mainContainer]}>
-          <DGLanguageToggle
-            style={{margin: 20}}
-            textStyle={{
-              color: Styles.colors.textBlue,
-              borderColor: Styles.colors.textBlue
-            }}
-            onToggle={() => {
-              this.setState({toggleRefresh: !this.state.toggleRefresh})
-            }}
-          />
-          <KeyboardAvoidingView
-            style={styles.loginSection}
-            behavior="padding"
-            enabled={keyboardAvoid}>
-            <View style={styles.logoBannerWrapper}>
-              <Image
-                style={styles.logoImg}
-                resizeMode="contain"
-                source={Config.images.damogoLogo}
+          <ScrollView style={{flex: 1, width: fullWidth}}>
+            <DGLanguageToggle
+              style={{margin: 20}}
+              textStyle={{
+                color: Styles.colors.textBlue,
+                borderColor: Styles.colors.textBlue
+              }}
+              onToggle={() => {
+                this.setState({toggleRefresh: !this.state.toggleRefresh})
+              }}
+            />
+            <KeyboardAvoidingView
+              style={styles.loginSection}
+              behavior="padding"
+              enabled={keyboardAvoid}>
+              <View style={styles.logoBannerWrapper}>
+                <Image
+                  style={styles.logoImg}
+                  resizeMode="contain"
+                  source={Config.images.damogoLogo}
+                />
+                <Text>{Config.i18n('logoTagLine')}</Text>
+              </View>
+              <DGTextInput
+                style={styles.inputEmail}
+                // label="Portion Name"
+                placeholder={Config.i18n('placeholderId')}
+                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                underlineColorAndroid="transparent"
+                maxLength={50}
+                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                onChangeText={(inStr: string) => {
+                  this.setState({email: inStr.replace(/\s/g, '')})
+                }}
+                // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
+                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                value={this.state.email}
+                autoCapitalize="none"
               />
-              <Text>{Config.i18n('logoTagLine')}</Text>
-            </View>
-            <DGTextInput
-              style={styles.inputEmail}
-              // label="Portion Name"
-              placeholder={Config.i18n('placeholderId')}
-              placeholderTextColor={Styles.colors.textInputPlaceholder}
-              underlineColorAndroid="transparent"
-              maxLength={50}
-              // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-              onChangeText={(inStr: string) => {
-                this.setState({email: inStr.replace(/\s/g, '')})
-              }}
-              // onEndEditing={(evt) => this.email = evt.nativeEvent.text}
-              // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-              value={this.state.email}
-              autoCapitalize="none"
-            />
-            <DGTextInput
-              style={styles.inputPass}
-              // label="Portion Name"
-              placeholder={Config.i18n('placeholderPassword')}
-              placeholderTextColor={Styles.colors.textInputPlaceholder}
-              underlineColorAndroid="transparent"
-              maxLength={36}
-              secureTextEntry={true} // Obscures the letters (*'s).
-              textContentType="password" // Allows autoentry of password from iOS keychain.
-              // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
-              onChangeText={(inStr: string) => {
-                this.setState({pass: inStr.trim()})
-              }}
-              // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
-              // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
-              value={this.state.pass}
-              autoCapitalize="none"
-            />
-            <DGButton
-              style={styles.loginButton}
-              text={Config.i18n('buttonSignin')}
-              onPress={() => {
-                this.onLogin().catch(err => {
-                  Config.log(1, 'Login: loginButton: CATCH: err:', err)
-                })
-              }}
-            />
-            <Disclaimer
-              localizedDisclaimer={Config.i18n('disclaimer')}
-              privacyHandler={() => this.setState({visibleDialogType: 'PP'})}
-              termsHandler={() => this.setState({visibleDialogType: 'TC'})}
-              textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
-            />
-            <ActionSheet
-              visible={!!this.state.visibleDialogType}
-              options={options}
-              onCancel={() => this.setState({visibleDialogType: ''})}
-              onSelect={this.onSelect}
-              title={Config.i18n('chooseYourRegion')}
-            />
-          </KeyboardAvoidingView>
+              <DGTextInput
+                style={styles.inputPass}
+                // label="Portion Name"
+                placeholder={Config.i18n('placeholderPassword')}
+                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                underlineColorAndroid="transparent"
+                maxLength={36}
+                secureTextEntry={true} // Obscures the letters (*'s).
+                textContentType="password" // Allows autoentry of password from iOS keychain.
+                // onChangeText={(value) => { if (this.validString(value)) this.name = value; }}
+                onChangeText={(inStr: string) => {
+                  this.setState({pass: inStr.trim()})
+                }}
+                // onEndEditing={(evt) => this.pass = evt.nativeEvent.text}
+                // onBlur={(e) => console.log("BLUR!", arguments, e.nativeEvent.text)}  // Doesn't get text from event!
+                value={this.state.pass}
+                autoCapitalize="none"
+              />
+              <DGButton
+                style={styles.loginButton}
+                text={Config.i18n('buttonSignin')}
+                onPress={() => {
+                  this.onLogin().catch(err => {
+                    Config.log(1, 'Login: loginButton: CATCH: err:', err)
+                  })
+                }}
+              />
+              <DGButton
+                style={[styles.loginButton, {marginTop: 0}]}
+                text={Config.i18n('signup')}
+                onPress={() =>
+                  Linking.openURL(
+                    'https://docs.google.com/forms/d/e/1FAIpQLSe0rdtLe2YMZf9eYKEWnyLnPV4rnOIWGQX7ZwoBQ-YQMs0BlQ/viewform'
+                  )
+                }
+              />
+              <Disclaimer
+                localizedDisclaimer={Config.i18n('disclaimer')}
+                privacyHandler={() => this.setState({visibleDialogType: 'PP'})}
+                termsHandler={() => this.setState({visibleDialogType: 'TC'})}
+                textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
+              />
+              <ActionSheet
+                visible={!!this.state.visibleDialogType}
+                options={options}
+                onCancel={() => this.setState({visibleDialogType: ''})}
+                onSelect={this.onSelect}
+                title={Config.i18n('chooseYourRegion')}
+              />
+            </KeyboardAvoidingView>
+          </ScrollView>
         </View>
       )
     }
@@ -325,7 +338,8 @@ const styles = StyleSheet.create({
   loginSection: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 40
+    marginTop: 60,
+    marginBottom: 20
   },
   inputEmail: {
     width: 275
@@ -363,9 +377,9 @@ const styles = StyleSheet.create({
   //     marginTop: 50
   // },
   loginButton: {
-    marginTop: 20,
+    marginTop: scaledSize(20),
     width: 200,
-    height: 40,
+    height: scaledSize(40, {maxDiff: 5}),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -375,10 +389,10 @@ const styles = StyleSheet.create({
   loginButtonText: {
     fontFamily: Styles.fonts.mainFontBold,
     color: Styles.colors.buttonTextColor,
-    fontSize: 16
+    fontSize: scaledSize(16, {maxDiff: 4})
   },
   privacyText: {
-    fontSize: 14,
+    fontSize: scaledSize(14, {maxDiff: 2}),
     // marginHorizontal: 50,
     textAlign: 'center'
   }
