@@ -151,6 +151,21 @@ export default class ProfileSettings extends React.Component<Props, State> {
   }
 
   saveProfilePressed = () => {
+    const profile = this.state.profile
+    const isSame = Object.keys(profile).every(key => {
+      //@ts-ignore
+      if (Array.isArray(profile[key])) {
+        //@ts-ignore
+        return profile[key].every(day => day === Config.profile[key])
+        //@ts-ignore
+      }
+      //@ts-ignore
+      return profile[key] === Config.profile[key]
+    })
+    if (isSame) {
+      return this.props.navigation.goBack()
+    }
+
     Config.log(
       5,
       'ProfileSettings: saveProfilePressed: this.state:',
