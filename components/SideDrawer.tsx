@@ -140,16 +140,18 @@ export default class SideDrawer extends React.Component<Props> {
           />
           <View style={styles.profileInfoWrapper}>
             <View style={styles.profileInfo}>
-              <Text style={styles.profileName}>{Config.storeName}</Text>
+              <Text style={styles.profileName} numberOfLines={1}>
+                {Config.storeName}
+              </Text>
               {Config.profile ? (
                 <>
-                  <Text style={styles.profileOthers}>
+                  <Text style={styles.profileOthers} numberOfLines={1}>
                     {Config.profile.postal_address}
                   </Text>
-                  <Text style={styles.profileOthers}>
+                  <Text style={styles.profileOthers} numberOfLines={1}>
                     {Config.profile.phone_num}
                   </Text>
-                  <Text style={styles.profileOthers}>
+                  <Text style={styles.profileOthers} numberOfLines={1}>
                     {Config.profile.homepage}
                   </Text>
                   <View style={styles.profileOpenWrapper}>
@@ -157,7 +159,8 @@ export default class SideDrawer extends React.Component<Props> {
                       style={[
                         styles.profileOthers,
                         styles.profileOpenMarginRight
-                      ]}>
+                      ]}
+                      numberOfLines={1}>
                       {Array.from(Config.profile.open_days)
                         .sort()
                         .map(i => Config.i18nArray('dayOfTheWeek')[i])
@@ -311,8 +314,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
-    right: 25,
-    bottom: 25
+    right: 5,
+    bottom: 15
     // borderTopLeftRadius: 5,
     // backgroundColor: Styles.colors.medBlue1,
   },
