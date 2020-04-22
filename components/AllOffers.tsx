@@ -436,7 +436,7 @@ export default class AllOffers extends React.Component<Props, State> {
               </View>
             </View>
             <View style={Styles.view.itemTextWrapper}>
-              <DGText style={styles.itemTextTitle}>
+              <DGText style={styles.itemTextTitle} numberOfLines={1}>
                 {thisItem.item.product_name}
                 {unitText}
               </DGText>
