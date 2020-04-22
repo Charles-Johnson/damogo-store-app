@@ -128,13 +128,6 @@
 			remoteGlobalIDString = 83CBBA2E1A601D0E00E9B192;
 			remoteInfo = React;
 		};
-		19AB1601244E50E200CCB315 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 8EC5479030D44583A165CCB1 /* AppCenterReactNativeAnalytics.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 1991A109244D80C8007E053F;
-			remoteInfo = notif;
-		};
 		2D02E4911E0B4A5D006451C7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
@@ -831,7 +824,6 @@
 			isa = PBXGroup;
 			children = (
 				F417D6C1220BF76E0090F6A4 /* libAppCenterReactNativeAnalytics.a */,
-				19AB1602244E50E200CCB315 /* notif.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -946,7 +938,7 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						DevelopmentTeam = N24M95S8P9;
-						ProvisioningStyle = Automatic;
+						ProvisioningStyle = Manual;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
 								enabled = 1;
@@ -1125,13 +1117,6 @@
 			fileType = archive.ar;
 			path = libReact.a;
 			remoteRef = 146834031AC3E56700842450 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		19AB1602244E50E200CCB315 /* notif.appex */ = {
-			isa = PBXReferenceProxy;
-			fileType = "wrapper.app-extension";
-			path = notif.appex;
-			remoteRef = 19AB1601244E50E200CCB315 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		2D16E6721FA4F8DC00B85C8A /* libRCTBlob-tvOS.a */ = {
@@ -1706,7 +1691,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 27;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
@@ -1729,7 +1714,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = "";
+				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogopartner";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -1742,7 +1727,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1764,7 +1749,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = "";
+				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogopartner";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
