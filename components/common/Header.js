@@ -80,7 +80,9 @@ class Header extends React.Component {
     if (this.props.title) {
       if (typeof this.props.title === 'string') {
         centerTitle = (
-          <DGText style={[styles.headerTitle, this.props.titleStyle]}>
+          <DGText
+            style={[styles.headerTitle, this.props.titleStyle]}
+            numberOfLines={1}>
             {this.props.title}
           </DGText>
         )
