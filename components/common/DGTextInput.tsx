@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.textInputBackground,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: Styles.colors.textInputBorder,
-    margin: 3
+    borderColor: Styles.colors.textInputBorder
+    // margin: 3
   },
   iconWrapper: {
     width: 35,
@@ -81,16 +81,15 @@ const styles = StyleSheet.create({
   },
   icon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: scaledSize(18, {maxDiff: 4}),
+    fontSize: scaledSize(16, {maxDiff: 4}),
     color: Styles.colors.textBlue
   },
   textInput: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: scaledSize(18, {maxDiff: 4}),
+    fontSize: scaledSize(16, {maxDiff: 4}),
     width: '100%',
     // width: 200,
     // borderRadius: 5,
     padding: scaledSize(7, {maxDiff: 3})
-    // backgroundColor: 'green',
   }
 })

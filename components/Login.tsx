@@ -224,7 +224,7 @@ export default class StoreLogin extends React.Component<Props, State> {
         <View style={[Styles.view.mainContainer, styles.mainContainer]}>
           <ScrollView style={{flex: 1, width: fullWidth}}>
             <DGLanguageToggle
-              style={{margin: 20}}
+              style={{margin: 20, zIndex: 2}}
               textStyle={{
                 color: Styles.colors.textBlue,
                 borderColor: Styles.colors.textBlue

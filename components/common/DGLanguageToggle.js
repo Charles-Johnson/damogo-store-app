@@ -58,22 +58,26 @@ export default class DGLanguageToggle extends React.Component {
               </DGText>
             </Text>
           </TouchableOpacity>
-          {this.state.dropped && (
-            <View style={[styles.droppedWrapper]}>
-              {Object.keys(languages).map(key => {
-                const color = Config.lang === key ? medBlue2 : midGrey2
-                return (
-                  <TouchableOpacity
-                    key={key}
-                    onPress={() => this.toggleLanguage(key)}>
-                    <Text style={[styles.langText, {color}]}>
-                      {languages[key]}
-                    </Text>
-                  </TouchableOpacity>
-                )
-              })}
-            </View>
-          )}
+          {/* {this.state.dropped && ( */}
+          <View
+            style={[
+              styles.droppedWrapper,
+              !this.state.dropped && {opacity: 0, height: 0}
+            ]}>
+            {Object.keys(languages).map(key => {
+              const color = Config.lang === key ? medBlue2 : midGrey2
+              return (
+                <TouchableOpacity
+                  key={key}
+                  onPress={() => this.toggleLanguage(key)}>
+                  <Text style={[styles.langText, {color}]}>
+                    {languages[key]}
+                  </Text>
+                </TouchableOpacity>
+              )
+            })}
+          </View>
+          {/* )} */}
         </View>
       </OutsideClickWrapper>
     )
