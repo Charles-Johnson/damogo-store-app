@@ -26,6 +26,7 @@ import {StoreProfile} from './damogo-models/StoreProfile'
 import {Navigation} from './Login'
 import {ZeroToSix} from './damogo-models/utils'
 import DGButton from './common/DGButton'
+import {areSetsEqual} from './utils/setUtils'
 
 type StringKeys =
   | 'store_name'
@@ -75,7 +76,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
           description: description || '',
           phone_num,
           homepage,
-          open_days,
+          open_days: new Set(open_days), // to get shollow copy to avoid changing config open_days when state open_days are changed due to object reference
           image_path
         }
       })(),
@@ -151,13 +152,13 @@ export default class ProfileSettings extends React.Component<Props, State> {
   }
 
   saveProfilePressed = () => {
-    const profile = this.state.profile
+    const {profile} = this.state
+    const openDaysPrev =
+      (Config.profile && Config.profile.open_days) || new Set()
+
     const isSame = Object.keys(profile).every(key => {
-      //@ts-ignore
-      if (Array.isArray(profile[key])) {
-        //@ts-ignore
-        return profile[key].every(day => day === Config.profile[key])
-        //@ts-ignore
+      if (key === 'open_days') {
+        return areSetsEqual(profile.open_days, openDaysPrev)
       }
       //@ts-ignore
       return profile[key] === Config.profile[key]
@@ -303,6 +304,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
       const openDay = open_days.has(dayOfTheWeek)
       return (
         <DGButton
+          key={text}
           style={[styles.openDaySelectionButton, !openDay && styles.dayOff]}
           text={text}
           onPress={() => {
