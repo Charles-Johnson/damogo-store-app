@@ -16,6 +16,7 @@ import DGText from './DGTextStore'
 
 import DateTimePickerIntl from './DateTimePickerIntl'
 import {TimeOfDay} from '../damogo-models/utils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 interface NumberModalItem {
   offer_qty?: number
@@ -294,7 +295,7 @@ const styles = StyleSheet.create({
   },
   directionsText: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: 20,
+    fontSize: scaledSize(20, {maxDiff: 2}),
     color: Styles.colors.textBlue,
     textAlign: 'center'
   },
