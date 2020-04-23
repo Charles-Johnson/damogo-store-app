@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.textInputBackground,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: Styles.colors.textInputBorder
-    // margin: 3
+    borderColor: Styles.colors.textInputBorder,
+    margin: 3
   },
   iconWrapper: {
     width: 35,
@@ -90,6 +90,6 @@ const styles = StyleSheet.create({
     width: '100%',
     // width: 200,
     // borderRadius: 5,
-    padding: scaledSize(7, {maxDiff: 3})
+    padding: scaledSize(7, {maxDiff: 2})
   }
 })

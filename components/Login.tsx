@@ -263,6 +263,7 @@ export default class StoreLogin extends React.Component<Props, State> {
               />
               <DGTextInput
                 style={styles.inputPass}
+                styleWrapper={{marginVertical: 10}}
                 // label="Portion Name"
                 placeholder={Config.i18n('placeholderPassword')}
                 placeholderTextColor={Styles.colors.textInputPlaceholder}
