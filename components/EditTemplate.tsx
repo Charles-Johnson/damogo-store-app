@@ -27,6 +27,7 @@ import {Navigation} from './Login'
 import {Unit} from './common/Lang'
 import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {StoreProfile} from './damogo-models/StoreProfile'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 type NewOrExistingTemplate = {product_type: ProductType} | Template
 
@@ -620,7 +621,11 @@ export default class EditTemplate extends React.Component<Props, State> {
         // <View style={[Styles.view.textInputWrapper, this.unitCustomBackground]}>
         <DGTextInput
           ref={this.unit_custom_text}
-          style={[Styles.text.textInput, styles.inputName]}
+          style={[
+            Styles.text.textInput,
+            styles.inputName,
+            {fontSize: scaledSize(16)}
+          ]}
           // label="Portion Name"
           placeholder={Config.i18n('editTemplatesCustomPlaceholder')}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
