@@ -292,7 +292,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
-          mainContentStyles={{height: scaledSize(50)}}
+          mainContentStyles={{height: scaledSize(50, {maxDiff: 5})}}
           left="back"
           title={offer_qty + ' ' + product_name + unitText}
         />
