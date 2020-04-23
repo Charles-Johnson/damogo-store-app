@@ -60,7 +60,11 @@ export default class NumberModal<
         this.setState({refreshToggle: !this.state.refreshToggle})
       }
       if (this.props.showSellByDate && this.props.showSellByDate === true) {
-        let newSellByDate = this.setHoursAsPickupEnd(new Date())
+        const dateObj = new Date()
+        if (this.item.pickup_end_time.before(dateObj)) {
+          dateObj.setDate(dateObj.getDate() + 1) // Ensures offer won't immediately expire by default
+        }
+        let newSellByDate = this.setHoursAsPickupEnd(dateObj)
         this.item.sell_by_date = newSellByDate.toJSON()
         Config.log(
           5,
@@ -80,7 +84,7 @@ export default class NumberModal<
     // default pickup_end_time is 22:00
     let hour = 22
     // parse hour from pickup_end_time in order to use it as a part of sell_by_date
-    if (this.props.item.pickup_end_time) {
+    if (this.item.pickup_end_time) {
       hour = this.item.pickup_end_time.hour
     }
     return new Date(dateObj.setHours(hour, 0, 0))
