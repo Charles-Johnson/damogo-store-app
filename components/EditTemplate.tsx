@@ -70,7 +70,6 @@ export default class EditTemplate extends React.Component<Props, State> {
   constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
     super(props)
-    const isDonor = Config.profile && Config.profile.store_type === 'SHAR'
 
     this.type = 'P'
     this.id = 0
@@ -78,9 +77,9 @@ export default class EditTemplate extends React.Component<Props, State> {
     this.description = ''
     this.image_path = ''
     this.unit_value = 'NONE'
-    this.original_price = isDonor ? '100' : ''
+    this.original_price = ''
     this.sale_price = ''
-    this.discount = isDonor ? '100' : ''
+    this.discount = ''
     this.pickup_start_time = Config.pickupStartTime
       ? Config.pickupStartTime
       : '18:00'
@@ -419,26 +418,23 @@ export default class EditTemplate extends React.Component<Props, State> {
         Config.log(5, 'EditTemplate: saveTemplate: ERROR: ', err)
       }
     }
-    const {backgroundWhite} = Styles.colors
     const minDisc = (Config.profile as StoreProfile).minimumPercentageDiscount()
-    const isDonor = Config.profile && Config.profile.store_type === 'SHAR'
-
     // Validation -- using hokey and fragile background colors, but does the business for now.
-    const nameInputInvalid =
-      this.nameBackground.backgroundColor !== backgroundWhite
-
-    const priceInputInvalid =
-      this.originalPriceBackground.backgroundColor !== backgroundWhite ||
-      this.salePriceBackground.backgroundColor !== backgroundWhite ||
-      this.discountBackground.backgroundColor !== backgroundWhite
-
-    if (nameInputInvalid || (!isDonor && priceInputInvalid)) {
+    if (
+      this.nameBackground.backgroundColor !== Styles.colors.backgroundWhite ||
+      // || this.unitCustomBackground.backgroundColor !== Styles.colors.backgroundWhite
+      this.originalPriceBackground.backgroundColor !==
+        Styles.colors.backgroundWhite ||
+      this.salePriceBackground.backgroundColor !==
+        Styles.colors.backgroundWhite ||
+      this.discountBackground.backgroundColor !== Styles.colors.backgroundWhite
+    ) {
       Config.log(5, 'EditTemplate: saveTemplate: Bad inputs.')
       Alert.alert(
         Config.i18n('alertCheckInputsTitle'),
         Config.i18n('alertCheckInputsText')
       )
-    } else if (!isDonor && parseInt(this.discount, 10) < minDisc) {
+    } else if (parseInt(this.discount, 10) < minDisc) {
       Config.log(5, 'EditTemplate: saveTemplate: Insufficient Discount.')
       Alert.alert(
         Config.i18n('alertMoreDiscountTitle'),
@@ -787,88 +783,84 @@ export default class EditTemplate extends React.Component<Props, State> {
               multiline
             />
             {unitComponent}
-            {Config.profile && Config.profile.store_type !== 'SHAR' && (
-              <View style={styles.inputPriceWrapper}>
+            <View style={styles.inputPriceWrapper}>
+              <DGTextInput
+                styleWrapper={[
+                  styles.inputWrapper,
+                  styles.inputPrice,
+                  this.originalPriceBackground
+                ]}
+                // label="Portion Name"
+                placeholder={Config.i18n('editTemplatesOriginalPlaceholder')}
+                placeholderTextColor={Styles.colors.textInputPlaceholder}
+                onChangeText={(inStr: string) => {
+                  this.original_price = inStr
+                  this.validateInputString(
+                    inStr,
+                    Config.allowedNums,
+                    'originalPriceBackground'
+                  )
+                }}
+                onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                  (this.original_price = evt.nativeEvent.text)
+                }
+                keyboardType="numeric"
+                value={'' + this.original_price}
+                maxLength={10}
+              />
+              <View style={styles.inputPriceWrapperRow}>
                 <DGTextInput
                   styleWrapper={[
                     styles.inputWrapper,
                     styles.inputPrice,
-                    this.originalPriceBackground
+                    this.salePriceBackground
                   ]}
                   // label="Portion Name"
-                  placeholder={Config.i18n('editTemplatesOriginalPlaceholder')}
+                  placeholder={Config.i18n('editTemplatesSalePlaceholder')}
                   placeholderTextColor={Styles.colors.textInputPlaceholder}
                   onChangeText={(inStr: string) => {
-                    this.original_price = inStr
+                    this.sale_price = inStr
                     this.validateInputString(
                       inStr,
                       Config.allowedNums,
-                      'originalPriceBackground'
+                      'salePriceBackground'
                     )
                   }}
                   onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                    (this.original_price = evt.nativeEvent.text)
+                    (this.sale_price = evt.nativeEvent.text)
                   }
                   keyboardType="numeric"
-                  value={'' + this.original_price}
+                  value={'' + this.sale_price}
                   maxLength={10}
                 />
-                <View style={styles.inputPriceWrapperRow}>
-                  <DGTextInput
-                    styleWrapper={[
-                      styles.inputWrapper,
-                      styles.inputPrice,
-                      this.salePriceBackground
-                    ]}
-                    // label="Portion Name"
-                    placeholder={Config.i18n('editTemplatesSalePlaceholder')}
-                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                    onChangeText={(inStr: string) => {
-                      this.sale_price = inStr
-                      this.validateInputString(
-                        inStr,
-                        Config.allowedNums,
-                        'salePriceBackground'
-                      )
-                    }}
-                    onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                      (this.sale_price = evt.nativeEvent.text)
-                    }
-                    keyboardType="numeric"
-                    value={'' + this.sale_price}
-                    maxLength={10}
-                  />
-                  <DGTextInput
-                    styleWrapper={[
-                      styles.inputWrapper,
-                      styles.inputPrice,
-                      this.discountBackground
-                    ]}
-                    // style={[Styles.text.textInput, styles.inputPrice]}
-                    // label="Portion Name"
-                    placeholder={Config.i18n(
-                      'editTemplatesDiscountPlaceholder'
-                    )}
-                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                    onChangeText={(inStr: string) => {
-                      this.discount = inStr
-                      this.validateInputString(
-                        inStr,
-                        Config.allowedNums,
-                        'discountBackground'
-                      )
-                    }}
-                    onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                      (this.discount = evt.nativeEvent.text)
-                    }
-                    keyboardType="numeric"
-                    value={'' + this.discount}
-                    maxLength={4}
-                    addRightMargin={rightPercent}
-                  />
-                </View>
+                <DGTextInput
+                  styleWrapper={[
+                    styles.inputWrapper,
+                    styles.inputPrice,
+                    this.discountBackground
+                  ]}
+                  // style={[Styles.text.textInput, styles.inputPrice]}
+                  // label="Portion Name"
+                  placeholder={Config.i18n('editTemplatesDiscountPlaceholder')}
+                  placeholderTextColor={Styles.colors.textInputPlaceholder}
+                  onChangeText={(inStr: string) => {
+                    this.discount = inStr
+                    this.validateInputString(
+                      inStr,
+                      Config.allowedNums,
+                      'discountBackground'
+                    )
+                  }}
+                  onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                    (this.discount = evt.nativeEvent.text)
+                  }
+                  keyboardType="numeric"
+                  value={'' + this.discount}
+                  maxLength={4}
+                  addRightMargin={rightPercent}
+                />
               </View>
-            )}
+            </View>
             <View style={styles.inputTimeTitleWrapper}>
               <DGText style={styles.inputTimeTitle}>
                 {Config.i18n('editTemplatesPickupTimes')}
