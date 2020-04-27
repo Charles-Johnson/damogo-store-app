@@ -48,6 +48,7 @@ const fullWidth = Dimensions.get('window').width //full width
 
 export default class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
+  isDonor: boolean
   offerFilters: Exclude<OfferState, 'C'>[] = [
     'U',
     (Config.profile as StoreProfile).intermediateOfferState(),
@@ -65,6 +66,7 @@ export default class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
+    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
   }
 
   offerFilter = () => {
@@ -436,32 +438,38 @@ export default class AllOffers extends React.Component<Props, State> {
               </View>
             </View>
             <View style={Styles.view.itemTextWrapper}>
-              <DGText style={styles.itemTextTitle} numberOfLines={1}>
+              <DGText
+                style={[styles.itemTextTitle, this.isDonor && {marginTop: 15}]}
+                numberOfLines={1}>
                 {thisItem.item.product_name}
                 {unitText}
               </DGText>
-              <View style={styles.itemTextPrices}>
-                <DGText style={styles.itemTextOriginalPrice}>
-                  {Config.i18n('currencyFormat', [
-                    currencySymbol,
-                    thisItem.item.original_price.toString()
-                  ])}
-                </DGText>
-                <DGText style={styles.itemTextSalePrice}>
-                  {Config.i18n('currencyFormat', [
-                    currencySymbol,
-                    thisItem.item.sale_price.toString()
-                  ])}
-                </DGText>
-                <DGText style={styles.itemTextDiscount}>
-                  ({thisItem.item.discount}%)
-                </DGText>
-              </View>
-              <View style={styles.itemTextAvailableTimesWrapper}>
-                <DGText style={styles.itemTextAvailableTimesText}>
-                  {getSchedule()}
-                </DGText>
-              </View>
+              {!this.isDonor && (
+                <>
+                  <View style={styles.itemTextPrices}>
+                    <DGText style={styles.itemTextOriginalPrice}>
+                      {Config.i18n('currencyFormat', [
+                        currencySymbol,
+                        thisItem.item.original_price.toString()
+                      ])}
+                    </DGText>
+                    <DGText style={styles.itemTextSalePrice}>
+                      {Config.i18n('currencyFormat', [
+                        currencySymbol,
+                        thisItem.item.sale_price.toString()
+                      ])}
+                    </DGText>
+                    <DGText style={styles.itemTextDiscount}>
+                      ({thisItem.item.discount}%)
+                    </DGText>
+                  </View>
+                  <View style={styles.itemTextAvailableTimesWrapper}>
+                    <DGText style={styles.itemTextAvailableTimesText}>
+                      {getSchedule()}
+                    </DGText>
+                  </View>
+                </>
+              )}
             </View>
           </TouchableOpacity>
           {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
