@@ -1,1 +1,0 @@
-cd components/damogo-ui && git checkout master && git pull && cd - && cd components/damogo-models && git checkout master && git pull && cd -
