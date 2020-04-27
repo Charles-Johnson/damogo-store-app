@@ -1,0 +1,46 @@
+image: node:10-alpine
+
+before_script:
+ - apk update && apk add git
+
+stages:
+  - dependencies
+  - test
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  
+upstream:
+  script:
+    - cd components/damogo-models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - npm install
+    - npx tsc --skipLibCheck
+  rules:
+    - if: $MODELS_BRANCH
+      when: always
+
+
+dependencies:
+  stage: dependencies
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules
+    expire_in: 2 hours
+  only:
+    - merge_requests
+
+typescript:
+  stage: test
+  script:
+    - npx tsc --skipLibCheck
+  only:
+    - merge_requests
+
+eslint:
+  stage: test
+  script:
+    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components -regex '.*\.[jt]sx*'`)
+  only:
+    - merge_requests
