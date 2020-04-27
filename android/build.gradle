@@ -2,18 +2,19 @@
 
 buildscript {
     ext {
-        buildToolsVersion = "28.0.3"
+        buildToolsVersion = "27.0.3"
         minSdkVersion = 16
-        compileSdkVersion = 29
-        targetSdkVersion = 29
-        supportLibVersion = "28.0.0"
+        compileSdkVersion = 27
+        targetSdkVersion = 26
+        supportLibVersion = "27.1.1"
     }
     repositories {
         google()  // For react-native-camera.
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.3'
+        // classpath 'com.android.tools.build:gradle:2.2.3'
+        classpath 'com.android.tools.build:gradle:3.1.2'
 
         // 4.2 working...
         // classpath 'com.google.gms:google-services:3.3.0'
@@ -35,8 +36,8 @@ allprojects {
             // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
             url "$rootDir/../node_modules/react-native/android"
         }
-        maven { url "https://jitpack.io" }  // For react-native-camera.
-        maven { url "https://maven.google.com" }  // For react-native-camera
+        // maven { url "https://jitpack.io" }  // For react-native-camera.
+        // maven { url "https://maven.google.com" }  // For react-native-camera
     }
 }
 

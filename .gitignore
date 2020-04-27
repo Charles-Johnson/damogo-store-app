@@ -32,7 +32,7 @@ local.properties
 
 # node.js
 #
-node_modules
+node_modules/
 npm-debug.log
 yarn-error.log
 
@@ -58,12 +58,3 @@ buck-out/
 Pods/
 
 *.log
-
-# Google API credentials
-google-play.json
-# no need to track debug symbols
-*.dSYM.zip
-
-# enviroment files
-.env
-.env.ci

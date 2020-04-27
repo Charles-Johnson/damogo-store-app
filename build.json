@@ -2,11 +2,11 @@
     "version": {
         "status": "v",
         "major": 1,
-        "minor": 3,
-        "maintenance": 0
+        "minor": 1,
+        "maintenance": 5
     },
     "debug": 5,
-    "apiUrl": "https://stagingapi.damogo.co.kr/",
+    "apiUrl": "https://damogoapi.wcoding.net:8844/",
     "stub": false,
-    "errorAlerts": true
+    "errorAlerts": false
 }

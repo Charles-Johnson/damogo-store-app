@@ -1,136 +1,57 @@
-import React from 'react'
-import {StyleSheet, TouchableOpacity, View, Text} from 'react-native'
-import Analytics from 'appcenter-analytics'
+import React from 'react';
+import {
+    StyleSheet,
+    TouchableOpacity,
+    Text,
+} from 'react-native';
 
-import Config from './Config'
-import Styles from './Styles'
-import DGText from './DGTextStore'
-import OutsideClickWrapper from './OutsideClickWrapper'
+import Config from './Config';
+import Styles from './Styles';
+import DGText from './DGText';
 
-const languages = {
-  id: 'Bahasa Indonesia',
-  en: 'English',
-  ko: '한국어'
-}
 export default class DGLanguageToggle extends React.Component {
-  state = {
-    dropped: false
-  }
 
-  toggleLanguage(l) {
-    this.setState({dropped: false})
-    Config.log(5, 'DGLanguageToggle: toggleLanguage.')
+    toggleLanguage() {
+        Config.log(5, "DGLanguageToggle: toggleLanguage.");
 
-    Config.setToStorage('lang', l)
-      .then(() => {
-        if (this.props.onToggle) {
-          this.props.onToggle()
-        }
-      })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {toggleLanguage: JSON.stringify(error)})
-        Config.log(5, 'Config: toggleLanguage: error:', error)
-      })
-  }
+        Config.toggleLanguage()
+            .then(() => {
+                if (Config.exists('onToggle', this.props)) {
+                    this.props.onToggle();
+                }
+                // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
+            })
+            .catch((error) => {
+                this.log(5, "Config: toggleLanguage: setToStorage: error:", error);
+            });
+    }
 
-  render() {
-    const {medBlue2, midGrey2} = Styles.colors
-
-    return (
-      <OutsideClickWrapper
-        visible={this.state.dropped}
-        onOutsideClick={() => this.setState({dropped: false})}>
-        <View style={[styles.langWrapper, this.props.style]}>
-          <TouchableOpacity
-            onPress={() =>
-              this.setState(({dropped: prev}) => ({dropped: !prev}))
-            }>
-            <Text style={[styles.selectedLangWrapper]}>
-              <DGText style={styles.selectedLang}>
-                {languages[Config.lang]}
-              </DGText>
-              <DGText
-                style={{
-                  fontFamily: Styles.fonts.awesomeSolid,
-                  color: medBlue2
-                }}>
-                {' \uf0dd'}
-              </DGText>
-            </Text>
-          </TouchableOpacity>
-          {/* {this.state.dropped && ( */}
-          <View
-            style={[
-              styles.droppedWrapper,
-              !this.state.dropped && {opacity: 0, height: 0}
-            ]}>
-            {Object.keys(languages).map(key => {
-              const color = Config.lang === key ? medBlue2 : midGrey2
-              return (
-                <TouchableOpacity
-                  key={key}
-                  onPress={() => this.toggleLanguage(key)}>
-                  <Text style={[styles.langText, {color}]}>
-                    {languages[key]}
-                  </Text>
-                </TouchableOpacity>
-              )
-            })}
-          </View>
-          {/* )} */}
-        </View>
-      </OutsideClickWrapper>
-    )
-  }
+    render() {
+        return (
+            <TouchableOpacity style={styles.langWrapper} onPress={() => this.toggleLanguage()}>
+                <DGText style={[styles.langText, this.props.textStyle]}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
+            </TouchableOpacity>
+        );
+    }
 }
 
 const styles = StyleSheet.create({
-  langWrapper: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  selectedLangWrapper: {
-    textAlign: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    minWidth: 80,
-    padding: 8,
-    borderColor: Styles.colors.medBlue2,
-    borderWidth: 1,
-    borderRadius: 15
-  },
-  selectedLang: {
-    fontSize: 14,
-    color: Styles.colors.medBlue2,
-    width: '100%'
-  },
-  droppedWrapper: {
-    marginVertical: 10,
-    minWidth: 80,
-    paddingVertical: 4,
-    minHeight: 0,
-    borderRadius: 5,
-    backgroundColor: '#FFFFFF',
-    // paddingVertical: 5,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
+    langWrapper: {
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        margin: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-
-    elevation: 5
-  },
-  langText: {
-    fontSize: 11,
-    paddingHorizontal: 10,
-    textAlign: 'center',
-    paddingVertical: 8,
-    fontWeight: '600',
-    width: '100%'
-  }
-})
+    langText: {
+        // fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
+        textAlign: 'center',
+        width: 80,
+        paddingTop: 7,
+        paddingBottom: 5,
+        borderWidth: 1,
+        borderRadius: 7,
+    },
+});
