@@ -36,6 +36,7 @@ type State = {
 
 export default class AllTemplates extends React.Component<Props, State> {
   numModalItem: null | Template
+  isDonor: boolean
   constructor(props: Props) {
     super(props)
     this.state = {
@@ -49,6 +50,7 @@ export default class AllTemplates extends React.Component<Props, State> {
 
     // this.currentOffset = 0;  // For lazy-loading.  REMOVED. Filtering/pagination is not compatible with lazy loading.
     this.numModalItem = null
+    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
   }
 
   componentDidMount() {
@@ -236,39 +238,45 @@ export default class AllTemplates extends React.Component<Props, State> {
               }
             />
             <View style={Styles.view.itemTextWrapper}>
-              <DGText style={styles.itemTextTitle} numberOfLines={1}>
+              <DGText
+                style={[styles.itemTextTitle, this.isDonor && {marginTop: 20}]}
+                numberOfLines={1}>
                 {thisItem.item.product_name}
                 {unitText}
               </DGText>
-              <View style={styles.itemTextPrices}>
-                <DGText style={styles.itemTextOriginalPrice}>
-                  {Config.i18n('currencyFormat', [
-                    currencySymbol,
-                    thisItem.item.original_price.toString()
-                  ])}
-                </DGText>
-                <DGText style={styles.itemTextSalePrice}>
-                  {Config.i18n('currencyFormat', [
-                    currencySymbol,
-                    thisItem.item.sale_price.toString()
-                  ])}
-                </DGText>
-                <DGText style={styles.itemTextDiscount}>
-                  ({thisItem.item.discount}%)
-                </DGText>
-              </View>
-              <View style={styles.itemTextAvailableTimesWrapper}>
-                <DGText style={styles.itemTextAvailableTimesIcon}>
-                  {'\uf017'}
-                </DGText>
-                <View style={styles.itemTextAvailableTimesTextWrapper}>
-                  <DGText style={styles.itemTextAvailableTimesText}>
-                    {thisItem.item.pickup_start_time.display() +
-                      Config.i18n('timeIntervalSeparator') +
-                      thisItem.item.pickup_end_time.display()}
-                  </DGText>
-                </View>
-              </View>
+              {!this.isDonor && (
+                <>
+                  <View style={styles.itemTextPrices}>
+                    <DGText style={styles.itemTextOriginalPrice}>
+                      {Config.i18n('currencyFormat', [
+                        currencySymbol,
+                        thisItem.item.original_price.toString()
+                      ])}
+                    </DGText>
+                    <DGText style={styles.itemTextSalePrice}>
+                      {Config.i18n('currencyFormat', [
+                        currencySymbol,
+                        thisItem.item.sale_price.toString()
+                      ])}
+                    </DGText>
+                    <DGText style={styles.itemTextDiscount}>
+                      ({thisItem.item.discount}%)
+                    </DGText>
+                  </View>
+                  <View style={styles.itemTextAvailableTimesWrapper}>
+                    <DGText style={styles.itemTextAvailableTimesIcon}>
+                      {'\uf017'}
+                    </DGText>
+                    <View style={styles.itemTextAvailableTimesTextWrapper}>
+                      <DGText style={styles.itemTextAvailableTimesText}>
+                        {thisItem.item.pickup_start_time.display() +
+                          Config.i18n('timeIntervalSeparator') +
+                          thisItem.item.pickup_end_time.display()}
+                      </DGText>
+                    </View>
+                  </View>
+                </>
+              )}
             </View>
           </TouchableOpacity>
           <TouchableOpacity
