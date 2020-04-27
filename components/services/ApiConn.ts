@@ -276,9 +276,9 @@ class ApiConn {
         description: inObj.description || '',
         product_type: inObj.product_type || '',
         product_unit: inObj.product_unit || '',
-        original_price: inObj.original_price || '',
-        sale_price: inObj.sale_price || '',
-        discount: inObj.discount || '',
+        original_price: inObj.original_price,
+        sale_price: inObj.sale_price,
+        discount: inObj.discount,
         pickup_start_time: inObj.pickup_start_time || '',
         pickup_end_time: inObj.pickup_end_time || '',
         image_path: inObj.image_path || ''
