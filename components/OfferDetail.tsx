@@ -145,7 +145,9 @@ export default class OfferDetail extends React.Component<Props, State> {
       ? 'tel:'
       : 'telprompt:'
 
-    Linking.canOpenURL(preUrl + this.offerItem().phone.replace(/\D+/g, ''))
+    Linking.canOpenURL(
+      preUrl + String(this.offerItem().phone).replace(/\D+/g, '')
+    )
       .then(supported => {
         if (!supported) {
           Config.log(
@@ -196,9 +198,6 @@ export default class OfferDetail extends React.Component<Props, State> {
       pickup_end_time,
       pickup_start_time
     } = this.offerItem()
-    console.log('pickup_start_time ', pickup_start_time)
-    console.log('pickup_end_time ', pickup_end_time)
-    console.log('this.offerItem() ', this.offerItem())
     let this_price = sale_price
 
     let orderQtyAndPrice = null
