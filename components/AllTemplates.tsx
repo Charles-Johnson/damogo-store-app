@@ -106,6 +106,11 @@ export default class AllTemplates extends React.Component<Props, State> {
     inItem: Template & {sell_by_date?: string; offer_qty?: number},
     inNewNum: number
   ) => {
+    if (Config.profile && Config.profile.store_type === 'SHAR') {
+      const date = new Date()
+      var dateAfterOneMonth = new Date(date.setMonth(date.getMonth() + 1))
+      inItem.sell_by_date = dateAfterOneMonth.toISOString()
+    }
     Config.log(
       3,
       'AllTemplates: submitOffer: inItem:',
@@ -314,7 +319,10 @@ export default class AllTemplates extends React.Component<Props, State> {
     if (this.state.numModalVisible && this.numModalItem) {
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
-          showSellByDate={true}
+          showSellByDate={
+            Config.profile && Config.profile.store_type !== 'SHAR'
+          }
+          // showSellByDate={true}
           visible={this.state.numModalVisible}
           close={() => this.closeNumModal()}
           submit={this.submitOffer}
