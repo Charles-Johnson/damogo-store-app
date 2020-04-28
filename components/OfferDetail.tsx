@@ -8,7 +8,8 @@ import {
   Text,
   Image,
   Alert,
-  Linking
+  Linking,
+  Platform
 } from 'react-native'
 
 import Styles from './common/Styles'
@@ -37,13 +38,14 @@ type State = {
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
+  isDonor: boolean
   constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
     super(props)
-
     this.state = {
       refreshing: false // For spinner while saving template.
     }
+    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
   }
 
   offerItem = () => this.props.navigation.state.params.item
@@ -137,7 +139,13 @@ export default class OfferDetail extends React.Component<Props, State> {
   }
 
   callPhone = () => {
-    Linking.canOpenURL('tel:' + this.offerItem().phone)
+    const preUrl = this.isDonor
+      ? 'https://wa.me/'
+      : Platform.OS === 'android'
+      ? 'tel:'
+      : 'telprompt:'
+
+    Linking.canOpenURL(preUrl + this.offerItem().phone.replace(/\D+/g, ''))
       .then(supported => {
         if (!supported) {
           Config.log(
@@ -145,7 +153,9 @@ export default class OfferDetail extends React.Component<Props, State> {
             'OfferDetail: callPhone: Can not handle calling phone number!'
           )
         } else {
-          return Linking.openURL('tel:' + this.offerItem().phone)
+          return Linking.openURL(
+            preUrl + this.offerItem().phone.replace(/\D+/g, '')
+          )
         }
       })
       .catch(error => {

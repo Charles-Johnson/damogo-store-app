@@ -67,10 +67,12 @@ export default class EditTemplate extends React.Component<Props, State> {
   unitOptions: {[s in Unit]: string}
   unit_custom_text: React.Ref<DGTextInput>
   changesMade: boolean
+  isDonor: boolean
   constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
     super(props)
-    const isDonor = Config.profile && Config.profile.store_type === 'SHAR'
+    const isDonor: boolean =
+      !!Config.profile && Config.profile.store_type === 'SHAR'
 
     this.type = 'P'
     this.id = 0
@@ -99,6 +101,7 @@ export default class EditTemplate extends React.Component<Props, State> {
     this.unit_custom_text = React.createRef()
 
     this.changesMade = false
+    this.isDonor = isDonor
 
     this.state = {
       pickupStartTimePicker: false,
@@ -421,7 +424,6 @@ export default class EditTemplate extends React.Component<Props, State> {
     }
     const {backgroundWhite} = Styles.colors
     const minDisc = (Config.profile as StoreProfile).minimumPercentageDiscount()
-    const isDonor = Config.profile && Config.profile.store_type === 'SHAR'
 
     // Validation -- using hokey and fragile background colors, but does the business for now.
     const nameInputInvalid =
@@ -432,13 +434,13 @@ export default class EditTemplate extends React.Component<Props, State> {
       this.salePriceBackground.backgroundColor !== backgroundWhite ||
       this.discountBackground.backgroundColor !== backgroundWhite
 
-    if (nameInputInvalid || (!isDonor && priceInputInvalid)) {
+    if (nameInputInvalid || (!this.isDonor && priceInputInvalid)) {
       Config.log(5, 'EditTemplate: saveTemplate: Bad inputs.')
       Alert.alert(
         Config.i18n('alertCheckInputsTitle'),
         Config.i18n('alertCheckInputsText')
       )
-    } else if (!isDonor && parseInt(this.discount, 10) < minDisc) {
+    } else if (!this.isDonor && parseInt(this.discount, 10) < minDisc) {
       Config.log(5, 'EditTemplate: saveTemplate: Insufficient Discount.')
       Alert.alert(
         Config.i18n('alertMoreDiscountTitle'),
@@ -787,150 +789,156 @@ export default class EditTemplate extends React.Component<Props, State> {
               multiline
             />
             {unitComponent}
-            {Config.profile && Config.profile.store_type !== 'SHAR' && (
-              <View style={styles.inputPriceWrapper}>
-                <DGTextInput
-                  styleWrapper={[
-                    styles.inputWrapper,
-                    styles.inputPrice,
-                    this.originalPriceBackground
-                  ]}
-                  // label="Portion Name"
-                  placeholder={Config.i18n('editTemplatesOriginalPlaceholder')}
-                  placeholderTextColor={Styles.colors.textInputPlaceholder}
-                  onChangeText={(inStr: string) => {
-                    this.original_price = inStr
-                    this.validateInputString(
-                      inStr,
-                      Config.allowedNums,
-                      'originalPriceBackground'
-                    )
-                  }}
-                  onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                    (this.original_price = evt.nativeEvent.text)
-                  }
-                  keyboardType="numeric"
-                  value={'' + this.original_price}
-                  maxLength={10}
-                />
-                <View style={styles.inputPriceWrapperRow}>
+            {!this.isDonor && (
+              <>
+                <View style={styles.inputPriceWrapper}>
                   <DGTextInput
                     styleWrapper={[
                       styles.inputWrapper,
                       styles.inputPrice,
-                      this.salePriceBackground
+                      this.originalPriceBackground
                     ]}
-                    // label="Portion Name"
-                    placeholder={Config.i18n('editTemplatesSalePlaceholder')}
-                    placeholderTextColor={Styles.colors.textInputPlaceholder}
-                    onChangeText={(inStr: string) => {
-                      this.sale_price = inStr
-                      this.validateInputString(
-                        inStr,
-                        Config.allowedNums,
-                        'salePriceBackground'
-                      )
-                    }}
-                    onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                      (this.sale_price = evt.nativeEvent.text)
-                    }
-                    keyboardType="numeric"
-                    value={'' + this.sale_price}
-                    maxLength={10}
-                  />
-                  <DGTextInput
-                    styleWrapper={[
-                      styles.inputWrapper,
-                      styles.inputPrice,
-                      this.discountBackground
-                    ]}
-                    // style={[Styles.text.textInput, styles.inputPrice]}
                     // label="Portion Name"
                     placeholder={Config.i18n(
-                      'editTemplatesDiscountPlaceholder'
+                      'editTemplatesOriginalPlaceholder'
                     )}
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     onChangeText={(inStr: string) => {
-                      this.discount = inStr
+                      this.original_price = inStr
                       this.validateInputString(
                         inStr,
                         Config.allowedNums,
-                        'discountBackground'
+                        'originalPriceBackground'
                       )
                     }}
                     onEndEditing={(evt: {nativeEvent: {text: string}}) =>
-                      (this.discount = evt.nativeEvent.text)
+                      (this.original_price = evt.nativeEvent.text)
                     }
                     keyboardType="numeric"
-                    value={'' + this.discount}
-                    maxLength={4}
-                    addRightMargin={rightPercent}
+                    value={'' + this.original_price}
+                    maxLength={10}
+                  />
+                  <View style={styles.inputPriceWrapperRow}>
+                    <DGTextInput
+                      styleWrapper={[
+                        styles.inputWrapper,
+                        styles.inputPrice,
+                        this.salePriceBackground
+                      ]}
+                      // label="Portion Name"
+                      placeholder={Config.i18n('editTemplatesSalePlaceholder')}
+                      placeholderTextColor={Styles.colors.textInputPlaceholder}
+                      onChangeText={(inStr: string) => {
+                        this.sale_price = inStr
+                        this.validateInputString(
+                          inStr,
+                          Config.allowedNums,
+                          'salePriceBackground'
+                        )
+                      }}
+                      onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                        (this.sale_price = evt.nativeEvent.text)
+                      }
+                      keyboardType="numeric"
+                      value={'' + this.sale_price}
+                      maxLength={10}
+                    />
+                    <DGTextInput
+                      styleWrapper={[
+                        styles.inputWrapper,
+                        styles.inputPrice,
+                        this.discountBackground
+                      ]}
+                      // style={[Styles.text.textInput, styles.inputPrice]}
+                      // label="Portion Name"
+                      placeholder={Config.i18n(
+                        'editTemplatesDiscountPlaceholder'
+                      )}
+                      placeholderTextColor={Styles.colors.textInputPlaceholder}
+                      onChangeText={(inStr: string) => {
+                        this.discount = inStr
+                        this.validateInputString(
+                          inStr,
+                          Config.allowedNums,
+                          'discountBackground'
+                        )
+                      }}
+                      onEndEditing={(evt: {nativeEvent: {text: string}}) =>
+                        (this.discount = evt.nativeEvent.text)
+                      }
+                      keyboardType="numeric"
+                      value={'' + this.discount}
+                      maxLength={4}
+                      addRightMargin={rightPercent}
+                    />
+                  </View>
+                </View>
+                <View style={styles.inputTimeTitleWrapper}>
+                  <DGText style={styles.inputTimeTitle}>
+                    {Config.i18n('editTemplatesPickupTimes')}
+                  </DGText>
+                </View>
+                <View style={styles.inputPickupTimeWrapper}>
+                  <TouchableOpacity
+                    style={Styles.view.textInputWrapper}
+                    onPress={() => {
+                      this.setState({pickupStartTimePicker: true})
+                    }}>
+                    <DGText
+                      style={[Styles.text.textInput, styles.inputPickupTime]}>
+                      {Config.i18nTime(this.pickup_start_time)}
+                    </DGText>
+                  </TouchableOpacity>
+                  <DateTimePickerIntl
+                    isVisible={this.state.pickupStartTimePicker}
+                    onConfirm={newDate => {
+                      const hour = newDate.getHours()
+                      const minute = newDate.getMinutes()
+                      this.pickup_start_time =
+                        (hour < 10 ? '0' + hour : hour) +
+                        ':' +
+                        (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+                      this.setState({pickupStartTimePicker: false})
+                    }}
+                    onCancel={() => {
+                      this.setState({pickupStartTimePicker: false})
+                    }}
+                    mode={'time'}
+                    is24Hour={false}
+                    date={Config.getDateWithTime(this.pickup_start_time)}
+                  />
+                  <DGText> - </DGText>
+                  <TouchableOpacity
+                    style={Styles.view.textInputWrapper}
+                    onPress={() => {
+                      this.setState({pickupEndTimePicker: true})
+                    }}>
+                    <DGText
+                      style={[Styles.text.textInput, styles.inputPickupTime]}>
+                      {Config.i18nTime(this.pickup_end_time)}
+                    </DGText>
+                  </TouchableOpacity>
+                  <DateTimePickerIntl
+                    isVisible={this.state.pickupEndTimePicker}
+                    onConfirm={newDate => {
+                      const hour = newDate.getHours()
+                      const minute = newDate.getMinutes()
+                      this.pickup_end_time =
+                        (hour < 10 ? '0' + hour : hour) +
+                        ':' +
+                        (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+                      this.setState({pickupEndTimePicker: false})
+                    }}
+                    onCancel={() => {
+                      this.setState({pickupEndTimePicker: false})
+                    }}
+                    mode={'time'}
+                    is24Hour={false}
+                    date={Config.getDateWithTime(this.pickup_end_time)}
                   />
                 </View>
-              </View>
+              </>
             )}
-            <View style={styles.inputTimeTitleWrapper}>
-              <DGText style={styles.inputTimeTitle}>
-                {Config.i18n('editTemplatesPickupTimes')}
-              </DGText>
-            </View>
-            <View style={styles.inputPickupTimeWrapper}>
-              <TouchableOpacity
-                style={Styles.view.textInputWrapper}
-                onPress={() => {
-                  this.setState({pickupStartTimePicker: true})
-                }}>
-                <DGText style={[Styles.text.textInput, styles.inputPickupTime]}>
-                  {Config.i18nTime(this.pickup_start_time)}
-                </DGText>
-              </TouchableOpacity>
-              <DateTimePickerIntl
-                isVisible={this.state.pickupStartTimePicker}
-                onConfirm={newDate => {
-                  const hour = newDate.getHours()
-                  const minute = newDate.getMinutes()
-                  this.pickup_start_time =
-                    (hour < 10 ? '0' + hour : hour) +
-                    ':' +
-                    (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
-                  this.setState({pickupStartTimePicker: false})
-                }}
-                onCancel={() => {
-                  this.setState({pickupStartTimePicker: false})
-                }}
-                mode={'time'}
-                is24Hour={false}
-                date={Config.getDateWithTime(this.pickup_start_time)}
-              />
-              <DGText> - </DGText>
-              <TouchableOpacity
-                style={Styles.view.textInputWrapper}
-                onPress={() => {
-                  this.setState({pickupEndTimePicker: true})
-                }}>
-                <DGText style={[Styles.text.textInput, styles.inputPickupTime]}>
-                  {Config.i18nTime(this.pickup_end_time)}
-                </DGText>
-              </TouchableOpacity>
-              <DateTimePickerIntl
-                isVisible={this.state.pickupEndTimePicker}
-                onConfirm={newDate => {
-                  const hour = newDate.getHours()
-                  const minute = newDate.getMinutes()
-                  this.pickup_end_time =
-                    (hour < 10 ? '0' + hour : hour) +
-                    ':' +
-                    (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
-                  this.setState({pickupEndTimePicker: false})
-                }}
-                onCancel={() => {
-                  this.setState({pickupEndTimePicker: false})
-                }}
-                mode={'time'}
-                is24Hour={false}
-                date={Config.getDateWithTime(this.pickup_end_time)}
-              />
-            </View>
             <TouchableOpacity
               style={styles.submitButton}
               onPress={this.saveTemplate}>
