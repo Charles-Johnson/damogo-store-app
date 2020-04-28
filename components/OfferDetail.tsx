@@ -397,20 +397,20 @@ export default class OfferDetail extends React.Component<Props, State> {
                 {this.renderSellByDate(sell_by_date)}
               </View>
             </View>
-            {!this.isDonor && (
-              <View style={styles.itemSectionWrapper}>
-                <View style={styles.itemSectionTitleWrapper}>
-                  <Text style={styles.sectionTitleText}>
-                    {Config.i18n('offerDetailPickUp')}:
-                  </Text>
-                </View>
-                <Text style={styles.itemStandardText}>
-                  {pickup_start_time.display() +
-                    Config.i18n('timeIntervalSeparator') +
-                    pickup_end_time.display()}
+            <View style={styles.itemSectionWrapper}>
+              <View style={styles.itemSectionTitleWrapper}>
+                <Text style={styles.sectionTitleText}>
+                  {Config.i18n('offerDetailPickUp')}:
                 </Text>
               </View>
-            )}
+              <Text style={styles.itemStandardText}>
+                {this.isDonor
+                  ? '-'
+                  : pickup_start_time.display() +
+                    Config.i18n('timeIntervalSeparator') +
+                    pickup_end_time.display()}
+              </Text>
+            </View>
             {customer_section}
             {status_section}
             {button_section}
