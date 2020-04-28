@@ -320,48 +320,61 @@ export default class OfferDetail extends React.Component<Props, State> {
           <View style={styles.itemInfoWrapper}>
             <View style={styles.itemSectionWrapper}>
               <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDetailPrices')}:
-                </Text>
+                {!this.isDonor && (
+                  <Text style={styles.sectionTitleText}>
+                    {Config.i18n('offerDetailPrices')}:
+                  </Text>
+                )}
               </View>
               <View style={[styles.itemSectionOneWide, {flex: 1.7}]}>
-                <View style={styles.itemPriceOriginalWrapper}>
-                  <Text style={styles.itemsSmallText}>
-                    {Config.i18n('offerDetailOriginal')}:{' '}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.itemStandardText,
-                      styles.itemPriceOriginalStrike
-                    ]}>
-                    {Config.i18n('currencyFormat', [
-                      currencySymbol,
-                      original_price.toString()
-                    ])}
-                  </Text>
-                </View>
-                <View style={styles.itemPriceDiscountWrapper}>
-                  <Text style={styles.itemsSmallText}>
-                    {Config.i18n('offerDetailDiscount')}:{' '}
-                  </Text>
-                  <Text style={styles.itemStandardText}>{discount}%</Text>
-                </View>
+                {!this.isDonor && (
+                  <>
+                    <View style={styles.itemPriceOriginalWrapper}>
+                      <Text style={styles.itemsSmallText}>
+                        {Config.i18n('offerDetailOriginal')}:{' '}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.itemStandardText,
+                          styles.itemPriceOriginalStrike
+                        ]}>
+                        {Config.i18n('currencyFormat', [
+                          currencySymbol,
+                          original_price.toString()
+                        ])}
+                      </Text>
+                    </View>
+                    <View style={styles.itemPriceDiscountWrapper}>
+                      <Text style={styles.itemsSmallText}>
+                        {Config.i18n('offerDetailDiscount')}:{' '}
+                      </Text>
+                      <Text style={styles.itemStandardText}>{discount}%</Text>
+                    </View>
+                  </>
+                )}
               </View>
-              <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
+              <View
+                style={[
+                  styles.itemSectionOneWide,
+                  styles.itemPriceRight,
+                  this.isDonor && {paddingVertical: scaledSize(12)}
+                ]}>
                 <Text style={styles.itemSaleText}>
                   {offer_state === 'R'
                     ? Config.i18n('offerDetailSaleReserved')
                     : Config.i18n('offerDetailSale')}
                 </Text>
-                <Text style={styles.itemPriceSale}>
-                  {Config.i18n('currencyFormat', [
-                    currencySymbol,
-                    this_price.toString()
-                  ])}
-                </Text>
+                {!this.isDonor && (
+                  <Text style={styles.itemPriceSale}>
+                    {Config.i18n('currencyFormat', [
+                      currencySymbol,
+                      this_price.toString()
+                    ])}
+                  </Text>
+                )}
               </View>
             </View>
-            {orderQtyAndPrice}
+            {!this.isDonor && orderQtyAndPrice}
             <View style={styles.itemSectionWrapper}>
               <View style={styles.itemSectionTitleWrapper}>
                 <Text style={styles.sectionTitleText}>
@@ -384,24 +397,20 @@ export default class OfferDetail extends React.Component<Props, State> {
                 {this.renderSellByDate(sell_by_date)}
               </View>
             </View>
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDetailPickUp')}:
+            {!this.isDonor && (
+              <View style={styles.itemSectionWrapper}>
+                <View style={styles.itemSectionTitleWrapper}>
+                  <Text style={styles.sectionTitleText}>
+                    {Config.i18n('offerDetailPickUp')}:
+                  </Text>
+                </View>
+                <Text style={styles.itemStandardText}>
+                  {pickup_start_time.display() +
+                    Config.i18n('timeIntervalSeparator') +
+                    pickup_end_time.display()}
                 </Text>
               </View>
-              <Text style={styles.itemStandardText}>
-                {/* {displayScheduledTime(
-                  (Config.profile as StoreProfile).pickupSchedule(
-                    this.offerItem()
-                  ),
-                  Config
-                )} */}
-                {pickup_start_time.display() +
-                  Config.i18n('timeIntervalSeparator') +
-                  pickup_end_time.display()}
-              </Text>
-            </View>
+            )}
             {customer_section}
             {status_section}
             {button_section}
