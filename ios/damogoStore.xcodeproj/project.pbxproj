@@ -1691,7 +1691,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 35;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
@@ -1714,7 +1714,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogopartner";
+				PROVISIONING_PROFILE_SPECIFIER = akrom;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -1727,7 +1727,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1749,7 +1749,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogopartner";
+				PROVISIONING_PROFILE_SPECIFIER = akrom;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
