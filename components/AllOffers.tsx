@@ -484,13 +484,17 @@ export default class AllOffers extends React.Component<Props, State> {
   render() {
     let numItemsModal = null
     if (this.state.numModalVisible && this.modalItem) {
+      const trKey =
+        Config.profile && Config.profile.store_type === 'SHAR'
+          ? 'modalEditTotalQtySharer'
+          : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           visible={this.state.numModalVisible}
           close={() => this.closeOfferNumModal()}
           submit={this.submitOfferNum}
           item={this.modalItem}
-          text={Config.i18n('modalEditTotalQty', [
+          text={Config.i18n(trKey, [
             this.modalItem ? this.modalItem.product_name : 'items'
           ])}
         />
