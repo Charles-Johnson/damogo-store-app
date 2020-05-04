@@ -1064,7 +1064,7 @@ const lang: {
     itemStates: {
       S: 'Terjual',
       U: 'Belum Laku',
-      P: 'Belum Diambil',
+      P: 'Belum Sudah',
       R: 'Sedang Dipesan'
     },
     alertServerErrorTitle: 'Mohon maaf!',
