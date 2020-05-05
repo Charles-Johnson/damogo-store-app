@@ -413,8 +413,13 @@ export default class EditTemplate extends React.Component<Props, State> {
 
   saveTemplate = async () => {
     Config.log(3, 'EditTemplate: saveTemplate.')
-    const noPreviousPickup = !Config.pickupStartTime || !Config.pickupEndTime
-    if (noPreviousPickup && !this.isDonor) {
+    const timeChanged =
+      !Config.pickupStartTime ||
+      !Config.pickupEndTime ||
+      Config.pickupStartTime !== this.pickup_start_time ||
+      Config.pickupEndTime !== this.pickup_end_time
+
+    if (timeChanged || !this.isDonor) {
       // Anytime the pickup times is undefined, write it into Config/AsyncStorage. (eg. first time)
       try {
         await this.promptNewPickupTimes()
@@ -493,53 +498,75 @@ export default class EditTemplate extends React.Component<Props, State> {
   promptNewPickupTimes() {
     Config.log(3, 'EditTemplate: promptNewPickupTimes.')
     return new Promise((resolve, reject) => {
-      Alert.alert(
-        Config.i18n('alertNewPickupTitle'),
-        Config.i18n('alertNewPickupText'),
-        [
-          {
-            text: Config.i18n('alertCancel'),
-            onPress: () => {
+      Config.setToStorage('pickupStartTime', this.pickup_start_time) // Write to Config/Async one at a time...
+        .then(() => {
+          Config.setToStorage('pickupEndTime', this.pickup_end_time)
+            .then(() => {
+              resolve()
+            })
+            .catch(error => {
               Config.log(
                 5,
-                'EditTemplate: saveTemplate: save pickup times: Cancelled.'
+                'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupEndTime: ERROR:',
+                error
               )
-              resolve()
-            },
-            style: 'cancel'
-          },
-          {
-            text: Config.i18n('alertSubmit'),
-            onPress: () => {
-              // Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
-
-              Config.setToStorage('pickupStartTime', this.pickup_start_time) // Write to Config/Async one at a time...
-                .then(() => {
-                  Config.setToStorage('pickupEndTime', this.pickup_end_time)
-                    .then(() => {
-                      resolve()
-                    })
-                    .catch(error => {
-                      Config.log(
-                        5,
-                        'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupEndTime: ERROR:',
-                        error
-                      )
-                      reject(error)
-                    })
-                })
-                .catch(error => {
-                  Config.log(
-                    5,
-                    'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupStartTime: ERROR:',
-                    error
-                  )
-                  reject(error)
-                })
-            }
-          }
-        ]
-      )
+              reject(error)
+            })
+        })
+        .catch(error => {
+          Config.log(
+            5,
+            'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupStartTime: ERROR:',
+            error
+          )
+          reject(error)
+        })
+      // Alert.alert(
+      //   Config.i18n('alertNewPickupTitle'),
+      //   Config.i18n('alertNewPickupText'),
+      //   [
+      //     {
+      //       text: Config.i18n('alertCancel'),
+      //       onPress: () => {
+      //         Config.log(
+      //           5,
+      //           'EditTemplate: saveTemplate: save pickup times: Cancelled.'
+      //         )
+      //         resolve()
+      //       },
+      //       style: 'cancel'
+      //     },
+      //     {
+      //       text: Config.i18n('alertSubmit'),
+      //       onPress: () => {
+      //         // Config.log(5, "EditTemplate: promptNewPickupTimes: save pickup times: pickup_start_time:", this.pickup_start_time, "pickup_end_time:", this.pickup_end_time);
+      //         Config.setToStorage('pickupStartTime', this.pickup_start_time) // Write to Config/Async one at a time...
+      //           .then(() => {
+      //             Config.setToStorage('pickupEndTime', this.pickup_end_time)
+      //               .then(() => {
+      //                 resolve()
+      //               })
+      //               .catch(error => {
+      //                 Config.log(
+      //                   5,
+      //                   'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupEndTime: ERROR:',
+      //                   error
+      //                 )
+      //                 reject(error)
+      //               })
+      //           })
+      //           .catch(error => {
+      //             Config.log(
+      //               5,
+      //               'EditTemplate: promptNewPickupTimes: save pickup times: saving pickupStartTime: ERROR:',
+      //               error
+      //             )
+      //             reject(error)
+      //           })
+      //       }
+      //     }
+      //   ]
+      // )
     })
   }
 
