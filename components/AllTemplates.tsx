@@ -317,6 +317,10 @@ export default class AllTemplates extends React.Component<Props, State> {
 
     let numItemsModal = null
     if (this.state.numModalVisible && this.numModalItem) {
+      const trKey =
+        Config.profile && Config.profile.store_type === 'SHAR'
+          ? 'modalEditTotalQtySharer'
+          : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           showSellByDate={
@@ -328,7 +332,7 @@ export default class AllTemplates extends React.Component<Props, State> {
           submit={this.submitOffer}
           item={this.numModalItem}
           // text={"How many " + ((this.numModalItem !== null) ? this.numModalItem.product_name : "items") + " offers to ADD? (1-99)"}
-          text={Config.i18n('modalEditTotalQty', [
+          text={Config.i18n(trKey, [
             this.numModalItem ? this.numModalItem.product_name : '?'
           ])}
         />
