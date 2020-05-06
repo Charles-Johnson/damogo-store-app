@@ -6,7 +6,8 @@ import {
   SafeAreaView,
   Platform,
   TouchableOpacity,
-  StyleSheet
+  StyleSheet,
+  StatusBar
 } from 'react-native'
 
 import {
@@ -85,6 +86,10 @@ export default class App extends Component {
     if (Platform.OS === 'ios') {
       return (
         <SafeAreaView style={{flex: 1}}>
+          <StatusBar
+            backgroundColor={Styles.colors.medBlue1}
+            barStyle={'light-content'}
+          />
           <MainStack
             ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
               Config.mainNavigation = navigatorRef && navigatorRef._navigation // So we can get the top level navigator from deeply nested Stacks.
