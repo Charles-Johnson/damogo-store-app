@@ -88,7 +88,7 @@ export default class App extends Component {
         <SafeAreaView style={{flex: 1}}>
           <StatusBar
             backgroundColor={Styles.colors.medBlue1}
-            barStyle={'light-content'}
+            barStyle={'dark-content'}
           />
           <MainStack
             ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
