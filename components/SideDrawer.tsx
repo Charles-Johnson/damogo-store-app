@@ -27,7 +27,7 @@ export type DrawerIconKeys =
   | 'HowToUse'
   | 'TermsConditions'
   | 'PrivacyPolicy'
-  | 'CloseAll'
+  // | 'CloseAll'
   | 'SignOut'
 
 type DrawI18nKey =
@@ -56,7 +56,7 @@ export default class SideDrawer extends React.Component<Props> {
     // Faq: '\uf059',
     TermsConditions: '\uf058',
     PrivacyPolicy: '\uf3ed',
-    CloseAll: Config.images.closeAllIcon,
+    // CloseAll: Config.images.closeAllIcon,
     SignOut: '\uf2f5'
   }
 
@@ -217,7 +217,7 @@ export default class SideDrawer extends React.Component<Props> {
                   {Config.i18n('drawerItemTermsConditions')}
                 </DGText>
               </TouchableOpacity>
-              {this.renderDrawerItem('CloseAll')}
+              {/* {this.renderDrawerItem('CloseAll')} */}
             </View>
             <View style={styles.linkDrawers}>
               <DGText style={styles.linkDrawersTitle}>
