@@ -240,7 +240,14 @@ export default class OfferDetail extends React.Component<Props, State> {
                   styles.itemIconText,
                   styles.itemLinkText
                 ]}>
-                {'\uf098'}
+                {this.isDonor ? (
+                  <Image
+                    source={Config.images.whatsappIcon}
+                    style={styles.whatsappIcon}
+                  />
+                ) : (
+                  '\uf098'
+                )}
               </Text>
               <Text style={[styles.itemBoldText, styles.itemLinkText]}>
                 {' '}
@@ -571,5 +578,10 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(20),
     color: Styles.colors.textBlue
+  },
+  whatsappIcon: {
+    width: 17,
+    height: 17,
+    transform: [{translateY: 1}]
   }
 })
