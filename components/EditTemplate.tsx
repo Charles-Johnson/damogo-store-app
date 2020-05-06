@@ -80,9 +80,9 @@ export default class EditTemplate extends React.Component<Props, State> {
     this.description = ''
     this.image_path = ''
     this.unit_value = 'NONE'
-    this.original_price = isDonor ? '100' : ''
+    this.original_price = ''
     this.sale_price = ''
-    this.discount = isDonor ? '100' : ''
+    this.discount = ''
     this.pickup_start_time = Config.pickupStartTime
       ? Config.pickupStartTime
       : '18:00'
@@ -427,8 +427,8 @@ export default class EditTemplate extends React.Component<Props, State> {
         Config.log(5, 'EditTemplate: saveTemplate: ERROR: ', err)
       }
     }
-    const {backgroundWhite} = Styles.colors
     const minDisc = (Config.profile as StoreProfile).minimumPercentageDiscount()
+    const {backgroundWhite} = Styles.colors
 
     // Validation -- using hokey and fragile background colors, but does the business for now.
     const nameInputInvalid =
