@@ -438,12 +438,15 @@ export default class AllOffers extends React.Component<Props, State> {
               </View>
             </View>
             <View style={Styles.view.itemTextWrapper}>
-              <DGText
-                style={[styles.itemTextTitle, this.isDonor && {marginTop: 15}]}
-                numberOfLines={1}>
+              <DGText style={[styles.itemTextTitle]} numberOfLines={1}>
                 {thisItem.item.product_name}
                 {unitText}
               </DGText>
+              {this.isDonor && (
+                <DGText style={styles.itemTextAvailableTimesText}>
+                  {Config.i18n('whatsappTheUserText')}
+                </DGText>
+              )}
               {!this.isDonor && (
                 <>
                   <View style={styles.itemTextPrices}>

@@ -98,6 +98,7 @@ export type StringKey =
   | 'pickADate'
   | 'pickATime'
   | 'datePickerConfirm'
+  | 'whatsappTheUserText'
   // All Templates
   | 'allTemplatesTitle'
   | 'allTemplatesPortion'
@@ -440,6 +441,7 @@ const lang: {
     pickADate: 'Pick a date',
     pickATime: 'Pick a time',
     datePickerConfirm: 'Confirm',
+    whatsappTheUserText: 'WhatsApp the user to arrange pick up',
     // All Templates
     allTemplatesTitle: 'Product Setup',
     allTemplatesPortion: 'PORTION',
@@ -797,6 +799,7 @@ const lang: {
     pickADate: '날짜 선택',
     pickATime: '시간 선택',
     datePickerConfirm: '확인',
+    whatsappTheUserText: 'WhatsApp the user to arrange pick up',
     // All Templates
     allTemplatesTitle: '상품 설정',
     allTemplatesPortion: '1인분',
@@ -1158,6 +1161,7 @@ const lang: {
     pickADate: 'Pilih tanggal',
     pickATime: 'Pilih waktu',
     datePickerConfirm: 'Konfirmasi',
+    whatsappTheUserText: 'WhatsApp langsung untuk mengatur pengambilan item',
     // All Templates
     allTemplatesTitle: 'Atur produk kamu',
     allTemplatesPortion: 'PORSI',
