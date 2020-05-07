@@ -311,78 +311,84 @@ export default class SettingScreen extends React.Component<Props, State> {
                                 </View>
                             </View> */}
             </View>
-            <View style={styles.timeWrapper}>
-              <View style={styles.inputTimeTitleWrapper}>
-                <DGText style={styles.sectionText}>
-                  {Config.i18n('settingsDefaultPickupTitle')}
-                </DGText>
-              </View>
-              <View style={styles.inputTimeWrapper}>
-                <TouchableOpacity
-                  style={Styles.view.textInputWrapper}
-                  onPress={() => {
-                    this.setState({pickupStartTimePicker: true})
-                  }}>
-                  <DGText style={[Styles.text.textInput, styles.inputTime]}>
-                    {Config.pickupStartTime
-                      ? Config.i18nTime(Config.pickupStartTime)
-                      : ' '}
+            {Config.profile && Config.profile.store_type !== 'SHAR' && (
+              <View style={styles.timeWrapper}>
+                <View style={styles.inputTimeTitleWrapper}>
+                  <DGText style={styles.sectionText}>
+                    {Config.i18n('settingsDefaultPickupTitle')}
                   </DGText>
-                </TouchableOpacity>
-                <DateTimePickerIntl
-                  isVisible={this.state.pickupStartTimePicker}
-                  onConfirm={newDate => {
-                    const hour = newDate.getHours()
-                    const minute = newDate.getMinutes()
-                    Config.setToStorage(
-                      'pickupStartTime',
-                      (hour < 10 ? '0' + hour : hour) +
-                        ':' +
-                        (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
-                    )
-                    this.setState({pickupStartTimePicker: false})
-                  }}
-                  onCancel={() => {
-                    this.setState({pickupStartTimePicker: false})
-                  }}
-                  mode={'time'}
-                  is24Hour={false}
-                  date={Config.getDateWithTime(Config.pickupStartTime)}
-                />
-                <DGText> - </DGText>
-                <TouchableOpacity
-                  style={Styles.view.textInputWrapper}
-                  onPress={() => {
-                    this.setState({pickupEndTimePicker: true})
-                  }}>
-                  <DGText style={[Styles.text.textInput, styles.inputTime]}>
-                    {Config.pickupEndTime
-                      ? Config.i18nTime(Config.pickupEndTime)
-                      : ' '}
-                  </DGText>
-                </TouchableOpacity>
-                <DateTimePickerIntl
-                  isVisible={this.state.pickupEndTimePicker}
-                  onConfirm={newDate => {
-                    const hour = newDate.getHours()
-                    const minute = newDate.getMinutes()
-                    Config.setToStorage(
-                      'pickupEndTime',
-                      (hour < 10 ? '0' + hour : hour) +
-                        ':' +
-                        (minute < 10 ? '0' + minute : minute)
-                    ) // Format as two digit hour and minutes.)
-                    this.setState({pickupEndTimePicker: false})
-                  }}
-                  onCancel={() => {
-                    this.setState({pickupEndTimePicker: false})
-                  }}
-                  mode={'time'}
-                  is24Hour={false}
-                  date={Config.getDateWithTime(Config.pickupEndTime)}
-                />
+                </View>
+                <View style={styles.inputTimeWrapper}>
+                  <TouchableOpacity
+                    style={Styles.view.textInputWrapper}
+                    onPress={() => {
+                      this.setState({pickupStartTimePicker: true})
+                    }}>
+                    <DGText style={[Styles.text.textInput, styles.inputTime]}>
+                      {Config.pickupStartTime
+                        ? Config.i18nTime(Config.pickupStartTime)
+                        : ' '}
+                    </DGText>
+                  </TouchableOpacity>
+                  <DateTimePickerIntl
+                    isVisible={this.state.pickupStartTimePicker}
+                    onConfirm={newDate => {
+                      const hour = newDate.getHours()
+                      const minute = newDate.getMinutes()
+                      Config.setToStorage(
+                        'pickupStartTime',
+                        (hour < 10 ? '0' + hour : hour) +
+                          ':' +
+                          (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+                      ).then(() => {
+                        this.setState({
+                          toggleRefresh: !this.state.toggleRefresh
+                        })
+                      })
+                      this.setState({pickupStartTimePicker: false})
+                    }}
+                    onCancel={() => {
+                      this.setState({pickupStartTimePicker: false})
+                    }}
+                    mode={'time'}
+                    is24Hour={false}
+                    date={Config.getDateWithTime(Config.pickupStartTime)}
+                  />
+                  <DGText> - </DGText>
+                  <TouchableOpacity
+                    style={Styles.view.textInputWrapper}
+                    onPress={() => {
+                      this.setState({pickupEndTimePicker: true})
+                    }}>
+                    <DGText style={[Styles.text.textInput, styles.inputTime]}>
+                      {Config.pickupEndTime
+                        ? Config.i18nTime(Config.pickupEndTime)
+                        : ' '}
+                    </DGText>
+                  </TouchableOpacity>
+                  <DateTimePickerIntl
+                    isVisible={this.state.pickupEndTimePicker}
+                    onConfirm={newDate => {
+                      const hour = newDate.getHours()
+                      const minute = newDate.getMinutes()
+                      Config.setToStorage(
+                        'pickupEndTime',
+                        (hour < 10 ? '0' + hour : hour) +
+                          ':' +
+                          (minute < 10 ? '0' + minute : minute)
+                      ) // Format as two digit hour and minutes.)
+                      this.setState({pickupEndTimePicker: false})
+                    }}
+                    onCancel={() => {
+                      this.setState({pickupEndTimePicker: false})
+                    }}
+                    mode={'time'}
+                    is24Hour={false}
+                    date={Config.getDateWithTime(Config.pickupEndTime)}
+                  />
+                </View>
               </View>
-            </View>
+            )}
             <View style={styles.passwordWrapper}>
               <DGText style={styles.sectionText}>
                 {Config.i18n('settingsChangePasswordTitle')}
