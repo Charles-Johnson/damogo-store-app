@@ -33,3 +33,34 @@ Upload a build to TestFlight:
 $ cd ios
 $ bundle exec fastlane beta
 ```
+
+## CodePush
+
+Upload maintenance versions via CodePush:
+
+Install appcenter-cli
+
+```
+npm install -g appcenter-cli
+```
+
+Login to appcenter through your browser
+
+```
+appcenter login
+```
+
+Make sure `build.json` includes the intended version number (X.Y.Z) and `android/app/build.gradle` 
+has `versionName "X.Y"` and `MARKETING_VERSION = X.Y` in `ios/damogoStore.xcodeproj/project.pbxproj`
+
+Release a new Android version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-store -t "X.Y" -d Production
+```
+
+Release a new iOS version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-store-1 -t "X.Y" -d Production
+```
