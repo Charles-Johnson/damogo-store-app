@@ -413,13 +413,9 @@ export default class EditTemplate extends React.Component<Props, State> {
 
   saveTemplate = async () => {
     Config.log(3, 'EditTemplate: saveTemplate.')
-    const timeChanged =
-      !Config.pickupStartTime ||
-      !Config.pickupEndTime ||
-      Config.pickupStartTime !== this.pickup_start_time ||
-      Config.pickupEndTime !== this.pickup_end_time
+    const noPreviousDefault = !Config.pickupStartTime || !Config.pickupEndTime
 
-    if (timeChanged || !this.isDonor) {
+    if (noPreviousDefault && !this.isDonor) {
       // Anytime the pickup times is undefined, write it into Config/AsyncStorage. (eg. first time)
       try {
         await this.promptNewPickupTimes()
