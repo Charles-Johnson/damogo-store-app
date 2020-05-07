@@ -1691,7 +1691,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
@@ -1727,7 +1727,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
