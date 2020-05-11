@@ -70,7 +70,8 @@ class Config {
     closeAllIcon: require('../../assets/images/soldout-white.png'),
     tabBarMenuBlack: require('../../assets/images/forkknife-black.png'),
     tabBarMenuWhite: require('../../assets/images/forkknife-white.png'),
-    whatsappIcon: require('../../assets/images/whatsapp-icon.png')
+    whatsappIcon: require('../../assets/images/whatsapp-icon.png'),
+    smsIcon: require('../../assets/images/sms-icon.png')
   }
 
   // Set by Login. Used by SplashScreen to verify session. The initialize function will also put these into the Config.

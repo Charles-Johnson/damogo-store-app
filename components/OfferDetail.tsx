@@ -139,15 +139,14 @@ export default class OfferDetail extends React.Component<Props, State> {
   }
 
   callPhone = () => {
+    let phone = String(this.offerItem().phone)
     const preUrl = this.isDonor
       ? 'https://wa.me/'
       : Platform.OS === 'android'
       ? 'tel:'
       : 'telprompt:'
 
-    Linking.canOpenURL(
-      preUrl + String(this.offerItem().phone).replace(/\D+/g, '')
-    )
+    Linking.canOpenURL(preUrl + phone.replace(/\D+/g, ''))
       .then(supported => {
         if (!supported) {
           Config.log(
@@ -155,13 +154,30 @@ export default class OfferDetail extends React.Component<Props, State> {
             'OfferDetail: callPhone: Can not handle calling phone number!'
           )
         } else {
-          return Linking.openURL(
-            preUrl + this.offerItem().phone.replace(/\D+/g, '')
-          )
+          return Linking.openURL(preUrl + phone.replace(/\D+/g, ''))
         }
       })
       .catch(error => {
         Config.log(1, 'OfferDetail: callPhone: ERROR:', error)
+      })
+  }
+  smsPhone = () => {
+    let phone = String(this.offerItem().phone).replace(/\D+/g, '')
+    const url = `sms:${phone}${Platform.OS === 'ios' ? '&' : '?'}body=${''}`
+
+    Linking.canOpenURL(url)
+      .then(supported => {
+        if (!supported) {
+          Config.log(
+            5,
+            'OfferDetail: smsPhone: Can not handle messaging phone number!'
+          )
+        } else {
+          return Linking.openURL(url)
+        }
+      })
+      .catch(error => {
+        Config.log(5, 'OfferDetail: smsPhone: ERROR:', error)
       })
   }
 
@@ -254,6 +270,27 @@ export default class OfferDetail extends React.Component<Props, State> {
                 {phone}
               </Text>
             </TouchableOpacity>
+            {this.isDonor && (
+              <TouchableOpacity
+                onPress={this.smsPhone}
+                style={[styles.itemCustomerPhoneWrapper, {marginTop: 3}]}>
+                <Text
+                  style={[
+                    styles.itemBoldText,
+                    styles.itemIconText,
+                    styles.itemLinkText
+                  ]}>
+                  <Image
+                    source={Config.images.smsIcon}
+                    style={[styles.whatsappIcon]}
+                  />
+                </Text>
+                <Text style={[styles.itemBoldText, styles.itemLinkText]}>
+                  {' '}
+                  {phone}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       )
@@ -582,6 +619,6 @@ const styles = StyleSheet.create({
   whatsappIcon: {
     width: 17,
     height: 17,
-    transform: [{translateY: 1}]
+    transform: [{translateY: 5}]
   }
 })
