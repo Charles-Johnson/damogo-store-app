@@ -5,7 +5,9 @@ import {
   Text,
   TouchableOpacity,
   Linking,
-  StyleSheet
+  StyleSheet,
+  Image,
+  Platform
 } from 'react-native'
 
 import Header from './common/Header'
@@ -23,6 +25,20 @@ export default class CustomerSupport extends React.Component {
         Config.customerServiceEmail
       }?subject=Store App - Support Request`
     )
+  }
+  whatsAppMe = () => {
+    const url = 'https://wa.me/6281317561379'
+    Linking.canOpenURL(url)
+      .then(supported => {
+        if (!supported) {
+          Config.log(1, 'CustomerSupport: whatsAppMe: Can not open wa.me link!')
+        } else {
+          return Linking.openURL(url)
+        }
+      })
+      .catch(error => {
+        Config.log(1, 'CustomerSupport: whatsAppMe: ERROR:', error)
+      })
   }
 
   render() {
@@ -47,6 +63,18 @@ export default class CustomerSupport extends React.Component {
                 {Config.customerServiceEmail}!
               </Text>
             </TouchableOpacity>
+            <View>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={Config.images.whatsappIcon}
+                  style={styles.imageStyle}
+                />
+                <DGText> WhatsApp our CS team by clicking </DGText>
+                <TouchableOpacity onPress={this.whatsAppMe}>
+                  <DGText style={styles.linkStyle}>here</DGText>
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         </ScrollView>
       </View>
@@ -69,5 +97,10 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: Styles.colors.textBlue,
     textAlign: 'center'
-  }
+  },
+  linkStyle: {
+    textDecorationLine: 'underline',
+    color: Styles.colors.medBlue2
+  },
+  imageStyle: {width: 20, height: 20, alignItems: 'center'}
 })
