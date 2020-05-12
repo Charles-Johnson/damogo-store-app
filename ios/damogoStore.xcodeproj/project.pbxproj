@@ -35,7 +35,6 @@
 		2D16E6881FA4F8E400B85C8A /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D16E6891FA4F8E400B85C8A /* libReact.a */; };
 		2DCD954D1E0B4F2C00145EB5 /* damogoStoreTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* damogoStoreTests.m */; };
 		2DF0FFEE2056DD460020B375 /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAD3EA31DF850E9000B6D8A /* libReact.a */; };
-		32C8BF3CADF544D397DA8055 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C6AE04997AD408F8FA80D4A /* libz.tbd */; };
 		37C98D642423697800936538 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 37C98D362423697800936538 /* JavaScriptCore.framework */; };
 		3D63D89F3DA7983695C5B99A /* libPods-damogoStore-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B67F7B2547E5FE1ECD2B0272 /* libPods-damogoStore-tvOSTests.a */; };
 		41729755BF874DBE94ED0E33 /* FontAwesome5BrandsRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 030FF85FF6AE4828BBB70723 /* FontAwesome5BrandsRegular.otf */; };
@@ -51,16 +50,9 @@
 		E6D9BA9E4DF29C1DD35BE011 /* libPods-damogoStore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 705C1481C320AAD620FF5437 /* libPods-damogoStore.a */; };
 		E7936AD774D74E219285E6A1 /* NotoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A662377B85CF4657B17D11A3 /* NotoSans-SemiBold.ttf */; };
 		F417D7D9220C258E0090F6A4 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F417D7D8220C258D0090F6A4 /* GoogleService-Info.plist */; };
-		F417D82F220C3CB90090F6A4 /* libRNFirebase.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6C6220BF76F0090F6A4 /* libRNFirebase.a */; };
-		F417D830220C3CB90090F6A4 /* libRNImagePicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6B7220BF76D0090F6A4 /* libRNImagePicker.a */; };
 		F417D85D220C3DB60090F6A4 /* libFirebaseAuth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D85C220C3DB60090F6A4 /* libFirebaseAuth.a */; };
 		F417D85F220C3DB60090F6A4 /* libFirebaseCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D85E220C3DB60090F6A4 /* libFirebaseCore.a */; };
 		F417D861220C3DB60090F6A4 /* libFirebaseMessaging.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D860220C3DB60090F6A4 /* libFirebaseMessaging.a */; };
-		F417D862220C3DB60090F6A4 /* libAppCenterReactNative.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6AA220BF76B0090F6A4 /* libAppCenterReactNative.a */; };
-		F417D863220C3DB60090F6A4 /* libAppCenterReactNativeAnalytics.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6C1220BF76E0090F6A4 /* libAppCenterReactNativeAnalytics.a */; };
-		F417D864220C3DB60090F6A4 /* libAppCenterReactNativeCrashes.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6CB220BF7710090F6A4 /* libAppCenterReactNativeCrashes.a */; };
-		F417D865220C3DB60090F6A4 /* libCodePush.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6B0220BF76B0090F6A4 /* libCodePush.a */; };
-		F417D866220C3DB70090F6A4 /* libRNCamera.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F417D6BC220BF76D0090F6A4 /* libRNCamera.a */; };
 		F449A0AE220DB08000BC748B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -338,62 +330,6 @@
 			remoteGlobalIDString = 358F4ED71D1E81A9004DF814;
 			remoteInfo = RCTBlob;
 		};
-		F417D6A9220BF76B0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 449A464E826E41939AAA16C2 /* AppCenterReactNative.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = C35AEC211EF91F9300931F0C;
-			remoteInfo = AppCenterReactNative;
-		};
-		F417D6AF220BF76B0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A9AD070147A647C8B3A46AE3 /* CodePush.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 134814201AA4EA6300B7C361;
-			remoteInfo = CodePush;
-		};
-		F417D6B1220BF76B0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A9AD070147A647C8B3A46AE3 /* CodePush.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = F886647B1F4ADB500036D01B;
-			remoteInfo = "CodePush-tvOS";
-		};
-		F417D6B6220BF76D0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2284FA2952B04AB690BD2AA0 /* RNImagePicker.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 014A3B5C1C6CF33500B6D375;
-			remoteInfo = RNImagePicker;
-		};
-		F417D6BB220BF76D0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 5CA08CFF6C5342AAA688C813 /* RNCamera.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4107012F1ACB723B00C6AA39;
-			remoteInfo = RNCamera;
-		};
-		F417D6C0220BF76E0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 8EC5479030D44583A165CCB1 /* AppCenterReactNativeAnalytics.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 548694001D8384E600E6685A;
-			remoteInfo = AppCenterReactNativeAnalytics;
-		};
-		F417D6C5220BF76F0090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B47A2294561B46A2A76D8A7A /* RNFirebase.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 134814201AA4EA6300B7C361;
-			remoteInfo = RNFirebase;
-		};
-		F417D6CA220BF7710090F6A4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3906C1464535449D88124AE9 /* AppCenterReactNativeCrashes.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 5419C2701D824AA700DDF3A1;
-			remoteInfo = AppCenterReactNativeCrashes;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -422,30 +358,22 @@
 		146833FF1AC3E56700842450 /* React.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = React.xcodeproj; path = "../node_modules/react-native/React/React.xcodeproj"; sourceTree = "<group>"; };
 		17570F2ED6CB3CB4B072D55B /* Pods-damogoStore.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStore.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStore/Pods-damogoStore.release.xcconfig"; sourceTree = "<group>"; };
 		1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonLight.otf; path = ../assets/fonts/GibsonLight.otf; sourceTree = "<group>"; };
-		2284FA2952B04AB690BD2AA0 /* RNImagePicker.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RNImagePicker.xcodeproj; path = "../node_modules/react-native-image-picker/ios/RNImagePicker.xcodeproj"; sourceTree = "<group>"; };
 		24B66B262EFCD153CB66D6D9 /* Pods-damogoStoreTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStoreTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStoreTests/Pods-damogoStoreTests.release.xcconfig"; sourceTree = "<group>"; };
 		2D02E47B1E0B4A5D006451C7 /* damogoStore-tvOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "damogoStore-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D02E4901E0B4A5D006451C7 /* damogoStore-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "damogoStore-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D16E6891FA4F8E400B85C8A /* libReact.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libReact.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		37C98D362423697800936538 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		3906C1464535449D88124AE9 /* AppCenterReactNativeCrashes.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = AppCenterReactNativeCrashes.xcodeproj; path = "../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes.xcodeproj"; sourceTree = "<group>"; };
 		3D2762EA735314E551E04398 /* Pods-damogoStore-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStore-tvOSTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStore-tvOSTests/Pods-damogoStore-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
 		41393CF25EFF9BAE485051A9 /* Pods-damogoStoreTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStoreTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStoreTests/Pods-damogoStoreTests.debug.xcconfig"; sourceTree = "<group>"; };
-		449A464E826E41939AAA16C2 /* AppCenterReactNative.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = AppCenterReactNative.xcodeproj; path = ../node_modules/appcenter/ios/AppCenterReactNative.xcodeproj; sourceTree = "<group>"; };
-		5C6AE04997AD408F8FA80D4A /* libz.tbd */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
-		5CA08CFF6C5342AAA688C813 /* RNCamera.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RNCamera.xcodeproj; path = "../node_modules/react-native-camera/ios/RNCamera.xcodeproj"; sourceTree = "<group>"; };
 		5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTAnimation.xcodeproj; path = "../node_modules/react-native/Libraries/NativeAnimation/RCTAnimation.xcodeproj"; sourceTree = "<group>"; };
 		6AC9988F4E5B4FA384B550BE /* GibsonSemibold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonSemibold.otf; path = ../assets/fonts/GibsonSemibold.otf; sourceTree = "<group>"; };
 		705C1481C320AAD620FF5437 /* libPods-damogoStore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoStore.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTLinking.xcodeproj; path = "../node_modules/react-native/Libraries/LinkingIOS/RCTLinking.xcodeproj"; sourceTree = "<group>"; };
 		832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTText.xcodeproj; path = "../node_modules/react-native/Libraries/Text/RCTText.xcodeproj"; sourceTree = "<group>"; };
 		84A1F27F3FF14EE59C9155CE /* FontAwesome5FreeSolid.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5FreeSolid.otf; path = ../assets/fonts/FontAwesome5FreeSolid.otf; sourceTree = "<group>"; };
-		8EC5479030D44583A165CCB1 /* AppCenterReactNativeAnalytics.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = AppCenterReactNativeAnalytics.xcodeproj; path = "../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics.xcodeproj"; sourceTree = "<group>"; };
 		A662377B85CF4657B17D11A3 /* NotoSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSans-SemiBold.ttf"; path = "../assets/fonts/NotoSans-SemiBold.ttf"; sourceTree = "<group>"; };
-		A9AD070147A647C8B3A46AE3 /* CodePush.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = CodePush.xcodeproj; path = "../node_modules/react-native-code-push/ios/CodePush.xcodeproj"; sourceTree = "<group>"; };
 		ADBDB91F1DFEBF0600ED6528 /* RCTBlob.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTBlob.xcodeproj; path = "../node_modules/react-native/Libraries/Blob/RCTBlob.xcodeproj"; sourceTree = "<group>"; };
 		B0698DB3FBCF3E4AADE90646 /* Pods-damogoStore-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStore-tvOS.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStore-tvOS/Pods-damogoStore-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
-		B47A2294561B46A2A76D8A7A /* RNFirebase.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RNFirebase.xcodeproj; path = "../node_modules/react-native-firebase/ios/RNFirebase.xcodeproj"; sourceTree = "<group>"; };
 		B67F7B2547E5FE1ECD2B0272 /* libPods-damogoStore-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoStore-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD8C2456763F80382EFF74E0 /* libPods-damogoStore-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoStore-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBED6B8CF774067EC2572923 /* Pods-damogoStore-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStore-tvOSTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStore-tvOSTests/Pods-damogoStore-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -476,16 +404,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				37C98D642423697800936538 /* JavaScriptCore.framework in Frameworks */,
-				F417D862220C3DB60090F6A4 /* libAppCenterReactNative.a in Frameworks */,
-				F417D863220C3DB60090F6A4 /* libAppCenterReactNativeAnalytics.a in Frameworks */,
-				F417D864220C3DB60090F6A4 /* libAppCenterReactNativeCrashes.a in Frameworks */,
-				F417D865220C3DB60090F6A4 /* libCodePush.a in Frameworks */,
 				F417D85D220C3DB60090F6A4 /* libFirebaseAuth.a in Frameworks */,
 				F417D85F220C3DB60090F6A4 /* libFirebaseCore.a in Frameworks */,
 				F417D861220C3DB60090F6A4 /* libFirebaseMessaging.a in Frameworks */,
-				F417D866220C3DB70090F6A4 /* libRNCamera.a in Frameworks */,
-				F417D82F220C3CB90090F6A4 /* libRNFirebase.a in Frameworks */,
-				F417D830220C3CB90090F6A4 /* libRNImagePicker.a in Frameworks */,
 				ADBDB9381DFEBF1600ED6528 /* libRCTBlob.a in Frameworks */,
 				5E9157361DD0AC6A00FF2AA8 /* libRCTAnimation.a in Frameworks */,
 				146834051AC3E58100842450 /* libReact.a in Frameworks */,
@@ -498,7 +419,6 @@
 				832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */,
 				00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */,
 				139FDEF61B0652A700C62182 /* libRCTWebSocket.a in Frameworks */,
-				32C8BF3CADF544D397DA8055 /* libz.tbd in Frameworks */,
 				E6D9BA9E4DF29C1DD35BE011 /* libPods-damogoStore.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -657,7 +577,6 @@
 				F417D85E220C3DB60090F6A4 /* libFirebaseCore.a */,
 				F417D860220C3DB60090F6A4 /* libFirebaseMessaging.a */,
 				2D16E6891FA4F8E400B85C8A /* libReact.a */,
-				5C6AE04997AD408F8FA80D4A /* libz.tbd */,
 				705C1481C320AAD620FF5437 /* libPods-damogoStore.a */,
 				BD8C2456763F80382EFF74E0 /* libPods-damogoStore-tvOS.a */,
 				B67F7B2547E5FE1ECD2B0272 /* libPods-damogoStore-tvOSTests.a */,
@@ -699,13 +618,6 @@
 				832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */,
 				00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */,
 				139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */,
-				5CA08CFF6C5342AAA688C813 /* RNCamera.xcodeproj */,
-				B47A2294561B46A2A76D8A7A /* RNFirebase.xcodeproj */,
-				2284FA2952B04AB690BD2AA0 /* RNImagePicker.xcodeproj */,
-				A9AD070147A647C8B3A46AE3 /* CodePush.xcodeproj */,
-				449A464E826E41939AAA16C2 /* AppCenterReactNative.xcodeproj */,
-				8EC5479030D44583A165CCB1 /* AppCenterReactNativeAnalytics.xcodeproj */,
-				3906C1464535449D88124AE9 /* AppCenterReactNativeCrashes.xcodeproj */,
 			);
 			name = Libraries;
 			sourceTree = "<group>";
@@ -785,63 +697,6 @@
 				24B66B262EFCD153CB66D6D9 /* Pods-damogoStoreTests.release.xcconfig */,
 			);
 			name = Pods;
-			sourceTree = "<group>";
-		};
-		F417D6A6220BF76B0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6AA220BF76B0090F6A4 /* libAppCenterReactNative.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6AB220BF76B0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6B0220BF76B0090F6A4 /* libCodePush.a */,
-				F417D6B2220BF76B0090F6A4 /* libCodePush.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6B3220BF76D0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6B7220BF76D0090F6A4 /* libRNImagePicker.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6B8220BF76D0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6BC220BF76D0090F6A4 /* libRNCamera.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6BD220BF76E0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6C1220BF76E0090F6A4 /* libAppCenterReactNativeAnalytics.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6C2220BF76F0090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6C6220BF76F0090F6A4 /* libRNFirebase.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		F417D6C7220BF7710090F6A4 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F417D6CB220BF7710090F6A4 /* libAppCenterReactNativeCrashes.a */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -976,22 +831,6 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = F417D6A6220BF76B0090F6A4 /* Products */;
-					ProjectRef = 449A464E826E41939AAA16C2 /* AppCenterReactNative.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6BD220BF76E0090F6A4 /* Products */;
-					ProjectRef = 8EC5479030D44583A165CCB1 /* AppCenterReactNativeAnalytics.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6C7220BF7710090F6A4 /* Products */;
-					ProjectRef = 3906C1464535449D88124AE9 /* AppCenterReactNativeCrashes.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6AB220BF76B0090F6A4 /* Products */;
-					ProjectRef = A9AD070147A647C8B3A46AE3 /* CodePush.xcodeproj */;
-				},
-				{
 					ProductGroup = 00C302A81ABCB8CE00DB3ED1 /* Products */;
 					ProjectRef = 00C302A71ABCB8CE00DB3ED1 /* RCTActionSheet.xcodeproj */;
 				},
@@ -1038,18 +877,6 @@
 				{
 					ProductGroup = 146834001AC3E56700842450 /* Products */;
 					ProjectRef = 146833FF1AC3E56700842450 /* React.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6B8220BF76D0090F6A4 /* Products */;
-					ProjectRef = 5CA08CFF6C5342AAA688C813 /* RNCamera.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6C2220BF76F0090F6A4 /* Products */;
-					ProjectRef = B47A2294561B46A2A76D8A7A /* RNFirebase.xcodeproj */;
-				},
-				{
-					ProductGroup = F417D6B3220BF76D0090F6A4 /* Products */;
-					ProjectRef = 2284FA2952B04AB690BD2AA0 /* RNImagePicker.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -1322,62 +1149,6 @@
 			remoteRef = ADBDB9261DFEBF0700ED6528 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		F417D6AA220BF76B0090F6A4 /* libAppCenterReactNative.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libAppCenterReactNative.a;
-			remoteRef = F417D6A9220BF76B0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6B0220BF76B0090F6A4 /* libCodePush.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCodePush.a;
-			remoteRef = F417D6AF220BF76B0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6B2220BF76B0090F6A4 /* libCodePush.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCodePush.a;
-			remoteRef = F417D6B1220BF76B0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6B7220BF76D0090F6A4 /* libRNImagePicker.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libRNImagePicker.a;
-			remoteRef = F417D6B6220BF76D0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6BC220BF76D0090F6A4 /* libRNCamera.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libRNCamera.a;
-			remoteRef = F417D6BB220BF76D0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6C1220BF76E0090F6A4 /* libAppCenterReactNativeAnalytics.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libAppCenterReactNativeAnalytics.a;
-			remoteRef = F417D6C0220BF76E0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6C6220BF76F0090F6A4 /* libRNFirebase.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libRNFirebase.a;
-			remoteRef = F417D6C5220BF76F0090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		F417D6CB220BF7710090F6A4 /* libAppCenterReactNativeCrashes.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libAppCenterReactNativeCrashes.a;
-			remoteRef = F417D6CA220BF7710090F6A4 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
 /* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -1615,25 +1386,12 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = damogoStoreTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1653,25 +1411,12 @@
 				COPY_PHASE_STRIP = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = damogoStoreTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1696,13 +1441,6 @@
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = damogoStore/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -1731,13 +1469,6 @@
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = damogoStore/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -1769,24 +1500,11 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = "damogoStore-tvOS/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1815,24 +1533,11 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = "damogoStore-tvOS/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1860,24 +1565,11 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = "damogoStore-tvOSTests/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1905,24 +1597,11 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
-					"$(SRCROOT)/../node_modules/react-native-firebase/ios/RNFirebase/**",
-					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
-					"$(SRCROOT)/../node_modules/react-native-code-push/ios/CodePush/**",
-					"$(SRCROOT)/../node_modules/appcenter/ios/AppCenterReactNative",
-					"$(SRCROOT)/../node_modules/appcenter-analytics/ios/AppCenterReactNativeAnalytics",
-					"$(SRCROOT)/../node_modules/appcenter-crashes/ios/AppCenterReactNativeCrashes",
 				);
 				INFOPLIST_FILE = "damogoStore-tvOSTests/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
