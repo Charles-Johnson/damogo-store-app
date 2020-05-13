@@ -372,7 +372,7 @@ export default class AllTemplates extends React.Component<Props, State> {
           title={Config.i18n('allTemplatesTitle')}
           addUnderHeader={this.renderUnderHeader()}
         />
-        <Covid19SafetyLink currentLocale={Config.lang} />
+        {this.isDonor && <Covid19SafetyLink currentLocale={Config.lang} />}
         <View style={[Styles.view.mainBody, styles.mainBody]}>
           <View style={Styles.view.outerListWrapper}>
             <View style={Styles.view.itemsListWrapper}>

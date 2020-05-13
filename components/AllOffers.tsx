@@ -512,7 +512,7 @@ export default class AllOffers extends React.Component<Props, State> {
           title={Config.i18n('drawerItemOffersTabs')}
           addUnderHeader={this.renderUnderHeader()}
         />
-        <Covid19SafetyLink currentLocale={Config.lang} />
+        {this.isDonor && <Covid19SafetyLink currentLocale={Config.lang} />}
         <ScrollView
           contentContainerStyle={{flexGrow: 1, width: fullWidth}}
           refreshControl={
