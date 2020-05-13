@@ -267,6 +267,9 @@ export type StringKey =
   | 'updateOptionalInstallButtonLabel'
   | 'updateOptionalUpdateMessage'
   | 'updateTitle'
+  | 'orDivider'
+  | 'contactCSviaWS'
+  | 'hereLink'
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
 
@@ -662,7 +665,11 @@ const lang: {
     updateOptionalInstallButtonLabel: 'Install',
     updateOptionalUpdateMessage:
       'An update is available. Would you like to install it?',
-    updateTitle: 'Update available'
+    updateTitle: 'Update available',
+    // Customer Support
+    orDivider: 'Or',
+    contactCSviaWS: 'WhatsApp our CS team by clicking',
+    hereLink: 'here'
   },
 
   ko: {
@@ -1008,7 +1015,11 @@ const lang: {
     updateOptionalInstallButtonLabel: 'Install',
     updateOptionalUpdateMessage:
       'An update is available. Would you like to install it?',
-    updateTitle: 'Update available'
+    updateTitle: 'Update available',
+    // Customer Support
+    orDivider: 'Or',
+    contactCSviaWS: 'Whatsapp tim kami dengan mengklik',
+    hereLink: 'tombol ini'
   },
   id: {
     now: 'Sekarang',
@@ -1380,7 +1391,11 @@ const lang: {
     updateOptionalInstallButtonLabel: 'Install',
     updateOptionalUpdateMessage:
       'Update baru ada nih. Install biar makin lancar ya?',
-    updateTitle: 'Update baru ditemukan'
+    updateTitle: 'Update baru ditemukan',
+    // Customer Support
+    orDivider: 'Atau',
+    contactCSviaWS: 'WhatsApp our CS team by clicking',
+    hereLink: 'here'
   }
 }
 
