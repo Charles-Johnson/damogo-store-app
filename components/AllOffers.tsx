@@ -27,6 +27,7 @@ import {displayScheduledTime} from './damogo-models/Store'
 // import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {isDateToday} from './utils/dateUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
+import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
 
 type Props = {
   navigation: Navigation<{}>
@@ -511,6 +512,7 @@ export default class AllOffers extends React.Component<Props, State> {
           title={Config.i18n('drawerItemOffersTabs')}
           addUnderHeader={this.renderUnderHeader()}
         />
+        <Covid19SafetyLink />
         <ScrollView
           contentContainerStyle={{flexGrow: 1, width: fullWidth}}
           refreshControl={

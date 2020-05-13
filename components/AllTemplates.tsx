@@ -20,6 +20,7 @@ import DGText from './damogo-ui/DGText'
 import {Navigation} from './Login'
 import {Template, ProductType} from './damogo-models/Template'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
+import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
 
 type Props = {
   navigation: Navigation<{}>
@@ -371,6 +372,7 @@ export default class AllTemplates extends React.Component<Props, State> {
           title={Config.i18n('allTemplatesTitle')}
           addUnderHeader={this.renderUnderHeader()}
         />
+        <Covid19SafetyLink />
         <View style={[Styles.view.mainBody, styles.mainBody]}>
           <View style={Styles.view.outerListWrapper}>
             <View style={Styles.view.itemsListWrapper}>
