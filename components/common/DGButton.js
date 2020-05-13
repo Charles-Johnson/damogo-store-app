@@ -3,6 +3,7 @@ import {TouchableOpacity, Text, StyleSheet} from 'react-native'
 
 // import Config from './Config';
 import Styles from './Styles'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 export default class DGButton extends React.Component {
   render() {
@@ -33,6 +34,6 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: Styles.fonts.mainFontBold,
     color: Styles.colors.buttonTextColor,
-    fontSize: 16
+    fontSize: scaledSize(16, {maxDiff: 3})
   }
 })

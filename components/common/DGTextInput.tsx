@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     width: '100%',
     // width: 200,
     // borderRadius: 5,
-    padding: scaledSize(7, {maxDiff: 2})
+    padding: scaledSize(7, {maxDiff: 2}),
+    paddingVertical: scaledSize(7)
   }
 })
