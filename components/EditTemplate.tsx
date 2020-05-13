@@ -586,32 +586,20 @@ export default class EditTemplate extends React.Component<Props, State> {
   //         Config.log(1, "EditTemplate: datePressed: Cannot open time picker:", message);
   //     }
   // }
-
+  isSelectInput = () => {
+    return (
+      this.unit_value === 'NONE' ||
+      (this.unit_value !== 'custom' &&
+        this.unitOptions.hasOwnProperty(this.unit_value))
+    )
+  }
   renderPickerItems() {
     Config.log(
       3,
       'EditTemplate: renderPickerItems. this.unitOptions:',
       this.unitOptions
     )
-    if (
-      this.unit_value === 'NONE' ||
-      (this.unit_value !== 'custom' &&
-        this.unitOptions.hasOwnProperty(this.unit_value))
-    ) {
-      // let allUnits = [];
-      // for (thisKey in this.unitOptions) { allUnits.push(<Picker.Item label={this.unitOptions[thisKey]} value={thisKey} key={thisKey} />) }
-      // return (
-      //     <Picker
-      //         selectedValue={this.unit_value}
-      //         style={styles.inputPicker}
-      //         onValueChange={(itemValue, itemIndex) => {
-      //             this.unit_value = itemValue;
-      //             this.setState({ refreshToggle: !this.state.refreshToggle, });
-      //         }}>
-      //         {allUnits}
-      //     </Picker>
-      // );
-
+    if (this.isSelectInput()) {
       let allUnits = []
       for (const thisKey in this.unitOptions) {
         allUnits.push({
@@ -650,11 +638,8 @@ export default class EditTemplate extends React.Component<Props, State> {
         // <View style={[Styles.view.textInputWrapper, this.unitCustomBackground]}>
         <DGTextInput
           ref={this.unit_custom_text}
-          style={[
-            Styles.text.textInput,
-            styles.inputName,
-            {fontSize: scaledSize(16)}
-          ]}
+          styleWrapper={styles.dgTextInputWrapper}
+          style={[Styles.text.textInput, styles.dgTextInputStyle]}
           // label="Portion Name"
           placeholder={Config.i18n('editTemplatesCustomPlaceholder')}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
@@ -693,6 +678,7 @@ export default class EditTemplate extends React.Component<Props, State> {
             Styles.view.textInputWrapper,
             styles.inputPickerWrapper,
             this.unitCustomBackground
+            // !this.isSelectInput() && {borderWidth: 0}
           ]}>
           {this.renderPickerItems()}
         </View>
@@ -733,12 +719,6 @@ export default class EditTemplate extends React.Component<Props, State> {
             this.name === ''
               ? Config.i18n('editTemplatesTitleNew')
               : Config.i18n('editTemplatesTitleEdit')
-            // + " - "
-            // + " "
-            // + ((this.type === 'P')
-            //     ? Config.i18n("editTemplatesTitlePortion")
-            //     : Config.i18n("editTemplatesTitleItem")
-            // )
           }
           right={
             this.id
@@ -1022,6 +1002,14 @@ const styles = StyleSheet.create({
   },
   inputNameWrapper: {
     marginBottom: 5
+  },
+  dgTextInputWrapper: {
+    borderWidth: 0,
+    margin: 0
+  },
+  dgTextInputStyle: {
+    fontSize: scaledSize(16),
+    width: 299 //its wrapper has 1 pixel border so 300 -1 = 299
   },
   inputName: {
     width: 300
