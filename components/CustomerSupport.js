@@ -5,15 +5,14 @@ import {
   Text,
   TouchableOpacity,
   Linking,
-  StyleSheet,
-  Image,
-  Platform
+  StyleSheet
 } from 'react-native'
 
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGTextStore'
+import {scaledSize} from './damogo-ui/sizeUtils'
 
 export default class CustomerSupport extends React.Component {
   static navigationOptions = {header: null}
@@ -56,22 +55,22 @@ export default class CustomerSupport extends React.Component {
             <DGText style={styles.text}>
               {Config.i18n('customerServiceText')}
             </DGText>
-            <TouchableOpacity
-              style={styles.mailLink}
-              onPress={this.mailPressed}>
-              <Text style={styles.mailText}>
-                {Config.customerServiceEmail}!
-              </Text>
-            </TouchableOpacity>
-            <View>
-              <View style={{flexDirection: 'row'}}>
-                <Image
-                  source={Config.images.whatsappIcon}
-                  style={styles.imageStyle}
-                />
-                <DGText> WhatsApp our CS team by clicking </DGText>
+            <View style={{alignItems: 'center'}}>
+              <TouchableOpacity
+                style={styles.mailLink}
+                onPress={this.mailPressed}>
+                <Text style={styles.mailText}>
+                  {Config.customerServiceEmail}!
+                </Text>
+              </TouchableOpacity>
+              <DGText style={styles.orStyle}>{Config.i18n('orDivider')}</DGText>
+              <View style={styles.whatsappMeWrapper}>
+                <DGText style={styles.itemIconText}>{'\uf232'}</DGText>
+                <DGText> {Config.i18n('contactCSviaWS')} </DGText>
                 <TouchableOpacity onPress={this.whatsAppMe}>
-                  <DGText style={styles.linkStyle}>here</DGText>
+                  <DGText style={styles.linkStyle}>
+                    {Config.i18n('hereLink')}
+                  </DGText>
                 </TouchableOpacity>
               </View>
             </View>
@@ -90,7 +89,7 @@ const styles = StyleSheet.create({
     fontSize: 20
   },
   mailLink: {
-    margin: 20
+    marginTop: 15
   },
   mailText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -102,5 +101,14 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     color: Styles.colors.medBlue2
   },
-  imageStyle: {width: 20, height: 20, alignItems: 'center'}
+  itemIconText: {
+    fontFamily: Styles.fonts.awesomeBrands,
+    fontSize: 20,
+    color: Styles.colors.medBlue2
+  },
+  orStyle: {
+    fontSize: 20,
+    marginVertical: scaledSize(20, {maxDiff: 5})
+  },
+  whatsappMeWrapper: {flexDirection: 'row', alignItems: 'center'}
 })
