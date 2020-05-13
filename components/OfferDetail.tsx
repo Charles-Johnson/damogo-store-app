@@ -430,17 +430,19 @@ export default class OfferDetail extends React.Component<Props, State> {
                 <Text style={styles.itemStandardText}>{offer_date}</Text>
               </View>
             </View>
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerSellByDate')}:
-                </Text>
+            {!this.isDonor && (
+              <View style={styles.itemSectionWrapper}>
+                <View style={styles.itemSectionTitleWrapper}>
+                  <Text style={styles.sectionTitleText}>
+                    {Config.i18n('offerSellByDate')}:
+                  </Text>
+                </View>
+                <View
+                  style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
+                  {this.renderSellByDate(sell_by_date)}
+                </View>
               </View>
-              <View
-                style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
-                {this.renderSellByDate(sell_by_date)}
-              </View>
-            </View>
+            )}
             <View style={styles.itemSectionWrapper}>
               <View style={styles.itemSectionTitleWrapper}>
                 <Text style={styles.sectionTitleText}>
