@@ -264,7 +264,6 @@ export default class StoreLogin extends React.Component<Props, State> {
               <DGTextInput
                 style={styles.inputPass}
                 styleWrapper={{marginVertical: 10}}
-                // label="Portion Name"
                 placeholder={Config.i18n('placeholderPassword')}
                 placeholderTextColor={Styles.colors.textInputPlaceholder}
                 underlineColorAndroid="transparent"
@@ -331,7 +330,6 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   logoImg: {
-    // height: 100,
     height: (fullWidth / 10) * 6.5,
     width: (fullWidth / 10) * 6.5,
     marginBottom: 10
@@ -351,7 +349,6 @@ const styles = StyleSheet.create({
   privacyLink: {
     color: Styles.colors.medBlue1,
     fontSize: 14,
-    // marginHorizontal: 50,
     textAlign: 'center'
   },
   privacyWrapper: {
@@ -361,22 +358,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap'
     // width: 300
   },
-
-  // logoText: {
-  //     fontFamily: Styles.fonts.mainFontRegular,
-  //     color: Styles.colors.darkGrey,
-  //     fontSize: 16,
-  // },
-  // loginSection: {
-
-  // },
-  // textInputs: {
-  //     backgroundColor: "white",
-  //     width: 250,
-  // },
-  // marginForInput: {
-  //     marginTop: 50
-  // },
   loginButton: {
     marginTop: scaledSize(20),
     width: 200,
@@ -385,16 +366,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 5,
     backgroundColor: Styles.colors.buttonBackground
-    // borderWidth: 1, borderColor: "black",
-  },
-  loginButtonText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.buttonTextColor,
-    fontSize: scaledSize(16, {maxDiff: 4})
   },
   privacyText: {
     fontSize: scaledSize(14, {maxDiff: 2}),
-    // marginHorizontal: 50,
     textAlign: 'center'
   }
 })
