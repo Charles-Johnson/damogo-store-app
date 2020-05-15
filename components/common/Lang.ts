@@ -82,6 +82,7 @@ export type StringKey =
   | 'drawerItemCloseAll'
   | 'drawerItemSignOut'
   | 'drawerSNSTitle'
+  | 'becomeUser'
   // All Offers
   | 'offersNoUnsoldToday'
   | 'alertEditConfirmTitle'
@@ -424,6 +425,7 @@ const lang: {
     drawerItemCloseAll: 'Sold Out',
     drawerItemSignOut: 'Sign Out',
     drawerSNSTitle: 'Find us also on...',
+    becomeUser: 'Become a user',
     // All Offers
     offersNoUnsoldToday: 'Make more money by uploading excess food now!',
     alertEditConfirmTitle: 'Confirm Quantity',
@@ -787,6 +789,7 @@ const lang: {
     drawerItemCloseAll: 'Sold Out',
     drawerItemSignOut: '로그아웃',
     drawerSNSTitle: '팔로우하러 가기:',
+    becomeUser: 'Become a user',
     // All Offers
     offersNoUnsoldToday:
       '소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!',
@@ -1151,6 +1154,7 @@ const lang: {
     drawerItemCloseAll: 'Semua terjual',
     drawerItemSignOut: 'Keluar',
     drawerSNSTitle: 'Intip kami di',
+    becomeUser: 'Jadi pengguna\napp kami yuk',
     // All Offers
     offersNoUnsoldToday: 'Bantu sesama dengan upload makanan kamu yuk!',
     alertEditConfirmTitle: 'Konfirmasi jumlah item',
