@@ -4,7 +4,7 @@ const AppView = () => {
   return (
     <SafeAreaView>
       <View>
-        <Text style={{fontSize: 30, margin: 30}}>I am View</Text>
+        <Text style={{fontSize: 30, margin: 30}}>Welcome to RN </Text>
       </View>
     </SafeAreaView>
   )
