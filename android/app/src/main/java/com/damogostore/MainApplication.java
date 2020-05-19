@@ -10,15 +10,16 @@ import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
 
 import com.microsoft.codepush.react.CodePush;  // For react-native-code-push
+import io.invertase.firebase.RNFirebasePackage;
+import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
+import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
+import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
+
 // import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
 // import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
 // import com.microsoft.appcenter.reactnative.appcenter.AppCenterReactNativePackage;
 // import com.imagepicker.ImagePickerPackage;
 // import org.reactnative.camera.RNCameraPackage;
-// import io.invertase.firebase.RNFirebasePackage;
-// import io.invertase.firebase.auth.RNFirebaseAuthPackage;
-// import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;
-// import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
 
 
 import java.util.Arrays;
@@ -45,6 +46,10 @@ public class MainApplication extends Application implements ReactApplication {
          List<ReactPackage> packages = new PackageList(this).getPackages();
          // Packages that cannot be autolinked yet can be added manually here, for example:
          // packages.add(new MyReactNativePackage());
+
+          packages.add(new RNFirebaseMessagingPackage());
+          packages.add(new RNFirebaseAuthPackage());
+          packages.add(new RNFirebaseNotificationsPackage());
          
             // new MainReactPackage(),
             // new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
