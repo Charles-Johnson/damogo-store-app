@@ -1,5 +1,6 @@
 import {AppRegistry} from 'react-native'
-import AppView from './AppView'
+import App from './components/App'
+import {name as appName} from './app.json'
 
 import codePush from 'react-native-code-push'
 
@@ -23,6 +24,6 @@ const codePushOptions = {
   mandatoryInstallMode: codePush.InstallMode.IMMEDIATE // Default is codePush.InstallMode.IMMEDIATE
 }
 
-let myApp = codePush(codePushOptions)(AppView)
+let myApp = codePush(codePushOptions)(App)
 
-AppRegistry.registerComponent('damogoStore', () => myApp)
+AppRegistry.registerComponent(appName, () => myApp)
