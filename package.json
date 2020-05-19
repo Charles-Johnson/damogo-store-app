@@ -7,7 +7,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@react-native-community/datetimepicker": "^2.4.0",
+    "@react-native-community/datetimepicker": "^2.2.1",
     "@types/react-native": "^0.61.23",
     "appcenter": "2.6.1",
     "appcenter-analytics": "2.6.1",

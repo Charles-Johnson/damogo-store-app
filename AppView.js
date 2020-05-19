@@ -7,6 +7,7 @@ import {
 } from 'react-navigation' // Version can be specified in package.json
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
+import DateTimePickerIntl from './components/common/DateTimePickerIntl'
 
 class HomeScreen extends React.Component {
   render() {
