@@ -5,13 +5,20 @@ import {
   StackActions,
   NavigationActions
 } from 'react-navigation' // Version can be specified in package.json
-// import Config from './components/common/Config'
+import Config from './components/common/Config'
+import Styles from './components/common/Styles'
 
 class HomeScreen extends React.Component {
   render() {
-    // Config.log('yo')
+    Config.log(5, 'Hey')
     return (
-      <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: Styles.colors.backgroundWhite
+        }}>
         <Text>Welcome to Home Screen</Text>
         <Button
           title="Go to Details"
