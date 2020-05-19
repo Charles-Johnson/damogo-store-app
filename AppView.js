@@ -7,7 +7,6 @@ import {
 } from 'react-navigation' // Version can be specified in package.json
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
-import Login from './components/Login'
 
 class HomeScreen extends React.Component {
   render() {
