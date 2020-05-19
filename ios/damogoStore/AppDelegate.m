@@ -6,10 +6,10 @@
  */
 
 #import "AppDelegate.h"
-#import <CodePush/CodePush.h>
-// #import <AppCenterReactNativeCrashes/AppCenterReactNativeCrashes.h>
-// #import <AppCenterReactNativeAnalytics/AppCenterReactNativeAnalytics.h>
-// #import <AppCenterReactNative/AppCenterReactNative.h>
+#import <CodePush/CodePush.h> //for react-native-code-push
+#import <AppCenterReactNative.h> //for appcenter
+#import <AppCenterReactNativeAnalytics.h> //for appcenter-analytics
+#import <AppCenterReactNativeCrashes.h> //for appcenter-crashes
 
 
 #import <React/RCTBridge.h>
@@ -36,6 +36,11 @@
 //   [RNFirebaseNotifications configure];
 
 // //   [AppCenterReactNative register];  // Initialize AppCenter 
+
+  // for appcenter
+  [AppCenterReactNative register];
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
