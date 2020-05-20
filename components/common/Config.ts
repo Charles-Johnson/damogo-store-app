@@ -153,7 +153,7 @@ class Config {
           if (asyncKey === 'lang') {
             this[asyncKey] = results[i][1] as SupportedLanguage
           } else {
-            this[asyncKey] = results[i][1]
+            this[asyncKey] = results[i][1] || ''
           }
         } else {
           this[asyncKey] = undefined
