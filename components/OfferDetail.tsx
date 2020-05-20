@@ -24,6 +24,7 @@ import {OfferItem} from './damogo-models/OfferItem'
 import {Unit} from './common/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
+import {toStr} from './utils/stringUtils'
 
 type Props = {
   navigation: Navigation<{
@@ -225,15 +226,9 @@ export default class OfferDetail extends React.Component<Props, State> {
       orderQtyAndPrice = (
         <DGText style={styles.lowerBodyQtyAndPrice}>
           {Config.i18n('offerQtyAndPrice', [
-            offer_qty.toString(),
-            Config.i18n('currencyFormat', [
-              currencSymbol,
-              sale_price.toString()
-            ]),
-            Config.i18n('currencyFormat', [
-              currencSymbol,
-              total_price.toString()
-            ])
+            toStr(offer_qty),
+            Config.i18n('currencyFormat', [currencSymbol, toStr(sale_price)]),
+            Config.i18n('currencyFormat', [currencSymbol, toStr(total_price)])
           ])}
         </DGText>
       )
@@ -384,7 +379,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                         ]}>
                         {Config.i18n('currencyFormat', [
                           currencySymbol,
-                          original_price.toString()
+                          toStr(original_price)
                         ])}
                       </Text>
                     </View>
@@ -412,7 +407,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   <Text style={styles.itemPriceSale}>
                     {Config.i18n('currencyFormat', [
                       currencySymbol,
-                      this_price.toString()
+                      toStr(this_price)
                     ])}
                   </Text>
                 )}
