@@ -456,8 +456,8 @@ export default class EditTemplate extends React.Component<Props, State> {
         // product_unit: (this.unit_value === "custom") ? this.unit_custom_val : this.unit_value,
         // product_unit: (this.unit_value !== "NONE" && this.unit_value !== "") ? this.unit_value : Object.keys(this.unitOptions)[0],  // If never assigned a value, just take the first one in the list.
         product_unit: this.unit_value === 'NONE' ? '' : this.unit_value, // If never assigned a value, just take the first one in the list.
-        original_price: Number(this.original_price),
-        sale_price: Number(this.sale_price),
+        original_price: this.isDonor ? 0 : Number(this.original_price),
+        sale_price: this.isDonor ? 0 : Number(this.sale_price),
         discount: this.isDonor ? 100 : Number(this.discount),
         pickup_start_time: this.pickup_start_time,
         pickup_end_time: this.pickup_end_time,

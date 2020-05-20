@@ -28,6 +28,7 @@ import {displayScheduledTime} from './damogo-models/Store'
 import {isDateToday} from './utils/dateUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
 import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
+import {toStr} from './damogo-models/utils'
 
 type Props = {
   navigation: Navigation<{}>
@@ -154,7 +155,7 @@ export default class AllOffers extends React.Component<Props, State> {
     Alert.alert(
       Config.i18n('alertEditConfirmTitle'),
       Config.i18n('alertEditConfirmText', [
-        inNewNum.toString(),
+        toStr(inNewNum),
         inItem.product_name
       ]),
       [
@@ -362,7 +363,7 @@ export default class AllOffers extends React.Component<Props, State> {
             style={[Styles.view.itemsList, Styles.view.dropShadow]}
             data={listArr}
             renderItem={item => this.renderListItem(item)}
-            keyExtractor={(item, index) => index.toString()}
+            keyExtractor={(item, index) => toStr(index)}
             extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
             ItemSeparatorComponent={({highlighted}) => (
               <View
@@ -454,13 +455,13 @@ export default class AllOffers extends React.Component<Props, State> {
                     <DGText style={styles.itemTextOriginalPrice}>
                       {Config.i18n('currencyFormat', [
                         currencySymbol,
-                        thisItem.item.original_price.toString()
+                        toStr(thisItem.item.original_price)
                       ])}
                     </DGText>
                     <DGText style={styles.itemTextSalePrice}>
                       {Config.i18n('currencyFormat', [
                         currencySymbol,
-                        thisItem.item.sale_price.toString()
+                        toStr(thisItem.item.sale_price)
                       ])}
                     </DGText>
                     <DGText style={styles.itemTextDiscount}>
