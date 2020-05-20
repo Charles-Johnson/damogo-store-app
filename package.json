@@ -7,6 +7,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@react-native-community/async-storage": "^1.10.3",
     "@react-native-community/datetimepicker": "^2.2.1",
     "@types/react-native": "^0.61.23",
     "appcenter": "2.6.1",
