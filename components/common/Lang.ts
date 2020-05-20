@@ -1021,8 +1021,8 @@ const lang: {
     updateTitle: 'Update available',
     // Customer Support
     orDivider: 'Or',
-    contactCSviaWS: 'Whatsapp tim kami dengan mengklik',
-    hereLink: 'tombol ini'
+    contactCSviaWS: 'WhatsApp our CS team by clicking',
+    hereLink: 'here'
   },
   id: {
     now: 'Sekarang',
@@ -1398,8 +1398,8 @@ const lang: {
     updateTitle: 'Update baru ditemukan',
     // Customer Support
     orDivider: 'Atau',
-    contactCSviaWS: 'WhatsApp our CS team by clicking',
-    hereLink: 'here'
+    contactCSviaWS: 'Whatsapp tim kami dengan mengklik',
+    hereLink: 'tombol ini'
   }
 }
 
