@@ -26,6 +26,7 @@ export type DrawerIconKeys =
   | 'CustomerSupport'
   | 'HowToUse'
   | 'TermsConditions'
+  | 'BecomeUser'
   | 'PrivacyPolicy'
   // | 'CloseAll'
   | 'SignOut'
@@ -55,6 +56,7 @@ export default class SideDrawer extends React.Component<Props> {
     HowToUse: '\uf51c',
     // Faq: '\uf059',
     TermsConditions: '\uf058',
+    BecomeUser: '\uf007',
     PrivacyPolicy: '\uf3ed',
     // CloseAll: Config.images.closeAllIcon,
     SignOut: '\uf2f5'
@@ -215,6 +217,21 @@ export default class SideDrawer extends React.Component<Props> {
                 </View>
                 <DGText style={styles.drawerItemText}>
                   {Config.i18n('drawerItemTermsConditions')}
+                </DGText>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.drawerItemWrapper}
+                onPress={() => {
+                  this.gotoLink('https://bit.ly/damogo_app')
+                }}>
+                <View style={styles.drawerItemIconWrapper}>
+                  <DGText style={styles.drawerItemIconText}>
+                    {' '}
+                    {this.drawerIcons.BecomeUser}
+                  </DGText>
+                </View>
+                <DGText style={styles.drawerItemText}>
+                  {Config.i18n('becomeUser')}
                 </DGText>
               </TouchableOpacity>
               {/* {this.renderDrawerItem('CloseAll')} */}
