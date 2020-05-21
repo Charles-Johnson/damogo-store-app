@@ -20,7 +20,6 @@ DerivedData
 *.hmap
 *.ipa
 *.xcuserstate
-project.xcworkspace
 
 # Android/IntelliJ
 #
@@ -32,7 +31,7 @@ local.properties
 
 # node.js
 #
-node_modules/*
+/node_modules
 !node_modules/react-native
 node_modules/react-native/*
 !node_modules/react-native/React/
@@ -48,6 +47,7 @@ yarn-error.log
 buck-out/
 \.buckd/
 *.keystore
+!debug.keystore
 
 # fastlane
 #

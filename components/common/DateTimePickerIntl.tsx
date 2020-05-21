@@ -3,13 +3,21 @@ import DateTimePicker, {
 } from 'react-native-modal-datetime-picker'
 import React from 'react'
 import Config from './Config'
+import {
+  IOSNativeProps,
+  AndroidNativeProps
+} from '@react-native-community/datetimepicker'
 
-const DateTimePickerIntl = (
-  props: DateTimePickerProps & {mode: 'date' | 'time'}
-) => {
+type Props = DateTimePickerProps &
+  Omit<IOSNativeProps, 'value' | 'mode'> &
+  Omit<AndroidNativeProps, 'value' | 'mode'> & {mode: 'date' | 'time'}
+
+const DateTimePickerIntl = (props: Props) => {
   return (
     <DateTimePicker
-      titleIOS={Config.i18n(props.mode === 'date' ? 'pickADate' : 'pickATime')}
+      headerTextIOS={Config.i18n(
+        props.mode === 'date' ? 'pickADate' : 'pickATime'
+      )}
       confirmTextIOS={Config.i18n('datePickerConfirm')}
       cancelTextIOS={Config.i18n('alertCancel')}
       locale={Config.lang || 'id'}

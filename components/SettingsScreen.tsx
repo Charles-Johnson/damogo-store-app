@@ -376,7 +376,11 @@ export default class SettingScreen extends React.Component<Props, State> {
                         (hour < 10 ? '0' + hour : hour) +
                           ':' +
                           (minute < 10 ? '0' + minute : minute)
-                      ) // Format as two digit hour and minutes.)
+                      ).then(() => {
+                        this.setState({
+                          toggleRefresh: !this.state.toggleRefresh
+                        })
+                      }) // Format as two digit hour and minutes.)
                       this.setState({pickupEndTimePicker: false})
                     }}
                     onCancel={() => {
