@@ -28,6 +28,7 @@ import {Unit} from './common/Lang'
 import DateTimePickerIntl from './common/DateTimePickerIntl'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {scaledSize} from './damogo-ui/sizeUtils'
+import {toStr} from './utils/stringUtils'
 
 type NewOrExistingTemplate = {product_type: ProductType} | Template
 
@@ -238,6 +239,12 @@ export default class EditTemplate extends React.Component<Props, State> {
         )
       } else {
         this.changesMade = true
+        //after upgrading RN to 60+, we are getting fileName as null in ios and API is failing
+        if (!response.fileName) {
+          response.fileName = toStr(response.uri)
+            .split('/')
+            .pop()
+        }
         // All went well -- the user chose or took a pic
         // const source = { uri: response.uri };
 
