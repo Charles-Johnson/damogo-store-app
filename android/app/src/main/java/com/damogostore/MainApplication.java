@@ -15,13 +15,6 @@ import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-fi
 import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
 import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
 
-// import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
-// import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
-// import com.microsoft.appcenter.reactnative.appcenter.AppCenterReactNativePackage;
-// import com.imagepicker.ImagePickerPackage;
-// import org.reactnative.camera.RNCameraPackage;
-
-
 import java.util.Arrays;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -50,20 +43,6 @@ public class MainApplication extends Application implements ReactApplication {
           packages.add(new RNFirebaseMessagingPackage());
           packages.add(new RNFirebaseAuthPackage());
           packages.add(new RNFirebaseNotificationsPackage());
-         
-            // new MainReactPackage(),
-            // new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
-            // new AppCenterReactNativeAnalyticsPackage(MainApplication.this, getResources().getString(R.string.appCenterAnalytics_whenToEnableAnalytics)),
-            // new AppCenterReactNativePackage(MainApplication.this),
-            // // new CodePush(getResources().getString(R.string.reactNativeCodePush_androidDeploymentKey), getApplicationContext(), BuildConfig.DEBUG),
-            // new CodePush("tox5BwpTGtqtaZ4EkivW8RGvb0kBS1hlRE4z4", getApplicationContext(), BuildConfig.DEBUG),  // For react-native-code-push - Production
-            // // new CodePush("gYKkUkZcEa47qrr9n64N2DTgs74YBk2g04EGV", getApplicationContext(), BuildConfig.DEBUG),  // For react-native-code-push - Staging
-            // new ImagePickerPackage(),
-            // new RNCameraPackage(),
-            // new RNFirebasePackage(),
-            // new RNFirebaseAuthPackage(),
-            // new RNFirebaseMessagingPackage(),
-            // new RNFirebaseNotificationsPackage()  // For react-native-firebase. (Notifications)
 
          return packages;
        }

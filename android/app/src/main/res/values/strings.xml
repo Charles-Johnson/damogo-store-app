@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">DamoGO Partner</string>
-    <!-- <string moduleConfig="true" name="reactNativeCodePush_androidDeploymentKey">tox5BwpTGtqtaZ4EkivW8RGvb0kBS1hlRE4z4</string> -->
     <string moduleConfig="true" name="CodePushDeploymentKey" translatable="false">tox5BwpTGtqtaZ4EkivW8RGvb0kBS1hlRE4z4</string>
     <string name="appCenterAnalytics_whenToEnableAnalytics" moduleConfig="true">ALWAYS_SEND</string>
     <string name="appCenterCrashes_whenToSendCrashes" moduleConfig="true">ALWAYS_SEND</string>
