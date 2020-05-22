@@ -72,3 +72,6 @@
 
 -keep class io.invertase.firebase.** { *; }
 -dontwarn io.invertase.firebase.**
+
+# for react-native-svg
+-keep public class com.horcrux.svg.** {*;}
