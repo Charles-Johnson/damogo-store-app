@@ -717,7 +717,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 48;
+				CURRENT_PROJECT_VERSION = 50;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = "$(inherited)";
@@ -744,7 +744,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 48;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = "$(inherited)";
 				INFOPLIST_FILE = damogoStore/Info.plist;
