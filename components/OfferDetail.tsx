@@ -184,9 +184,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
   renderSellByDate = (dateTimeString: string) => {
     const dateObj = new Date(dateTimeString.replace(' ', 'T') + 'Z')
-    const fullDateString = Config.getStandardDate(dateObj)
-
-    return <Text style={styles.itemStandardText}>{fullDateString}</Text>
+    return Config.getStandardDate(dateObj)
   }
 
   render() {
@@ -213,7 +211,8 @@ export default class OfferDetail extends React.Component<Props, State> {
       offer_date,
       sell_by_date,
       pickup_end_time,
-      pickup_start_time
+      pickup_start_time,
+      receipt_code
     } = this.offerItem()
     let this_price = sale_price
 
@@ -290,20 +289,6 @@ export default class OfferDetail extends React.Component<Props, State> {
         </View>
       )
 
-      status_section = (
-        <View style={styles.statusWrapper}>
-          <Text style={styles.itemStandardText}>
-            {offer_state === 'R'
-              ? Config.i18n('offerDetailReserved')
-              : Config.i18n('offerDetailSold')}
-            : {sold_datetime}
-          </Text>
-          <Text style={styles.itemStandardText}>
-            {Config.i18n('offerDetailPickedUp')}: {pickedup_datetime}
-          </Text>
-        </View>
-      )
-
       if (offer_state === 'S' || offer_state === 'R') {
         button_section = (
           <View style={styles.buttonWrapper}>
@@ -335,7 +320,44 @@ export default class OfferDetail extends React.Component<Props, State> {
     const fullWidth = Dimensions.get('window').width //full width
     const currencySymbol = getCurrencySymbol()
     const unitText = Config.i18nUnit(unit as Unit)
-
+    const information: ({title: string; value: string})[] = [
+      {title: Config.i18n('offerDate'), value: offer_date},
+      ...(this.isDonor
+        ? []
+        : [
+            {
+              title: Config.i18n('offerSellByDate'),
+              value: this.renderSellByDate(sell_by_date)
+            },
+            {
+              title: Config.i18n('offerDetailPickUp'),
+              value:
+                pickup_start_time.display() +
+                Config.i18n('timeIntervalSeparator') +
+                pickup_end_time.display()
+            }
+          ]),
+      {title: Config.i18n('receiptCode'), value: receipt_code},
+      ...(sold_datetime
+        ? [
+            {
+              title:
+                offer_state === 'R'
+                  ? Config.i18n('offerDetailReserved')
+                  : Config.i18n('offerDetailSold'),
+              value: sold_datetime
+            }
+          ]
+        : []),
+      ...(pickedup_datetime
+        ? [
+            {
+              title: Config.i18n('offerDetailPickedUp'),
+              value: pickedup_datetime
+            }
+          ]
+        : [])
+    ]
     return (
       <View style={Styles.view.mainContainer}>
         <Header
@@ -414,44 +436,9 @@ export default class OfferDetail extends React.Component<Props, State> {
               </View>
             </View>
             {!this.isDonor && orderQtyAndPrice}
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDate')}:
-                </Text>
-              </View>
-              <View
-                style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
-                <Text style={styles.itemStandardText}>{offer_date}</Text>
-              </View>
-            </View>
-            {!this.isDonor && (
-              <View style={styles.itemSectionWrapper}>
-                <View style={styles.itemSectionTitleWrapper}>
-                  <Text style={styles.sectionTitleText}>
-                    {Config.i18n('offerSellByDate')}:
-                  </Text>
-                </View>
-                <View
-                  style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
-                  {this.renderSellByDate(sell_by_date)}
-                </View>
-              </View>
-            )}
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDetailPickUp')}:
-                </Text>
-              </View>
-              <Text style={styles.itemStandardText}>
-                {this.isDonor
-                  ? '-'
-                  : pickup_start_time.display() +
-                    Config.i18n('timeIntervalSeparator') +
-                    pickup_end_time.display()}
-              </Text>
-            </View>
+            {information.map(info => (
+              <Information {...info} />
+            ))}
             {customer_section}
             {status_section}
             {button_section}
@@ -463,6 +450,15 @@ export default class OfferDetail extends React.Component<Props, State> {
     )
   }
 }
+
+const Information = (props: {title: string; value: string}) => (
+  <View style={styles.itemSectionWrapper}>
+    <View style={styles.itemSectionTitleWrapper}>
+      <Text style={styles.sectionTitleText}>{props.title}:</Text>
+    </View>
+    <Text style={styles.itemStandardText}>{props.value}</Text>
+  </View>
+)
 
 const styles = StyleSheet.create({
   headerText: {},

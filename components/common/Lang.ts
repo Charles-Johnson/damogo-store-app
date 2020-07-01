@@ -271,6 +271,7 @@ export type StringKey =
   | 'orDivider'
   | 'contactCSviaWS'
   | 'hereLink'
+  | 'receiptCode'
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
 
@@ -671,7 +672,8 @@ const lang: {
     // Customer Support
     orDivider: 'Or',
     contactCSviaWS: 'WhatsApp our CS team by clicking',
-    hereLink: 'here'
+    hereLink: 'here',
+    receiptCode: 'Receipt Code'
   },
 
   ko: {
@@ -1022,7 +1024,8 @@ const lang: {
     // Customer Support
     orDivider: 'Or',
     contactCSviaWS: 'WhatsApp our CS team by clicking',
-    hereLink: 'here'
+    hereLink: 'here',
+    receiptCode: '영수증번호'
   },
   id: {
     now: 'Sekarang',
@@ -1399,7 +1402,8 @@ const lang: {
     // Customer Support
     orDivider: 'Atau',
     contactCSviaWS: 'Whatsapp tim kami dengan mengklik',
-    hereLink: 'tombol ini'
+    hereLink: 'tombol ini',
+    receiptCode: 'Kode penerimaan'
   }
 }
 
