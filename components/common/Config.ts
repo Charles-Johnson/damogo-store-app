@@ -24,7 +24,8 @@ const emptyOfferItems = () => ({
   R: [],
   U: [],
   P: [],
-  C: []
+  C: [],
+  W: []
 })
 
 class Config {

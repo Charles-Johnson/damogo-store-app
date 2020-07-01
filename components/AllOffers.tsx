@@ -45,13 +45,15 @@ type State = {
   showDatePicker?: boolean
 }
 
+export type ViewableOfferStates = Exclude<OfferState, 'C' | 'W'>
+
 // Need to use Dimensions for the ScrollView crappiness.
 const fullWidth = Dimensions.get('window').width //full width
 
 export default class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
   isDonor: boolean
-  offerFilters: Exclude<OfferState, 'C'>[] = [
+  offerFilters: ViewableOfferStates[] = [
     'U',
     (Config.profile as StoreProfile).intermediateOfferState(),
     'P'
@@ -72,7 +74,7 @@ export default class AllOffers extends React.Component<Props, State> {
   }
 
   offerFilter = () => {
-    const array: Exclude<OfferState, 'C'>[] = []
+    const array: ViewableOfferStates[] = []
     this.offerFilters.forEach((val, i) => {
       if (this.state.showingItems[i]) {
         array.push(val)
@@ -316,7 +318,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderList(inKey: Exclude<OfferState, 'C'>) {
+  renderList(inKey: ViewableOfferStates) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())

@@ -1,4 +1,4 @@
-import {OfferState} from '../damogo-models/Offer'
+import {ViewableOfferStates} from '../AllOffers'
 
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
@@ -296,7 +296,7 @@ export type Unit =
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in Exclude<OfferState, 'C'>]: string}
+      itemStates: {[state in ViewableOfferStates]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
