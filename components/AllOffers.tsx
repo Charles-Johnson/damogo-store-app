@@ -23,12 +23,15 @@ import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {OfferState} from './damogo-models/Offer'
-import {displayScheduledTime} from './damogo-models/Store'
-// import DateTimePickerIntl from './common/DateTimePickerIntl'
-import {isDateToday} from './utils/dateUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
 import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
 import {toStr} from './damogo-models/utils'
+import {
+  totalOriginalPrice,
+  totalSalePrice,
+  display_discount,
+  displayPickupTime
+} from './OfferDetail'
 
 type Props = {
   navigation: Navigation<{}>
@@ -135,11 +138,11 @@ export default class AllOffers extends React.Component<Props, State> {
     this.setState({numModalVisible: false})
   }
 
-  openDetail(inItem: OfferItem) {
+  openDetail(inItem: OfferItem[]) {
     Config.log(3, 'AllOffers: openDetail: inItem:', inItem)
 
     if (this.props.navigation) {
-      this.props.navigation.navigate('OfferDetail', {item: inItem})
+      this.props.navigation.navigate('OfferDetail', {items: inItem})
     }
   }
 
@@ -281,37 +284,9 @@ export default class AllOffers extends React.Component<Props, State> {
       <View style={Styles.view.filterWrapper}>
         <View style={Styles.view.headerSeparator} />
         <View style={styles.dateWrapper}>
-          <TouchableOpacity
-            style={styles.dateWrapper}
-            disabled
-            // onPress={() => {
-            //   this.setState({showDatePicker: true})
-            // }}
-          >
+          <TouchableOpacity style={styles.dateWrapper} disabled>
             <DGText style={styles.dateText}>{dateString}</DGText>
-            {/* <DGText style={styles.dateTextEditIcon}>{'\uf0d7'}</DGText> */}
           </TouchableOpacity>
-          {/* <DateTimePickerIntl
-            isVisible={this.state.showDatePicker}
-            onConfirm={newDate => {
-              this.setState(
-                {showDatePicker: false, currentDate: newDate},
-                this.refreshList
-              ) // Set the new date.
-
-              // moved refreshList as a callback of this.setState above in order to make sure that you refresh
-              // the list after the state is updated.
-              // this.refreshList();  // Then get all the data again from the API.
-            }}
-            onCancel={() => {
-              this.setState({showDatePicker: false})
-            }}
-            mode={'date'}
-            is24Hour={false}
-            date={this.state.currentDate}
-            // maximumDate={this.state.currentDate} // Can't comeback to today's date after you pick a past date.
-            maximumDate={new Date()}
-          /> */}
         </View>
         <View style={Styles.view.filterToggleWrapper}>{allItems}</View>
       </View>
@@ -322,7 +297,7 @@ export default class AllOffers extends React.Component<Props, State> {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
-    const listArr = Config.getAllOfferItems(inKey)
+    const listArr = Config.allOfferItems[inKey]
     Config.log(
       5,
       'AllOffers: renderList: inKey:',
@@ -330,7 +305,7 @@ export default class AllOffers extends React.Component<Props, State> {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      Config.getAllOfferItems(inKey).length
+      Config.allOfferItems[inKey].length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {
@@ -361,29 +336,53 @@ export default class AllOffers extends React.Component<Props, State> {
         </View>
         <View style={Styles.view.itemsListWrapper}>
           {reminderToOffer}
-          <FlatList
-            style={[Styles.view.itemsList, Styles.view.dropShadow]}
-            data={listArr}
-            renderItem={item => this.renderListItem(item)}
-            keyExtractor={(item, index) => toStr(index)}
-            extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
-            ItemSeparatorComponent={({highlighted}) => (
-              <View
-                style={[Styles.view.separator, highlighted && {marginLeft: 0}]}
-              />
-            )}
-          />
+          {inKey === 'U' ? (
+            <FlatList
+              style={[Styles.view.itemsList, Styles.view.dropShadow]}
+              data={Config.allOfferItems[inKey]}
+              renderItem={item => this.renderListItem({item: [item.item]})}
+              keyExtractor={item => toStr(item.product_id)}
+              extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
+              ItemSeparatorComponent={({highlighted}) => (
+                <View
+                  style={[
+                    Styles.view.separator,
+                    highlighted && {marginLeft: 0}
+                  ]}
+                />
+              )}
+            />
+          ) : (
+            <FlatList
+              style={[Styles.view.itemsList, Styles.view.dropShadow]}
+              data={Object.values(Config.allOfferItems[inKey])}
+              renderItem={item => this.renderListItem(item)}
+              keyExtractor={item => toStr(item[0].receipt_code)}
+              extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
+              ItemSeparatorComponent={({highlighted}) => (
+                <View
+                  style={[
+                    Styles.view.separator,
+                    highlighted && {marginLeft: 0}
+                  ]}
+                />
+              )}
+            />
+          )}
         </View>
       </View>
     )
   }
 
-  renderListItem(thisItem: {item: OfferItem}) {
+  renderListItem(thisItem: {item: OfferItem[]}) {
     Config.log(3, 'AllOffers: renderListItem: thisItem:', thisItem)
 
     // Set the color of the left band on the item.
     let itemStateStyle = styles.itemLeftMarginPickedup
-    let itemRightIcon = thisItem.item.offer_qty
+    let itemRightIcon = thisItem.item.reduce(
+      (acc, {offer_qty}) => acc + offer_qty + acc,
+      0
+    )
     // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
     // let itemRightIcon = '\uf571';
     // let itemRightIconStyle = null;
@@ -391,34 +390,19 @@ export default class AllOffers extends React.Component<Props, State> {
     let itemQtyOverlay = null
 
     if (
-      thisItem.item.offer_state === 'S' ||
-      thisItem.item.offer_state === 'R'
+      thisItem.item[0].offer_state === 'S' ||
+      thisItem.item[0].offer_state === 'R'
     ) {
       itemStateStyle = styles.itemLeftMarginSold
       itemQtyOverlay = styles.itemPicOverlaySold
-    } else if (thisItem.item.offer_state === 'U') {
+    } else if (thisItem.item[0].offer_state === 'U') {
       itemStateStyle = styles.itemLeftMarginUnsold
       itemQtyOverlay = styles.itemPicOverlayUnsold
-      itemRightHandler = () => this.openOfferNumModal(thisItem.item)
+      itemRightHandler = () => this.openOfferNumModal(thisItem.item[0])
     }
 
-    const unitText = Config.i18nUnit(thisItem.item.unit || '')
+    const unitText = Config.i18nUnit(thisItem.item[0].unit || '') // Only use for unsold offers
     const currencySymbol = getCurrencySymbol()
-
-    const getSchedule = () => {
-      const isToday = isDateToday(this.state.currentDate)
-      if (isToday) {
-        return displayScheduledTime(
-          (Config.profile as StoreProfile).pickupSchedule(thisItem.item),
-          Config
-        )
-      }
-      return (
-        thisItem.item.pickup_start_time.display() +
-        Config.i18n('timeIntervalSeparator') +
-        thisItem.item.pickup_end_time.display()
-      )
-    }
 
     return (
       <View style={Styles.view.itemOuterView}>
@@ -427,56 +411,71 @@ export default class AllOffers extends React.Component<Props, State> {
           <TouchableOpacity
             style={Styles.view.itemTextLeft}
             onPress={itemRightHandler}>
-            {/* <Image style={Styles.image.itemPic} source={require(Config.getImage(thisItem.item.img_path))} /> */}
             <View style={styles.itemPicWrapper}>
-              <Image
-                style={Styles.image.itemPic}
-                source={
-                  thisItem.item.image_path
-                    ? {uri: Config.apiUrl + thisItem.item.image_path}
-                    : Config.images.noFoodPic
-                }
-              />
+              {thisItem.item.map(({image_path}) => (
+                <Image
+                  key={image_path}
+                  style={Styles.image.itemPic}
+                  source={
+                    image_path
+                      ? {uri: Config.apiUrl + image_path}
+                      : Config.images.noFoodPic
+                  }
+                />
+              ))}
               <View style={[styles.itemPicOverlay, itemQtyOverlay]}>
                 <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
               </View>
             </View>
             <View style={Styles.view.itemTextWrapper}>
               <DGText style={[styles.itemTextTitle]} numberOfLines={1}>
-                {thisItem.item.product_name}
-                {unitText}
+                {thisItem.item[0].offer_state === 'U'
+                  ? thisItem.item[0].product_name + unitText
+                  : `${Config.i18n('receiptCode')}: ${
+                      thisItem.item[0].receipt_code
+                    }`}
               </DGText>
               {this.isDonor && (
                 <DGText style={styles.itemTextAvailableTimesText}>
                   {Config.i18n('whatsappTheUserText')}
                 </DGText>
               )}
-              {!this.isDonor && (
-                <>
-                  <View style={styles.itemTextPrices}>
-                    <DGText style={styles.itemTextOriginalPrice}>
-                      {Config.i18n('currencyFormat', [
-                        currencySymbol,
-                        toStr(thisItem.item.original_price)
-                      ])}
-                    </DGText>
-                    <DGText style={styles.itemTextSalePrice}>
-                      {Config.i18n('currencyFormat', [
-                        currencySymbol,
-                        toStr(thisItem.item.sale_price)
-                      ])}
-                    </DGText>
-                    <DGText style={styles.itemTextDiscount}>
-                      ({thisItem.item.discount}%)
-                    </DGText>
-                  </View>
-                  <View style={styles.itemTextAvailableTimesWrapper}>
-                    <DGText style={styles.itemTextAvailableTimesText}>
-                      {getSchedule()}
-                    </DGText>
-                  </View>
-                </>
-              )}
+              {!this.isDonor &&
+                (() => {
+                  const {sale_price, original_price} =
+                    thisItem.item[0].offer_state === 'U'
+                      ? thisItem.item[0]
+                      : {
+                          sale_price: totalSalePrice(thisItem.item),
+                          original_price: totalOriginalPrice(thisItem.item)
+                        }
+                  return (
+                    <>
+                      <View style={styles.itemTextPrices}>
+                        <DGText style={styles.itemTextOriginalPrice}>
+                          {Config.i18n('currencyFormat', [
+                            currencySymbol,
+                            toStr(original_price)
+                          ])}
+                        </DGText>
+                        <DGText style={styles.itemTextSalePrice}>
+                          {Config.i18n('currencyFormat', [
+                            currencySymbol,
+                            toStr(sale_price)
+                          ])}
+                        </DGText>
+                        <DGText style={styles.itemTextDiscount}>
+                          {display_discount(sale_price, original_price)}
+                        </DGText>
+                      </View>
+                      <View style={styles.itemTextAvailableTimesWrapper}>
+                        <DGText style={styles.itemTextAvailableTimesText}>
+                          {displayPickupTime(thisItem.item)}
+                        </DGText>
+                      </View>
+                    </>
+                  )
+                })()}
             </View>
           </TouchableOpacity>
           {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>

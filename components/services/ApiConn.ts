@@ -131,8 +131,14 @@ class ApiConn {
         ) // Notify, regardlesss if empty, since some are waiting. (Spinners)
 
         if (Config.getStandardDate(inDate) === Config.getStandardDate()) {
-          Config.numNewSold = Config.getAllOfferItems('S').length
-          Config.reservedCount = Config.getAllOfferItems('R').length
+          Config.numNewSold = Object.values(Config.allOfferItems.S).reduce(
+            (acc, {length}) => acc + length,
+            0
+          )
+          Config.reservedCount = Object.values(Config.allOfferItems.R).reduce(
+            (acc, {length}) => acc + length,
+            0
+          )
           Config.notifyNewSoldUpdatedListeners()
         }
       })
@@ -604,7 +610,7 @@ class ApiConn {
     })
   }
 
-  pickupOrderByReceiptCode = (inReceiptCode: string) => {
+  pickupOrderByReceiptCode = (inReceiptCode: string): Promise<OfferItem[]> => {
     Config.log(
       3,
       'ApiConn: pickupOrderByReceiptCode: inReceiptCode:',
@@ -619,18 +625,17 @@ class ApiConn {
       }
     }
 
-    return new Promise((resolve, reject) => {
-      this.fetchJson('damogo_store/offer', 'POST', jsonObj)
-        .then((result: any) => {
-          Config.log(5, 'ApiConn: pickupOrderByReceiptCode: result:', result)
-          resolve()
-        })
-        .catch((error: string) => {
-          // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-          // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-          reject(error)
-        })
-    })
+    return this.fetchJson('damogo_store/offer', 'POST', jsonObj).then(
+      (result: any) => {
+        Config.log(5, 'ApiConn: pickupOrderByReceiptCode: result:', result)
+        return typeCheckAPIData(
+          'damogo_store/offer/pickedup_order',
+          result,
+          null,
+          trackEvent
+        )
+      }
+    )
   }
 
   closeAllOffers = (inDate: string) => {

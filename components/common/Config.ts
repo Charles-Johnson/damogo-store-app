@@ -20,12 +20,12 @@ type AllAsyncKeys =
   | 'notification_enable'
 
 const emptyOfferItems = () => ({
-  S: [],
-  R: [],
+  S: {},
+  R: {},
   U: [],
-  P: [],
-  C: [],
-  W: []
+  P: {},
+  C: {},
+  W: {}
 })
 
 class Config {
@@ -368,11 +368,9 @@ class Config {
   // =======================================================================
 
   // Storage for all things coming in.
-  private allOfferItems: {[k in OfferState]: OfferItem[]} = emptyOfferItems()
-
-  getAllOfferItems<T extends OfferState>(offer_state: T): OfferItem[] {
-    return this.allOfferItems[offer_state]
-  }
+  allOfferItems: {
+    [k in Exclude<OfferState, 'U'>]: {[receipt_code: string]: OfferItem[]}
+  } & {U: OfferItem[]} = emptyOfferItems()
 
   newOffersReceived = (inUploads?: OfferItem[]) => {
     this.log(3, 'ApiConn: _newOffersReceived: inUploads:', inUploads)
@@ -385,9 +383,22 @@ class Config {
     this.allOfferItems = emptyOfferItems()
 
     // Then, fill in the various lists.
-    inUploads.forEach(inUpload =>
-      this.getAllOfferItems(inUpload.offer_state).push(inUpload)
-    )
+    inUploads.forEach(inUpload => {
+      if (inUpload.offer_state === 'U') {
+        this.allOfferItems[inUpload.offer_state].push(inUpload)
+      } else {
+        const orders_with_same_receipt = this.allOfferItems[
+          inUpload.offer_state
+        ][inUpload.receipt_code]
+        if (orders_with_same_receipt) {
+          orders_with_same_receipt.push(inUpload)
+        } else {
+          this.allOfferItems[inUpload.offer_state][inUpload.receipt_code] = [
+            inUpload
+          ]
+        }
+      }
+    })
 
     this.notifyOffersUpdatedListeners() // Let everyone know there's new data!
   }

@@ -49,6 +49,7 @@ export type Navigation<T> = {
     key: number
   ): void
   dispatch<U>(action: Action<U>): void
+  replace: (route: Route, params?: object) => void
 }
 
 type Route =
