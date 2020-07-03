@@ -48,10 +48,12 @@ export const totalOriginalPrice = (items: OfferItem[]) =>
     0
   )
 
-export const display_discount = (
+export const displayDiscount = (
   sale_price: number,
   original_price: number
-): string => Math.round((1 - sale_price / original_price) * 100) + '%'
+): string =>
+  (original_price ? Math.round((1 - sale_price / original_price) * 100) : 100) +
+  '%'
 
 export const displayPickupTime = (items: OfferItem[]) =>
   items
@@ -427,7 +429,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                         {Config.i18n('editTemplatesDiscountPlaceholder')}:{' '}
                       </Text>
                       <Text style={styles.itemStandardText}>
-                        {display_discount(
+                        {displayDiscount(
                           this.total_sale_price,
                           this.total_original_price
                         )}

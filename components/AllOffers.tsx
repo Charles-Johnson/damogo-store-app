@@ -29,7 +29,7 @@ import {toStr} from './damogo-models/utils'
 import {
   totalOriginalPrice,
   totalSalePrice,
-  display_discount,
+  displayDiscount,
   displayPickupTime
 } from './OfferDetail'
 
@@ -465,7 +465,7 @@ export default class AllOffers extends React.Component<Props, State> {
                           ])}
                         </DGText>
                         <DGText style={styles.itemTextDiscount}>
-                          {display_discount(sale_price, original_price)}
+                          {displayDiscount(sale_price, original_price)}
                         </DGText>
                       </View>
                       <View style={styles.itemTextAvailableTimesWrapper}>
