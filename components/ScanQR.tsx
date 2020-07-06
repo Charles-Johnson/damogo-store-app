@@ -5,7 +5,8 @@ import {
   Dimensions,
   Animated,
   Alert,
-  Vibration
+  Vibration,
+  ViewStyle
 } from 'react-native'
 
 import Config from './common/Config'
@@ -15,9 +16,17 @@ import Header from './common/Header'
 import {RNCamera as Camera} from 'react-native-camera'
 import ApiConn from './services/ApiConn'
 import LoadingPopup from './common/LoadingPopup'
+import {Navigation, Listener} from './Login'
 
-export default class ScanQR extends React.Component {
+type Props = {
+  navigation: Navigation<{}>
+  markerStyle: ViewStyle
+}
+
+export default class ScanQR extends React.Component<Props> {
   readyForNewBarCode = true
+  focusListener?: Listener
+  blurListener?: Listener
 
   state = {
     refreshing: false,
@@ -40,8 +49,8 @@ export default class ScanQR extends React.Component {
   componentWillUnmount() {
     Config.log(3, 'ScanQR: componentWillUnmount.')
 
-    this.focusListener.remove()
-    this.blurListener.remove()
+    this.focusListener && this.focusListener.remove()
+    this.blurListener && this.blurListener.remove()
   }
 
   componentFocusing = () => {
@@ -58,7 +67,7 @@ export default class ScanQR extends React.Component {
     this.setState({refreshing: true})
   }
 
-  handleBarCodeRead = evt => {
+  handleBarCodeRead = (evt: {data: string}) => {
     // Config.log(3, "ScanQR: handleBarCodeRead: evt:", evt);
 
     if (this.readyForNewBarCode) {
@@ -70,7 +79,7 @@ export default class ScanQR extends React.Component {
 
         this.setState({refreshing: true})
 
-        Vibration.vibrate()
+        Vibration.vibrate(400) // default vibration is 400ms
 
         let jsonObj = null
 
@@ -112,44 +121,16 @@ export default class ScanQR extends React.Component {
     }
   }
 
-  markPickedUp(receipt_code) {
+  markPickedUp(receipt_code: string) {
     Config.log(3, 'ScanQR: markPickedUp.')
     Config.log(5, 'ScanQR: markPickedUp: marking: receipt_code:', receipt_code)
 
     ApiConn.pickupOrderByReceiptCode(receipt_code)
-      .then(() => {
-        Config.log(5, 'ScanQR: markPickedUp: SUCCESS.')
+      .then(items => {
+        this.setState({refreshing: false})
+        this.readyForNewBarCode = true // Reset the data field to allow for another scan.
 
-        ApiConn.getListOfOffers(new Date(), []) // Force new list of templates!
-        ApiConn.getOfferByReceipt(receipt_code)
-          .then(item => {
-            Config.log(
-              5,
-              'ScanQR: markPickedUp: getOfferByReceipt: item:',
-              item
-            )
-
-            this.setState({refreshing: false})
-            this.readyForNewBarCode = true // Reset the data field to allow for another scan.
-
-            this.props.navigation.navigate('OfferDetail', {item: item}) // Go to the details page with the info!
-          })
-          .catch(error => {
-            this.setState({refreshing: false})
-            this.readyForNewBarCode = true // Reset the data field to allow for another scan.
-
-            Config.log(
-              1,
-              'ScanQR: markPickedUp: getOfferByReceipt ERROR:',
-              error
-            )
-          })
-
-        // this.setState({ refreshing: false, });
-
-        // Alert.alert(Config.i18n("scanQRSuccessTitle"), Config.i18n("scanQRSuccessText"));
-
-        // this.props.navigation.goBack();  // Go back to the template list!
+        this.props.navigation.navigate('OfferDetail', {items: items}) // Go to the details page with the info!
       })
       .catch(error => {
         Config.log(1, 'ScanQR: markPickedUp: ERROR:', error)
@@ -279,7 +260,9 @@ const styles = StyleSheet.create({
   }
 })
 
-class SweepingLine extends React.Component {
+type SweepingLineProps = {maxHeight: number; style: ViewStyle}
+
+class SweepingLine extends React.Component<SweepingLineProps> {
   state = {
     height: new Animated.Value(1)
   }
@@ -290,10 +273,10 @@ class SweepingLine extends React.Component {
       'SweepingLine: componentDidMount: this.props.maxHeight:',
       this.props.maxHeight
     )
-    this.startSweep(parseInt(this.props.maxHeight, 10))
+    this.startSweep(this.props.maxHeight)
   }
 
-  startSweep(inLimit) {
+  startSweep(inLimit: number) {
     Animated.timing(this.state.height, {
       toValue: inLimit,
       // toValue: 100,
@@ -301,7 +284,7 @@ class SweepingLine extends React.Component {
       useNativeDriver: true // The react-native bridge is too slow!
     }).start(() => {
       if (inLimit === 1) {
-        this.startSweep(parseInt(this.props.maxHeight, 10))
+        this.startSweep(this.props.maxHeight)
       } else {
         this.startSweep(1)
       }

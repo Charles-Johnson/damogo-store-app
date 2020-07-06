@@ -1,4 +1,4 @@
-import {OfferState} from '../damogo-models/Offer'
+import {ViewableOfferStates} from '../AllOffers'
 
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
@@ -271,6 +271,8 @@ export type StringKey =
   | 'orDivider'
   | 'contactCSviaWS'
   | 'hereLink'
+  | 'receiptCode'
+  | 'quantity'
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
 
@@ -296,7 +298,7 @@ export type Unit =
 const lang: {
   [l in SupportedLanguage]: {[k in StringKey]: string} &
     {[k in ArrayKey]: string[]} & {
-      itemStates: {[state in Exclude<OfferState, 'C'>]: string}
+      itemStates: {[state in ViewableOfferStates]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {
         [k in
@@ -529,7 +531,7 @@ const lang: {
     offerDetailSale: 'SOLD!',
     offerDetailSaleReserved: 'RESERVED!',
     offerDetailPickUp: 'Pick Up',
-    offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
+    offerQtyAndPrice: 'Total',
     offerDate: 'Offer Date',
     offerSellByDate: 'Sell-By Date',
     // Profile
@@ -671,7 +673,9 @@ const lang: {
     // Customer Support
     orDivider: 'Or',
     contactCSviaWS: 'WhatsApp our CS team by clicking',
-    hereLink: 'here'
+    hereLink: 'here',
+    receiptCode: 'Receipt Code',
+    quantity: 'Quantity'
   },
 
   ko: {
@@ -889,7 +893,7 @@ const lang: {
     offerDetailSale: '구매 완료!!',
     offerDetailSaleReserved: '주문 완료!',
     offerDetailPickUp: '픽업',
-    offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
+    offerQtyAndPrice: 'Total',
     offerDate: '등록 일자',
     offerSellByDate: '판매 기한',
     // Profile
@@ -1022,7 +1026,9 @@ const lang: {
     // Customer Support
     orDivider: 'Or',
     contactCSviaWS: 'WhatsApp our CS team by clicking',
-    hereLink: 'here'
+    hereLink: 'here',
+    receiptCode: '영수증번호',
+    quantity: '수량'
   },
   id: {
     now: 'Sekarang',
@@ -1257,7 +1263,7 @@ const lang: {
     offerDetailSale: 'TERJUAL!',
     offerDetailSaleReserved: 'BERHASIL DIPESAN!',
     offerDetailPickUp: 'Pick Up',
-    offerQtyAndPrice: 'Total Harga: {{0}}x {{1}} = {{2}}',
+    offerQtyAndPrice: 'Total Harga',
     offerDate: 'Tanggal Offer',
     offerSellByDate: 'Expire Date',
     // Profile
@@ -1399,7 +1405,9 @@ const lang: {
     // Customer Support
     orDivider: 'Atau',
     contactCSviaWS: 'Whatsapp tim kami dengan mengklik',
-    hereLink: 'tombol ini'
+    hereLink: 'tombol ini',
+    receiptCode: 'Kode penerimaan',
+    quantity: 'Kuantitas'
   }
 }
 

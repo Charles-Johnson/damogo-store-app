@@ -16,7 +16,6 @@ import Styles from './common/Styles'
 import Config from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './common/DGTextStore'
 
 import ApiConn from './services/ApiConn'
 import {Navigation} from './Login'
@@ -25,10 +24,14 @@ import {Unit} from './common/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
 import {toStr} from './utils/stringUtils'
+import {OfferState} from './damogo-models/Offer'
+import {TimeOfDay} from './damogo-models/utils'
+import {trackEvent} from 'appcenter-analytics'
+import FBCollage from 'react-native-fb-collage'
 
 type Props = {
   navigation: Navigation<{
-    item: OfferItem
+    items: OfferItem[]
   }>
 }
 
@@ -37,9 +40,49 @@ type State = {
   refreshToggle?: boolean
 }
 
+export const totalSalePrice = (items: OfferItem[]) =>
+  items.reduce((acc, {total_price}) => acc + total_price, 0)
+
+export const totalOriginalPrice = (items: OfferItem[]) =>
+  items.reduce(
+    (acc, {offer_qty, original_price}) => acc + offer_qty * original_price,
+    0
+  )
+
+export const displayDiscount = (
+  sale_price: number,
+  original_price: number
+): string =>
+  (original_price ? Math.round((1 - sale_price / original_price) * 100) : 100) +
+  '%'
+
+export const displayPickupTime = (items: OfferItem[]) =>
+  items
+    .reduce(
+      (min, {pickup_start_time}) =>
+        pickup_start_time.greaterThan(min) ? min : pickup_start_time,
+      TimeOfDay.endOfDay(trackEvent)
+    )
+    .display() +
+  Config.i18n('timeIntervalSeparator') +
+  items
+    .reduce(
+      (max, {pickup_end_time}) =>
+        pickup_end_time.greaterThan(max) ? pickup_end_time : max,
+      TimeOfDay.startOfDay(trackEvent)
+    )
+    .display()
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
   isDonor: boolean
+  receipt_code: string
+  phone: string
+  offer_state: OfferState
+  total_sale_price: number
+  total_original_price: number
+  sold_datetime: string | null
+  pickedup_datetime: string | null
+  name: string | null
   constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
     super(props)
@@ -47,9 +90,25 @@ export default class OfferDetail extends React.Component<Props, State> {
       refreshing: false // For spinner while saving template.
     }
     this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
+    const {
+      phone,
+      receipt_code,
+      offer_state,
+      sold_datetime,
+      pickedup_datetime,
+      name
+    } = this.offerItems()[0]
+    this.receipt_code = receipt_code
+    this.phone = phone
+    this.offer_state = offer_state
+    this.total_sale_price = totalSalePrice(this.offerItems())
+    this.total_original_price = totalOriginalPrice(this.offerItems())
+    this.sold_datetime = sold_datetime
+    this.pickedup_datetime = pickedup_datetime
+    this.name = name
   }
 
-  offerItem = () => this.props.navigation.state.params.item
+  offerItems = () => this.props.navigation.state.params.items
 
   markPickedUp = () => {
     Config.log(3, 'OfferDetail: markPickedUp.')
@@ -72,18 +131,17 @@ export default class OfferDetail extends React.Component<Props, State> {
             Config.log(
               5,
               'OfferDetail: markPickedUp: marking: this.receipt_code:',
-              this.offerItem().receipt_code
+              this.receipt_code
             )
 
             this.setState({refreshing: true})
-            ApiConn.pickupOrderByReceiptCode(this.offerItem().receipt_code)
-              .then(() => {
+            ApiConn.pickupOrderByReceiptCode(this.receipt_code)
+              .then(items => {
                 Config.log(5, 'OfferDetail: markPickedUp: SUCCESS.')
-                ApiConn.getListOfOffers(new Date(), []) // Force new list of templates!
 
                 this.setState({refreshing: false})
 
-                this.props.navigation.goBack() // Go back to the template list!
+                this.props.navigation.replace('OfferDetail', {items}) // load this screen with new props
               })
               .catch(error => {
                 this.setState({refreshing: false})
@@ -116,11 +174,11 @@ export default class OfferDetail extends React.Component<Props, State> {
             Config.log(
               5,
               'OfferDetail: cancelSale: cancelling sale: this.receipt_code:',
-              this.offerItem().receipt_code
+              this.receipt_code
             )
 
             this.setState({refreshing: true})
-            ApiConn.cancelOrderByReceiptCode(this.offerItem().receipt_code)
+            ApiConn.cancelOrderByReceiptCode(this.receipt_code)
               .then(() => {
                 Config.log(5, 'OfferDetail: cancelSale: SUCCESS.')
                 ApiConn.getListOfOffers(new Date(), []) // Force new list of templates!
@@ -140,7 +198,7 @@ export default class OfferDetail extends React.Component<Props, State> {
   }
 
   callPhone = () => {
-    let phone = String(this.offerItem().phone)
+    let phone = this.phone
     const preUrl = this.isDonor
       ? 'https://wa.me/'
       : Platform.OS === 'android'
@@ -163,7 +221,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       })
   }
   smsPhone = () => {
-    let phone = String(this.offerItem().phone).replace(/\D+/g, '')
+    let phone = this.phone.replace(/\D+/g, '')
     const url = `sms:${phone}${Platform.OS === 'ios' ? '&' : '?'}body=${''}`
 
     Linking.canOpenURL(url)
@@ -182,11 +240,9 @@ export default class OfferDetail extends React.Component<Props, State> {
       })
   }
 
-  renderSellByDate = (dateTimeString: string) => {
+  renderDate = (dateTimeString: string) => {
     const dateObj = new Date(dateTimeString.replace(' ', 'T') + 'Z')
-    const fullDateString = Config.getStandardDate(dateObj)
-
-    return <Text style={styles.itemStandardText}>{fullDateString}</Text>
+    return Config.getStandardDate(dateObj)
   }
 
   render() {
@@ -194,45 +250,9 @@ export default class OfferDetail extends React.Component<Props, State> {
     // Config.log(5, "OfferDetail: render: this:", this);
 
     let customer_section = null
-    let status_section = null
     let button_section = null
-    const {
-      sale_price,
-      offer_qty,
-      total_price,
-      name,
-      phone,
-      offer_state,
-      sold_datetime,
-      pickedup_datetime,
-      unit,
-      product_name,
-      image_path,
-      original_price,
-      discount,
-      offer_date,
-      sell_by_date,
-      pickup_end_time,
-      pickup_start_time
-    } = this.offerItem()
-    let this_price = sale_price
 
-    let orderQtyAndPrice = null
-
-    const currencSymbol = getCurrencySymbol()
-
-    if (offer_state !== 'U') {
-      this_price = total_price
-      orderQtyAndPrice = (
-        <DGText style={styles.lowerBodyQtyAndPrice}>
-          {Config.i18n('offerQtyAndPrice', [
-            toStr(offer_qty),
-            Config.i18n('currencyFormat', [currencSymbol, toStr(sale_price)]),
-            Config.i18n('currencyFormat', [currencSymbol, toStr(total_price)])
-          ])}
-        </DGText>
-      )
-
+    if (this.offer_state !== 'U') {
       customer_section = (
         <View style={styles.itemSectionWrapper}>
           <View>
@@ -241,7 +261,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             </Text>
           </View>
           <View style={styles.itemSectionTwoWide}>
-            <Text style={styles.itemBoldText}>{name}</Text>
+            <Text style={styles.itemBoldText}>{this.name}</Text>
             <TouchableOpacity
               style={styles.itemCustomerPhoneWrapper}
               onPress={this.callPhone}>
@@ -262,7 +282,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               </Text>
               <Text style={[styles.itemBoldText, styles.itemLinkText]}>
                 {' '}
-                {phone}
+                {this.phone}
               </Text>
             </TouchableOpacity>
             {this.isDonor && (
@@ -282,7 +302,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 </Text>
                 <Text style={[styles.itemBoldText, styles.itemLinkText]}>
                   {' '}
-                  {phone}
+                  {this.phone}
                 </Text>
               </TouchableOpacity>
             )}
@@ -290,21 +310,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         </View>
       )
 
-      status_section = (
-        <View style={styles.statusWrapper}>
-          <Text style={styles.itemStandardText}>
-            {offer_state === 'R'
-              ? Config.i18n('offerDetailReserved')
-              : Config.i18n('offerDetailSold')}
-            : {sold_datetime}
-          </Text>
-          <Text style={styles.itemStandardText}>
-            {Config.i18n('offerDetailPickedUp')}: {pickedup_datetime}
-          </Text>
-        </View>
-      )
-
-      if (offer_state === 'S' || offer_state === 'R') {
+      if (this.offer_state === 'S' || this.offer_state === 'R') {
         button_section = (
           <View style={styles.buttonWrapper}>
             <TouchableOpacity
@@ -334,43 +340,64 @@ export default class OfferDetail extends React.Component<Props, State> {
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
     const currencySymbol = getCurrencySymbol()
-    const unitText = Config.i18nUnit(unit as Unit)
-
+    const information: ({title: string; value: string})[] = [
+      ...(this.sold_datetime
+        ? [
+            {
+              title:
+                this.offer_state === 'R'
+                  ? Config.i18n('offerDetailReserved')
+                  : Config.i18n('offerDetailSold'),
+              value: this.renderDate(this.sold_datetime)
+            }
+          ]
+        : []),
+      ...(this.pickedup_datetime
+        ? [
+            {
+              title: Config.i18n('offerDetailPickedUp'),
+              value: this.renderDate(this.pickedup_datetime)
+            }
+          ]
+        : this.isDonor
+        ? []
+        : [
+            {
+              title: Config.i18n('offerDetailPickUp'),
+              value: displayPickupTime(this.offerItems())
+            }
+          ])
+    ]
     return (
       <View style={Styles.view.mainContainer}>
         <Header
           style={styles.headerText}
           mainContentStyles={{height: scaledSize(50, {maxDiff: 5})}}
           left="back"
-          title={offer_qty + ' ' + product_name + unitText}
+          title={`${Config.i18n('receiptCode')}: ${this.receipt_code}`}
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={styles.itemImageWrapper}>
-            <Image
-              style={styles.itemImage}
-              resizeMode="cover"
-              source={
-                image_path !== ''
-                  ? {uri: Config.apiUrl + image_path}
+            <FBCollage
+              height={scaledSize(150, {minSize: 140, maxSize: 160})}
+              images={this.offerItems().map(({image_path}) =>
+                image_path
+                  ? Config.apiUrl + image_path
                   : Config.images.noFoodPic
-              }
+              )}
             />
           </View>
           <View style={styles.itemInfoWrapper}>
             <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                {!this.isDonor && (
-                  <Text style={styles.sectionTitleText}>
-                    {Config.i18n('offerDetailPrices')}:
-                  </Text>
-                )}
-              </View>
               <View style={[styles.itemSectionOneWide, {flex: 1.7}]}>
                 {!this.isDonor && (
                   <>
-                    <View style={styles.itemPriceOriginalWrapper}>
+                    <Text style={styles.sectionTitleText}>
+                      {Config.i18n('offerQtyAndPrice')}:
+                    </Text>
+                    <View style={styles.itemPriceWrapper}>
                       <Text style={styles.itemsSmallText}>
-                        {Config.i18n('offerDetailOriginal')}:{' '}
+                        {Config.i18n('editTemplatesOriginalPlaceholder')}:{' '}
                       </Text>
                       <Text
                         style={[
@@ -379,15 +406,31 @@ export default class OfferDetail extends React.Component<Props, State> {
                         ]}>
                         {Config.i18n('currencyFormat', [
                           currencySymbol,
-                          toStr(original_price)
+                          toStr(this.total_original_price)
                         ])}
                       </Text>
                     </View>
-                    <View style={styles.itemPriceDiscountWrapper}>
+                    <View style={styles.itemPriceWrapper}>
                       <Text style={styles.itemsSmallText}>
-                        {Config.i18n('offerDetailDiscount')}:{' '}
+                        {Config.i18n('editTemplatesSalePlaceholder')}:{' '}
                       </Text>
-                      <Text style={styles.itemStandardText}>{discount}%</Text>
+                      <Text style={styles.itemStandardText}>
+                        {Config.i18n('currencyFormat', [
+                          currencySymbol,
+                          toStr(this.total_sale_price)
+                        ])}
+                      </Text>
+                    </View>
+                    <View style={styles.itemPriceWrapper}>
+                      <Text style={styles.itemsSmallText}>
+                        {Config.i18n('editTemplatesDiscountPlaceholder')}:{' '}
+                      </Text>
+                      <Text style={styles.itemStandardText}>
+                        {displayDiscount(
+                          this.total_sale_price,
+                          this.total_original_price
+                        )}
+                      </Text>
                     </View>
                   </>
                 )}
@@ -399,7 +442,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   this.isDonor && {paddingVertical: scaledSize(12)}
                 ]}>
                 <Text style={styles.itemSaleText}>
-                  {offer_state === 'R'
+                  {this.offer_state === 'R'
                     ? Config.i18n('offerDetailSaleReserved')
                     : Config.i18n('offerDetailSale')}
                 </Text>
@@ -407,53 +450,17 @@ export default class OfferDetail extends React.Component<Props, State> {
                   <Text style={styles.itemPriceSale}>
                     {Config.i18n('currencyFormat', [
                       currencySymbol,
-                      toStr(this_price)
+                      toStr(this.total_sale_price)
                     ])}
                   </Text>
                 )}
               </View>
             </View>
-            {!this.isDonor && orderQtyAndPrice}
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDate')}:
-                </Text>
-              </View>
-              <View
-                style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
-                <Text style={styles.itemStandardText}>{offer_date}</Text>
-              </View>
-            </View>
-            {!this.isDonor && (
-              <View style={styles.itemSectionWrapper}>
-                <View style={styles.itemSectionTitleWrapper}>
-                  <Text style={styles.sectionTitleText}>
-                    {Config.i18n('offerSellByDate')}:
-                  </Text>
-                </View>
-                <View
-                  style={[styles.itemSectionTwoWide, {alignItems: 'flex-end'}]}>
-                  {this.renderSellByDate(sell_by_date)}
-                </View>
-              </View>
-            )}
-            <View style={styles.itemSectionWrapper}>
-              <View style={styles.itemSectionTitleWrapper}>
-                <Text style={styles.sectionTitleText}>
-                  {Config.i18n('offerDetailPickUp')}:
-                </Text>
-              </View>
-              <Text style={styles.itemStandardText}>
-                {this.isDonor
-                  ? '-'
-                  : pickup_start_time.display() +
-                    Config.i18n('timeIntervalSeparator') +
-                    pickup_end_time.display()}
-              </Text>
-            </View>
+            <ProductInformation items={this.offerItems()} />
+            {information.map(info => (
+              <GeneralInformation key={info.title} {...info} />
+            ))}
             {customer_section}
-            {status_section}
             {button_section}
           </View>
           {/* </View> */}
@@ -462,6 +469,59 @@ export default class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
+}
+
+const GeneralInformation = (props: {title: string; value: string}) => (
+  <View style={styles.itemSectionWrapper}>
+    <View style={styles.itemSectionTitleWrapper}>
+      <Text style={styles.sectionTitleText}>{props.title}:</Text>
+    </View>
+    <Text style={styles.itemStandardText}>{props.value}</Text>
+  </View>
+)
+
+const ProductInformation = (props: {items: OfferItem[]}) => {
+  const currencySymbol = getCurrencySymbol()
+  return (
+    <View style={styles.productInfoWrapper}>
+      <View style={styles.productInfoColumn}>
+        <Text style={styles.productInfoColumnTitleText}>
+          {Config.i18n('editTemplatesNamePlaceholder')}
+        </Text>
+        {props.items.map(item => (
+          <Text key={item.product_id} style={styles.productInfoText}>
+            {item.product_name}
+          </Text>
+        ))}
+      </View>
+      <View style={styles.productInfoColumn}>
+        <Text style={styles.productInfoColumnTitleText}>
+          {Config.i18n('quantity')}
+        </Text>
+        {props.items.map(item => (
+          <Text key={item.product_id} style={styles.productInfoText}>
+            {`${item.offer_qty}` +
+              (item.unit
+                ? ` ${Config.i18nUnitOptions()[item.unit as Unit] || item.unit}`
+                : '')}
+          </Text>
+        ))}
+      </View>
+      <View style={styles.productInfoColumn}>
+        <Text style={styles.productInfoColumnTitleText}>
+          {Config.i18n('editTemplatesSalePlaceholder')}
+        </Text>
+        {props.items.map(item => (
+          <Text
+            key={item.product_id}
+            style={styles.productInfoText}>{`${Config.i18n('currencyFormat', [
+            currencySymbol,
+            toStr(item.total_price)
+          ])}`}</Text>
+        ))}
+      </View>
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({
@@ -518,7 +578,7 @@ const styles = StyleSheet.create({
     flex: 2,
     alignItems: 'flex-end'
   },
-  itemPriceOriginalWrapper: {
+  itemPriceWrapper: {
     flexDirection: 'row'
   },
   itemPriceOriginalStrike: {
@@ -526,16 +586,14 @@ const styles = StyleSheet.create({
     textDecorationStyle: 'solid',
     textDecorationColor: 'red'
   },
-  itemPriceDiscountWrapper: {
-    flexDirection: 'row'
-  },
   itemPriceRight: {
     backgroundColor: Styles.colors.brightRed,
     alignItems: 'flex-end',
     paddingHorizontal: scaledSize(10),
     paddingVertical: scaledSize(5),
     borderRadius: 10,
-    flex: 1.2
+    flex: 1,
+    marginLeft: scaledSize(10)
   },
   lowerBodyQtyAndPrice: {
     marginVertical: 10,
@@ -544,7 +602,8 @@ const styles = StyleSheet.create({
   },
   itemsSmallText: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: scaledSize(16, {minSize: 12})
+    fontSize: scaledSize(16, {minSize: 12}),
+    flex: 1
   },
   itemStandardText: {
     fontFamily: Styles.fonts.mainFontRegular,
@@ -572,11 +631,6 @@ const styles = StyleSheet.create({
   },
   itemCustomerPhoneWrapper: {
     flexDirection: 'row'
-  },
-  statusWrapper: {
-    marginTop: 10,
-    alignItems: 'flex-end'
-    // backgroundColor: 'pink',
   },
   buttonWrapper: {
     justifyContent: 'center',
@@ -617,5 +671,28 @@ const styles = StyleSheet.create({
     width: 17,
     height: 17,
     transform: [{translateY: 5}]
+  },
+  productInfoColumn: {flex: 1},
+  productInfoText: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12}),
+    textAlign: 'center'
+  },
+  productInfoColumnTitleText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(18),
+    textAlign: 'center',
+    height: '10%',
+    flex: 1
+  },
+  productInfoWrapper: {
+    borderRadius: 5,
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderWidth: 1,
+    borderColor: Styles.colors.backgroundBlue,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    marginVertical: 5
   }
 })
