@@ -27,6 +27,7 @@ import {toStr} from './utils/stringUtils'
 import {OfferState} from './damogo-models/Offer'
 import {TimeOfDay} from './damogo-models/utils'
 import {trackEvent} from 'appcenter-analytics'
+import FBCollage from 'react-native-fb-collage'
 
 type Props = {
   navigation: Navigation<{
@@ -377,18 +378,14 @@ export default class OfferDetail extends React.Component<Props, State> {
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={styles.itemImageWrapper}>
-            {this.offerItems().map(({image_path}) => (
-              <Image
-                key={image_path}
-                style={styles.itemImage}
-                resizeMode="cover"
-                source={
-                  image_path !== ''
-                    ? {uri: Config.apiUrl + image_path}
-                    : Config.images.noFoodPic
-                }
-              />
-            ))}
+            <FBCollage
+              height={scaledSize(150, {minSize: 140, maxSize: 160})}
+              images={this.offerItems().map(({image_path}) =>
+                image_path
+                  ? Config.apiUrl + image_path
+                  : Config.images.noFoodPic
+              )}
+            />
           </View>
           <View style={styles.itemInfoWrapper}>
             <View style={styles.itemSectionWrapper}>

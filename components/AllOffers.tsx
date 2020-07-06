@@ -3,13 +3,13 @@ import {
   StyleSheet,
   View,
   ScrollView,
-  Image,
   FlatList,
   TouchableOpacity,
   Alert,
   RefreshControl,
   Dimensions
 } from 'react-native'
+import FBCollage from 'react-native-fb-collage'
 
 import Header from './common/Header'
 import FilterButton from './common/FilterButton'
@@ -412,17 +412,15 @@ export default class AllOffers extends React.Component<Props, State> {
             style={Styles.view.itemTextLeft}
             onPress={itemRightHandler}>
             <View style={styles.itemPicWrapper}>
-              {thisItem.item.map(({image_path}) => (
-                <Image
-                  key={image_path}
-                  style={Styles.image.itemPic}
-                  source={
-                    image_path
-                      ? {uri: Config.apiUrl + image_path}
-                      : Config.images.noFoodPic
-                  }
-                />
-              ))}
+              <FBCollage
+                height={65}
+                width={100}
+                images={thisItem.item.map(({image_path}) =>
+                  image_path
+                    ? Config.apiUrl + image_path
+                    : Config.images.noFoodPic
+                )}
+              />
               <View style={[styles.itemPicOverlay, itemQtyOverlay]}>
                 <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
               </View>
