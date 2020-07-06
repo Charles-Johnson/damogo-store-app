@@ -505,7 +505,7 @@ const ProductInformation = (props: {items: OfferItem[]}) => {
           <Text key={item.product_id} style={styles.productInfoText}>
             {`${item.offer_qty}` +
               (item.unit
-                ? ` ${Config.i18nUnitOptions()[item.unit as Unit]}`
+                ? ` ${Config.i18nUnitOptions()[item.unit as Unit] || item.unit}`
                 : '')}
           </Text>
         ))}
