@@ -380,7 +380,7 @@ export default class AllOffers extends React.Component<Props, State> {
     // Set the color of the left band on the item.
     let itemStateStyle = styles.itemLeftMarginPickedup
     let itemRightIcon = thisItem.item.reduce(
-      (acc, {offer_qty}) => acc + offer_qty + acc,
+      (acc, {offer_qty}) => acc + offer_qty,
       0
     )
     // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
