@@ -420,6 +420,7 @@ export default class AllOffers extends React.Component<Props, State> {
                     ? Config.apiUrl + image_path
                     : Config.images.noFoodPic
                 )}
+                imageOnPress={itemRightHandler}
               />
               <View style={[styles.itemPicOverlay, itemQtyOverlay]}>
                 <DGText style={styles.itemPicQty}>{itemRightIcon}</DGText>
