@@ -9,7 +9,8 @@ import {
   Image,
   Alert,
   Linking,
-  Platform
+  Platform,
+  FlatList
 } from 'react-native'
 
 import Styles from './common/Styles'
@@ -483,44 +484,55 @@ const GeneralInformation = (props: {title: string; value: string}) => (
 const ProductInformation = (props: {items: OfferItem[]}) => {
   const currencySymbol = getCurrencySymbol()
   return (
-    <View style={styles.productInfoWrapper}>
-      <View style={styles.productInfoColumn}>
-        <Text style={styles.productInfoColumnTitleText}>
-          {Config.i18n('editTemplatesNamePlaceholder')}
-        </Text>
-        {props.items.map(item => (
-          <Text key={item.product_id} style={styles.productInfoText}>
-            {item.product_name}
-          </Text>
-        ))}
-      </View>
-      <View style={styles.productInfoColumn}>
-        <Text style={styles.productInfoColumnTitleText}>
-          {Config.i18n('quantity')}
-        </Text>
-        {props.items.map(item => (
-          <Text key={item.product_id} style={styles.productInfoText}>
-            {`${item.offer_qty}` +
-              (item.unit
-                ? ` ${Config.i18nUnitOptions()[item.unit as Unit] || item.unit}`
-                : '')}
-          </Text>
-        ))}
-      </View>
-      <View style={styles.productInfoColumn}>
-        <Text style={styles.productInfoColumnTitleText}>
-          {Config.i18n('editTemplatesSalePlaceholder')}
-        </Text>
-        {props.items.map(item => (
-          <Text
-            key={item.product_id}
-            style={styles.productInfoText}>{`${Config.i18n('currencyFormat', [
-            currencySymbol,
-            toStr(item.total_price)
-          ])}`}</Text>
-        ))}
-      </View>
-    </View>
+    <FlatList
+      ListHeaderComponent={() => (
+        <View style={styles.productInfoRowWrapper}>
+          <View style={styles.productInfoColumn}>
+            <Text style={styles.productInfoColumnTitleText}>
+              {Config.i18n('editTemplatesNamePlaceholder')}
+            </Text>
+          </View>
+          <View style={styles.productInfoColumn}>
+            <Text style={styles.productInfoColumnTitleText}>
+              {Config.i18n('quantity')}
+            </Text>
+          </View>
+          <View style={styles.productInfoColumn}>
+            <Text style={styles.productInfoColumnTitleText}>
+              {Config.i18n('editTemplatesSalePlaceholder')}
+            </Text>
+          </View>
+        </View>
+      )}
+      data={props.items}
+      renderItem={({item}) => (
+        <View style={styles.productInfoRowWrapper}>
+          <View style={styles.productInfoColumn}>
+            <Text key={item.product_id} style={styles.productInfoText}>
+              {item.product_name}
+            </Text>
+          </View>
+          <View style={styles.productInfoColumn}>
+            <Text key={item.product_id} style={styles.productInfoText}>
+              {`${item.offer_qty}` +
+                (item.unit
+                  ? ` ${Config.i18nUnitOptions()[item.unit as Unit] ||
+                      item.unit}`
+                  : '')}
+            </Text>
+          </View>
+          <View style={styles.productInfoColumn}>
+            <Text
+              key={item.product_id}
+              style={styles.productInfoText}>{`${Config.i18n('currencyFormat', [
+              currencySymbol,
+              toStr(item.total_price)
+            ])}`}</Text>
+          </View>
+        </View>
+      )}
+      style={styles.productInfoWrapper}
+    />
   )
 }
 
@@ -672,7 +684,7 @@ const styles = StyleSheet.create({
     height: 17,
     transform: [{translateY: 5}]
   },
-  productInfoColumn: {flex: 1},
+  productInfoColumn: {flex: 1, flexDirection: 'column'},
   productInfoText: {
     fontFamily: Styles.fonts.mainFontRegular,
     fontSize: scaledSize(16, {minSize: 12}),
@@ -685,14 +697,16 @@ const styles = StyleSheet.create({
     height: '10%',
     flex: 1
   },
-  productInfoWrapper: {
-    borderRadius: 5,
-    backgroundColor: Styles.colors.backgroundWhite,
-    borderWidth: 1,
-    borderColor: Styles.colors.backgroundBlue,
+  productInfoRowWrapper: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'flex-start',
     marginVertical: 5
+  },
+  productInfoWrapper: {
+    borderRadius: 5,
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderWidth: 1,
+    borderColor: Styles.colors.backgroundBlue
   }
 })
