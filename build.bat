@@ -1,6 +1,6 @@
 @ECHO OFF
 echo "Starting build..."
-node build.js %*
+npx ts-node build.ts %*
 
 cd android
 if "%1" == "release" (

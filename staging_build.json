@@ -1,0 +1,6 @@
+{
+    "debug": 5,
+    "apiUrl": "https://stagingapi.damogo.co.kr/",
+    "stub": false,
+    "errorAlerts": true
+}

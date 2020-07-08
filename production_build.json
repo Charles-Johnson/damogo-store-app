@@ -1,0 +1,6 @@
+{
+    "debug": 0,
+    "apiUrl": "https://damogoapi.damogo.co.kr/",
+    "stub": false,
+    "errorAlerts": false
+}
