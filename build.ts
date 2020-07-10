@@ -1,0 +1,142 @@
+import fs from 'fs'
+import util from 'util'
+import {version} from './build.json'
+
+const readFilePromise = util.promisify(fs.readFile)
+const writeFilePromise = util.promisify(fs.writeFile)
+console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
+
+// process.argv [0] is location of ts-node, [1] is location of build.ts,
+// arguments after node coming [2] as a first argument and [3] as a second argument
+const cliEnvironment =
+  process.argv.length > 2 ? process.argv[2].toLowerCase() : 'staging'
+const cliVersion = process.argv.length > 3 && process.argv[3]
+const [majorVersion, minorVersion, maintenanceVersion] = splitVersion()
+
+if (!['production', 'staging', 'localhost'].includes(cliEnvironment)) {
+  console.log(
+    '\x1b[31m%s\x1b[0m',
+    `Argument ${cliEnvironment} must be in [production|staging|localhost] range`
+  )
+  process.exit()
+}
+
+editFiles()
+
+/**
+ * tests if the version provided in arguments is following Semantic Versioning norms
+ */
+function splitVersion() {
+  if (!cliVersion) {
+    return [version.major, version.minor, version.maintenance]
+  } else if (/^\d+\.\d+(\.\d+){0,1}(?!.+)/.test(cliVersion)) {
+    let versionArray = cliVersion.split('.')
+    return [versionArray[0], versionArray[1], versionArray[2] || '0']
+  } else {
+    console.log(
+      '\x1b[31m%s\x1b[0m',
+      'Check if your version follows semantic versioning standards'
+    )
+    throw new Error()
+  }
+}
+
+/**
+ * Semantic Versioning
+ */
+async function editFiles() {
+  await Promise.all([
+    editBuildJson(),
+    replaceStringInFile(
+      'ios/damogoStore.xcodeproj/project.pbxproj',
+      /MARKETING_VERSION = (\d+\.\d+);/g,
+      `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
+    ),
+    replaceStringInFile(
+      'android/app/build.gradle',
+      /versionName \'\d+\.\d+\'/g,
+      `versionName '${majorVersion}.${minorVersion}'`
+    ),
+    createOrUpdateEnvJson()
+  ]).then(() =>
+    console.log(
+      "You may now run 'react-native run-ios' or 'react-native run-android'"
+    )
+  )
+}
+
+async function replaceStringInFile(
+  fileName: string,
+  searchValue: RegExp,
+  replaceValue: string
+) {
+  console.log(
+    '\x1b[36m%s\x1b[0m',
+    `Editing ${fileName} for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
+  )
+  try {
+    const content = await readFilePromise(fileName, 'utf8')
+    await writeFilePromise(fileName, content.replace(searchValue, replaceValue))
+    console.log(
+      '\x1b[32m%s\x1b[0m',
+      `Finished editing ${fileName} for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+    )
+  } catch (error) {
+    console.log('\x1b[31m%s\x1b[0m', error)
+  }
+}
+
+async function createOrUpdateEnvJson() {
+  try {
+    const content = await readFilePromise('env.json', 'utf8')
+    const contentObj = JSON.parse(content)
+    contentObj.server = cliEnvironment
+    await writeFilePromise('env.json', JSON.stringify(contentObj, undefined, 4))
+  } catch (_) {
+    await writeFilePromise(
+      'env.json',
+      JSON.stringify(
+        {
+          server: cliEnvironment
+        },
+        undefined,
+        4
+      )
+    )
+  }
+}
+
+/**
+ * Edits build.json depending on environment
+ * returns the object that the JSON file for the corresponding environment represents
+ */
+async function editBuildJson() {
+  console.log(
+    '\x1b[36m%s\x1b[0m',
+    `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
+  )
+  try {
+    return await Promise.all([
+      readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
+      cliVersion
+        ? writeFilePromise(
+            'build.json',
+            JSON.stringify(
+              {
+                version: {
+                  ...version,
+                  major: majorVersion,
+                  minor: minorVersion,
+                  maintenance: maintenanceVersion
+                }
+              },
+              undefined,
+              4
+            )
+          )
+        : Promise.resolve()
+    ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
+  } catch (error) {
+    console.log('\x1b[31m%s\x1b[0m', error)
+  }
+}

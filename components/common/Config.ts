@@ -10,6 +10,7 @@ import {Navigation} from '../Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
+import {envConfig} from '../utils/envConfig'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -29,20 +30,20 @@ const emptyOfferItems = () => ({
 })
 
 class Config {
-  versionNum = 'a.0.1.1' // EDIT THIS VALUE IN batch.json!
+  versionNum = `${BuildVersion.version.status}.${BuildVersion.version.major}.${
+    BuildVersion.version.minor
+  }.${BuildVersion.version.maintenance}`
   // Used by the ApiConn to point to the API server.
 
-  apiUrl = 'http://10.0.0.115/' // EDIT THIS VALUE IN batch.json!
+  apiUrl = envConfig.apiUrl
 
   codePushVersion = ''
 
   customerServiceEmail = 'cs@damogo.co.kr'
 
-  LOG_LEVEL = 5 // EDIT THIS VALUE IN batch.json!
-  // STUB_DATA = true;
-  STUB_DATA = false // EDIT THIS VALUE IN batch.json!
-  SHOW_ERROR_ALERTS = true // EDIT THIS VALUE IN batch.json!
-  // SHOW_ERROR_ALERTS = false;
+  LOG_LEVEL = envConfig.debug
+  STUB_DATA = envConfig.stub
+  SHOW_ERROR_ALERTS = envConfig.errorAlerts
 
   // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
   UPLOAD_IMAGE_MAX_HEIGHT = 1200
@@ -118,18 +119,6 @@ class Config {
         // this.setState({label: metadata.label, version: metadata.appVersion, description: metadata.description});
       }
     })
-
-    // Read from build.json for build specific parameters.
-    this.versionNum = `${BuildVersion.version.status}.${
-      BuildVersion.version.major
-    }.${BuildVersion.version.minor}.${BuildVersion.version.maintenance}`
-
-    this.LOG_LEVEL = BuildVersion.debug
-    this.apiUrl = BuildVersion.apiUrl
-
-    this.STUB_DATA = BuildVersion.stub
-
-    this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts
 
     try {
       if (this.LOG_LEVEL >= 5) {

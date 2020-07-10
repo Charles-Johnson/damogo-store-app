@@ -41,7 +41,7 @@ platform :android do
       skip_upload_apk: true
     )
     slack(
-      message: "New internal test version of DamoGO Merchant successfully uploaded",
+      message: "New internal test version of DamoGO Partner successfully uploaded",
       channel: "#test-android",  # Optional, by default will post to the default channel configured for the POST URL.
       success: true,        # Optional, defaults to true.
       payload: {  # Optional, lets you specify any number of your own Slack attachments.

@@ -138,11 +138,14 @@ export default class AllOffers extends React.Component<Props, State> {
     this.setState({numModalVisible: false})
   }
 
-  openDetail(inItem: OfferItem[]) {
+  openDetail(profile: StoreProfile, inItem: OfferItem[]) {
     Config.log(3, 'AllOffers: openDetail: inItem:', inItem)
 
     if (this.props.navigation) {
-      this.props.navigation.navigate('OfferDetail', {items: inItem})
+      this.props.navigation.navigate('OfferDetail', {
+        items: inItem,
+        profile
+      })
     }
   }
 
@@ -293,7 +296,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderList(inKey: ViewableOfferStates) {
+  renderList(inKey: ViewableOfferStates, profile: StoreProfile) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
@@ -314,7 +317,7 @@ export default class AllOffers extends React.Component<Props, State> {
           key={inKey}
           style={styles.reminderWrapper}
           onPress={() => {
-            this.props.navigation.navigate('AllTemplates')
+            this.props.navigation.navigate('AllTemplates', {profile})
           }}>
           <DGText style={styles.reminderText}>
             {Config.i18n('offersNoUnsoldToday')}
@@ -340,7 +343,9 @@ export default class AllOffers extends React.Component<Props, State> {
             <FlatList
               style={[Styles.view.itemsList, Styles.view.dropShadow]}
               data={Config.allOfferItems[inKey]}
-              renderItem={item => this.renderListItem({item: [item.item]})}
+              renderItem={item =>
+                this.renderListItem(profile, {item: [item.item]})
+              }
               keyExtractor={item => toStr(item.product_id)}
               extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
               ItemSeparatorComponent={({highlighted}) => (
@@ -356,7 +361,7 @@ export default class AllOffers extends React.Component<Props, State> {
             <FlatList
               style={[Styles.view.itemsList, Styles.view.dropShadow]}
               data={Object.values(Config.allOfferItems[inKey])}
-              renderItem={item => this.renderListItem(item)}
+              renderItem={item => this.renderListItem(profile, item)}
               keyExtractor={item => toStr(item[0].receipt_code)}
               extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
               ItemSeparatorComponent={({highlighted}) => (
@@ -374,7 +379,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderListItem(thisItem: {item: OfferItem[]}) {
+  renderListItem(profile: StoreProfile, thisItem: {item: OfferItem[]}) {
     Config.log(3, 'AllOffers: renderListItem: thisItem:', thisItem)
 
     // Set the color of the left band on the item.
@@ -386,7 +391,7 @@ export default class AllOffers extends React.Component<Props, State> {
     // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
     // let itemRightIcon = '\uf571';
     // let itemRightIconStyle = null;
-    let itemRightHandler = () => this.openDetail(thisItem.item)
+    let itemRightHandler = () => this.openDetail(profile, thisItem.item)
     let itemQtyOverlay = null
 
     if (
@@ -469,7 +474,7 @@ export default class AllOffers extends React.Component<Props, State> {
                       </View>
                       <View style={styles.itemTextAvailableTimesWrapper}>
                         <DGText style={styles.itemTextAvailableTimesText}>
-                          {displayPickupTime(thisItem.item)}
+                          {displayPickupTime(profile, thisItem.item)}
                         </DGText>
                       </View>
                     </>
@@ -488,9 +493,10 @@ export default class AllOffers extends React.Component<Props, State> {
 
   render() {
     let numItemsModal = null
+    const {profile} = Config
     if (this.state.numModalVisible && this.modalItem) {
       const trKey =
-        Config.profile && Config.profile.store_type === 'SHAR'
+        profile && profile.store_type === 'SHAR'
           ? 'modalEditTotalQtySharer'
           : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
@@ -523,7 +529,8 @@ export default class AllOffers extends React.Component<Props, State> {
             />
           }>
           <View style={Styles.view.mainBody}>
-            {this.offerFilter().map(val => this.renderList(val))}
+            {profile &&
+              this.offerFilter().map(val => this.renderList(val, profile))}
           </View>
         </ScrollView>
         {numItemsModal}

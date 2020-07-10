@@ -17,9 +17,10 @@ import {RNCamera as Camera} from 'react-native-camera'
 import ApiConn from './services/ApiConn'
 import LoadingPopup from './common/LoadingPopup'
 import {Navigation, Listener} from './Login'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: Navigation<{profile: StoreProfile}>
   markerStyle: ViewStyle
 }
 
@@ -130,7 +131,10 @@ export default class ScanQR extends React.Component<Props> {
         this.setState({refreshing: false})
         this.readyForNewBarCode = true // Reset the data field to allow for another scan.
 
-        this.props.navigation.navigate('OfferDetail', {items: items}) // Go to the details page with the info!
+        this.props.navigation.navigate('OfferDetail', {
+          items: items,
+          profile: this.props.navigation.state.params.profile
+        }) // Go to the details page with the info!
       })
       .catch(error => {
         Config.log(1, 'ScanQR: markPickedUp: ERROR:', error)
