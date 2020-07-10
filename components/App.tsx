@@ -114,15 +114,6 @@ export default class App extends Component {
 // These Navigators need to be created in reverse order of appearance!
 const HomeStack = createBottomTabNavigator(
   {
-    // CloseAll: {
-    //     screen: CloseAll,
-    //     navigationOptions: {
-    //         // tabBarLabel: '\uf067',
-    //         tabBarIcon: ({ focused, tintColor }) => (
-    //             <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, color: tintColor, }}>{'\uf067'}</DGText>
-    //         ),
-    //     }
-    // },
     AllOffers: {
       screen: AllOffers,
       navigationOptions: {
@@ -150,7 +141,10 @@ const HomeStack = createBottomTabNavigator(
             <TouchableOpacity
               style={styles.scanButton}
               onPress={() => {
-                navigation && navigation.navigate('ScanQR')
+                const {profile} = Config
+                navigation &&
+                  profile &&
+                  navigation.navigate('ScanQR', {profile})
               }}>
               <DGText style={[styles.scanButtonText, {color: tintColor}]}>
                 {'\uf029'}
@@ -162,21 +156,33 @@ const HomeStack = createBottomTabNavigator(
     },
     AllTemplates: {
       screen: AllTemplates,
-      navigationOptions: {
+      navigationOptions: ({
+        navigation
+      }: {
+        navigation: Navigation<{}> | null | undefined
+      }) => ({
         tabBarIcon: ({focused}: {focused: boolean}) => {
           let thisIcon = Config.images.tabBarMenuWhite
           if (focused) {
             thisIcon = Config.images.tabBarMenuBlack
           }
           return (
-            <Image
-              style={styles.allTemplatesImg}
-              source={thisIcon}
-              resizeMode="contain"
-            />
+            <TouchableOpacity
+              onPress={() => {
+                const {profile} = Config
+                navigation &&
+                  profile &&
+                  navigation.navigate('AllTemplates', {profile})
+              }}>
+              <Image
+                style={styles.allTemplatesImg}
+                source={thisIcon}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
           )
         }
-      }
+      })
     }
   },
   {

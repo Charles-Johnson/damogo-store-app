@@ -29,10 +29,13 @@ import {OfferState} from './damogo-models/Offer'
 import {TimeOfDay} from './damogo-models/utils'
 import {trackEvent} from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
+import {displayScheduledTime} from './damogo-models/Store'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
 type Props = {
   navigation: Navigation<{
     items: OfferItem[]
+    profile: StoreProfile
   }>
 }
 
@@ -57,22 +60,36 @@ export const displayDiscount = (
   (original_price ? Math.round((1 - sale_price / original_price) * 100) : 100) +
   '%'
 
-export const displayPickupTime = (items: OfferItem[]) =>
-  items
-    .reduce(
-      (min, {pickup_start_time}) =>
-        pickup_start_time.greaterThan(min) ? min : pickup_start_time,
-      TimeOfDay.endOfDay(trackEvent)
+export const displayPickupTime = (store: StoreProfile, items: OfferItem[]) => {
+  if (items[0].offer_state === 'U' || !store.last_order_time) {
+    return (
+      items[0].pickup_start_time.display() +
+      Config.i18n('timeIntervalSeparator') +
+      items[0].pickup_end_time.display()
     )
-    .display() +
-  Config.i18n('timeIntervalSeparator') +
-  items
-    .reduce(
-      (max, {pickup_end_time}) =>
-        pickup_end_time.greaterThan(max) ? pickup_end_time : max,
-      TimeOfDay.startOfDay(trackEvent)
+  } else {
+    const schedule = store.pickupSchedule({
+      startTime: items.reduce(
+        (min, {pickup_start_time}) =>
+          pickup_start_time.greaterThan(min) ? min : pickup_start_time,
+        TimeOfDay.endOfDay(trackEvent)
+      ),
+      endTime: items.reduce(
+        (max, {pickup_end_time}) =>
+          pickup_end_time.greaterThan(max) ? pickup_end_time : max,
+        TimeOfDay.startOfDay(trackEvent)
+      )
+    })
+    return displayScheduledTime(
+      schedule,
+      Config,
+      store.last_order_time,
+      items[0].order_created_datetime
+        ? new Date(items[0].order_created_datetime.replace(' ', 'T') + '+09:00') // Database's timezone is Seoul
+        : undefined
     )
-    .display()
+  }
+}
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
   isDonor: boolean
@@ -90,7 +107,9 @@ export default class OfferDetail extends React.Component<Props, State> {
     this.state = {
       refreshing: false // For spinner while saving template.
     }
-    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
+    this.isDonor = !!(
+      props.navigation.state.params.profile.store_type === 'SHAR'
+    )
     const {
       phone,
       receipt_code,
@@ -142,7 +161,10 @@ export default class OfferDetail extends React.Component<Props, State> {
 
                 this.setState({refreshing: false})
 
-                this.props.navigation.replace('OfferDetail', {items}) // load this screen with new props
+                this.props.navigation.replace('OfferDetail', {
+                  items,
+                  profile: this.props.navigation.state.params.profile
+                }) // load this screen with new props
               })
               .catch(error => {
                 this.setState({refreshing: false})
@@ -365,7 +387,10 @@ export default class OfferDetail extends React.Component<Props, State> {
         : [
             {
               title: Config.i18n('offerDetailPickUp'),
-              value: displayPickupTime(this.offerItems())
+              value: displayPickupTime(
+                this.props.navigation.state.params.profile,
+                this.offerItems()
+              )
             }
           ])
     ]

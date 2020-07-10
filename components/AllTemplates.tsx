@@ -21,9 +21,10 @@ import {Navigation} from './Login'
 import {Template, ProductType} from './damogo-models/Template'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
 import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: Navigation<{profile: StoreProfile}>
 }
 
 type State = {
@@ -51,7 +52,9 @@ export default class AllTemplates extends React.Component<Props, State> {
 
     // this.currentOffset = 0;  // For lazy-loading.  REMOVED. Filtering/pagination is not compatible with lazy loading.
     this.numModalItem = null
-    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
+    this.isDonor = !!(
+      props.navigation.state.params.profile.store_type === 'SHAR'
+    )
   }
 
   componentDidMount() {
@@ -107,7 +110,7 @@ export default class AllTemplates extends React.Component<Props, State> {
     inItem: Template & {sell_by_date?: string; offer_qty?: number},
     inNewNum: number
   ) => {
-    if (Config.profile && Config.profile.store_type === 'SHAR') {
+    if (this.props.navigation.state.params.profile.store_type === 'SHAR') {
       const date = new Date()
       var dateAfterOneMonth = new Date(date.setMonth(date.getMonth() + 1))
       inItem.sell_by_date = dateAfterOneMonth.toISOString()
@@ -322,13 +325,13 @@ export default class AllTemplates extends React.Component<Props, State> {
     let numItemsModal = null
     if (this.state.numModalVisible && this.numModalItem) {
       const trKey =
-        Config.profile && Config.profile.store_type === 'SHAR'
+        this.props.navigation.state.params.profile.store_type === 'SHAR'
           ? 'modalEditTotalQtySharer'
           : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           showSellByDate={
-            Config.profile && Config.profile.store_type !== 'SHAR'
+            this.props.navigation.state.params.profile.store_type !== 'SHAR'
           }
           // showSellByDate={true}
           visible={this.state.numModalVisible}
@@ -402,7 +405,6 @@ export default class AllTemplates extends React.Component<Props, State> {
             </View>
           </View>
         </View>
-        {/* <Footer active="templates" /> */}
         {numItemsModal}
         {successModal}
         {loadingIcon}
