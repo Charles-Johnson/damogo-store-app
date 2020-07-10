@@ -134,6 +134,7 @@ export type StringKey =
   | 'alertDeleteTemplateText'
   | 'alertMoreDiscountTitle'
   | 'alertMoreDiscountText'
+  | 'alertLessDiscountText'
   | 'alertCheckSellByDateTitle'
   | 'alertCheckSellByDateText'
   | 'today'
@@ -484,6 +485,7 @@ const lang: {
     alertDeleteTemplateText: 'Are you sure you want to delete this template?',
     alertMoreDiscountTitle: 'ERROR!',
     alertMoreDiscountText: 'Discounted price must be {{0}}% or more!',
+    alertLessDiscountText: 'Discounted price should be at most {{0}}% !',
     alertCheckSellByDateTitle: 'Sell-By Date',
     alertCheckSellByDateText:
       'Sell-By date must be 10 minutes or more from now',
@@ -849,6 +851,7 @@ const lang: {
     alertDeleteTemplateText: '해당 상품을 정말 삭제하시겠어요?',
     alertMoreDiscountTitle: '불가능해요!',
     alertMoreDiscountText: '할인은 최소 {{0}}%이상만 가능해요!',
+    alertLessDiscountText: '',
     alertCheckSellByDateTitle: '판매 기한 확인',
     alertCheckSellByDateText: '판매 기한은 최소 10분이에요!',
     unitOptions: {
@@ -1218,6 +1221,7 @@ const lang: {
     alertDeleteTemplateText: 'Kamu yakin ingin menghapus template ini?',
     alertMoreDiscountTitle: 'ERROR!',
     alertMoreDiscountText: 'Nilai diskon item harus {{0}}% atau lebih ya!',
+    alertLessDiscountText: '',
     alertCheckSellByDateTitle: 'Expire date',
     alertCheckSellByDateText:
       'Expire date harus di set minimal 10 menit atau lebih',
