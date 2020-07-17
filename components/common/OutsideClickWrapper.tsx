@@ -1,7 +1,17 @@
 import React from 'react'
 import {StyleSheet, View} from 'react-native'
+
+type Props = {
+  children: JSX.Element
+  visible: boolean
+  onOutsideClick: () => void
+}
 // TODO: Test on android && check other solutions
-const OutsideClickWrapper = ({onOutsideClick, visible, children}) => {
+const OutsideClickWrapper = ({
+  onOutsideClick,
+  visible,
+  children
+}: Props): JSX.Element => {
   return visible ? (
     <View
       style={[styles.wrapper]}

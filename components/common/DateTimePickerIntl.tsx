@@ -20,7 +20,7 @@ const DateTimePickerIntl = (props: Props) => {
       )}
       confirmTextIOS={Config.i18n('datePickerConfirm')}
       cancelTextIOS={Config.i18n('alertCancel')}
-      locale={Config.lang || 'id'}
+      locale={Config.lang}
       {...props}
     />
   )

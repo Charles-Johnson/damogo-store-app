@@ -359,6 +359,8 @@ PODS:
     - Fabric
     - Firebase/Core
     - React
+  - RNLocalize (1.4.0):
+    - React
   - RNSVG (12.1.0):
     - React
   - SSZipArchive (2.2.3)
@@ -404,6 +406,7 @@ DEPENDENCIES:
   - "RNCAsyncStorage (from `../node_modules/@react-native-community/async-storage`)"
   - "RNDateTimePicker (from `../node_modules/@react-native-community/datetimepicker`)"
   - RNFirebase (from `../node_modules/react-native-firebase/ios`)
+  - RNLocalize (from `../node_modules/react-native-localize`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
@@ -503,6 +506,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-community/datetimepicker"
   RNFirebase:
     :path: "../node_modules/react-native-firebase/ios"
+  RNLocalize:
+    :path: "../node_modules/react-native-localize"
   RNSVG:
     :path: "../node_modules/react-native-svg"
   Yoga:
@@ -567,6 +572,7 @@ SPEC CHECKSUMS:
   RNCAsyncStorage: 62559ca9a3e7790bac152a3e69bdd9ca349d37bd
   RNDateTimePicker: 1e20e91177ab5e885aa645666c5490ad99e9a839
   RNFirebase: 37daa9a346d070f9f6ee1f3b4aaf4c8e3b1d5d1c
+  RNLocalize: fc27ee5878ce5a3af73873fb2d8e866e0d1e6d84
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   Yoga: f2a7cd4280bfe2cca5a7aed98ba0eb3d1310f18b
