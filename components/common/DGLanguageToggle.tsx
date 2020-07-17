@@ -1,23 +1,29 @@
 import React from 'react'
-import {StyleSheet, TouchableOpacity, View, Text} from 'react-native'
+import {StyleSheet, TouchableOpacity, View, Text, ViewStyle} from 'react-native'
 import Analytics from 'appcenter-analytics'
 
 import Config from './Config'
 import Styles from './Styles'
 import DGText from './DGTextStore'
 import OutsideClickWrapper from './OutsideClickWrapper'
+import {SupportedLanguage} from './Lang'
 
 const languages = {
   id: 'Bahasa Indonesia',
   en: 'English',
   ko: '한국어'
 }
-export default class DGLanguageToggle extends React.Component {
+
+type Props = {onToggle: () => void; style: ViewStyle}
+
+type State = {dropped: boolean}
+
+export default class DGLanguageToggle extends React.Component<Props, State> {
   state = {
     dropped: false
   }
 
-  toggleLanguage(l) {
+  toggleLanguage(l: SupportedLanguage) {
     this.setState({dropped: false})
     Config.log(5, 'DGLanguageToggle: toggleLanguage.')
 
@@ -64,7 +70,7 @@ export default class DGLanguageToggle extends React.Component {
               styles.droppedWrapper,
               !this.state.dropped && {opacity: 0, height: 0}
             ]}>
-            {Object.keys(languages).map(key => {
+            {(Object.keys(languages) as SupportedLanguage[]).map(key => {
               const color = Config.lang === key ? medBlue2 : midGrey2
               return (
                 <TouchableOpacity
