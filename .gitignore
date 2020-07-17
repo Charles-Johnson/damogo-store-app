@@ -75,3 +75,4 @@ google-play.json
 # enviroment files
 .env
 .env.ci
+env.json
