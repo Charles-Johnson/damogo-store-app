@@ -206,10 +206,7 @@ export default class SettingScreen extends React.Component<Props, State> {
                 newPassword: '',
                 confirmPassword: ''
               })
-              Alert.alert(
-                'Password Updated',
-                'Your password has been updated. Please use your new password the next time you log in.'
-              )
+              Alert.alert(Config.i18n('passwordUpdated'))
             })
             .catch(error => {
               // if (error.code)
@@ -219,8 +216,8 @@ export default class SettingScreen extends React.Component<Props, State> {
                 error
               )
               Alert.alert(
-                'Password Error',
-                'There was a problem changing your password. Please check your new password and try again.'
+                Config.i18n('passwordError'),
+                Config.i18n('passwordChangeErrorMessage')
               )
             })
       })
@@ -231,8 +228,8 @@ export default class SettingScreen extends React.Component<Props, State> {
           error
         )
         Alert.alert(
-          'Password Error',
-          'There was a problem with your old password. Please re-enter it and try again.'
+          Config.i18n('passwordError'),
+          Config.i18n('oldPasswordErrorMessage')
         )
       })
   }
