@@ -1382,6 +1382,14 @@ const lang: {
     settingsNotificationsMute: 'Mute pemberitahuan notifikasi.',
     settingsDefaultPickupTitle: 'DEFAULT JAM PICKUP',
     settingsChangePasswordTitle: 'GANTI KATA SANDI',
+    passwordError: 'Kata Sandi Error',
+    passwordChangeErrorMessage:
+      'Ada masalah saat mengganti Kata Sandi. Mohon cek Kata Sandi baru yang telah diinput dan coba kembali',
+    oldPasswordErrorMessage:
+      'Ada masalah dengan Kata Sandi lama Anda. Mohon input dan coba kembali',
+    passwordUpdated: 'Kata Sandi berhasil terupdate',
+    passwordUpdatedMessage:
+      'Kata Sandi Anda berhasil diperbaharui. Tolong gunakan Kata Sandi baru saat login',
     settingsChangePasswordText: 'Kata sandi minimum {{0}} karakter.',
     settingsChangePasswordOld: 'Kata sandi awal',
     settingsChangePasswordNew: 'Kata sandi baru',
