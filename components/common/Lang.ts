@@ -244,6 +244,11 @@ export type StringKey =
   | 'settingsChangePasswordNew'
   | 'settingsChangePasswordConfirm'
   | 'settingsChangePasswordButton'
+  | 'passwordError'
+  | 'passwordChangeErrorMessage'
+  | 'oldPasswordErrorMessage'
+  | 'passwordUpdated'
+  | 'passwordUpdatedMessage'
   // Terms and Conditions
   | 'howToUseQuestion1'
   | 'howToUseAnswer1'
@@ -629,7 +634,15 @@ const lang: {
     settingsNotificationsMute: 'Mute notification sounds.',
     settingsDefaultPickupTitle: 'DEFAULT PICKUP TIMES',
     settingsChangePasswordTitle: 'CHANGE PASSWORD',
-    settingsChangePasswordText: 'Passwords must be at least 6 characters.',
+    passwordError: 'Password Error',
+    passwordChangeErrorMessage:
+      'There was a problem changing your password. Please check your new password and try again.',
+    oldPasswordErrorMessage:
+      'There was a problem with your old password. Please re-enter it and try again.',
+    passwordUpdated: 'Password Updated',
+    passwordUpdatedMessage:
+      'Your password has been updated. Please use your new password the next time you log in',
+    settingsChangePasswordText: 'Passwords must be at least {{0}} characters.',
     settingsChangePasswordOld: 'Old Password',
     settingsChangePasswordNew: 'New Password',
     settingsChangePasswordConfirm: 'Confirm New Password',
@@ -655,7 +668,7 @@ const lang: {
     howToUseAnswer5:
       '1. Go to the menu bar on top-left of app and click “Reorder Supplies”\n2. Choose quantities of each item you want to order\n3. Click “submit order” - you will see the order history under “Supplies Order History”',
     signupCheckPasswordTitle: 'Check Password',
-    signupPasswordLength: 'Passwords must be at least 8 characters long.',
+    signupPasswordLength: 'Passwords must be at least {{0}} characters long.',
     signupPasswordMismatch: 'Passwords do not match.',
     // howToUse: "1) Uploading an excess food item for DamoGO users to purchase:\n    a) Open the DamoGO app and click the food menu icon on the bottom right\n    b) Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n    c) Click “+” on the food item\n    d) Choose number of items available for upload\n    e) Click “ok” and confirm by clicking “submit”\n    f) You will see the item in the home screen/my uploads under “unsold”\n    g)If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes\n\n2) Creating a brand new item template with no pre-existing template:\n    a) Open app and click the food menu icon on the bottom right\n    b) Click “new template” at top\n    c)Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n    d) Save item and refer to #1 above\n\n3) When a customer makes a purchase of one of your items on the DamoGO app:\n    a) You will see the purchase under the “sold” section of the home screen\n    b) If necessary, prepare item for customer pick up \n\n4) When a customer comes into the store to pick up the purchased item\n    a) Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n    b) Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n    c) Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n    d) If necessary, input the transaction on your store POS\n    e) Give the customer your delicious food!\n\n5) Ordering new supplies (if necessary)\n    a) Go to the menu bar on top-left of app and click “Reorder Supplies”\n    b) Choose quantities of each item you want to order\n    c) Click “submit order” - you will see the order history under “Supplies Order History”\n",
     // Customer Service
@@ -987,7 +1000,15 @@ const lang: {
     settingsNotificationsMute: '알림 끄기.',
     settingsDefaultPickupTitle: '기본 픽업 시간',
     settingsChangePasswordTitle: '암호 변경',
-    settingsChangePasswordText: '암호는 최소 6자 이상',
+    passwordError: '암호 오류',
+    passwordChangeErrorMessage:
+      '암호 변경 문제가 났습니다. 새로운 암호를 확인하고 다시 시도해주세요',
+    oldPasswordErrorMessage:
+      '현재 암호 문제가 났습니다. 재입력하고 다시 시도해주세요.',
+    passwordUpdated: '암호 업데이트 성공',
+    passwordUpdatedMessage:
+      '암호가 업데이트했습니다. 로그인시 새로운 암호를 입력해주세요',
+    settingsChangePasswordText: '암호는 최소 {{0}}자 이상',
     settingsChangePasswordOld: '현재 암호 입력하기',
     settingsChangePasswordNew: '새로운 암호 입력하기',
     settingsChangePasswordConfirm: '암호 확인하기',
@@ -1009,7 +1030,7 @@ const lang: {
     howToUseAnswer5:
       '1. 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 "포장비품 주문하기"를 클릭하십시오\n2. 주문할 각 품목의 수량 선택\n3. "비품 주문하기" 클릭 - "포장비품 주문내역"에서 주문 내역 확인',
     signupCheckPasswordTitle: '암호 확인',
-    signupPasswordLength: '최소 8글자 이상으로만 가능해요',
+    signupPasswordLength: '최소 {{0}}글자 이상으로만 가능해요',
     signupPasswordMismatch: '입력하신 암호가 일치하지 않습니다',
     // howToUse: "1.DamoGO 사용자가 구매할 수 있는 제품 최대 수량 올리기:\n    a) DamoGO 앱을 열기 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 해당 항목에 대한 기존 템플릿 선택(기존 템플릿이 없는 새 항목인 경우 아래 #2로 이동)\n    c) 식품 항목에서 \"+\" 클릭\n    d) 업로드할 수 있는 항목 수 선택\n    e) \"확인\"을 클릭하고 \"확인\"을 클릭하여 확인하십시오.\n    f) 홈 스크린/내 업로드에 \"재고\" 항목이 표시됨\n    g) 픽업 시간, 가격 및/또는 할인 금액을 편집하려면 편집 아이콘을 클릭하십시오.\n\n2. 기존 템플릿이 없는 새 항목 템플릿 생성:\n    a) 앱을 열고 오른쪽 하단의 메뉴 아이콘 클릭\n    b) 맨 위에 있는 \"새로운 제품 등록\" 클릭\n    c) 입력 항목 이름(\" 베이컨 치즈버거\", \"런치 뷔페\" 등), 측정 단위(옵션), 설명(옵션)을 선택하십시오. 원래 가격과 할인된 가격 중 하나를 입력하십시오(1개만 선택하십시오). 고객이 항목을 픽업할 시간 범위를 선택하십시오. 필요한 경우 일자별 입력 판매(선택 사항)\n    d) 항목 저장 및 위 #1 참조\n\n3. 고객이 DamoGO 앱에서 당신의 아이템 중 하나를 구매하는 경우:\n    a) 홈 스크린의 \"품절\" 섹션에서 구매 내역 확인\n    b) 필요한 경우 고객 픽업을 위한 아이템 준비 \n\n4. 고객이 구입한 품목을 픽업하기 위해 가게에 들어오면\n    a) 고객 스마트폰의 DamoGO 앱에서 QR 코드 영수증 확인\n    b) 스마트폰에서 앱을 사용하여 QR 코드 검색 - 앱 오른쪽 위에 있는 QR 코드 아이콘 클릭\n    c) 고객의 영수증이 앱에 \"픽업 완료\"로 표시되고, 아이템이 앱의 스토어 버전에서 \"픽업 완료\"으로 자동 표시됨\n    d)필요한 경우, 스토어 POS에 거래 입력\n    e) 손님에게 당신의 맛있는 음식을 주어라!\n\n5. 새 소모품 주문(필요한 경우)\n    a) 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 \"포장비품 주문하기\"를 클릭하십시오.\n    b) 주문할 각 품목의 수량 선택\n    c) \"비품 주문하기\" 클릭 - \"포장비품 주문내역\"에서 주문 내역 확인\n",
     // Customer Service
@@ -1361,7 +1382,7 @@ const lang: {
     settingsNotificationsMute: 'Mute pemberitahuan notifikasi.',
     settingsDefaultPickupTitle: 'DEFAULT JAM PICKUP',
     settingsChangePasswordTitle: 'GANTI KATA SANDI',
-    settingsChangePasswordText: 'Kata sandi minimum 6 karakter.',
+    settingsChangePasswordText: 'Kata sandi minimum {{0}} karakter.',
     settingsChangePasswordOld: 'Kata sandi awal',
     settingsChangePasswordNew: 'Kata sandi baru',
     settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
@@ -1387,7 +1408,7 @@ const lang: {
     howToUseAnswer5:
       '1. Buka kolom menu di kiri atas aplikasi dan klik “Reorder Supplies”\n2. Pilih jumlah dari setiap item yang ingin Anda pesan \n3. Klik “submit order” - Anda akan melihat riwayat pesanan di bawah “Supplies Order History”',
     signupCheckPasswordTitle: 'Cek kata sandi',
-    signupPasswordLength: 'Kata sandi tidak boleh lebih dari 8 karakter.',
+    signupPasswordLength: 'Kata sandi tidak boleh lebih dari {{0}} karakter.',
     signupPasswordMismatch: 'Kata sandi ga match ☹.',
     // howToUse: "1) Mengunggah item makanan berlebih untuk dibeli oleh pengguna DamoGO: \n    a) Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n    b) Pilih template yang ada untuk item itu (jika itu adalah item baru tanpa pra Template yang ada pergi ke kolom 2 di bawah) \n    c) Klik "+" pada item makanan \n    d) Pilih jumlah item yang tersedia untuk diunggah \n     e) Klik "ok" dan konfirmasikan dengan mengklik "kirim" \n    f) Anda akan melihat item di layar beranda / unggahan saya di bawah "tidak terjual" \n    g) Jika Anda perlu mengedit waktu penjemputan, harga dan / atau jumlah diskon, klik ikon edit untuk melakukan perubahan \n \n    2) Membuat merek templat item baru tanpa templat yang sudah ada sebelumnya: \n    a) Buka aplikasi dan klik ikon menu makanan di kanan bawah \n    b) Klik "templat baru" di atas \n    c) Masukkan nama item (misal "bakso jumbo super", "makan buffet daging sapi", dll.), pilih satuan pengukuran (opsional), dan deskripsi (opsional). Masukkan harga asli dan diskon EITHER% baru (pilih 1 saja). Pilih rentang waktu pengambilan yang Anda inginkan agar pelanggan mengambil item. Masukkan penjualan berdasarkan tanggal jika perlu (opsional). \n    d) Simpan item dan lihat # 1 di atas \ n \ n3) Ketika pelanggan melakukan pembelian salah satu item Anda di aplikasi DamoGO: \n    a) Anda akan melihat pembelian di bawah bagian "terjual" pada layar beranda \n    b) Jika perlu, siapkan barang untuk diambil pelanggan \n\n    4) Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli \n    a) Minta untuk melihat tanda terima kode QR di aplikasi DamoGO di smartphone pelanggan \n    b) Pindai kode QR menggunakan aplikasi Anda di smartphone Anda - klik ikon kode QR di kanan atas aplikasi \n    c) Tanda terima pelanggan akan ditandai "ditebus" pada aplikasi mereka dan item secara otomatis akan menjadi ditandai sebagai "diambil" pada versi toko aplikasi Anda \n    d) Jika perlu, masukkan transaksi di toko Anda POS \n    e) Berikan pelanggan makanan lezat Anda! \n\n    5) Memesan persediaan baru (jika perlu) \n    a ) Buka bilah menu di kiri atas aplikasi dan klik "Susun Ulang Persediaan" \n    b) Pilih jumlah setiap item yang Anda inginkan untuk memesan \n    c) Klik “kirim pesanan” - Anda akan melihat riwayat pesanan di bawah “Riwayat Pesanan Persediaan” \n
     // Customer Service

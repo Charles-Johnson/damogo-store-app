@@ -148,13 +148,12 @@ export default class SettingScreen extends React.Component<Props, State> {
     Config.log(3, 'SettingScreen: changePasswordPressed.')
 
     if (
-      this.state.oldPassword.length < 8 ||
-      this.state.newPassword.length < 8 ||
-      this.state.confirmPassword.length < 8
+      this.state.newPassword.length < minimumPasswordLength ||
+      this.state.confirmPassword.length < minimumPasswordLength
     ) {
       Alert.alert(
         Config.i18n('signupCheckPasswordTitle'),
-        Config.i18n('signupPasswordLength')
+        Config.i18n('signupPasswordLength', [minimumPasswordLength.toString()])
       )
     } else if (this.state.newPassword !== this.state.confirmPassword) {
       Alert.alert(
@@ -202,7 +201,15 @@ export default class SettingScreen extends React.Component<Props, State> {
                 5,
                 'SettingScreen: changePassword: reauthenticate: updatePassword: SUCCESS.'
               )
-              console.log('Password updated!')
+              this.setState({
+                oldPassword: '',
+                newPassword: '',
+                confirmPassword: ''
+              })
+              Alert.alert(
+                'Password Updated',
+                'Your password has been updated. Please use your new password the next time you log in.'
+              )
             })
             .catch(error => {
               // if (error.code)
@@ -398,7 +405,9 @@ export default class SettingScreen extends React.Component<Props, State> {
                 {Config.i18n('settingsChangePasswordTitle')}
               </DGText>
               <DGText style={styles.settingsText}>
-                {Config.i18n('settingsChangePasswordText')}
+                {Config.i18n('settingsChangePasswordText', [
+                  minimumPasswordLength.toString()
+                ])}
               </DGText>
               <DGTextInput
                 placeholder={Config.i18n('settingsChangePasswordOld')}
@@ -535,3 +544,5 @@ const styles = StyleSheet.create({
     fontSize: 14
   }
 })
+
+const minimumPasswordLength = 6
