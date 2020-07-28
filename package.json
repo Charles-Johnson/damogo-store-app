@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
-    "postinstall": "jetify && npx ts-node build.ts && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "postinstall": "npx jetify && npx ts-node build.ts && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd ..",
     "test": "jest"
