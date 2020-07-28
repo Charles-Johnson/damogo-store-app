@@ -21,10 +21,13 @@ import {StoreProfile} from './damogo-models/StoreProfile'
 
 type Props = {
   navigation: Navigation<{profile: StoreProfile}>
-  markerStyle: ViewStyle
 }
 
-export default class ScanQR extends React.Component<Props> {
+export default (props: Props) => {
+  return <ScanQR {...props} />
+}
+
+class ScanQR extends React.Component<Props> {
   readyForNewBarCode = true
   focusListener?: Listener
   blurListener?: Listener
@@ -175,11 +178,7 @@ export default class ScanQR extends React.Component<Props> {
         // {...this.props.cameraProps}
       >
         <View style={styles.rectangleContainer}>
-          <View
-            style={[
-              styles.rectangle,
-              this.props.markerStyle ? this.props.markerStyle : null
-            ]}>
+          <View style={styles.rectangle}>
             <SweepingLine
               style={{
                 width: '100%',

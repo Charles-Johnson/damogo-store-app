@@ -34,6 +34,7 @@ dependencies:
 typescript:
   stage: test
   script:
+    - npx ts-node build.ts
     - npx tsc --skipLibCheck
   only:
     - merge_requests
