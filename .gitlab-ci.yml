@@ -27,6 +27,7 @@ dependencies:
   artifacts:
     paths:
       - node_modules
+      - env.json
     expire_in: 2 hours
   only:
     - merge_requests
