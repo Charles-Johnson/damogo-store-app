@@ -27,7 +27,6 @@ dependencies:
   artifacts:
     paths:
       - node_modules
-      - env.json
     expire_in: 2 hours
   only:
     - merge_requests
@@ -35,6 +34,7 @@ dependencies:
 typescript:
   stage: test
   script:
+    - npx ts-node build.ts
     - npx tsc --skipLibCheck
   only:
     - merge_requests
