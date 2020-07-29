@@ -431,6 +431,7 @@ export default class EditTemplate extends React.Component<Props, State> {
       }
     }
     const minDisc = (Config.profile as StoreProfile).minimumPercentageDiscount()
+    const maxDisc = (Config.profile as StoreProfile).maximumPercentageDiscount()
     const {backgroundWhite} = Styles.colors
 
     // Validation -- using hokey and fragile background colors, but does the business for now.
@@ -453,6 +454,12 @@ export default class EditTemplate extends React.Component<Props, State> {
       Alert.alert(
         Config.i18n('alertMoreDiscountTitle'),
         Config.i18n('alertMoreDiscountText', [minDisc.toString()])
+      )
+    } else if (!this.isDonor && parseInt(this.discount, 10) > maxDisc) {
+      Config.log(5, 'EditTemplate: saveTemplate: Excessive Discount.')
+      Alert.alert(
+        Config.i18n('alertMoreDiscountTitle'),
+        Config.i18n('alertLessDiscountText', [maxDisc.toString()])
       )
     } else {
       let tempObj = {
