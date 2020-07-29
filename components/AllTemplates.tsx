@@ -36,7 +36,11 @@ type State = {
   viewingPortions: boolean
 }
 
-export default class AllTemplates extends React.Component<Props, State> {
+export default (props: Props) => {
+  return <AllTemplates {...props} />
+}
+
+class AllTemplates extends React.Component<Props, State> {
   numModalItem: null | Template
   isDonor: boolean
   constructor(props: Props) {

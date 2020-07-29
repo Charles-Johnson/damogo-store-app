@@ -31,6 +31,7 @@ import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from './damogo-ui/Disclaimer'
 import ActionSheet from './common/ActionSheet'
 import {scaledSize} from './damogo-ui/sizeUtils'
+import SafariView from 'react-native-safari-view'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -71,6 +72,10 @@ type State = {
   pass: string
   visibleDialogType: DialogeType
 }
+
+// Apple rejected our app for daring to use Linking to navigate to signup form
+const openLink = (url: string) =>
+  Platform.OS === 'ios' ? SafariView.show({url}) : Linking.openURL(url)
 
 export default class StoreLogin extends React.Component<Props, State> {
   constructor(props: Props) {
@@ -226,10 +231,6 @@ export default class StoreLogin extends React.Component<Props, State> {
           <ScrollView style={{flex: 1, width: fullWidth}}>
             <DGLanguageToggle
               style={{margin: 20, zIndex: 2}}
-              textStyle={{
-                color: Styles.colors.textBlue,
-                borderColor: Styles.colors.textBlue
-              }}
               onToggle={() => {
                 this.setState({toggleRefresh: !this.state.toggleRefresh})
               }}
@@ -293,7 +294,7 @@ export default class StoreLogin extends React.Component<Props, State> {
                 style={[styles.loginButton, {marginTop: 0}]}
                 text={Config.i18n('signup')}
                 onPress={() =>
-                  Linking.openURL(
+                  openLink(
                     'https://docs.google.com/forms/d/e/1FAIpQLSe0rdtLe2YMZf9eYKEWnyLnPV4rnOIWGQX7ZwoBQ-YQMs0BlQ/viewform'
                   )
                 }

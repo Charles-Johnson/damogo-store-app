@@ -11,6 +11,7 @@ import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
 import {envConfig} from '../utils/envConfig'
+import {checkLangOrDefault} from '../utils/langUtils'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -90,7 +91,7 @@ class Config {
   storeName?: string
   pickupStartTime?: string
   pickupEndTime?: string
-  lang?: SupportedLanguage
+  lang: SupportedLanguage = checkLangOrDefault()
   notification_enable?: string
 
   // Set by Login and SplashScreen, after reading from Profile API.
@@ -139,14 +140,10 @@ class Config {
             results[i][1] +
             ']'
         )
-        if (results[i][1] !== null) {
-          if (asyncKey === 'lang') {
-            this[asyncKey] = results[i][1] as SupportedLanguage
-          } else {
-            this[asyncKey] = results[i][1] || ''
-          }
+        if (asyncKey === 'lang') {
+          this.lang = checkLangOrDefault(results[i][1])
         } else {
-          this[asyncKey] = undefined
+          this[asyncKey] = results[i][1] || undefined
         }
       })
 
@@ -178,10 +175,6 @@ class Config {
 
   // Gets strings for the language of the given key.
   i18n = (inKey: StringKey, inParams?: string[]) => {
-    if (typeof this.lang === 'undefined') {
-      this.lang = 'id'
-    } // Set a default language.
-
     let currString = Lang[this.lang][inKey]
 
     if (typeof inParams !== 'undefined' && Array.isArray(inParams)) {
@@ -193,9 +186,9 @@ class Config {
     return currString
   }
 
-  i18nItemStates = () => Lang[this.lang || 'id'].itemStates
+  i18nItemStates = () => Lang[this.lang].itemStates
 
-  i18nUnitOptions = () => Lang[this.lang || 'id'].unitOptions
+  i18nUnitOptions = () => Lang[this.lang].unitOptions
 
   i18nUnit = (unit: string) => {
     let unitText = ''
@@ -213,10 +206,6 @@ class Config {
   i18nTime = (inString: any) => {
     let returnStr = inString
 
-    if (typeof this.lang === 'undefined') {
-      this.lang = 'id'
-    } // Set a default language.
-
     if (typeof inString === 'string' && this.lang) {
       const timeArr = inString.split(':')
       let hours = parseInt(timeArr[0], 10)
@@ -224,12 +213,6 @@ class Config {
       const marker = hours >= 12 ? this.i18n('timePM') : this.i18n('timeAM') // Determine AM/PM
       hours = ((hours + 11) % 12) + 1 // Convert into 12hr format, preserving noon at 12.
 
-      // if (this.lang === "en") {
-      //     returnStr = hours + ":" + timeArr[1] + " " + marker;
-      // }
-      // else if (this.lang === "ko") {
-      //     returnStr = marker + " " + hours + ":" + timeArr[1];
-      // }
       returnStr = this.i18n('timeFormat', [
         hours.toString(),
         timeArr[1],
@@ -243,7 +226,7 @@ class Config {
   }
 
   i18nArray = (key: ArrayKey): string[] => {
-    return Lang[this.lang || 'id'][key]
+    return Lang[this.lang][key]
   }
 
   // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
@@ -253,10 +236,6 @@ class Config {
     inYear: number,
     useShortMonthName = false
   ) => {
-    if (typeof this.lang === 'undefined') {
-      this.lang = 'id'
-    } // Set a default language.
-
     // use shortened month names such as "Jan".
     const inMonthString =
       this.lang === 'en' && useShortMonthName
@@ -310,7 +289,7 @@ class Config {
           // Once Async is finished, then set the Config values.
           keysToUpdate.forEach((keyToUpdate, i) => {
             if (keyToUpdate === 'lang') {
-              this.lang = valsToUpdate[i] as SupportedLanguage
+              this.lang = checkLangOrDefault(valsToUpdate[i])
             } else {
               this[keyToUpdate] = valsToUpdate[i]
             }
@@ -338,7 +317,7 @@ class Config {
       AsyncStorage.setItem(keyToUpdate, '' + valToUpdate)
         .then(() => {
           if (keyToUpdate === 'lang') {
-            this.lang = valToUpdate as SupportedLanguage
+            this.lang = checkLangOrDefault(valToUpdate)
           } else {
             this[keyToUpdate] = valToUpdate
           }

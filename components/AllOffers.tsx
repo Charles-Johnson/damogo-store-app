@@ -34,7 +34,7 @@ import {
 } from './OfferDetail'
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: Navigation<{profile: StoreProfile}>
 }
 
 export type OfferFilter = [boolean, boolean, boolean]
@@ -53,14 +53,17 @@ export type ViewableOfferStates = Exclude<OfferState, 'C' | 'W'>
 // Need to use Dimensions for the ScrollView crappiness.
 const fullWidth = Dimensions.get('window').width //full width
 
-export default class AllOffers extends React.Component<Props, State> {
+// Adapter from class component to function component so store profile
+// can be injected from App.tsx
+export default (props: Props) => {
+  return <AllOffers {...props} />
+}
+
+class AllOffers extends React.Component<Props, State> {
   modalItem: OfferItem | null
   isDonor: boolean
-  offerFilters: ViewableOfferStates[] = [
-    'U',
-    (Config.profile as StoreProfile).intermediateOfferState(),
-    'P'
-  ]
+  offerFilters: ViewableOfferStates[]
+  profile: StoreProfile
   constructor(props: Props) {
     super(props)
 
@@ -73,7 +76,9 @@ export default class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
-    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
+    this.profile = props.navigation.state.params.profile
+    this.offerFilters = ['U', this.profile.intermediateOfferState(), 'P']
+    this.isDonor = this.profile.store_type === 'SHAR'
   }
 
   offerFilter = () => {
@@ -138,13 +143,13 @@ export default class AllOffers extends React.Component<Props, State> {
     this.setState({numModalVisible: false})
   }
 
-  openDetail(profile: StoreProfile, inItem: OfferItem[]) {
+  openDetail(inItem: OfferItem[]) {
     Config.log(3, 'AllOffers: openDetail: inItem:', inItem)
 
     if (this.props.navigation) {
       this.props.navigation.navigate('OfferDetail', {
         items: inItem,
-        profile
+        profile: this.profile
       })
     }
   }
@@ -296,7 +301,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderList(inKey: ViewableOfferStates, profile: StoreProfile) {
+  renderList(inKey: ViewableOfferStates) {
     let reminderToOffer = null
     const currentDateStr = Config.getStandardDate(this.state.currentDate)
     const nowDate = Config.getStandardDate(new Date())
@@ -317,7 +322,9 @@ export default class AllOffers extends React.Component<Props, State> {
           key={inKey}
           style={styles.reminderWrapper}
           onPress={() => {
-            this.props.navigation.navigate('AllTemplates', {profile})
+            this.props.navigation.navigate('AllTemplates', {
+              profile: this.profile
+            })
           }}>
           <DGText style={styles.reminderText}>
             {Config.i18n('offersNoUnsoldToday')}
@@ -343,9 +350,7 @@ export default class AllOffers extends React.Component<Props, State> {
             <FlatList
               style={[Styles.view.itemsList, Styles.view.dropShadow]}
               data={Config.allOfferItems[inKey]}
-              renderItem={item =>
-                this.renderListItem(profile, {item: [item.item]})
-              }
+              renderItem={item => this.renderListItem({item: [item.item]})}
               keyExtractor={item => toStr(item.product_id)}
               extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
               ItemSeparatorComponent={({highlighted}) => (
@@ -361,7 +366,7 @@ export default class AllOffers extends React.Component<Props, State> {
             <FlatList
               style={[Styles.view.itemsList, Styles.view.dropShadow]}
               data={Object.values(Config.allOfferItems[inKey])}
-              renderItem={item => this.renderListItem(profile, item)}
+              renderItem={item => this.renderListItem(item)}
               keyExtractor={item => toStr(item[0].receipt_code)}
               extraData={this.state.refreshing} // Have the FlatList watch this for refresh.
               ItemSeparatorComponent={({highlighted}) => (
@@ -379,7 +384,7 @@ export default class AllOffers extends React.Component<Props, State> {
     )
   }
 
-  renderListItem(profile: StoreProfile, thisItem: {item: OfferItem[]}) {
+  renderListItem(thisItem: {item: OfferItem[]}) {
     Config.log(3, 'AllOffers: renderListItem: thisItem:', thisItem)
 
     // Set the color of the left band on the item.
@@ -391,7 +396,7 @@ export default class AllOffers extends React.Component<Props, State> {
     // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
     // let itemRightIcon = '\uf571';
     // let itemRightIconStyle = null;
-    let itemRightHandler = () => this.openDetail(profile, thisItem.item)
+    let itemRightHandler = () => this.openDetail(thisItem.item)
     let itemQtyOverlay = null
 
     if (
@@ -474,7 +479,7 @@ export default class AllOffers extends React.Component<Props, State> {
                       </View>
                       <View style={styles.itemTextAvailableTimesWrapper}>
                         <DGText style={styles.itemTextAvailableTimesText}>
-                          {displayPickupTime(profile, thisItem.item)}
+                          {displayPickupTime(this.profile, thisItem.item)}
                         </DGText>
                       </View>
                     </>
@@ -493,10 +498,9 @@ export default class AllOffers extends React.Component<Props, State> {
 
   render() {
     let numItemsModal = null
-    const {profile} = Config
     if (this.state.numModalVisible && this.modalItem) {
       const trKey =
-        profile && profile.store_type === 'SHAR'
+        this.profile.store_type === 'SHAR'
           ? 'modalEditTotalQtySharer'
           : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
@@ -529,8 +533,7 @@ export default class AllOffers extends React.Component<Props, State> {
             />
           }>
           <View style={Styles.view.mainBody}>
-            {profile &&
-              this.offerFilter().map(val => this.renderList(val, profile))}
+            {this.offerFilter().map(val => this.renderList(val))}
           </View>
         </ScrollView>
         {numItemsModal}

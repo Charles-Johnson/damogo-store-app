@@ -53,6 +53,7 @@ import DGText from './common/DGTextStore'
 
 import Notifications from './services/Notifications'
 import {scaledSize} from './damogo-ui/sizeUtils'
+import {StoreProfile} from './damogo-models/StoreProfile'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab', // This one is just annoying.
@@ -111,11 +112,33 @@ export default class App extends Component {
   }
 }
 
+// Only renders the screen if the user is logged in and therefore has a profile
+// in Config. The store profile can be accessed through the navigation prop
+// instead of directly through Config where it may be undefined
+const withProfile = (
+  screen: (props: {
+    navigation: Navigation<{profile: StoreProfile}>
+  }) => JSX.Element
+): ((props: {navigation: Navigation<{}>}) => JSX.Element | null) => {
+  return props => {
+    const {profile} = Config
+    if (profile) {
+      // pretend navigation already has a profile param
+      const navigation = props.navigation as Navigation<{profile: StoreProfile}>
+      // Now it actually has - back to type safety please!
+      navigation.state.params = {profile}
+      return screen({navigation})
+    } else {
+      return null
+    }
+  }
+}
+
 // These Navigators need to be created in reverse order of appearance!
 const HomeStack = createBottomTabNavigator(
   {
     AllOffers: {
-      screen: AllOffers,
+      screen: withProfile(AllOffers),
       navigationOptions: {
         // tabBarLabel: '\uf015',
         tabBarIcon: ({tintColor}: {tintColor: string}) => (
@@ -129,7 +152,7 @@ const HomeStack = createBottomTabNavigator(
       }
     },
     ScanQR: {
-      screen: ScanQR,
+      screen: withProfile(ScanQR),
       navigationOptions: ({
         navigation
       }: {
@@ -155,7 +178,7 @@ const HomeStack = createBottomTabNavigator(
       }
     },
     AllTemplates: {
-      screen: AllTemplates,
+      screen: withProfile(AllTemplates),
       navigationOptions: ({
         navigation
       }: {
