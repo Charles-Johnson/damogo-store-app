@@ -309,6 +309,9 @@ PODS:
     - React
   - react-native-camera/RN (2.11.1):
     - React
+  - react-native-image-crop-tools (1.3.4):
+    - React
+    - TOCropViewController
   - react-native-image-picker (2.3.1):
     - React
   - react-native-safari-view (1.0.0):
@@ -366,6 +369,7 @@ PODS:
   - RNSVG (12.1.0):
     - React
   - SSZipArchive (2.2.3)
+  - TOCropViewController (2.5.4)
   - Yoga (1.14.0)
 
 DEPENDENCIES:
@@ -393,6 +397,7 @@ DEPENDENCIES:
   - React-jsiexecutor (from `../node_modules/react-native/ReactCommon/jsiexecutor`)
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - react-native-camera (from `../node_modules/react-native-camera`)
+  - react-native-image-crop-tools (from `../node_modules/react-native-image-crop-tools`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-safari-view (from `../node_modules/react-native-safari-view`)
   - React-RCTActionSheet (from `../node_modules/react-native/Libraries/ActionSheetIOS`)
@@ -441,6 +446,7 @@ SPEC REPOS:
     - PromisesObjC
     - Protobuf
     - SSZipArchive
+    - TOCropViewController
 
 EXTERNAL SOURCES:
   appcenter:
@@ -481,6 +487,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/jsinspector"
   react-native-camera:
     :path: "../node_modules/react-native-camera"
+  react-native-image-crop-tools:
+    :path: "../node_modules/react-native-image-crop-tools"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-safari-view:
@@ -563,6 +571,7 @@ SPEC CHECKSUMS:
   React-jsiexecutor: d5525f9ed5f782fdbacb64b9b01a43a9323d2386
   React-jsinspector: fa0ecc501688c3c4c34f28834a76302233e29dc0
   react-native-camera: 96a3c81f27da57b816fbb6808dde20dc96d1431e
+  react-native-image-crop-tools: f0b78d7a75d2c0c39827a3880b8ef4ca806b67ef
   react-native-image-picker: 668e72d0277dc8c12ae90e835507c1eddd2e4f85
   react-native-safari-view: 955d7160d159241b8e9395d12d10ea0ef863dcdd
   React-RCTActionSheet: 600b4d10e3aea0913b5a92256d2719c0cdd26d76
@@ -581,8 +590,9 @@ SPEC CHECKSUMS:
   RNLocalize: fc27ee5878ce5a3af73873fb2d8e866e0d1e6d84
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
+  TOCropViewController: 2a1ae1242600b1f2d996fd91a5268b2309a33b5c
   Yoga: f2a7cd4280bfe2cca5a7aed98ba0eb3d1310f18b
 
-PODFILE CHECKSUM: ce43b283f95a3d0b878fff13089cf1202a9f609f
+PODFILE CHECKSUM: 76dfd0d98a96f80681482b32567e0696c5b5eea4
 
 COCOAPODS: 1.8.4

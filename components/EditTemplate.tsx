@@ -8,10 +8,12 @@ import {
   TouchableOpacity,
   Alert,
   BackHandler,
-  ViewStyle
+  ViewStyle,
+  Modal
 } from 'react-native'
 
-import ImagePicker from 'react-native-image-picker'
+import ImagePicker, {ImagePickerResponse} from 'react-native-image-picker'
+import {CropView} from 'react-native-image-crop-tools'
 import RNPickerSelect from 'react-native-picker-select'
 
 import Config from './common/Config'
@@ -45,6 +47,7 @@ type State = {
   pickupEndTimePicker: boolean
   refreshing: boolean // For spinner while saving template.
   refreshToggle: boolean
+  imageUri: string
 }
 
 export default class EditTemplate extends React.Component<Props, State> {
@@ -67,8 +70,10 @@ export default class EditTemplate extends React.Component<Props, State> {
   unitCustomBackground: ViewStyle
   unitOptions: {[s in Unit]: string}
   unit_custom_text: React.Ref<DGTextInput>
+  cropViewRef: React.Ref<CropView>
   changesMade: boolean
   isDonor: boolean
+  response: ImagePickerResponse | {}
   constructor(props: Props) {
     // Config.log(3, "EditTemplate: constructor.");
     super(props)
@@ -100,15 +105,19 @@ export default class EditTemplate extends React.Component<Props, State> {
 
     this.unitOptions = Config.i18nUnitOptions()
     this.unit_custom_text = React.createRef()
+    this.cropViewRef = React.createRef()
 
     this.changesMade = false
     this.isDonor = isDonor
-
+    this.response = {}
     this.state = {
       pickupStartTimePicker: false,
       pickupEndTimePicker: false,
       refreshing: false, // For spinner while saving template.
-      refreshToggle: true
+      refreshToggle: true,
+      imageUri: ''
+      // imageUri:
+      //   'file:///Users/akramjonmamasoliev/Library/Developer/CoreSimulator/Devices/1765CE81-1CA0-40AB-B01C-BFDFA2BFA50D/data/Containers/Data/Application/52FDCEA8-71CC-4000-9548-18D8044E7FAE/Documents/damogo/6E9B9599-0DEC-4408-8B93-07416856723C.jpg'
     }
   }
 
@@ -222,6 +231,7 @@ export default class EditTemplate extends React.Component<Props, State> {
     }
 
     ImagePicker.showImagePicker(options, response => {
+      this.response = response
       // ImagePicker.launchImageLibrary(options, (response) => {
       Config.log(
         3,
@@ -245,32 +255,35 @@ export default class EditTemplate extends React.Component<Props, State> {
             .split('/')
             .pop()
         }
+        this.setState({imageUri: response.uri})
+        console.log('imageUri ', response.uri)
+
         // All went well -- the user chose or took a pic
         // const source = { uri: response.uri };
-
-        // You can also display the image using data:
-        // const source = { uri: 'data:image/jpeg;base64,' + response.data };
-        ApiConn.sendPic(response)
-          .then(results => {
-            Config.log(
-              5,
-              'EditTemplate: changeImage: SUCCESS. New image URL: ',
-              results[0]
-            )
-
-            this.image_path = results[0]
-
-            this.setState({refreshing: false})
-
-            // this.props.navigation.goBack();  // Go back to the template list!
-            // ApiConn.getListOfTemplates();  // Force new list of templates!
-          })
-          .catch((error: any) => {
-            // this.setState({ refreshing: false, });
-            Config.log(1, 'EditTemplate: changeImage: ERROR:', error)
-          })
       }
     })
+  }
+  onImageCrop = (uri: string) => {
+    // You can also display the image using data:
+    // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+    ApiConn.sendPic({...this.response, uri})
+      .then(results => {
+        Config.log(
+          5,
+          'EditTemplate: changeImage: SUCCESS. New image URL: ',
+          results[0]
+        )
+
+        this.image_path = results[0]
+        this.setState({refreshing: false, imageUri: ''})
+
+        // this.props.navigation.goBack();  // Go back to the template list!
+        // ApiConn.getListOfTemplates();  // Force new list of templates!
+      })
+      .catch((error: any) => {
+        // this.setState({ refreshing: false, });
+        Config.log(1, 'EditTemplate: changeImage: ERROR:', error)
+      })
   }
 
   // Change background color, depending on the status of the input.
@@ -744,6 +757,41 @@ export default class EditTemplate extends React.Component<Props, State> {
           }
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
+          {this.state.imageUri ? (
+            <Modal
+              visible={!!this.state.imageUri}
+              // onRequestClose={() => this.closeSuccessModal()}
+              animationType="fade"
+              transparent={false}>
+              <View style={styles.modalContent}>
+                <CropView
+                  sourceUrl={this.state.imageUri}
+                  style={styles.cropView}
+                  ref={this.cropViewRef}
+                  onImageCrop={res => {
+                    this.onImageCrop(res.uri)
+                  }}
+                  keepAspectRatio={true}
+                  aspectRatio={{width: 16, height: 9}}
+                />
+                <View style={{alignItems: 'center', marginTop: 30}}>
+                  <TouchableOpacity
+                    style={styles.cropDoneButton}
+                    onPress={() => {
+                      //@ts-ignore
+                      this.cropViewRef && this.cropViewRef.current.saveImage()
+                    }}>
+                    <DGText style={styles.cropDoneText}>Done</DGText>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.cancelButton}
+                    onPress={() => this.setState({imageUri: ''})}>
+                    <DGText style={styles.cancelText}>Cancel</DGText>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </Modal>
+          ) : null}
           <View style={[Styles.view.mainBody, styles.mainBody]}>
             <TouchableOpacity
               style={styles.templatePicWrapper}
@@ -751,8 +799,6 @@ export default class EditTemplate extends React.Component<Props, State> {
               <Image
                 style={styles.templatePic}
                 resizeMode="cover"
-                // resizeMode='contain'
-                // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
                 source={templatePic}
               />
               <View style={styles.templatePicEditWrapper}>
@@ -1097,6 +1143,45 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 14,
     color: Styles.colors.buttonTextColor
+  },
+  modalContent: {
+    flex: 1,
+    justifyContent: 'center'
+  },
+  cropView: {
+    height: Dimensions.get('screen').height / 3,
+    marginHorizontal: 20,
+    justifyContent: 'center'
+  },
+  cropDoneButton: {
+    marginTop: 10,
+    width: scaledSize(202),
+    height: scaledSize(42),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 5,
+    backgroundColor: Styles.colors.buttonBackground
+  },
+  cropDoneText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(20),
+    color: Styles.colors.buttonTextColor
+  },
+  cancelButton: {
+    marginTop: 15,
+    width: scaledSize(200),
+    height: scaledSize(40),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 5,
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderWidth: 1,
+    borderColor: Styles.colors.backgroundBlue
+  },
+  cancelText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(20),
+    color: Styles.colors.textBlue
   }
 })
 
