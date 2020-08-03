@@ -1,3 +1,4 @@
+import React from 'react'
 import {AppRegistry} from 'react-native'
 import App from './components/App'
 import {name as appName} from './app.json'
@@ -5,6 +6,8 @@ import {name as appName} from './app.json'
 import codePush from 'react-native-code-push'
 
 import Config from './components/common/Config'
+import {ApolloProvider} from '@apollo/client'
+import client from './apollo/client'
 
 const codePushOptions = {
   updateDialog: {
@@ -24,6 +27,12 @@ const codePushOptions = {
   mandatoryInstallMode: codePush.InstallMode.IMMEDIATE // Default is codePush.InstallMode.IMMEDIATE
 }
 
-let myApp = codePush(codePushOptions)(App)
+let MyApp = codePush(codePushOptions)(App)
 
-AppRegistry.registerComponent(appName, () => myApp)
+const AppWithApollo = () => (
+  <ApolloProvider client={client}>
+    <MyApp />
+  </ApolloProvider>
+)
+
+AppRegistry.registerComponent(appName, () => AppWithApollo)
