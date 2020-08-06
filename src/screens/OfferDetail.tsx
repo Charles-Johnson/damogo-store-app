@@ -13,24 +13,24 @@ import {
   FlatList
 } from 'react-native'
 
-import Styles from './config/Styles'
-import Config from './config/Config'
-import Header from './components/Header'
-import LoadingPopup from './components/LoadingPopup'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
+import Header from '../components/Header'
+import LoadingPopup from '../components/LoadingPopup'
 
-import ApiConn from './services/ApiConn'
+import ApiConn from '../services/ApiConn'
 import {Navigation} from './Login'
-import {OfferItem} from './damogo-models/OfferItem'
-import {Unit} from './config/Lang'
-import {scaledSize} from './damogo-ui/sizeUtils'
-import {getCurrencySymbol} from './utils/getCurrencySymbol'
-import {toStr} from './utils/stringUtils'
-import {OfferState} from './damogo-models/Offer'
-import {TimeOfDay} from './damogo-models/utils'
+import {OfferItem} from '../damogo-models/OfferItem'
+import {Unit} from '../config/Lang'
+import {scaledSize} from '../damogo-ui/sizeUtils'
+import {getCurrencySymbol} from '../utils/getCurrencySymbol'
+import {toStr} from '../utils/stringUtils'
+import {OfferState} from '../damogo-models/Offer'
+import {TimeOfDay} from '../damogo-models/utils'
 import {trackEvent} from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
-import {displayScheduledTime} from './damogo-models/Store'
-import {StoreProfile} from './damogo-models/StoreProfile'
+import {displayScheduledTime} from '../damogo-models/Store'
+import {StoreProfile} from '../damogo-models/StoreProfile'
 
 type Props = {
   navigation: Navigation<{

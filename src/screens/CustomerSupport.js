@@ -8,11 +8,11 @@ import {
   StyleSheet
 } from 'react-native'
 
-import Header from './components/Header'
-import Config from './config/Config'
-import Styles from './config/Styles'
-import DGText from './components/DGTextStore'
-import {scaledSize} from './damogo-ui/sizeUtils'
+import Header from '../components/Header'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
+import DGText from '../components/DGTextStore'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 export default class CustomerSupport extends React.Component {
   static navigationOptions = {header: null}

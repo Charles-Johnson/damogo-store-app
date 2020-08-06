@@ -15,18 +15,18 @@ import {
 
 import {NavigationActions} from 'react-navigation'
 
-import Config from './config/Config'
-import Styles from './config/Styles'
-import Header from './components/Header'
-import LoadingPopup from './components/LoadingPopup'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
+import Header from '../components/Header'
+import LoadingPopup from '../components/LoadingPopup'
 
-import ApiConn from './services/ApiConn'
-import DGTextInput from './components/DGTextInput'
-import {StoreProfile} from './damogo-models/StoreProfile'
+import ApiConn from '../services/ApiConn'
+import DGTextInput from '../components/DGTextInput'
+import {StoreProfile} from '../damogo-models/StoreProfile'
 import {Navigation} from './Login'
-import {ZeroToSix} from './damogo-models/utils'
-import DGButton from './components/DGButton'
-import {areSetsEqual} from './utils/setUtils'
+import {ZeroToSix} from '../damogo-models/utils'
+import DGButton from '../components/DGButton'
+import {areSetsEqual} from '../utils/setUtils'
 
 type StringKeys =
   | 'store_name'

@@ -1,4 +1,4 @@
-import {ViewableOfferStates} from '../AllOffers'
+import {ViewableOfferStates} from '../screens/AllOffers'
 
 const enStringValues: StringValuesObject = {
   now: 'Now',

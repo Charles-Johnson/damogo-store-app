@@ -9,19 +9,19 @@ import {
   Alert
 } from 'react-native'
 
-import Header from './components/Header'
-import NumberModal from './components/NumberModal'
-import LoadingPopup from './components/LoadingPopup'
+import Header from '../components/Header'
+import NumberModal from '../components/NumberModal'
+import LoadingPopup from '../components/LoadingPopup'
 
-import Config from './config/Config'
-import Styles from './config/Styles'
-import ApiConn from './services/ApiConn'
-import DGText from './damogo-ui/DGText'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
+import ApiConn from '../services/ApiConn'
+import DGText from '../damogo-ui/DGText'
 import {Navigation} from './Login'
-import {Template, ProductType} from './damogo-models/Template'
-import {getCurrencySymbol} from './utils/getCurrencySymbol'
-import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
-import {StoreProfile} from './damogo-models/StoreProfile'
+import {Template, ProductType} from '../damogo-models/Template'
+import {getCurrencySymbol} from '../utils/getCurrencySymbol'
+import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
+import {StoreProfile} from '../damogo-models/StoreProfile'
 
 type Props = {
   navigation: Navigation<{profile: StoreProfile}>

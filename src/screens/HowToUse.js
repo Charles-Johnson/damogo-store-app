@@ -1,10 +1,10 @@
 import React from 'react'
 import {View, ScrollView, StyleSheet} from 'react-native'
 
-import Header from './components/Header'
-import Config from './config/Config'
-import Styles from './config/Styles'
-import DGText from './components/DGTextStore'
+import Header from '../components/Header'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
+import DGText from '../components/DGTextStore'
 export default class HowToUse extends React.Component {
   static navigationOptions = {header: null}
 

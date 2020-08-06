@@ -3,11 +3,11 @@ import {View, Alert} from 'react-native'
 
 import {NavigationActions} from 'react-navigation'
 
-import Config from './config/Config'
-import Styles from './config/Styles'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
 
-import LoadingPopup from './components/LoadingPopup'
-import ApiConn from './services/ApiConn'
+import LoadingPopup from '../components/LoadingPopup'
+import ApiConn from '../services/ApiConn'
 
 export default class SignOut extends React.Component {
   constructor() {

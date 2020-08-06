@@ -9,15 +9,15 @@ import {
   ViewStyle
 } from 'react-native'
 
-import Config from './config/Config'
-import Styles from './config/Styles'
-import Header from './components/Header'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
+import Header from '../components/Header'
 
 import {RNCamera as Camera} from 'react-native-camera'
-import ApiConn from './services/ApiConn'
-import LoadingPopup from './components/LoadingPopup'
+import ApiConn from '../services/ApiConn'
+import LoadingPopup from '../components/LoadingPopup'
 import {Navigation, Listener} from './Login'
-import {StoreProfile} from './damogo-models/StoreProfile'
+import {StoreProfile} from '../damogo-models/StoreProfile'
 
 type Props = {
   navigation: Navigation<{profile: StoreProfile}>
