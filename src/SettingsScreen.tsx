@@ -15,17 +15,17 @@ import {
 
 import firebase from 'react-native-firebase'
 
-import Header from './common/Header'
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGText from './common/DGTextStore'
-import DGTextInput from './common/DGTextInput'
-import LoadingPopup from './common/LoadingPopup'
+import Header from './components/Header'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGText from './components/DGTextStore'
+import DGTextInput from './components/DGTextInput'
+import LoadingPopup from './components/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
-import DGLanguageToggle from './common/DGLanguageToggle'
+import DGLanguageToggle from './components/DGLanguageToggle'
 import {Navigation} from './Login'
-import DateTimePickerIntl from './common/DateTimePickerIntl'
+import DateTimePickerIntl from './components/DateTimePickerIntl'
 
 type Props = {
   navigation: Navigation<{name: string}>

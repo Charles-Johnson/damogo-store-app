@@ -5,9 +5,9 @@ import {name as appName} from './app.json'
 
 import codePush from 'react-native-code-push'
 
-import Config from './src/common/Config'
+import Config from './src/config/Config'
 import {ApolloProvider} from '@apollo/client'
-import client from './apollo/client'
+import client from './src/apollo/client'
 
 const codePushOptions = {
   updateDialog: {

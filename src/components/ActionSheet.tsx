@@ -9,7 +9,7 @@ import {
   StyleSheet
 } from 'react-native'
 import DGText from './DGTextStore'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 type Props = {
   visible: boolean

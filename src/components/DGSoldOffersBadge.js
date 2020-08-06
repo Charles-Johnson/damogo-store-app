@@ -3,8 +3,8 @@ import {StyleSheet, Text} from 'react-native'
 
 import {withNavigation} from 'react-navigation'
 
-import Config from './Config'
-import Styles from './Styles'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
 
 class DGSoldOffersBadge extends React.Component {
   state = {

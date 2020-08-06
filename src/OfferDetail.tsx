@@ -13,15 +13,15 @@ import {
   FlatList
 } from 'react-native'
 
-import Styles from './common/Styles'
-import Config from './common/Config'
-import Header from './common/Header'
-import LoadingPopup from './common/LoadingPopup'
+import Styles from './config/Styles'
+import Config from './config/Config'
+import Header from './components/Header'
+import LoadingPopup from './components/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
 import {Navigation} from './Login'
 import {OfferItem} from './damogo-models/OfferItem'
-import {Unit} from './common/Lang'
+import {Unit} from './config/Lang'
 import {scaledSize} from './damogo-ui/sizeUtils'
 import {getCurrencySymbol} from './utils/getCurrencySymbol'
 import {toStr} from './utils/stringUtils'

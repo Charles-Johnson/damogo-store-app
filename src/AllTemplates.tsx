@@ -9,12 +9,12 @@ import {
   Alert
 } from 'react-native'
 
-import Header from './common/Header'
-import NumberModal from './common/NumberModal'
-import LoadingPopup from './common/LoadingPopup'
+import Header from './components/Header'
+import NumberModal from './components/NumberModal'
+import LoadingPopup from './components/LoadingPopup'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
+import Config from './config/Config'
+import Styles from './config/Styles'
 import ApiConn from './services/ApiConn'
 import DGText from './damogo-ui/DGText'
 import {Navigation} from './Login'

@@ -16,20 +16,20 @@ const fullWidth = Dimensions.get('window').width //full width
 
 import firebase from 'react-native-firebase'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
-import LoadingPopup from './common/LoadingPopup'
-import DGButton from './common/DGButton'
-import DGLanguageToggle from './common/DGLanguageToggle'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import LoadingPopup from './components/LoadingPopup'
+import DGButton from './components/DGButton'
+import DGLanguageToggle from './components/DGLanguageToggle'
 
 import ApiConn from './services/ApiConn'
 
 import {StackActions, NavigationActions, Action} from 'react-navigation'
-import DGTextInput from './common/DGTextInput'
+import DGTextInput from './components/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from './damogo-ui/Disclaimer'
-import ActionSheet from './common/ActionSheet'
+import ActionSheet from './components/ActionSheet'
 import {scaledSize} from './damogo-ui/sizeUtils'
 import SafariView from 'react-native-safari-view'
 

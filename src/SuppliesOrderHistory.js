@@ -8,13 +8,13 @@ import {
   Modal
 } from 'react-native'
 
-import Header from './common/Header'
-import FilterButton from './common/FilterButton'
+import Header from './components/Header'
+import FilterButton from './components/FilterButton'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
+import Config from './config/Config'
+import Styles from './config/Styles'
 import ApiConn from './services/ApiConn'
-import DGText from './common/DGTextStore'
+import DGText from './components/DGTextStore'
 
 export default class SuppliesOrderHistory extends React.Component {
   static navigationOptions = {header: null}

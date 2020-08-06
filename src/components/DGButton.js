@@ -2,7 +2,7 @@ import React from 'react'
 import {TouchableOpacity, Text, StyleSheet} from 'react-native'
 
 // import Config from './Config';
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
 export default class DGButton extends React.Component {

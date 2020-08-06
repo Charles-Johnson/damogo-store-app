@@ -9,7 +9,7 @@ import {
   TextInputProps
 } from 'react-native'
 
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
 type Props = {

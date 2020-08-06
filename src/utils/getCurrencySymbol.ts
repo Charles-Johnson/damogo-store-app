@@ -1,5 +1,5 @@
-import Config from '../common/Config'
-import {currencyKey, SupportedLanguage} from '../common/Lang'
+import Config from '../config/Config'
+import {currencyKey, SupportedLanguage} from '../config/Lang'
 
 export const getCurrencySymbol = () => {
   const countryId = Config.profile && Config.profile.cca2

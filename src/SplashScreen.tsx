@@ -3,9 +3,9 @@ import {StyleSheet, View, Image, Alert} from 'react-native'
 
 import {StackActions, NavigationActions} from 'react-navigation'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGText from './common/DGTextStore'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGText from './components/DGTextStore'
 
 import ApiConn from './services/ApiConn'
 import {Navigation} from './Login'

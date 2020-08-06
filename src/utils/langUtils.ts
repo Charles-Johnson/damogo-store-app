@@ -1,4 +1,4 @@
-import {SupportedLanguage} from '../common/Lang'
+import {SupportedLanguage} from '../config/Lang'
 import {getLocales} from 'react-native-localize'
 const supportedLanguages: SupportedLanguage[] = ['en', 'ko', 'id']
 

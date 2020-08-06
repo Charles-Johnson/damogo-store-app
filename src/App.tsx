@@ -20,8 +20,8 @@ import {
 } from 'react-navigation'
 // import firebase from 'react-native-firebase';
 
-import Config from './common/Config'
-import Styles from './common/Styles'
+import Config from './config/Config'
+import Styles from './config/Styles'
 
 // For MainStack
 import SplashScreen from './SplashScreen'
@@ -48,8 +48,8 @@ import AllOffers from './AllOffers'
 import AllTemplates from './AllTemplates'
 import CloseAll from './CloseAll'
 
-import DGSoldOffersBadge from './common/DGSoldOffersBadge'
-import DGText from './common/DGTextStore'
+import DGSoldOffersBadge from './components/DGSoldOffersBadge'
+import DGText from './components/DGTextStore'
 
 import Notifications from './services/Notifications'
 import {scaledSize} from './damogo-ui/sizeUtils'

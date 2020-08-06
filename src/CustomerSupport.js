@@ -8,10 +8,10 @@ import {
   StyleSheet
 } from 'react-native'
 
-import Header from './common/Header'
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGText from './common/DGTextStore'
+import Header from './components/Header'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGText from './components/DGTextStore'
 import {scaledSize} from './damogo-ui/sizeUtils'
 
 export default class CustomerSupport extends React.Component {

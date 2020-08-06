@@ -1,11 +1,11 @@
 import React from 'react'
 import {View, StyleSheet} from 'react-native'
-import Header from './common/Header'
+import Header from './components/Header'
 import ApiConn from './services/ApiConn'
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGText from './common/DGTextStore'
-import LoadingPopup from './common/LoadingPopup'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGText from './components/DGTextStore'
+import LoadingPopup from './components/LoadingPopup'
 
 export default class SuppliesConfirmation extends React.Component {
   static navigationOptions = {header: null}

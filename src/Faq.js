@@ -1,9 +1,9 @@
 import React from 'react'
 import {View, ScrollView, Text, StyleSheet} from 'react-native'
 
-import Header from './common/Header'
-import Config from './common/Config'
-import Styles from './common/Styles'
+import Header from './components/Header'
+import Config from './config/Config'
+import Styles from './config/Styles'
 
 export default class Faq extends React.Component {
   static navigationOptions = {header: null}

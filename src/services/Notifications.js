@@ -2,7 +2,7 @@ import {Alert, Platform} from 'react-native'
 
 import firebase from 'react-native-firebase'
 
-import Config from '../common/Config'
+import Config from '../config/Config'
 
 import ApiConn from '../services/ApiConn'
 import {toNumber} from '../utils/numberUtils'

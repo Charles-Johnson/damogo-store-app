@@ -9,8 +9,8 @@ import {
   Alert
 } from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGTextInput from './DGTextInput'
 import DGText from './DGTextStore'
 

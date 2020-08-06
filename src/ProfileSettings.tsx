@@ -15,17 +15,17 @@ import {
 
 import {NavigationActions} from 'react-navigation'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
-import Header from './common/Header'
-import LoadingPopup from './common/LoadingPopup'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import Header from './components/Header'
+import LoadingPopup from './components/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
-import DGTextInput from './common/DGTextInput'
+import DGTextInput from './components/DGTextInput'
 import {StoreProfile} from './damogo-models/StoreProfile'
 import {Navigation} from './Login'
 import {ZeroToSix} from './damogo-models/utils'
-import DGButton from './common/DGButton'
+import DGButton from './components/DGButton'
 import {areSetsEqual} from './utils/setUtils'
 
 type StringKeys =

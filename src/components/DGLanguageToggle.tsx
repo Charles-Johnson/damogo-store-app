@@ -2,11 +2,11 @@ import React from 'react'
 import {StyleSheet, TouchableOpacity, View, Text, ViewStyle} from 'react-native'
 import Analytics from 'appcenter-analytics'
 
-import Config from './Config'
-import Styles from './Styles'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
 import DGText from './DGTextStore'
 import OutsideClickWrapper from './OutsideClickWrapper'
-import {SupportedLanguage} from './Lang'
+import {SupportedLanguage} from '../config/Lang'
 
 const languages = {
   id: 'Bahasa Indonesia',

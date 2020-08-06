@@ -7,14 +7,14 @@ import {
   Dimensions,
   Alert
 } from 'react-native'
-import Header from './common/Header'
+import Header from './components/Header'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGTextInput from './common/DGTextInput'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGTextInput from './components/DGTextInput'
 
-import DGText from './common/DGTextStore'
-import DGButton from './common/DGButton'
+import DGText from './components/DGTextStore'
+import DGButton from './components/DGButton'
 
 export default class SuppliesReorder extends React.Component {
   static navigationOptions = {header: null}

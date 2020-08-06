@@ -3,10 +3,10 @@ import {View, Text, Image, Platform, StyleSheet} from 'react-native'
 
 import AppIntroSlider from 'react-native-app-intro-slider'
 
-import Config from './common/Config'
-import Styles from './common/Styles'
-import DGText from './common/DGTextStore'
-import DGLanguageToggle from './common/DGLanguageToggle'
+import Config from './config/Config'
+import Styles from './config/Styles'
+import DGText from './components/DGTextStore'
+import DGLanguageToggle from './components/DGLanguageToggle'
 import {scaledSize} from './damogo-ui/sizeUtils'
 
 export default class Carousel extends React.Component {

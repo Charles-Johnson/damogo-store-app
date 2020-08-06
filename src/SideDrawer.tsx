@@ -8,11 +8,11 @@ import {
   Image,
   Linking
 } from 'react-native'
-import Lang from './common/Lang'
+import Lang from './config/Lang'
 
-import Styles from './common/Styles'
-import Config from './common/Config'
-import DGText from './common/DGTextStore'
+import Styles from './config/Styles'
+import Config from './config/Config'
+import DGText from './components/DGTextStore'
 import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
 import {getStoreLocalLangKey} from './utils/getCurrencySymbol'

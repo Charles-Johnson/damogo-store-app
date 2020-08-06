@@ -1,6 +1,6 @@
 import {Alert} from 'react-native'
 
-import Config from '../common/Config'
+import Config from '../config/Config'
 import Notifications from './Notifications'
 import {typeCheckAPIData} from '../damogo-models'
 import {trackEvent} from 'appcenter-analytics'
