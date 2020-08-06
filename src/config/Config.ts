@@ -6,7 +6,7 @@ import Lang, {StringKey, SupportedLanguage, ArrayKey, Unit} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {Navigation} from '../Login'
+import {Navigation} from '../screens/Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'

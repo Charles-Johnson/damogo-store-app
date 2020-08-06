@@ -5,7 +5,7 @@ import Notifications from './Notifications'
 import {typeCheckAPIData} from '../damogo-models'
 import {trackEvent} from 'appcenter-analytics'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {ProfileToUpdate} from '../ProfileSettings'
+import {ProfileToUpdate} from '../screens/ProfileSettings'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
 import {OfferItem} from '../damogo-models/OfferItem'
@@ -726,6 +726,7 @@ class ApiConn {
         homepage: inObj.homepage,
         open_days: (() => {
           let string = ''
+          //@ts-ignore
           inObj.open_days.forEach(n => (string += n.toString()))
           return string
         })(),
