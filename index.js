@@ -1,11 +1,11 @@
 import React from 'react'
 import {AppRegistry} from 'react-native'
-import App from './components/App'
+import App from './src/App'
 import {name as appName} from './app.json'
 
 import codePush from 'react-native-code-push'
 
-import Config from './components/common/Config'
+import Config from './src/common/Config'
 import {ApolloProvider} from '@apollo/client'
 import client from './apollo/client'
 
