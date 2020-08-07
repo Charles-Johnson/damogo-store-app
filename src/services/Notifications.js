@@ -57,7 +57,7 @@ class Notifications {
         .setLightColor('#0000FF') // Doesn't seem to work -- set on the Notification, instead.
         .enableVibration(true)
         .setVibrationPattern([0, 500, 1500]) // Doesn't seem to work -- set on the Notification, instead.
-        .setSound('default')
+        .setSound('damogo')
         .setLockScreenVisibility(
           firebase.notifications.Android.Visibility.Public
         )
@@ -119,7 +119,7 @@ class Notifications {
           inNotification
         )
 
-        inNotification.setSound('default') // Force to play sound or vibrate.
+        inNotification.setSound('damogo') // Force to play sound or vibrate.
 
         this.unpackNotification(inNotification)
 
@@ -215,6 +215,9 @@ class Notifications {
       inNotification.android.setChannelId('damogo-general') // Android Only. Should match the channel created previously.
       inNotification.android.setSmallIcon('ic_launcher') // Android Only.
     }
+    const ios = inNotification.ios || {}
+    ios.sound = './damogo.wav'
+    inNotification.ios = ios
     // inNotification.ios.setBadge(2);  // IOS Only.
 
     firebase.notifications().displayNotification(inNotification)
