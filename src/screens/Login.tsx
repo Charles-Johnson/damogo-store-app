@@ -300,6 +300,9 @@ export default class StoreLogin extends React.Component<Props, State> {
                 }
               />
               <Disclaimer
+                wrapperStyle={{
+                  marginTop: scaledSize(12, {minSize: 8, maxSize: 15})
+                }}
                 localizedDisclaimer={Config.i18n('disclaimer')}
                 privacyHandler={() => this.setState({visibleDialogType: 'PP'})}
                 termsHandler={() => this.setState({visibleDialogType: 'TC'})}
@@ -332,9 +335,9 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   logoImg: {
-    height: (fullWidth / 10) * 6.5,
-    width: (fullWidth / 10) * 6.5,
-    marginBottom: 10
+    height: (fullWidth / 10) * 6,
+    width: (fullWidth / 10) * 6,
+    marginBottom: scaledSize(10, {minSize: 7, maxSize: 12})
   },
   loginSection: {
     justifyContent: 'center',
