@@ -30,19 +30,14 @@ import DateTimePickerIntl from '../components/DateTimePickerIntl'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {toStr} from '../utils/stringUtils'
-import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {RouteProp} from '@react-navigation/native'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 export type NewOrExistingTemplate = {product_type: ProductType} | Template
 
-export type EditTemplateNav = CompositeNavigationProp<
-  BottomTabNavigationProp<MainStackParamList, 'EditTemplate'>,
-  StackNavigationProp<MainStackParamList>
->
 type Props = {
-  navigation: EditTemplateNav
+  navigation: StackNavigationProp<MainStackParamList, 'EditTemplate'>
   route: RouteProp<MainStackParamList, 'EditTemplate'>
 }
 

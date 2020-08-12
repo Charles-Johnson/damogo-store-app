@@ -14,15 +14,15 @@ import {OfferItem} from 'src/damogo-models/OfferItem'
 import {StoreProfile} from 'src/damogo-models/StoreProfile'
 
 export type MainStackParamList = {
-  Splash: {}
-  SlideShow: {}
-  Login: {}
+  Splash: undefined
+  SlideShow: undefined
+  Login: undefined
   EditTemplate: {templateItem: NewOrExistingTemplate}
   OfferDetail: {
     items: OfferItem[]
     profile: StoreProfile
   }
-  MainDrawer: {}
+  MainDrawer: undefined
 }
 const MainStack = createStackNavigator<MainStackParamList>()
 

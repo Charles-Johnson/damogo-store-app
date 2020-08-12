@@ -26,7 +26,6 @@ import ApiConn from '../services/ApiConn'
 
 import DGTextInput from '../components/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
-import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from '../damogo-ui/Disclaimer'
 import ActionSheet from '../components/ActionSheet'
 import {scaledSize} from '../damogo-ui/sizeUtils'
@@ -34,17 +33,6 @@ import SafariView from 'react-native-safari-view'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation/RootNavigation'
 import {useSafeArea} from 'react-native-safe-area-context'
-// import { Action } from 'react-navigation'
-
-export type Listener = {remove: () => void}
-
-type Route =
-  | DrawerIconKeys
-  | 'ProfileSettings'
-  | 'OfferDetail'
-  | 'AllTemplates'
-  | 'EditTemplate'
-  | 'ScanQR'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Login'>
@@ -139,7 +127,7 @@ class StoreLogin extends React.Component<Props, State> {
           //   actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
           // })
           // this.props.navigation.dispatch(resetAction)
-          this.props.navigation.navigate('MainDrawer', {screen: 'AllOffers'})
+          this.props.navigation.navigate('MainDrawer')
 
           return
         } else {

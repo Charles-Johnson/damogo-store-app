@@ -15,15 +15,15 @@ import Config from '../config/Config'
 import DGText from '../components/DGTextStore'
 import {trackEvent} from 'appcenter-analytics'
 import {getStoreLocalLangKey} from '../utils/getCurrencySymbol'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DrawerParamList} from 'src/navigation/MainDrawer'
+import {
+  DrawerContentComponentProps,
+  DrawerContentOptions
+} from '@react-navigation/drawer'
 
 const storeLocalLang = Lang[getStoreLocalLangKey()]
+type LabelObj = {[key in DrawerIconKeys]: DrawI18nKey}
 
-const labels = {
+const labels: LabelObj = {
   Settings: 'drawerItemSettings',
   CustomerSupport: 'drawerItemCustomerSupport',
   HowToUse: 'drawerItemHowToUse',
@@ -51,15 +51,9 @@ type DrawI18nKey =
   | 'drawerItemFaq'
   | 'drawerItemCloseAll'
   | 'drawerItemSignOut'
+  | 'drawerItemTermsConditions'
 
-export type Navigation = CompositeNavigationProp<
-  BottomTabNavigationProp<MainStackParamList, 'MainDrawer'>,
-  StackNavigationProp<DrawerParamList>
->
-
-type Props = {
-  navigation: Navigation
-}
+type Props = DrawerContentComponentProps<DrawerContentOptions>
 
 export default class SideDrawer extends React.Component<Props> {
   drawerIcons: {[k in DrawerIconKeys]: string | number} = {
@@ -101,7 +95,6 @@ export default class SideDrawer extends React.Component<Props> {
   }
 
   renderDrawerItem(inName: DrawerIconKeys) {
-    //@ts-ignore
     const thisName: DrawI18nKey = labels[inName]
 
     let gotoRouteClass = null

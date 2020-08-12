@@ -13,8 +13,6 @@ import {
   BackHandler
 } from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
-
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import Header from '../components/Header'
@@ -23,10 +21,17 @@ import LoadingPopup from '../components/LoadingPopup'
 import ApiConn from '../services/ApiConn'
 import DGTextInput from '../components/DGTextInput'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {Navigation} from './Login'
 import {ZeroToSix} from '../damogo-models/utils'
 import DGButton from '../components/DGButton'
 import {areSetsEqual} from '../utils/setUtils'
+import {
+  CompositeNavigationProp,
+  RouteProp,
+  CommonActions
+} from '@react-navigation/native'
+import {DrawerNavigationProp} from '@react-navigation/drawer'
+import {MainDrawerParamList, MainStackParamList} from 'src/navigation'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type StringKeys =
   | 'store_name'
@@ -37,7 +42,11 @@ type StringKeys =
   | 'image_path'
 
 type Props = {
-  navigation: Navigation<{name: string}>
+  navigation: CompositeNavigationProp<
+    DrawerNavigationProp<MainDrawerParamList, 'ProfileSettings'>,
+    StackNavigationProp<MainStackParamList>
+  >
+  route: RouteProp<MainDrawerParamList, 'ProfileSettings'>
 }
 
 export type ProfileToUpdate = {[k in StringKeys]: string} & {
@@ -190,11 +199,10 @@ export default class ProfileSettings extends React.Component<Props, State> {
           Config.i18n('alertProfileSavedTitle'),
           Config.i18n('alertProfileSavedText')
         )
-        Config.mainNavigation &&
-          Config.mainNavigation.reset(
-            [NavigationActions.navigate({routeName: 'SplashScreen'})],
-            0
-          )
+
+        this.props.navigation.dispatch(
+          CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
+        )
       })
       .catch(error => {
         Config.log(

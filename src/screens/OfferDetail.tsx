@@ -35,10 +35,8 @@ import {RouteProp} from '@react-navigation/native'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-type OfferDetailnav = StackNavigationProp<MainStackParamList, 'OfferDetail'>
-
 type Props = {
-  navigation: OfferDetailnav
+  navigation: StackNavigationProp<MainStackParamList, 'OfferDetail'>
   route: RouteProp<MainStackParamList, 'OfferDetail'>
 }
 

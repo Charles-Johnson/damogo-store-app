@@ -92,11 +92,6 @@ class SplashScreen extends React.Component<Props & {paddingTop: number}> {
         'SplashScreen: componentDidMount: this.props.navigation:',
         this.props.navigation
       )
-      Config.log(
-        5,
-        'SplashScreen: componentDidMount: Config.mainNavigation:',
-        Config.mainNavigation
-      )
 
       // Go to the next page. However, don't make it possible to come back to the splash screen.
 

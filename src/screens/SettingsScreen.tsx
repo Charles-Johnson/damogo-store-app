@@ -26,10 +26,16 @@ import ApiConn from '../services/ApiConn'
 import DGLanguageToggle from '../components/DGLanguageToggle'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {DrawerParamList} from 'src/navigation/MainDrawer'
+import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
+import {MainDrawerParamList, MainStackParamList} from 'src/navigation'
+import {DrawerNavigationProp} from '@react-navigation/drawer'
 
 type Props = {
-  navigation: StackNavigationProp<DrawerParamList, 'Settings'>
+  navigation: CompositeNavigationProp<
+    DrawerNavigationProp<MainDrawerParamList, 'Settings'>,
+    StackNavigationProp<MainStackParamList>
+  >
+  route: RouteProp<MainDrawerParamList, 'Settings'>
 }
 
 type State = {

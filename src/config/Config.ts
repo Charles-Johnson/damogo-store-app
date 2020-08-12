@@ -6,7 +6,6 @@ import Lang, {StringKey, SupportedLanguage, ArrayKey, Unit} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {Navigation} from '../screens/Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
@@ -56,9 +55,6 @@ class Config {
   allowedNums = /^[0-9]+$/g
 
   pageSize = 10
-
-  // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-  mainNavigation: Navigation<{}> | null = null
 
   // Default images.
   images = {
