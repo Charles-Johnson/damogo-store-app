@@ -13,18 +13,25 @@ import Config from 'src/config/Config'
 import DGText from 'src/damogo-ui/DGText'
 import DGSoldOffersBadge from 'src/components/DGSoldOffersBadge'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import {useNavigation} from '@react-navigation/native'
+import {useNavigation, CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '.'
+import {MainDrawerParamList} from './MainDrawer'
+import {DrawerNavigationProp} from '@react-navigation/drawer'
 
-export type TabNavRoute = 'AllOffers' | 'ScanQR' | 'AllTemplates'
+export type HomeTabNavStackParentParams = CompositeNavigationProp<
+  StackNavigationProp<MainStackParamList>,
+  DrawerNavigationProp<MainDrawerParamList>
+>
 
-export type DamogoTabNavParamList = {
+export type HomeTabNavStackParamList = {
   AllOffers: {profile: StoreProfile}
   ScanQR: {profile: StoreProfile}
   AllTemplates: {profile: StoreProfile}
 }
-const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
+const TabNav = createBottomTabNavigator<HomeTabNavStackParamList>()
 
-const HomeStack = () => {
+const HomeTabNavStack = () => {
   const navigation = useNavigation()
   return (
     <TabNav.Navigator
@@ -33,17 +40,13 @@ const HomeStack = () => {
         inactiveTintColor: Styles.colors.textWhite,
         showLabel: false,
         // safeAreaInset: {bottom: 'never', top: 'never'},
-        // showIcon: false,
         labelStyle: {
           fontFamily: Styles.fonts.awesomeSolid,
           fontSize: 20
-          // backgroundColor: 'green',
         },
         tabStyle: {
           justifyContent: 'center',
           alignItems: 'center'
-          // width: 100,
-          // backgroundColor: 'red',
         },
         style: {
           height: scaledSize(55, {maxDiff: 6}),
@@ -84,9 +87,7 @@ const HomeStack = () => {
                   style={{marginBottom: -10}}
                   onPress={() => {
                     const {profile} = Config
-                    navigation &&
-                      profile &&
-                      navigation.navigate('AllTemplates', {profile})
+                    profile && navigation.navigate('AllTemplates', {profile})
                   }}>
                   <Image
                     style={styles.allTemplatesImg}
@@ -102,13 +103,26 @@ const HomeStack = () => {
           }
         }
       })}>
-      <TabNav.Screen name="AllOffers" component={AllOffers} />
-      <TabNav.Screen name="ScanQR" component={ScanQR} />
-      <TabNav.Screen name="AllTemplates" component={AllTemplates} />
+      <TabNav.Screen
+        name="AllOffers"
+        component={AllOffers}
+        initialParams={{profile: Config.profile}}
+      />
+      <TabNav.Screen
+        name="ScanQR"
+        component={ScanQR}
+        initialParams={{profile: Config.profile}}
+      />
+      <TabNav.Screen
+        name="AllTemplates"
+        component={AllTemplates}
+        initialParams={{profile: Config.profile}}
+      />
     </TabNav.Navigator>
   )
 }
-export default HomeStack
+
+export default HomeTabNavStack
 
 const styles = StyleSheet.create({
   androidWrapper: {flex: 1, backgroundColor: Styles.colors.backgroundWhite},
@@ -122,7 +136,6 @@ const styles = StyleSheet.create({
     height: scaledSize(80, {maxDiff: 6}),
     borderRadius: scaledSize(40, {maxDiff: 3}),
     borderWidth: 2,
-    // transform: [{translateY: -10}],
     borderColor: Styles.colors.backgroundWhite,
     justifyContent: 'center',
     alignItems: 'center'

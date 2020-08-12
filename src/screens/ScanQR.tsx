@@ -16,11 +16,20 @@ import Header from '../components/Header'
 import {RNCamera as Camera} from 'react-native-camera'
 import ApiConn from '../services/ApiConn'
 import LoadingPopup from '../components/LoadingPopup'
-import {Navigation, Listener} from './Login'
-import {StoreProfile} from '../damogo-models/StoreProfile'
+import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
+import {
+  HomeTabNavStackParamList,
+  HomeTabNavStackParentParams
+} from 'src/navigation'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
+export type ScanQRNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllOffers'>,
+  HomeTabNavStackParentParams
+>
 type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
+  navigation: ScanQRNavigation
+  route: RouteProp<HomeTabNavStackParamList, 'AllOffers'>
 }
 
 export default (props: Props) => {
@@ -29,8 +38,8 @@ export default (props: Props) => {
 
 class ScanQR extends React.Component<Props> {
   readyForNewBarCode = true
-  focusListener?: Listener
-  blurListener?: Listener
+  removeFocusListener?: () => void
+  removeBlurListener?: () => void
 
   state = {
     refreshing: false,
@@ -40,12 +49,12 @@ class ScanQR extends React.Component<Props> {
   componentDidMount() {
     Config.log(3, 'ScanQR: componentDidMount.')
 
-    this.focusListener = this.props.navigation.addListener(
-      'willFocus',
+    this.removeFocusListener = this.props.navigation.addListener(
+      'focus',
       this.componentFocusing
     )
-    this.blurListener = this.props.navigation.addListener(
-      'willBlur',
+    this.removeBlurListener = this.props.navigation.addListener(
+      'blur',
       this.componentBlurring
     )
   }
@@ -53,8 +62,8 @@ class ScanQR extends React.Component<Props> {
   componentWillUnmount() {
     Config.log(3, 'ScanQR: componentWillUnmount.')
 
-    this.focusListener && this.focusListener.remove()
-    this.blurListener && this.blurListener.remove()
+    this.removeFocusListener && this.removeFocusListener()
+    this.removeBlurListener && this.removeBlurListener()
   }
 
   componentFocusing = () => {
@@ -236,16 +245,7 @@ const styles = StyleSheet.create({
   },
   camera: {
     flex: 1,
-    // justifyContent: 'flex-end',
-    // alignItems: 'center',
-    // justifyContent: 'center',
-    // backgroundColor: 'transparent',
-    // width: '100%',
-    // height: Dimensions.get('window').width,
-    // height: Dimensions.get('window').height,
-    // height: '100%',
     width: Dimensions.get('window').width
-    // borderWidth: 2, borderColor: 'red',
   },
   rectangleContainer: {
     flex: 1,

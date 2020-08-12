@@ -33,17 +33,18 @@ import {
 } from './OfferDetail'
 import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList} from 'src/navigation'
-import {MainStackParamList} from 'src/navigation/RootNavgation'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {
+  HomeTabNavStackParamList,
+  HomeTabNavStackParentParams
+} from 'src/navigation'
 
 export type AllOffersNavigation = CompositeNavigationProp<
-  BottomTabNavigationProp<DamogoTabNavParamList, 'AllOffers'>,
-  StackNavigationProp<MainStackParamList>
+  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllOffers'>,
+  HomeTabNavStackParentParams
 >
 type Props = {
   navigation: AllOffersNavigation
-  route: RouteProp<DamogoTabNavParamList, 'AllOffers'>
+  route: RouteProp<HomeTabNavStackParamList, 'AllOffers'>
 }
 
 export type OfferFilter = [boolean, boolean, boolean]
@@ -75,7 +76,6 @@ class AllOffers extends React.Component<Props, State> {
   profile: StoreProfile
   constructor(props: Props) {
     super(props)
-
     this.state = {
       refreshToggle: true, // For refreshing on landscape/portrait rotations.
       refreshing: false, // For refreshing on pull-down of ScrollView.
@@ -85,9 +85,7 @@ class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
-    //@ts-ignore
-    this.profile = Config.profile || {}
-    // this.profile = props.route.params.profile
+    this.profile = this.props.route.params.profile || {}
     this.offerFilters = [
       'U',
       this.profile.intermediateOfferState &&
@@ -343,6 +341,9 @@ class AllOffers extends React.Component<Props, State> {
             this.props.navigation.navigate('AllTemplates', {
               profile: this.profile
             })
+            // this.props.navigation.navigate('AllTemplates', {
+            //   profile: this.profile
+            // })
           }}>
           <DGText style={styles.reminderText}>
             {Config.i18n('offersNoUnsoldToday')}

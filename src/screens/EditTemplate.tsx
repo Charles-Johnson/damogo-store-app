@@ -35,7 +35,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-type NewOrExistingTemplate = {product_type: ProductType} | Template
+export type NewOrExistingTemplate = {product_type: ProductType} | Template
 
 export type EditTemplateNav = CompositeNavigationProp<
   BottomTabNavigationProp<MainStackParamList, 'EditTemplate'>,

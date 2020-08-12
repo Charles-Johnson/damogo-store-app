@@ -1,6 +1,7 @@
 import RootNavgation from './RootNavigation'
 
 export * from './RootNavigation'
-export * from './HomeStack'
+export * from './HomeTabNavStack'
+export * from './MainDrawer'
 
 export default RootNavgation

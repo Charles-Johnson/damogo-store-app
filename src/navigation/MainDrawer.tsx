@@ -1,6 +1,5 @@
 import React from 'react'
 import {createDrawerNavigator} from '@react-navigation/drawer'
-// For MainDrawer
 
 import SideDrawer from 'src/screens/SideDrawer' // MainDrawer
 import ProfileSettings from 'src/screens/ProfileSettings'
@@ -13,10 +12,10 @@ import SuppliesOrderHistory from 'src/screens/SuppliesOrderHistory'
 import SuppliesReorder from 'src/screens/SuppliesReorder'
 import TermsConditions from 'src/screens/TermsConditions'
 import CloseAll from 'src/screens/CloseAll'
-import HomeStack from './HomeStack'
+import HomeTabNavStack from './HomeTabNavStack'
 
-export type DrawerParamList = {
-  HomeStack: {}
+export type MainDrawerParamList = {
+  HomeTabNavStack: {}
   ProfileSettings: {name: string}
   Settings: {name: string}
   SuppliesReorder: {name: string}
@@ -28,7 +27,7 @@ export type DrawerParamList = {
   CloseAll: {}
   SignOut: {}
 }
-const Drawer = createDrawerNavigator<DrawerParamList>()
+const Drawer = createDrawerNavigator<MainDrawerParamList>()
 
 const MainDrawer = () => {
   return (
@@ -38,7 +37,7 @@ const MainDrawer = () => {
         width: 240
       }}
       drawerContent={props => <SideDrawer {...props} />}>
-      <Drawer.Screen name="HomeStack" component={HomeStack} />
+      <Drawer.Screen name="HomeTabNavStack" component={HomeTabNavStack} />
       <Drawer.Screen name="ProfileSettings" component={ProfileSettings} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
       <Drawer.Screen name="SuppliesReorder" component={SuppliesReorder} />

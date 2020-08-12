@@ -24,7 +24,6 @@ import DGLanguageToggle from '../components/DGLanguageToggle'
 
 import ApiConn from '../services/ApiConn'
 
-// import {StackActions, NavigationActions, Action} from 'react-navigation'
 import DGTextInput from '../components/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
 import {DrawerIconKeys} from './SideDrawer'
