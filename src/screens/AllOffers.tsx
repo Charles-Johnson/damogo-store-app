@@ -19,7 +19,6 @@ import DGText from '../components/DGTextStore'
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import ApiConn from '../services/ApiConn'
-import {Navigation} from './Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {OfferState} from '../damogo-models/Offer'
@@ -32,9 +31,19 @@ import {
   displayDiscount,
   displayPickupTime
 } from './OfferDetail'
+import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {DamogoTabNavParamList} from 'src/navigation'
+import {MainStackParamList} from 'src/navigation/RootNavgation'
+import {StackNavigationProp} from '@react-navigation/stack'
 
+export type AllOffersNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<DamogoTabNavParamList, 'AllOffers'>,
+  StackNavigationProp<MainStackParamList>
+>
 type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
+  navigation: AllOffersNavigation
+  route: RouteProp<DamogoTabNavParamList, 'AllOffers'>
 }
 
 export type OfferFilter = [boolean, boolean, boolean]
@@ -76,8 +85,15 @@ class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
-    this.profile = props.navigation.state.params.profile
-    this.offerFilters = ['U', this.profile.intermediateOfferState(), 'P']
+    //@ts-ignore
+    this.profile = Config.profile || {}
+    // this.profile = props.route.params.profile
+    this.offerFilters = [
+      'U',
+      this.profile.intermediateOfferState &&
+        this.profile.intermediateOfferState(),
+      'P'
+    ]
     this.isDonor = this.profile.store_type === 'SHAR'
   }
 
@@ -313,7 +329,9 @@ class AllOffers extends React.Component<Props, State> {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      Config.allOfferItems[inKey].length
+      Config.allOfferItems &&
+        Config.allOfferItems[inKey] &&
+        Config.allOfferItems[inKey].length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {

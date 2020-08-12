@@ -13,7 +13,7 @@ export default class HowToUse extends React.Component {
     // Config.log(5, "HowToUse: render: this.props:", this.props);
 
     // const thisName = "How to Use";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
     const renderList = [1, 2, 3, 4, 5]
     let List = []
     for (let i = 0; i < renderList.length; i++) {

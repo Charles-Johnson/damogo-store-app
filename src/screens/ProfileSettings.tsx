@@ -57,7 +57,6 @@ export default class ProfileSettings extends React.Component<Props, State> {
   changesMade: boolean
   constructor(props: Props) {
     super(props)
-
     this.state = {
       // Fill with values from Config.
       profile: (() => {
@@ -353,7 +352,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
       loadingIcon = <LoadingPopup />
     }
 
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
     Config.log(5, 'ProfileSettings: render: thisName:', thisName)
 
     let thisPic = Config.images.noFoodPic

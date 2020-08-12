@@ -45,7 +45,7 @@ export default class CustomerSupport extends React.Component {
     // Config.log(5, "CustomerSupport: render: this.props:", this.props);
 
     // const thisName = "Customer Support";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params && this.props.route.params.name
 
     return (
       <View style={Styles.view.mainContainer}>

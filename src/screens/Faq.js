@@ -13,7 +13,7 @@ export default class Faq extends React.Component {
     // Config.log(5, "Faq: render: this.props:", this.props);
 
     // const thisName = "FAQ";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     return (
       <View style={Styles.view.mainContainer}>

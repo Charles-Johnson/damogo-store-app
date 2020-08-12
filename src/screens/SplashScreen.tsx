@@ -1,20 +1,21 @@
 import React from 'react'
 import {StyleSheet, View, Image, Alert} from 'react-native'
-
-import {StackActions, NavigationActions} from 'react-navigation'
-
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
+import {CommonActions} from '@react-navigation/native'
 
 import ApiConn from '../services/ApiConn'
-import {Navigation} from './Login'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from 'src/navigation/RootNavigation'
+import {useSafeArea} from 'react-native-safe-area-context'
 
+type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 type Props = {
-  navigation: Navigation<{}>
+  navigation: SplashNavigation
 }
 
-export default class SplashScreen extends React.Component<Props> {
+class SplashScreen extends React.Component<Props & {paddingTop: number}> {
   async componentDidMount() {
     Config.log(3, 'SplashScreen: componentDidMount.')
 
@@ -80,49 +81,36 @@ export default class SplashScreen extends React.Component<Props> {
     this.waitAndMoveTo('SlideShow') // All is good -- probably first launch.
   }
 
-  waitAndMoveTo(nextScreen: 'SlideShow' | 'Login' | 'MainDrawer') {
+  waitAndMoveTo(
+    nextScreen: 'SlideShow' | 'Login' | 'MainDrawer'
+    // navigation: any
+  ) {
     Config.log(3, 'SplashScreen: waitAndMoveTo: nextScreen:', nextScreen)
-    // setTimeout(() => {
-    // Config.log(5, "SplashScreen: componentDidMount: this.props.navigation:", this.props.navigation);
-    // Config.log(5, "SplashScreen: componentDidMount: Config.mainNavigation:", Config.mainNavigation);
+    setTimeout(() => {
+      Config.log(
+        5,
+        'SplashScreen: componentDidMount: this.props.navigation:',
+        this.props.navigation
+      )
+      Config.log(
+        5,
+        'SplashScreen: componentDidMount: Config.mainNavigation:',
+        Config.mainNavigation
+      )
 
-    // Go to the next page. However, don't make it possible to come back to the splash screen.
-    const resetAction = StackActions.reset({
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: nextScreen})]
-    })
-    this.props.navigation.dispatch(resetAction)
-    // }, 500);
+      // Go to the next page. However, don't make it possible to come back to the splash screen.
+
+      this.props.navigation.dispatch(
+        CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+      )
+    }, 500)
   }
 
   render() {
     Config.log(5, 'Splash: render.')
 
     return (
-      <View style={styles.mainContainer}>
-        {/* <View
-                        style={{
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}>
-                        <Image
-                            style={{
-                                height: 60,
-                                width: 200,
-                                // borderWidth: 1, borderColor: 'red',
-                            }}
-                            resizeMode='contain'
-                            source={Config.images.damogoLogo} />
-                        <Text
-                            style={{
-                                fontFamily: Styles.fonts.mainFontRegular,
-                                color: Styles.colors.darkGrey,
-                                fontSize: 16,
-                                // marginTop: 10
-                            }}>
-                            {Config.i18n("logoTagLine")}
-                        </Text>
-                    </View> */}
+      <View style={[styles.mainContainer, {paddingTop: this.props.paddingTop}]}>
         <View style={styles.upperSection}>
           <DGText style={styles.upperText}>담아고? 다모고!</DGText>
         </View>
@@ -142,6 +130,11 @@ export default class SplashScreen extends React.Component<Props> {
     )
   }
 }
+const Splash = (props: Props) => {
+  const {top: paddingTop} = useSafeArea()
+  return <SplashScreen {...props} paddingTop={paddingTop} />
+}
+export default Splash
 
 const styles = StyleSheet.create({
   mainContainer: {

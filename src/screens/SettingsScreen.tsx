@@ -24,11 +24,12 @@ import LoadingPopup from '../components/LoadingPopup'
 
 import ApiConn from '../services/ApiConn'
 import DGLanguageToggle from '../components/DGLanguageToggle'
-import {Navigation} from './Login'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {DrawerParamList} from 'src/navigation/MainDrawer'
 
 type Props = {
-  navigation: Navigation<{name: string}>
+  navigation: StackNavigationProp<DrawerParamList, 'Settings'>
 }
 
 type State = {

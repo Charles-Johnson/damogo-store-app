@@ -1,6 +1,6 @@
-import RootNavgation from './RootNavgation'
+import RootNavgation from './RootNavigation'
 
-export * from './RootNavgation'
-export * from './DamogoNav'
+export * from './RootNavigation'
+export * from './HomeStack'
 
 export default RootNavgation

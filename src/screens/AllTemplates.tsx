@@ -17,14 +17,21 @@ import Config from '../config/Config'
 import Styles from '../config/Styles'
 import ApiConn from '../services/ApiConn'
 import DGText from '../damogo-ui/DGText'
-import {Navigation} from './Login'
 import {Template, ProductType} from '../damogo-models/Template'
 import {getCurrencySymbol} from '../utils/getCurrencySymbol'
 import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
-import {StoreProfile} from '../damogo-models/StoreProfile'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {DamogoTabNavParamList} from 'src/navigation'
+import {MainStackParamList} from 'src/navigation/RootNavgation'
+import {StackNavigationProp} from '@react-navigation/stack'
 
+export type AllTemplatesNav = CompositeNavigationProp<
+  BottomTabNavigationProp<DamogoTabNavParamList, 'AllTemplates'>,
+  StackNavigationProp<MainStackParamList>
+>
 type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
+  navigation: AllTemplatesNav
 }
 
 type State = {
@@ -56,9 +63,7 @@ class AllTemplates extends React.Component<Props, State> {
 
     // this.currentOffset = 0;  // For lazy-loading.  REMOVED. Filtering/pagination is not compatible with lazy loading.
     this.numModalItem = null
-    this.isDonor = !!(
-      props.navigation.state.params.profile.store_type === 'SHAR'
-    )
+    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
   }
 
   componentDidMount() {
@@ -114,7 +119,7 @@ class AllTemplates extends React.Component<Props, State> {
     inItem: Template & {sell_by_date?: string; offer_qty?: number},
     inNewNum: number
   ) => {
-    if (this.props.navigation.state.params.profile.store_type === 'SHAR') {
+    if (Config.profile && Config.profile.store_type === 'SHAR') {
       const date = new Date()
       var dateAfterOneMonth = new Date(date.setMonth(date.getMonth() + 1))
       inItem.sell_by_date = dateAfterOneMonth.toISOString()
@@ -329,13 +334,13 @@ class AllTemplates extends React.Component<Props, State> {
     let numItemsModal = null
     if (this.state.numModalVisible && this.numModalItem) {
       const trKey =
-        this.props.navigation.state.params.profile.store_type === 'SHAR'
+        Config.profile && Config.profile.store_type === 'SHAR'
           ? 'modalEditTotalQtySharer'
           : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
           showSellByDate={
-            this.props.navigation.state.params.profile.store_type !== 'SHAR'
+            Config.profile && Config.profile.store_type !== 'SHAR'
           }
           // showSellByDate={true}
           visible={this.state.numModalVisible}

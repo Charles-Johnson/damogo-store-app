@@ -1,12 +1,11 @@
 import React from 'react'
 import {StyleSheet, Text} from 'react-native'
 
-import {withNavigation} from 'react-navigation'
-
 import Config from '../config/Config'
 import Styles from '../config/Styles'
+import {useNavigation} from '@react-navigation/native'
 
-class DGSoldOffersBadge extends React.Component {
+class DGSoldOffersBadgeClass extends React.Component {
   state = {
     count: 0
   }
@@ -63,4 +62,8 @@ const styles = StyleSheet.create({
   }
 })
 
-export default withNavigation(DGSoldOffersBadge)
+const DGSoldOffersBadge = props => {
+  const navigation = useNavigation()
+  return <DGSoldOffersBadgeClass {...props} navigation={navigation} />
+}
+export default DGSoldOffersBadge

@@ -136,7 +136,7 @@ class ScanQR extends React.Component<Props> {
 
         this.props.navigation.navigate('OfferDetail', {
           items: items,
-          profile: this.props.navigation.state.params.profile
+          profile: this.props.route.params.profile
         }) // Go to the details page with the info!
       })
       .catch(error => {

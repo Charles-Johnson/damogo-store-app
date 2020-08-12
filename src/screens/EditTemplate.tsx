@@ -25,17 +25,25 @@ import ApiConn from '../services/ApiConn'
 import DGText from '../components/DGTextStore'
 import DGTextInput from '../components/DGTextInput'
 import {Template, ProductType} from '../damogo-models/Template'
-import {Navigation} from './Login'
 import {Unit} from '../config/Lang'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {toStr} from '../utils/stringUtils'
+import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {MainStackParamList} from 'src/navigation'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type NewOrExistingTemplate = {product_type: ProductType} | Template
 
+export type EditTemplateNav = CompositeNavigationProp<
+  BottomTabNavigationProp<MainStackParamList, 'EditTemplate'>,
+  StackNavigationProp<MainStackParamList>
+>
 type Props = {
-  navigation: Navigation<{templateItem: NewOrExistingTemplate}>
+  navigation: EditTemplateNav
+  route: RouteProp<MainStackParamList, 'EditTemplate'>
 }
 
 const isExistingTemplate = (obj: NewOrExistingTemplate): obj is Template => {
@@ -125,7 +133,7 @@ export default class EditTemplate extends React.Component<Props, State> {
     BackHandler.addEventListener('hardwareBackPress', this.handleBackPress)
 
     // Handle for when something is passed in.
-    const thisItem = this.props.navigation.state.params.templateItem
+    const thisItem = this.props.route.params.templateItem
 
     Config.log(5, 'EditTemplate: componentDidMount: thisItem:', thisItem)
     if (isExistingTemplate(thisItem)) {

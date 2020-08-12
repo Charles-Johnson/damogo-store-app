@@ -13,45 +13,58 @@ import Lang from '../config/Lang'
 import Styles from '../config/Styles'
 import Config from '../config/Config'
 import DGText from '../components/DGTextStore'
-import {Navigation} from './Login'
 import {trackEvent} from 'appcenter-analytics'
 import {getStoreLocalLangKey} from '../utils/getCurrencySymbol'
+import {MainStackParamList} from 'src/navigation'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {DrawerParamList} from 'src/navigation/MainDrawer'
 
 const storeLocalLang = Lang[getStoreLocalLangKey()]
 
+const labels = {
+  Settings: 'drawerItemSettings',
+  CustomerSupport: 'drawerItemCustomerSupport',
+  HowToUse: 'drawerItemHowToUse',
+  TermsConditions: 'drawerItemTermsConditions',
+  BecomeUser: 'becomeUser',
+  PrivacyPolicy: 'drawerItemFaq',
+  SignOut: 'drawerItemSignOut'
+}
+
 export type DrawerIconKeys =
   | 'Settings'
-  | 'SuppliesReorder'
-  | 'SuppliesOrderHistory'
   | 'CustomerSupport'
   | 'HowToUse'
   | 'TermsConditions'
   | 'BecomeUser'
   | 'PrivacyPolicy'
-  // | 'CloseAll'
   | 'SignOut'
 
 type DrawI18nKey =
-  | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
   | 'drawerItemSettings'
   | 'drawerItemCustomerSupport'
   | 'drawerItemHowToUse'
+  | 'becomeUser'
   | 'drawerItemFaq'
   | 'drawerItemCloseAll'
   | 'drawerItemSignOut'
 
+export type Navigation = CompositeNavigationProp<
+  BottomTabNavigationProp<MainStackParamList, 'MainDrawer'>,
+  StackNavigationProp<DrawerParamList>
+>
+
 type Props = {
-  descriptors: {[k in DrawerIconKeys]: {options: {drawerLabel: DrawI18nKey}}}
-  navigation: Navigation<{}>
+  navigation: Navigation
 }
 
 export default class SideDrawer extends React.Component<Props> {
   drawerIcons: {[k in DrawerIconKeys]: string | number} = {
     // OffersTabs: '\uf00b',
     Settings: '\uf013',
-    SuppliesReorder: '\uf48b',
-    SuppliesOrderHistory: '\uf46d',
     CustomerSupport: '\uf590',
     HowToUse: '\uf51c',
     // Faq: '\uf059',
@@ -88,7 +101,8 @@ export default class SideDrawer extends React.Component<Props> {
   }
 
   renderDrawerItem(inName: DrawerIconKeys) {
-    const thisName = this.props.descriptors[inName].options.drawerLabel
+    //@ts-ignore
+    const thisName: DrawI18nKey = labels[inName]
 
     let gotoRouteClass = null
     const iconSource = this.drawerIcons[inName]
