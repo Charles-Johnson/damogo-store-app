@@ -27,12 +27,7 @@ const Drawer = createDrawerNavigator<MainDrawerParamList>()
 
 const MainDrawer = () => {
   return (
-    <Drawer.Navigator
-      drawerStyle={{
-        backgroundColor: '#c6cbef',
-        width: 240
-      }}
-      drawerContent={props => <SideDrawer {...props} />}>
+    <Drawer.Navigator drawerContent={props => <SideDrawer {...props} />}>
       <Drawer.Screen name="HomeTabNavStack" component={HomeTabNavStack} />
       <Drawer.Screen name="ProfileSettings" component={ProfileSettings} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />

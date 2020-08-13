@@ -11,6 +11,8 @@ import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
 import {envConfig} from '../utils/envConfig'
 import {checkLangOrDefault} from '../utils/langUtils'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from 'src/navigation'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -55,6 +57,9 @@ class Config {
   allowedNums = /^[0-9]+$/g
 
   pageSize = 10
+
+  // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
+  mainNavigation: StackNavigationProp<MainStackParamList> | null = null
 
   // Default images.
   images = {

@@ -281,6 +281,7 @@ const styles = StyleSheet.create({
   mainWrapper: {
     flex: 1,
     backgroundColor: Styles.colors.lightBlue1
+    // minWidth: 270
   },
   profileWrapper: {
     height: 200,
