@@ -218,7 +218,11 @@ export default class ProfileSettings extends React.Component<Props, State> {
         )
       })
   }
-
+  goBack = () => {
+    if (this.props.navigation.canGoBack()) {
+      this.props.navigation.goBack()
+    }
+  }
   handleBackPress = () => {
     // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
     Config.log(3, 'ProfileSettings: backPressed.')
@@ -237,7 +241,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
             text: Config.i18n('alertDiscard'),
             onPress: () => {
               Config.log(5, 'ProfileSettings: handleBackPress: Cancelled.')
-              this.props.navigation.goBack()
+              this.goBack()
             },
             style: 'cancel'
           },
@@ -251,7 +255,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
         ]
       )
     } else {
-      this.props.navigation.goBack()
+      this.goBack()
     }
 
     return true // Need this for the BackHandler to not propagate.

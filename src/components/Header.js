@@ -39,9 +39,12 @@ class HeaderClass extends React.Component {
       // Then see if one was requested.
       if (typeof this.props.left === 'string') {
         if (this.props.left === 'back') {
-          leftIcon = this.renderNavIcon('\uf053', () =>
-            this.props.navigation.goBack()
-          )
+          leftIcon = this.renderNavIcon('\uf053', () => {
+            console.log('navigation', this.props.navigation)
+            if (this.props.navigation.canGoBack()) {
+              this.props.navigation.goBack()
+            }
+          })
         } // For some reason, the goBack needs to be called explicitly.
         else if (this.props.left === 'drawer') {
           leftIcon = this.renderNavIcon(

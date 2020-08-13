@@ -1,6 +1,6 @@
 import React from 'react'
 import {YellowBox, StatusBar} from 'react-native'
-import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context'
+import {SafeAreaProvider} from 'react-native-safe-area-context'
 
 import RootNavigation from './navigation/RootNavigation'
 import Config from './config/Config'
