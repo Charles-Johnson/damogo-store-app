@@ -71,7 +71,6 @@ export default class SettingScreen extends React.Component<Props, State> {
     Config.toggleLanguage()
       .then(() => {
         this.setState({refreshing: false})
-        // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
 
         ApiConn.changeLanguage().catch((error: string) => {
           // this.setState({ refreshing: false, });

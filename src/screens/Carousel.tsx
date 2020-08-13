@@ -1,5 +1,12 @@
 import React from 'react'
-import {View, Text, Image, Platform, StyleSheet} from 'react-native'
+import {
+  View,
+  Text,
+  Image,
+  Platform,
+  StyleSheet,
+  ImageSourcePropType
+} from 'react-native'
 
 import AppIntroSlider from 'react-native-app-intro-slider'
 
@@ -8,8 +15,14 @@ import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
 import DGLanguageToggle from '../components/DGLanguageToggle'
 import {scaledSize} from '../damogo-ui/sizeUtils'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from 'src/navigation'
 
-export default class Carousel extends React.Component {
+type Props = {
+  navigation: StackNavigationProp<MainStackParamList, 'SlideShow'>
+  backgroundColor?: string
+}
+export default class Carousel extends React.Component<Props> {
   state = {
     toggleRefresh: false
   }
@@ -18,9 +31,15 @@ export default class Carousel extends React.Component {
     this.props.navigation.navigate('Login')
   }
 
-  _renderItem = props => {
+  _renderItem = (props: {
+    icon: string | ImageSourcePropType
+    backgroundColor: string
+    width: number | string
+    title: string
+    text: string
+  }) => {
     let thisIcon = null
-    if (typeof this.icon === 'string') {
+    if (typeof props.icon === 'string') {
       thisIcon = <Text style={styles.iconText}>{props.icon}</Text>
     } else {
       thisIcon = (
@@ -39,10 +58,10 @@ export default class Carousel extends React.Component {
         ]}>
         <DGLanguageToggle
           style={{margin: 20}}
-          textStyle={{
-            color: Styles.colors.textBlue,
-            borderColor: Styles.colors.textBlue
-          }}
+          // textStyle={{
+          //   color: Styles.colors.textBlue,
+          //   borderColor: Styles.colors.textBlue
+          // }}
           onToggle={() => {
             this.setState({toggleRefresh: !this.state.toggleRefresh})
           }}
@@ -92,7 +111,7 @@ export default class Carousel extends React.Component {
         slides={slides}
         renderItem={this._renderItem}
         onDone={this._onDone}
-        hideNextButton={true}
+        // hideNextButton={true}
         showSkipButton={true}
         onSkip={this._onDone}
         bottomButton={true}

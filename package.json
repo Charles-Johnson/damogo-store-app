@@ -19,6 +19,7 @@
     "@react-navigation/native": "^5.2.4",
     "@react-navigation/stack": "^5.2.19",
     "@types/react-native": "^0.61.23",
+    "@types/react-native-app-intro-slider": "^3.0.1",
     "appcenter": "2.6.1",
     "appcenter-analytics": "2.6.1",
     "appcenter-crashes": "2.6.1",

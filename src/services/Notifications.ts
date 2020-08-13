@@ -4,11 +4,19 @@ import firebase from 'react-native-firebase'
 
 import Config from '../config/Config'
 
-import ApiConn from '../services/ApiConn'
+import ApiConn from './ApiConn'
 import {toNumber} from '../utils/numberUtils'
 import {isPilot} from '../utils/isPilot'
+import {Notification} from 'react-native-firebase/notifications'
+import {HomeTabNavStackParamList} from 'src/navigation'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {StoreProfile} from 'src/damogo-models/StoreProfile'
 
+type NavigationProp = BottomTabNavigationProp<HomeTabNavStackParamList>
 class Notifications {
+  notificationDisplayedListener: () => void = () => {}
+  notificationListener: () => void = () => {}
+  notificationOpenedListener: () => void = () => {}
   async getDeviceToken() {
     Config.log(3, 'Notifications: getDeviceToken.')
 
@@ -90,7 +98,7 @@ class Notifications {
     return newToken
   }
 
-  startListeners() {
+  startListeners(navigation: NavigationProp) {
     Config.log(3, 'Notifications: getDeviceToken.')
 
     // When app produces its own nofication that is shown in the status bar.
@@ -105,7 +113,7 @@ class Notifications {
           'Notifications: componentDidMount: onNotificationDisplayed:',
           inNotification
         )
-        this.unpackNotification(inNotification)
+        this.unpackNotification(inNotification, navigation)
       })
 
     // When app is already open.
@@ -121,7 +129,7 @@ class Notifications {
 
         inNotification.setSound('default') // Force to play sound or vibrate.
 
-        this.unpackNotification(inNotification)
+        this.unpackNotification(inNotification, navigation)
 
         // Normally, if the app is already open and active,
         // notifications do not appear in the status bar.
@@ -141,7 +149,7 @@ class Notifications {
         )
 
         const innerNotification = inNotification.notification
-        this.unpackNotification(innerNotification)
+        this.unpackNotification(innerNotification, navigation)
       })
 
     // When app is not running, but was opened by a notification.
@@ -168,7 +176,7 @@ class Notifications {
             action,
             innerNotification
           )
-          this.unpackNotification(innerNotification)
+          this.unpackNotification(innerNotification, navigation)
         }
       })
       .catch(error => {
@@ -190,7 +198,7 @@ class Notifications {
     this.notificationOpenedListener()
   }
 
-  onTokenChanged(newToken) {
+  onTokenChanged(newToken: string) {
     Config.deviceToken = newToken
     // apiConn.sendToken(newToken)
     //     .then((successCode) => {
@@ -208,7 +216,7 @@ class Notifications {
   }
 
   // If you want to manually add a notification into the status bar.
-  showNotification(inNotification) {
+  showNotification(inNotification: Notification) {
     Config.log(3, 'Notifications: showNotification:', inNotification)
 
     if (Platform.OS === 'android') {
@@ -220,7 +228,7 @@ class Notifications {
     firebase.notifications().displayNotification(inNotification)
   }
 
-  unpackNotification(inNotification) {
+  unpackNotification(inNotification: Notification, navigation: NavigationProp) {
     Config.log(
       3,
       'Notifications: unpackNotification: inNotification:',
@@ -230,21 +238,21 @@ class Notifications {
     if (typeof inNotification !== 'undefined' && inNotification !== null) {
       /* eslint no-underscore-dangle: 0 */
 
-      if (inNotification._data && inNotification._data.type) {
-        if (inNotification._data.type === 'NEWORDER') {
+      if (inNotification.data && inNotification.data.type) {
+        if (inNotification.data.type === 'NEWORDER') {
           const totalOrdersQty = toNumber(
-            inNotification._data.total_order_qty,
+            inNotification.data.total_order_qty,
             Config.reservedCount
           )
-          if (isPilot) {
+          if (isPilot()) {
             Config.reservedCount = totalOrdersQty
           } else {
             Config.numNewSold = totalOrdersQty
           }
-          const titleKey = isPilot
+          const titleKey = isPilot()
             ? 'notificationsReservedOfferTitle'
             : 'notificationsSoldOfferTitle'
-          const textKey = isPilot
+          const textKey = isPilot()
             ? 'notificationsReservedOfferText'
             : 'notificationsSoldOfferText'
           Alert.alert(Config.i18n(titleKey), Config.i18n(textKey), [
@@ -264,8 +272,11 @@ class Notifications {
               onPress: () => {
                 ApiConn.getListOfOffers(new Date(), []) // Force getting new orders.
 
-                Config.mainNavigation.navigate(
-                  'AllOffers'
+                navigation.navigate(
+                  'AllOffers',
+                  {
+                    profile: Config.profile as StoreProfile
+                  }
                   // "OrderDetail",
                   // {
                   //     store_id: inNotification._data.store_id,
