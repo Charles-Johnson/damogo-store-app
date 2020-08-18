@@ -215,10 +215,10 @@ class Notifications {
       inNotification.android.setChannelId('damogo-general') // Android Only. Should match the channel created previously.
       inNotification.android.setSmallIcon('ic_launcher') // Android Only.
     }
-    const ios = inNotification.ios || {}
-    ios.sound = './damogo.wav'
-    inNotification.ios = ios
-    // inNotification.ios.setBadge(2);  // IOS Only.
+    // const ios = inNotification.ios || {}
+    // ios.sound = 'damogo.wav'
+    // inNotification.ios = ios
+    // inNotification.ios.setBadge(2) // IOS Only.
 
     firebase.notifications().displayNotification(inNotification)
   }
