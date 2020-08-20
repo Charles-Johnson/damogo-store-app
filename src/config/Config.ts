@@ -7,8 +7,8 @@ import Lang, {
   SupportedLanguage,
   ArrayKey,
   Unit,
-  howToUseArrayKey,
-  HowToUseQuestAnsObj
+  questionAnswerArrayKey,
+  QuestAnswerObj
 } from './Lang'
 
 import BuildVersion from '../../build.json'
@@ -236,7 +236,7 @@ class Config {
   i18nArray = (key: ArrayKey): string[] => {
     return Lang[this.lang][key]
   }
-  i18nHowToUseArray = (key: howToUseArrayKey): HowToUseQuestAnsObj[] => {
+  i18nHowToUseArray = (key: questionAnswerArrayKey): QuestAnswerObj[] => {
     return Lang[this.lang][key]
   }
 

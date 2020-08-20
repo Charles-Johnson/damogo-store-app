@@ -817,7 +817,7 @@ const idStringValues: StringValuesObject = {
 const lang: {
   [l in SupportedLanguage]: StringValuesObject &
     {[k in ArrayKey]: string[]} &
-    {[k in howToUseArrayKey]: HowToUseQuestAnsObj[]} & {
+    {[k in questionAnswerArrayKey]: QuestAnswerObj[]} & {
       itemStates: {[state in ViewableOfferStates]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {[k in SupplyKey]: string}
@@ -1111,7 +1111,7 @@ export default lang
 
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
-export type howToUseArrayKey = 'howToUseArray'
+export type questionAnswerArrayKey = 'howToUseArray'
 export type SupplyKey =
   | 'forks'
   | 'spoons'
@@ -1371,7 +1371,7 @@ export type StringKey =
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
 
-export type HowToUseQuestAnsObj = {
+export type QuestAnswerObj = {
   answer: string
   question: string
 }
