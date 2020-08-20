@@ -3,16 +3,14 @@ import {StyleSheet, Text} from 'react-native'
 
 import Config from '../config/Config'
 import Styles from '../config/Styles'
-import {useNavigation} from '@react-navigation/native'
 
-class DGSoldOffersBadgeClass extends React.Component {
+class DGSoldOffersBadge extends React.Component {
   state = {
     count: 0
   }
 
   componentDidMount() {
     Config.log(3, 'DGSoldOffersBadge: componentWillUnmount.')
-    // this.focusListener = this.props.navigation.addListener('willFocus', () => this.fetchCountBadge());
     Config.addNewSoldUpdatedListener(this.fetchCountBadge)
   }
 
@@ -25,7 +23,6 @@ class DGSoldOffersBadgeClass extends React.Component {
 
   fetchCountBadge = () => {
     Config.log(3, 'DGSoldOffersBadge: fetchCountBadge.')
-    // Config.log(5, "DGSoldOffersBadge: fetchCoundBadge: numNewSold:", Config.numNewSold);
     if (Config.profile) {
       this.setState({
         count: Config.profile.pilot ? Config.reservedCount : Config.numNewSold
@@ -62,8 +59,4 @@ const styles = StyleSheet.create({
   }
 })
 
-const DGSoldOffersBadge = props => {
-  const navigation = useNavigation()
-  return <DGSoldOffersBadgeClass {...props} navigation={navigation} />
-}
 export default DGSoldOffersBadge

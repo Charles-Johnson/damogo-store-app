@@ -4,7 +4,6 @@ import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
 import Styles from '../config/Styles'
 import DGText from './DGTextStore'
 import {useSafeArea} from 'react-native-safe-area-context'
-import {useNavigation} from '@react-navigation/native'
 
 class HeaderClass extends React.Component {
   renderNavIcon(inIcon, iconClickHandler, right) {
@@ -108,11 +107,8 @@ class HeaderClass extends React.Component {
 }
 
 const Header = props => {
-  const navigation = useNavigation()
   const {top: paddingTop} = useSafeArea()
-  return (
-    <HeaderClass {...props} paddingTop={paddingTop} navigation={navigation} />
-  )
+  return <HeaderClass {...props} paddingTop={paddingTop} />
 }
 export default Header
 
