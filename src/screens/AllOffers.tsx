@@ -86,12 +86,7 @@ class AllOffers extends React.Component<Props, State> {
 
     this.modalItem = null
     this.profile = this.props.route.params.profile || {}
-    this.offerFilters = [
-      'U',
-      this.profile.intermediateOfferState &&
-        this.profile.intermediateOfferState(),
-      'P'
-    ]
+    this.offerFilters = ['U', this.profile.intermediateOfferState(), 'P']
     this.isDonor = this.profile.store_type === 'SHAR'
   }
 
@@ -327,9 +322,7 @@ class AllOffers extends React.Component<Props, State> {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      Config.allOfferItems &&
-        Config.allOfferItems[inKey] &&
-        Config.allOfferItems[inKey].length
+      Config.allOfferItems[inKey] && Config.allOfferItems[inKey].length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {
@@ -341,9 +334,6 @@ class AllOffers extends React.Component<Props, State> {
             this.props.navigation.navigate('AllTemplates', {
               profile: this.profile
             })
-            // this.props.navigation.navigate('AllTemplates', {
-            //   profile: this.profile
-            // })
           }}>
           <DGText style={styles.reminderText}>
             {Config.i18n('offersNoUnsoldToday')}

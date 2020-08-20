@@ -58,10 +58,6 @@ export default class Carousel extends React.Component<Props> {
         ]}>
         <DGLanguageToggle
           style={{margin: 20}}
-          // textStyle={{
-          //   color: Styles.colors.textBlue,
-          //   borderColor: Styles.colors.textBlue
-          // }}
           onToggle={() => {
             this.setState({toggleRefresh: !this.state.toggleRefresh})
           }}
@@ -111,7 +107,6 @@ export default class Carousel extends React.Component<Props> {
         slides={slides}
         renderItem={this._renderItem}
         onDone={this._onDone}
-        // hideNextButton={true}
         showSkipButton={true}
         onSkip={this._onDone}
         bottomButton={true}

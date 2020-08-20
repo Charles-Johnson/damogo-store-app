@@ -2,7 +2,14 @@ import AsyncStorage from '@react-native-community/async-storage'
 
 import codePush from 'react-native-code-push'
 
-import Lang, {StringKey, SupportedLanguage, ArrayKey, Unit} from './Lang'
+import Lang, {
+  StringKey,
+  SupportedLanguage,
+  ArrayKey,
+  Unit,
+  howToUseArrayKey,
+  HowToUseQuestAnsObj
+} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
@@ -227,6 +234,9 @@ class Config {
   }
 
   i18nArray = (key: ArrayKey): string[] => {
+    return Lang[this.lang][key]
+  }
+  i18nHowToUseArray = (key: howToUseArrayKey): HowToUseQuestAnsObj[] => {
     return Lang[this.lang][key]
   }
 

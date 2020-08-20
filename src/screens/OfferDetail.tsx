@@ -108,7 +108,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     this.state = {
       refreshing: false // For spinner while saving template.
     }
-    this.isDonor = !!(Config.profile && Config.profile.store_type === 'SHAR')
+    this.isDonor = props.route.params.profile.store_type === 'SHAR'
     const {
       phone,
       receipt_code,
@@ -162,8 +162,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
                 this.props.navigation.replace('OfferDetail', {
                   items,
-                  //@ts-ignore
-                  profile: Config.profile
+                  profile: this.props.route.params.profile
                 }) // load this screen with new props
               })
               .catch(error => {

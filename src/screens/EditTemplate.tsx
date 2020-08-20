@@ -78,7 +78,6 @@ export default class EditTemplate extends React.Component<Props, State> {
   isDonor: boolean
   response: ImagePickerResponse | {}
   constructor(props: Props) {
-    // Config.log(3, "EditTemplate: constructor.");
     super(props)
     const isDonor: boolean =
       !!Config.profile && Config.profile.store_type === 'SHAR'
@@ -96,8 +95,6 @@ export default class EditTemplate extends React.Component<Props, State> {
       ? Config.pickupStartTime
       : '18:00'
     this.pickup_end_time = Config.pickupEndTime ? Config.pickupEndTime : '22:00'
-
-    // this.unit_custom_val = "NONE";
 
     this.nameBackground = {backgroundColor: Styles.colors.lightGrey}
     this.descBackground = {backgroundColor: Styles.colors.lightGrey}
