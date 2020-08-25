@@ -36,6 +36,7 @@ type Props = {
   navigation: Navigation<{
     items: OfferItem[]
     profile: StoreProfile
+    refreshList?: () => void
   }>
 }
 
@@ -131,6 +132,7 @@ export default class OfferDetail extends React.Component<Props, State> {
   offerItems = () => this.props.navigation.state.params.items
 
   markPickedUp = () => {
+    const {refreshList} = this.props.navigation.state.params
     Config.log(3, 'OfferDetail: markPickedUp.')
 
     Alert.alert(
@@ -160,7 +162,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 Config.log(5, 'OfferDetail: markPickedUp: SUCCESS.')
 
                 this.setState({refreshing: false})
-
+                refreshList && refreshList()
                 this.props.navigation.replace('OfferDetail', {
                   items,
                   profile: this.props.navigation.state.params.profile
