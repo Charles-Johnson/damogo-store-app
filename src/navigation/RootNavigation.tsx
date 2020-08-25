@@ -25,7 +25,7 @@ export type MainStackParamList = {
   OfferDetail: {
     items: OfferItem[]
     profile: StoreProfile
-    refreshList?: () => {}
+    refreshList?: () => void
   }
   MainDrawer: undefined
 }
