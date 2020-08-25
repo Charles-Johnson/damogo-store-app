@@ -130,6 +130,7 @@ export default class OfferDetail extends React.Component<Props, State> {
   offerItems = () => this.props.route.params.items
 
   markPickedUp = () => {
+    const {refreshList} = this.props.route.params
     Config.log(3, 'OfferDetail: markPickedUp.')
 
     Alert.alert(
@@ -159,7 +160,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 Config.log(5, 'OfferDetail: markPickedUp: SUCCESS.')
 
                 this.setState({refreshing: false})
-
+                refreshList && refreshList()
                 this.props.navigation.replace('OfferDetail', {
                   items,
                   profile: this.props.route.params.profile

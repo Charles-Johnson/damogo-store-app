@@ -158,7 +158,8 @@ class AllOffers extends React.Component<Props, State> {
     if (this.props.navigation) {
       this.props.navigation.navigate('OfferDetail', {
         items: inItem,
-        profile: this.profile
+        profile: this.profile,
+        refreshList: this.refreshList
       })
     }
   }
@@ -402,9 +403,7 @@ class AllOffers extends React.Component<Props, State> {
       (acc, {offer_qty}) => acc + offer_qty,
       0
     )
-    // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
-    // let itemRightIcon = '\uf571';
-    // let itemRightIconStyle = null;
+
     let itemRightHandler = () => this.openDetail(thisItem.item)
     let itemQtyOverlay = null
 
@@ -496,11 +495,7 @@ class AllOffers extends React.Component<Props, State> {
                 })()}
             </View>
           </TouchableOpacity>
-          {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
-                        <DGText style={[Styles.text.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</DGText>
-                    </TouchableOpacity> */}
         </View>
-        {/* <View style={Styles.view.itemSideMargin}></View> */}
       </View>
     )
   }
