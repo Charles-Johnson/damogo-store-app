@@ -33,7 +33,8 @@
     "react-native-picker-select": "^7.0.0",
     "react-native-safari-view": "^2.1.0",
     "react-native-svg": "^12.1.0",
-    "react-navigation": "^2.18.3"
+    "react-navigation": "^2.18.3",
+    "yaml": "^1.10.0"
   },
   "rnpm": {
     "assets": [
