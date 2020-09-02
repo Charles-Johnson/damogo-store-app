@@ -1,7 +1,8 @@
-import {ApolloClient, InMemoryCache} from '@apollo/client'
+import {ApolloClient, InMemoryCache, createHttpLink} from '@apollo/client'
 
+import {envConfig} from '../config/envConfig'
 const client = new ApolloClient({
-  uri: 'https://48p1r2roz4.sse.codesandbox.io',
+  link: createHttpLink({uri: envConfig.graphQLUrl, useGETForQueries: true}),
   cache: new InMemoryCache()
 })
 export default client

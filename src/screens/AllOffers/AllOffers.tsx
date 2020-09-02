@@ -11,27 +11,27 @@ import {
 } from 'react-native'
 import FBCollage from 'react-native-fb-collage'
 
-import Header from '../components/Header'
-import FilterButton from '../components/FilterButton'
-import NumberModal from '../components/NumberModal'
-import DGText from '../components/DGTextStore'
+import Header from '../../components/Header'
+import FilterButton from '../../components/FilterButton'
+import NumberModal from '../../components/NumberModal'
+import DGText from '../../components/DGTextStore'
 
-import Config from '../config/Config'
-import Styles from '../config/Styles'
-import ApiConn from '../services/ApiConn'
-import {Navigation} from './Login'
-import {OfferItem} from '../damogo-models/OfferItem'
-import {StoreProfile} from '../damogo-models/StoreProfile'
-import {OfferState} from '../damogo-models/Offer'
-import {getCurrencySymbol} from '../utils/getCurrencySymbol'
-import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
-import {toStr} from '../damogo-models/utils'
+import Config from '../../config/Config'
+import Styles from '../../config/Styles'
+import ApiConn from '../../services/ApiConn'
+import {Navigation} from '../Login'
+import {OfferItem} from '../../damogo-models/OfferItem'
+import {StoreProfile} from '../../damogo-models/StoreProfile'
+import {OfferState} from '../../damogo-models/Offer'
+import {getCurrencySymbol} from '../../utils/getCurrencySymbol'
+import Covid19SafetyLink from '../../damogo-ui/Covid19SafetyLink'
+import {toStr} from '../../damogo-models/utils'
 import {
   totalOriginalPrice,
   totalSalePrice,
   displayDiscount,
   displayPickupTime
-} from './OfferDetail'
+} from '../OfferDetail'
 
 type Props = {
   navigation: Navigation<{profile: StoreProfile}>
