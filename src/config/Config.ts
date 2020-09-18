@@ -10,7 +10,7 @@ import {Navigation} from '../screens/Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
-import {envConfig} from '../utils/envConfig'
+import {envConfig} from './envConfig'
 import {checkLangOrDefault} from '../utils/langUtils'
 
 type AllAsyncKeys =

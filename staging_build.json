@@ -1,6 +1,7 @@
 {
-    "debug": 5,
-    "apiUrl": "https://stagingapi.damogo.co.kr/",
-    "stub": false,
-    "errorAlerts": true
+  "debug": 5,
+  "apiUrl": "https://stagingapi.damogo.co.kr/",
+  "graphQLUrl": "https://staging.damogo.co.kr/graphql",
+  "stub": false,
+  "errorAlerts": true
 }
