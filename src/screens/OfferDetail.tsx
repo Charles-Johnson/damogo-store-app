@@ -30,15 +30,9 @@ import {trackEvent} from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
 import {displayScheduledTime} from '../damogo-models/Store'
 import {StoreProfile} from '../damogo-models/StoreProfile'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
-import {RouteProp} from '@react-navigation/native'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
-
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'OfferDetail'>
-  route: RouteProp<MainStackParamList, 'OfferDetail'>
-}
+type Props = MainStackScreenProps<'OfferDetail'>
 
 type State = {
   refreshing: boolean

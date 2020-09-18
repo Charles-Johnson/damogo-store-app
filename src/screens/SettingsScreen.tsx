@@ -25,18 +25,9 @@ import LoadingPopup from '../components/LoadingPopup'
 import ApiConn from '../services/ApiConn'
 import DGLanguageToggle from '../components/DGLanguageToggle'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
-import {MainDrawerParamList, MainStackParamList} from 'src/navigation'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: CompositeNavigationProp<
-    DrawerNavigationProp<MainDrawerParamList, 'Settings'>,
-    StackNavigationProp<MainStackParamList>
-  >
-  route: RouteProp<MainDrawerParamList, 'Settings'>
-}
+type Props = MainDrawerScreenProps<'Settings'>
 
 type State = {
   enableNotifications: boolean

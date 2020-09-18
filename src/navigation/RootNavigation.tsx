@@ -1,9 +1,6 @@
 import React, {useEffect} from 'react'
-import {NavigationContainer, RouteProp} from '@react-navigation/native'
-import {
-  createStackNavigator,
-  StackNavigationProp
-} from '@react-navigation/stack'
+import {NavigationContainer} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
 import Splash from 'src/screens/SplashScreen'
 import Carousel from 'src/screens/Carousel'
@@ -16,6 +13,7 @@ import MainDrawer from './MainDrawer' // MainDrawer
 import {OfferItem} from 'src/damogo-models/OfferItem'
 import {StoreProfile} from 'src/damogo-models/StoreProfile'
 import Notifications from 'src/services/Notifications'
+import {MainStackRoute, MainStackScreenProps} from './screenProps'
 
 export type MainStackParamList = {
   Splash: undefined
@@ -52,22 +50,10 @@ const RootNavgation = () => {
 }
 
 export default RootNavgation
-type MainStackRoute =
-  | 'Splash'
-  | 'SlideShow'
-  | 'Login'
-  | 'EditTemplate'
-  | 'OfferDetail'
-  | 'MainDrawer'
-
-interface StackScreenProps<R extends MainStackRoute> {
-  navigation: StackNavigationProp<MainStackParamList, R>
-  route: RouteProp<MainStackParamList, R>
-}
 
 const withNotifications = <R extends MainStackRoute>(
-  component: (props: StackScreenProps<R>) => JSX.Element
-) => (props: StackScreenProps<R>) => {
+  component: (props: MainStackScreenProps<R>) => JSX.Element
+) => (props: MainStackScreenProps<R>) => {
   useEffect(() => {
     //@ts-ignore
     Notifications.startListeners(props.navigation)

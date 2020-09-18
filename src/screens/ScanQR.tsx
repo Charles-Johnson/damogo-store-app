@@ -9,28 +9,16 @@ import {
   ViewStyle
 } from 'react-native'
 
+import {RNCamera as Camera} from 'react-native-camera'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
+import ApiConn from '../services/ApiConn'
+import LoadingPopup from '../components/LoadingPopup'
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import Header from '../components/Header'
 
-import {RNCamera as Camera} from 'react-native-camera'
-import ApiConn from '../services/ApiConn'
-import LoadingPopup from '../components/LoadingPopup'
-import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
-import {
-  HomeTabNavStackParamList,
-  HomeTabNavStackParentParams
-} from 'src/navigation'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-
-export type ScanQRNavigation = CompositeNavigationProp<
-  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllOffers'>,
-  HomeTabNavStackParentParams
->
-type Props = {
-  navigation: ScanQRNavigation
-  route: RouteProp<HomeTabNavStackParamList, 'AllOffers'>
-}
+export type ScanQRNavigation = Props['navigation']
+type Props = HomeTabNavStackSceenProps<'ScanQR'>
 
 export default (props: Props) => {
   return <ScanQR {...props} />

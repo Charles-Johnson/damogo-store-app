@@ -5,12 +5,9 @@ import Header from '../components/Header'
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
-import {RouteProp} from '@react-navigation/native'
-import {MainDrawerParamList} from 'src/navigation'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  route: RouteProp<MainDrawerParamList, 'HowToUse'>
-}
+type Props = MainDrawerScreenProps<'HowToUse'>
 
 export default class HowToUse extends React.Component<Props> {
   render() {

@@ -24,14 +24,8 @@ import {StoreProfile} from '../damogo-models/StoreProfile'
 import {ZeroToSix} from '../damogo-models/utils'
 import DGButton from '../components/DGButton'
 import {areSetsEqual} from '../utils/setUtils'
-import {
-  CompositeNavigationProp,
-  RouteProp,
-  CommonActions
-} from '@react-navigation/native'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
-import {MainDrawerParamList, MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {CommonActions} from '@react-navigation/native'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
 type StringKeys =
   | 'store_name'
@@ -41,13 +35,7 @@ type StringKeys =
   | 'homepage'
   | 'image_path'
 
-type Props = {
-  navigation: CompositeNavigationProp<
-    DrawerNavigationProp<MainDrawerParamList, 'ProfileSettings'>,
-    StackNavigationProp<MainStackParamList>
-  >
-  route: RouteProp<MainDrawerParamList, 'ProfileSettings'>
-}
+type Props = MainDrawerScreenProps<'ProfileSettings'>
 
 export type ProfileToUpdate = {[k in StringKeys]: string} & {
   open_days: Set<ZeroToSix>

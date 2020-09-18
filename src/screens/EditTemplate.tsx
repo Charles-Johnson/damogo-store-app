@@ -30,16 +30,11 @@ import DateTimePickerIntl from '../components/DateTimePickerIntl'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {toStr} from '../utils/stringUtils'
-import {RouteProp} from '@react-navigation/native'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
 export type NewOrExistingTemplate = {product_type: ProductType} | Template
 
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'EditTemplate'>
-  route: RouteProp<MainStackParamList, 'EditTemplate'>
-}
+type Props = MainStackScreenProps<'EditTemplate'>
 
 const isExistingTemplate = (obj: NewOrExistingTemplate): obj is Template => {
   return !!(obj as Template).product_id

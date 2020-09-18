@@ -13,11 +13,8 @@ import Config from '../config/Config'
 import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
 import {scaledSize} from '../damogo-ui/sizeUtils'
-import {MainDrawerParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
-type Props = {
-  route: RouteProp<MainDrawerParamList, 'CustomerSupport'>
-}
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
+type Props = MainDrawerScreenProps<'CustomerSupport'>
 export default class CustomerSupport extends React.Component<Props> {
   static navigationOptions = {header: null}
 

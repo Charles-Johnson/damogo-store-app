@@ -30,14 +30,13 @@ import Disclaimer from '../damogo-ui/Disclaimer'
 import ActionSheet from '../components/ActionSheet'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import SafariView from 'react-native-safari-view'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation/RootNavigation'
 import {useSafeArea} from 'react-native-safe-area-context'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
 type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'Login'>
   paddingTop: number
-}
+} & MainStackScreenProps<'Login'>
+
 type DialogeType = 'PP' | 'TC' | ''
 type State = {
   toggleRefresh: boolean

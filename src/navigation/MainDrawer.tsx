@@ -18,7 +18,6 @@ export type MainDrawerParamList = {
   Settings: {name: string}
   CustomerSupport: {name: string}
   HowToUse: {name: string}
-  // Faq: {name: string}
   TermsConditions: {name: string}
   CloseAll: undefined
   SignOut: undefined

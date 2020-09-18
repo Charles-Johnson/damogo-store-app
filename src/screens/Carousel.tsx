@@ -15,13 +15,11 @@ import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
 import DGLanguageToggle from '../components/DGLanguageToggle'
 import {scaledSize} from '../damogo-ui/sizeUtils'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
 type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'SlideShow'>
   backgroundColor?: string
-}
+} & MainStackScreenProps<'SlideShow'>
 export default class Carousel extends React.Component<Props> {
   state = {
     toggleRefresh: false

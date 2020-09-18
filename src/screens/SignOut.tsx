@@ -6,17 +6,11 @@ import Styles from '../config/Styles'
 
 import LoadingPopup from '../components/LoadingPopup'
 import ApiConn from '../services/ApiConn'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
-import {MainDrawerParamList, MainStackParamList} from 'src/navigation'
-import {CommonActions, CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {CommonActions} from '@react-navigation/native'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: CompositeNavigationProp<
-    DrawerNavigationProp<MainDrawerParamList, 'SignOut'>,
-    StackNavigationProp<MainStackParamList>
-  >
-}
+type Props = MainDrawerScreenProps<'SignOut'>
+
 export default class SignOut extends React.Component<Props> {
   state = {
     refreshing: false // For spinner while logging out.

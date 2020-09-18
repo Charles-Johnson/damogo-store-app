@@ -20,21 +20,10 @@ import DGText from '../damogo-ui/DGText'
 import {Template, ProductType} from '../damogo-models/Template'
 import {getCurrencySymbol} from '../utils/getCurrencySymbol'
 import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
-import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {
-  HomeTabNavStackParamList,
-  HomeTabNavStackParentParams
-} from 'src/navigation'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
 
-export type AllTemplatesNavigation = CompositeNavigationProp<
-  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllTemplates'>,
-  HomeTabNavStackParentParams
->
-type Props = {
-  navigation: AllTemplatesNavigation
-  route: RouteProp<HomeTabNavStackParamList, 'AllOffers'>
-}
+export type AllTemplatesNavigation = Props['navigation']
+type Props = HomeTabNavStackSceenProps<'AllTemplates'>
 
 type State = {
   refreshToggle: boolean

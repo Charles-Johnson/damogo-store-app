@@ -6,14 +6,10 @@ import DGText from '../components/DGTextStore'
 import {CommonActions} from '@react-navigation/native'
 
 import ApiConn from '../services/ApiConn'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation/RootNavigation'
 import {useSafeArea} from 'react-native-safe-area-context'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
-type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
-type Props = {
-  navigation: SplashNavigation
-}
+type Props = MainStackScreenProps<'Splash'>
 
 class SplashScreen extends React.Component<Props & {paddingTop: number}> {
   async componentDidMount() {

@@ -31,22 +31,20 @@ import {
   displayDiscount,
   displayPickupTime
 } from '../OfferDetail'
-import {CompositeNavigationProp, RouteProp} from '@react-navigation/native'
+import {CompositeNavigationProp} from '@react-navigation/native'
 import {
   HomeTabNavStackParamList,
   HomeTabNavStackParentParams
 } from 'src/navigation'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
 
 export type AllOffersNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<HomeTabNavStackParamList, 'AllTemplates'>,
   HomeTabNavStackParentParams
 >
 
-type Props = {
-  navigation: AllOffersNavigation
-  route: RouteProp<HomeTabNavStackParamList, 'AllOffers'>
-}
+type Props = HomeTabNavStackSceenProps<'AllOffers'>
 
 export type OfferFilter = [boolean, boolean, boolean]
 
