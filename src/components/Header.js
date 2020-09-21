@@ -3,10 +3,10 @@ import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
 
 import Styles from '../config/Styles'
 import DGText from './DGTextStore'
+import {useSafeArea} from 'react-native-safe-area-context'
+import {useNavigation} from '@react-navigation/native'
 
-import {withNavigation} from 'react-navigation'
-
-class Header extends React.Component {
+class HeaderClass extends React.Component {
   renderNavIcon(inIcon, iconClickHandler, right) {
     let thisIcon = null
     if (typeof inIcon === 'string') {
@@ -39,9 +39,11 @@ class Header extends React.Component {
       // Then see if one was requested.
       if (typeof this.props.left === 'string') {
         if (this.props.left === 'back') {
-          leftIcon = this.renderNavIcon('\uf053', () =>
-            this.props.navigation.goBack()
-          )
+          leftIcon = this.renderNavIcon('\uf053', () => {
+            if (this.props.navigation.canGoBack()) {
+              this.props.navigation.goBack()
+            }
+          })
         } // For some reason, the goBack needs to be called explicitly.
         else if (this.props.left === 'drawer') {
           leftIcon = this.renderNavIcon(
@@ -92,7 +94,7 @@ class Header extends React.Component {
     }
 
     return (
-      <View style={styles.mainWrapper}>
+      <View style={[styles.mainWrapper, {paddingTop: this.props.paddingTop}]}>
         <View style={[styles.mainContent, this.props.mainContentStyles]}>
           {leftIcon}
           {centerTitle}
@@ -104,7 +106,15 @@ class Header extends React.Component {
   }
 }
 
-export default withNavigation(Header)
+const Header = props => {
+  const navigation = useNavigation()
+  const {top: paddingTop} = useSafeArea()
+  return (
+    <HeaderClass {...props} paddingTop={paddingTop} navigation={navigation} />
+  )
+}
+export default Header
+
 const styles = StyleSheet.create({
   mainWrapper: {
     width: '100%',

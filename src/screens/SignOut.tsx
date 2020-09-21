@@ -1,21 +1,19 @@
 import React from 'react'
 import {View, Alert} from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
-
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 
 import LoadingPopup from '../components/LoadingPopup'
 import ApiConn from '../services/ApiConn'
+import {CommonActions} from '@react-navigation/native'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
-export default class SignOut extends React.Component {
-  constructor() {
-    super()
+type Props = MainDrawerScreenProps<'SignOut'>
 
-    this.state = {
-      refreshing: false // For spinner while logging out.
-    }
+export default class SignOut extends React.Component<Props> {
+  state = {
+    refreshing: false // For spinner while logging out.
   }
 
   componentDidMount() {
@@ -62,9 +60,8 @@ export default class SignOut extends React.Component {
               // Config.mainNavigation.dispatch(resetAction);
 
               // This one works.
-              Config.mainNavigation.reset(
-                [NavigationActions.navigate({routeName: 'SplashScreen'})],
-                0
+              this.props.navigation.dispatch(
+                CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
               )
             }
           }

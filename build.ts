@@ -1,5 +1,7 @@
 import fs from 'fs'
 import util from 'util'
+import {spawn} from 'child_process'
+import YAML from 'yaml'
 import {version} from './build.json'
 
 const readFilePromise = util.promisify(fs.readFile)
@@ -22,7 +24,13 @@ if (!['production', 'staging', 'localhost'].includes(cliEnvironment)) {
 }
 
 editFiles()
-
+const child = spawn('npm', ['run', 'codegen'])
+const log_output = async () => {
+  for await (const output of child.stdout) {
+    console.log('\x1b[36m%s\x1b[0m', output)
+  }
+}
+log_output()
 /**
  * tests if the version provided in arguments is following Semantic Versioning norms
  */
@@ -45,8 +53,8 @@ function splitVersion() {
  * Semantic Versioning
  */
 async function editFiles() {
+  const {graphQLUrl} = await editBuildJson()
   await Promise.all([
-    editBuildJson(),
     replaceStringInFile(
       'ios/damogoStore.xcodeproj/project.pbxproj',
       /MARKETING_VERSION = (\d+\.\d+);/g,
@@ -57,7 +65,8 @@ async function editFiles() {
       /versionName \'\d+\.\d+\'/g,
       `versionName '${majorVersion}.${minorVersion}'`
     ),
-    createOrUpdateEnvJson()
+    createOrUpdateEnvJson(),
+    createOrUpdateCodegenYaml(graphQLUrl)
   ]).then(() =>
     console.log(
       "You may now run 'react-native run-ios' or 'react-native run-android'"
@@ -102,6 +111,36 @@ async function createOrUpdateEnvJson() {
         undefined,
         4
       )
+    )
+  }
+}
+
+async function createOrUpdateCodegenYaml(graphQLUrl: string) {
+  try {
+    const content = await readFilePromise('codegen.yml', 'utf8')
+    const contentObj = YAML.parse(content)
+    contentObj.schema = graphQLUrl
+    await writeFilePromise('codegen.yml', YAML.stringify(contentObj))
+  } catch (_) {
+    await writeFilePromise(
+      'codegen.yml',
+      YAML.stringify({
+        schema: graphQLUrl,
+        overwrite: true,
+        generates: {
+          'src/apollo/generated.ts': {
+            config: {
+              withHooks: true
+            },
+            plugins: [
+              'typescript',
+              'typescript-operations',
+              'typescript-react-apollo'
+            ]
+          }
+        },
+        documents: ['src/**/*.graphql']
+      })
     )
   }
 }

@@ -13,7 +13,7 @@ export default class TermsConditions extends React.Component {
     // Config.log(5, "TermsConditions: render: this.props:", this.props);
 
     // const thisName = "Terms & Conditions";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     return (
       <View style={Styles.view.mainContainer}>

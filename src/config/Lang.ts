@@ -252,25 +252,6 @@ const enStringValues: StringValuesObject = {
   settingsChangePasswordNew: 'New Password',
   settingsChangePasswordConfirm: 'Confirm New Password',
   settingsChangePasswordButton: 'SAVE PASSWORD',
-  howToUseQuestion1:
-    'Uploading an excess food item for DamoGO users to purchase:',
-  howToUseAnswer1:
-    '1. Open the DamoGO app and click the food menu icon on the bottom right\n2. Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n3. Click “+” on the food item\n4. Choose number of items available for upload\n5. Click “ok” and confirm by clicking “submit”\n6. You will see the item in the home screen/my uploads under “unsold”\n7. If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes',
-  howToUseQuestion2:
-    'Creating a brand new item template with no pre-existing template:',
-  howToUseAnswer2:
-    '1. Open app and click the food menu icon on the bottom right\n2. Click “new template” at top\n3. Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n4. Save item and refer to #1 above',
-  howToUseQuestion3:
-    'When a customer makes a purchase of one of your items on the DamoGO app:',
-  howToUseAnswer3:
-    '1. You will see the purchase under the “sold” section of the home screen\n2. If necessary, prepare item for customer pick up ',
-  howToUseQuestion4:
-    'When a customer comes into the store to pick up the purchased item:',
-  howToUseAnswer4:
-    '1. Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n2. Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n3. Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n4. If necessary, input the transaction on your store POS\n5. Give the customer your delicious food!',
-  howToUseQuestion5: 'Ordering new supplies (if necessary):',
-  howToUseAnswer5:
-    '1. Go to the menu bar on top-left of app and click “Reorder Supplies”\n2. Choose quantities of each item you want to order\n3. Click “submit order” - you will see the order history under “Supplies Order History”',
   signupCheckPasswordTitle: 'Check Password',
   signupPasswordLength: 'Passwords must be at least {{0}} characters long.',
   signupPasswordMismatch: 'Passwords do not match.',
@@ -317,8 +298,8 @@ const korStringValues: StringValuesObject = {
   signInText: '현재 계정으로 로그인하기',
   placeholderId: '아이디',
   placeholderEmail: '이메일',
-  placeholderPassword: '암호',
-  forgotPassword: '암호를 잊으셨나요?',
+  placeholderPassword: '비밀번호',
+  forgotPassword: '비밀번호를 잊으셨나요?',
   buttonSignin: '로그인',
   disclaimer1: 'DamoGO 계정 생성하기',
   disclaimer2a: '다모고',
@@ -335,7 +316,7 @@ const korStringValues: StringValuesObject = {
   alertAlreadyRegisteredTitle: '이미 가입하셨나요?',
   alertAlreadyRegisteredText:
     'DamoGO 고객지원팀에 문의해주세요. \n For Debug: {{0}}',
-  alertBadLoginTitle: '계정 또는 암호가 틀렸어요!',
+  alertBadLoginTitle: '계정 또는 비밀번호가 틀렸어요!',
   alertBadLoginText: '다시 시도하거나, 고객지원팀에게 문의해주세요.',
   alertLoginErrorTitle: '로그인 오류!',
   alertLoginErrorText: '인터넷 연결 상태를 확인 후 다시 시도해주세요.',
@@ -372,8 +353,7 @@ const korStringValues: StringValuesObject = {
   drawerItemSignOut: '로그아웃',
   drawerSNSTitle: '팔로우하러 가기:',
   becomeUser: 'Become a user',
-  offersNoUnsoldToday:
-    '소진되지 못한 음식을 업로드해서 추가 매출을 올려보세요!',
+  offersNoUnsoldToday: '초과식품을 업로드해서 추가 매출을 올려보세요!',
   alertEditConfirmTitle: '수량 확인',
   alertEditConfirmText: '{{1}}수량을 변경하시겠어요?',
   alertEditSuccessTitle: '완료!',
@@ -465,8 +445,8 @@ const korStringValues: StringValuesObject = {
   profileOpenHours: '영업시간',
   profileNamePlaceholder: '매장명',
   profileOwnerPlaceholder: '담당자 성함을 입력해주세요',
-  profileDescPlaceholder: '매장 소개를 입력해주세요(최대 200글자)',
   profileAddressPlaceholder: '예) 다모고동7-7',
+  profileDescPlaceholder: '매장 소개를 입력해주세요(최대 200글자)',
   profilePhonePlaceholder: '예) 010-0000-0000',
   profileHomepagePlaceholder: '홈페이지나 SNS주소를 입력해주세요.',
   profileOpenDaysPlaceholder: '예) 월/화/수/목/금',
@@ -525,39 +505,23 @@ const korStringValues: StringValuesObject = {
   settingsNotificationsEnable: '신규 고객 구매에 대한 알림 받기',
   settingsNotificationsMute: '알림 끄기.',
   settingsDefaultPickupTitle: '기본 픽업 시간',
-  settingsChangePasswordTitle: '암호 변경',
-  passwordError: '암호 오류',
+  settingsChangePasswordTitle: '비밀번호 변경',
+  passwordError: '비밀번호 오류',
   passwordChangeErrorMessage:
-    '암호 변경 문제가 났습니다. 새로운 암호를 확인하고 다시 시도해주세요',
+    '비밀번호 변경 문제가 났습니다. 새로운 비밀번호를 확인하고 다시 시도해주세요',
   oldPasswordErrorMessage:
-    '현재 암호 문제가 났습니다. 재입력하고 다시 시도해주세요.',
-  passwordUpdated: '암호 업데이트 성공',
+    '현재 비밀번호 문제가 났습니다. 재입력하고 다시 시도해주세요.',
+  passwordUpdated: '비밀번호 업데이트 성공',
   passwordUpdatedMessage:
-    '암호가 업데이트했습니다. 로그인시 새로운 암호를 입력해주세요',
-  settingsChangePasswordText: '암호는 최소 {{0}}자 이상',
-  settingsChangePasswordOld: '현재 암호 입력하기',
-  settingsChangePasswordNew: '새로운 암호 입력하기',
-  settingsChangePasswordConfirm: '암호 확인하기',
-  settingsChangePasswordButton: '암호 저장하기',
-  howToUseQuestion1: 'DamoGO 사용자가 구매할 수 있는 제품 최대 수량 올리기:',
-  howToUseAnswer1:
-    '1. DamoGO 앱을 열기 오른쪽 하단의 메뉴 아이콘 클릭\n2. 해당 항목에 대한 기존 템플릿 선택(기존 템플릿이 없는 새 항목인 경우 아래 #2로 이동)\n3. 식품 항목에서 "+" 클릭\n4. 업로드할 수 있는 항목 수 선택\n5. "확인"을 클릭하고 "확인"을 클릭하여 확인하십시오\n6. 홈 스크린/내 업로드에 "재고" 항목이 표시됨\n7. 픽업 시간, 가격 및/또는 할인 금액을 편집하려면 편집 아이콘을 클릭하십시오',
-  howToUseQuestion2: '기존 템플릿이 없는 새 항목 템플릿 생성:',
-  howToUseAnswer2:
-    '1. 앱을 열고 오른쪽 하단의 메뉴 아이콘 클릭\n2. 맨 위에 있는 "새로운 제품 등록" 클릭\n3. 입력 항목 이름(" 베이컨 치즈버거", "런치 뷔페" 등), 측정 단위(옵션), 설명(옵션)을 선택하십시오. 원래 가격과 할인된 가격 중 하나를 입력하십시오(1개만 선택하십시오). 고객이 항목을 픽업할 시간 범위를 선택하십시오. 필요한 경우 일자별 입력 판매(선택 사항)\n4. 항목 저장 및 위 #1 참조',
-  howToUseQuestion3:
-    '고객이 DamoGO 앱에서 당신의 아이템 중 하나를 구매하는 경우:',
-  howToUseAnswer3:
-    '1. 홈 스크린의 "품절" 섹션에서 구매 내역 확인\n2. 필요한 경우 고객 픽업을 위한 아이템 준비',
-  howToUseQuestion4: '고객이 구입한 품목을 픽업하기 위해 가게에 들어오면:',
-  howToUseAnswer4:
-    '1. 고객 스마트폰의 DamoGO 앱에서 QR 코드 영수증 확인\n2. 스마트폰에서 앱을 사용하여 QR 코드 검색 - 앱 오른쪽 위에 있는 QR 코드 아이콘 클릭\n3. 고객의 영수증이 앱에 "픽업 완료"로 표시되고, 아이템이 앱의 스토어 버전에서 "픽업 완료"으로 자동 표시됨\n4. 필요한 경우, 스토어 POS에 거래 입력\n5. 손님에게 당신의 맛있는 음식을 주어라!',
-  howToUseQuestion5: '새 소모품 주문(필요한 경우):',
-  howToUseAnswer5:
-    '1. 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 "포장비품 주문하기"를 클릭하십시오\n2. 주문할 각 품목의 수량 선택\n3. "비품 주문하기" 클릭 - "포장비품 주문내역"에서 주문 내역 확인',
-  signupCheckPasswordTitle: '암호 확인',
+    '비밀번호가 업데이트했습니다. 로그인시 새로운 비밀번호를 입력해주세요',
+  settingsChangePasswordText: '비밀번호는 최소 {{0}}자 이상',
+  settingsChangePasswordOld: '현재 비밀번호 입력하기',
+  settingsChangePasswordNew: '새로운 비밀번호 입력하기',
+  settingsChangePasswordConfirm: '비밀번호 확인하기',
+  settingsChangePasswordButton: '비밀번호 저장하기',
+  signupCheckPasswordTitle: '비밀번호 확인',
   signupPasswordLength: '최소 {{0}}글자 이상으로만 가능해요',
-  signupPasswordMismatch: '입력하신 암호가 일치하지 않습니다',
+  signupPasswordMismatch: '입력하신 비밀번호가 일치하지 않습니다',
   customerServiceText: '도움이 필요하시면 아래로 연락 부탁드려요',
   updateDescriptionPrefix: ' Description: ',
   updateMandatoryContinueButtonLabel: 'Continue',
@@ -829,25 +793,6 @@ const idStringValues: StringValuesObject = {
   settingsChangePasswordNew: 'Kata sandi baru',
   settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
   settingsChangePasswordButton: 'SIMPAN PASSWORD',
-  howToUseQuestion1:
-    ' Mengunggah makanan belum laku untuk dibeli oleh pengguna app DamoGO:',
-  howToUseAnswer1:
-    '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Pilih template yang sudah ada untuk item itu (jika itu adalah item baru tanpa template yang sudah ada, masuk ke nomor 2 di bawah)\n3. Klik “+” dalam item makanan\n4. Pilih jumlah item yang tersedia untuk diunggah ke dalam app\n5. Klik “ok” dan konfirmasi dengan klik “submit”\n6. Kamu akan melihat item makanan di layar beranda/ unggahan dalam kolom “belum laku”\n7. Jika Anda perlu mengedit waktu pickup, harga dan / atau jumlah diskon, klik ikon edit untuk melakukan perubahan',
-  howToUseQuestion2:
-    ' Membuat template item baru tanpa template yang sudah dibuat sebelumnya:',
-  howToUseAnswer2:
-    '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Klik “new template” di kolom atas\n3. Input nama item makanan (ex. “bakso telur jumbo”, “nasi goreng sapi”, dll.), pilih unit measurement (opsional), dan deskripsi produk (opsional). Masukkan harga asli dan harga diskon EITHER% baru (pilih 1 saja). Pilih rentang waktu pengambilan yang Anda inginkan agar pelanggan mengambil item makanan. Masukkan penjualan berdasarkan tanggal jika perlu (opsional).\n4. Simpan item makanan dan lihat pada #1 di atas ',
-  howToUseQuestion3:
-    ' Ketika seorang pelanggan melakukan pembelian salah satu item Anda di aplikasi DamoGO:',
-  howToUseAnswer3:
-    '1. Anda akan melihat pembelian di bawah bagian "terjual" di layar beranda \n2. Jika perlu, siapkan barang untuk diambil oleh pelanggan ketika pick up ke gerai Anda ',
-  howToUseQuestion4:
-    ' Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli:',
-  howToUseAnswer4:
-    '1. Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli \n2. Mintalah untuk melihat tanda terima pelanggan di aplikasi DamoGO pada ponsel cerdas pelanggan\n3. Pada tanda terima, geser bilah penggeser yang bertuliskan "Geser-geser untuk mengonfirmasi pengambilan" ke kanan\n4. Jika perlu, masukkan transaksi pada POS toko Anda\n5 Berikan pelanggan makanan lezat Anda!',
-  howToUseQuestion5: 'Order supplies baru (jika dibutuhkan):',
-  howToUseAnswer5:
-    '1. Buka kolom menu di kiri atas aplikasi dan klik “Reorder Supplies”\n2. Pilih jumlah dari setiap item yang ingin Anda pesan \n3. Klik “submit order” - Anda akan melihat riwayat pesanan di bawah “Supplies Order History”',
   signupCheckPasswordTitle: 'Cek kata sandi',
   signupPasswordLength: 'Kata sandi tidak boleh lebih dari {{0}} karakter.',
   signupPasswordMismatch: 'Kata sandi ga match ☹.',
@@ -870,7 +815,8 @@ const idStringValues: StringValuesObject = {
 }
 const lang: {
   [l in SupportedLanguage]: StringValuesObject &
-    {[k in ArrayKey]: string[]} & {
+    {[k in ArrayKey]: string[]} &
+    {[k in questionAnswerArrayKey]: QuestAnswerObj[]} & {
       itemStates: {[state in ViewableOfferStates]: string}
       unitOptions: {[unit in Unit]: string}
       allSupplies: {[k in SupplyKey]: string}
@@ -934,6 +880,36 @@ const lang: {
       'Oct',
       'Nov',
       'Dec'
+    ],
+    howToUseArray: [
+      {
+        question: 'Uploading an excess food item for DamoGO users to purchase:',
+        answer:
+          '1. Open the DamoGO app and click the food menu icon on the bottom right\n2. Choose an existing template for that item (if it is a new item with no pre-existing template go to #2 below)\n3. Click “+” on the food item\n4. Choose number of items available for upload\n5. Click “ok” and confirm by clicking “submit”\n6. You will see the item in the home screen/my uploads under “unsold”\n7. If you need to edit the pick-up times, price and/or discount amount, click the edit icon to make the changes'
+      },
+      {
+        question:
+          'Creating a brand new item template with no pre-existing template:',
+        answer:
+          '1. Open app and click the food menu icon on the bottom right\n2. Click “new template” at top\n3. Input item name (i.e. “bacon cheeseburger”, “lunch buffet”, etc.), choose unit of measurement (optional), and a description (optional). Input the original price and EITHER % discount or new discounted price (choose 1 only). Choose the pick up time range you want for the customer to pick up the item. Input sell by date if necessary (optional).\n4. Save item and refer to #1 above'
+      },
+      {
+        question:
+          'When a customer makes a purchase of one of your items on the DamoGO app:',
+        answer:
+          '1. You will see the purchase under the “sold” section of the home screen\n2. If necessary, prepare item for customer pick up '
+      },
+      {
+        question:
+          'When a customer comes into the store to pick up the purchased item:',
+        answer:
+          '1. Ask to see the QR code receipt in the DamoGO app on the customers smartphone\n2. Scan the QR code using your app on your smartphone - click QR code icon on top right of app\n3. Customer’s receipt will be marked “redeemed” on their app and item will automatically be marked as “picked up” on your store version of the app\n4. If necessary, input the transaction on your store POS\n5. Give the customer your delicious food!'
+      },
+      {
+        question: 'Ordering new supplies (if necessary):',
+        answer:
+          '1. Go to the menu bar on top-left of app and click “Reorder Supplies”\n2. Choose quantities of each item you want to order\n3. Click “submit order” - you will see the order history under “Supplies Order History”'
+      }
     ]
   },
 
@@ -995,6 +971,33 @@ const lang: {
       '10월',
       '11월',
       '12월'
+    ],
+    howToUseArray: [
+      {
+        question: 'DamoGO 사용자가 구매할 수 있는 제품 최대 수량 올리기:',
+        answer:
+          '1. DamoGO 앱을 열기 오른쪽 하단의 메뉴 아이콘 클릭\n2. 해당 항목에 대한 기존 템플릿 선택(기존 템플릿이 없는 새 항목인 경우 아래 #2로 이동)\n3. 식품 항목에서 "+" 클릭\n4. 업로드할 수 있는 항목 수 선택\n5. "확인"을 클릭하고 "확인"을 클릭하여 확인하십시오\n6. 홈 스크린/내 업로드에 "재고" 항목이 표시됨\n7. 픽업 시간, 가격 및/또는 할인 금액을 편집하려면 편집 아이콘을 클릭하십시오'
+      },
+      {
+        question: '기존 템플릿이 없는 새 항목 템플릿 생성:',
+        answer:
+          '1. 앱을 열고 오른쪽 하단의 메뉴 아이콘 클릭\n2. 맨 위에 있는 "새로운 제품 등록" 클릭\n3. 입력 항목 이름(" 베이컨 치즈버거", "런치 뷔페" 등), 측정 단위(옵션), 설명(옵션)을 선택하십시오. 원래 가격과 할인된 가격 중 하나를 입력하십시오(1개만 선택하십시오). 고객이 항목을 픽업할 시간 범위를 선택하십시오. 필요한 경우 일자별 입력 판매(선택 사항)\n4. 항목 저장 및 위 #1 참조'
+      },
+      {
+        question: '고객이 DamoGO 앱에서 당신의 아이템 중 하나를 구매하는 경우:',
+        answer:
+          '1. 홈 스크린의 "품절" 섹션에서 구매 내역 확인\n2. 필요한 경우 고객 픽업을 위한 아이템 준비'
+      },
+      {
+        question: '고객이 구입한 품목을 픽업하기 위해 가게에 들어오면:',
+        answer:
+          '1. 고객 스마트폰의 DamoGO 앱에서 QR 코드 영수증 확인\n2. 스마트폰에서 앱을 사용하여 QR 코드 검색 - 앱 오른쪽 위에 있는 QR 코드 아이콘 클릭\n3. 고객의 영수증이 앱에 "픽업 완료"로 표시되고, 아이템이 앱의 스토어 버전에서 "픽업 완료"으로 자동 표시됨\n4. 필요한 경우, 스토어 POS에 거래 입력\n5. 손님에게 당신의 맛있는 음식을 주어라!'
+      },
+      {
+        question: '새 소모품 주문(필요한 경우):',
+        answer:
+          '1. 앱 왼쪽 상단에 있는 메뉴 모음으로 이동하여 "포장비품 주문하기"를 클릭하십시오\n2. 주문할 각 품목의 수량 선택\n3. "비품 주문하기" 클릭 - "포장비품 주문내역"에서 주문 내역 확인'
+      }
     ]
   },
   id: {
@@ -1068,6 +1071,37 @@ const lang: {
       'Oct',
       'Nov',
       'Des'
+    ],
+    howToUseArray: [
+      {
+        question:
+          ' Mengunggah makanan belum laku untuk dibeli oleh pengguna app DamoGO:',
+        answer:
+          '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Pilih template yang sudah ada untuk item itu (jika itu adalah item baru tanpa template yang sudah ada, masuk ke nomor 2 di bawah)\n3. Klik “+” dalam item makanan\n4. Pilih jumlah item yang tersedia untuk diunggah ke dalam app\n5. Klik “ok” dan konfirmasi dengan klik “submit”\n6. Kamu akan melihat item makanan di layar beranda/ unggahan dalam kolom “belum laku”\n7. Jika Anda perlu mengedit waktu pickup, harga dan / atau jumlah diskon, klik ikon edit untuk melakukan perubahan'
+      },
+      {
+        question:
+          ' Membuat template item baru tanpa template yang sudah dibuat sebelumnya:',
+        answer:
+          '1. Buka aplikasi DamoGO dan klik ikon menu makanan di kanan bawah \n2. Klik “new template” di kolom atas\n3. Input nama item makanan (ex. “bakso telur jumbo”, “nasi goreng sapi”, dll.), pilih unit measurement (opsional), dan deskripsi produk (opsional). Masukkan harga asli dan harga diskon EITHER% baru (pilih 1 saja). Pilih rentang waktu pengambilan yang Anda inginkan agar pelanggan mengambil item makanan. Masukkan penjualan berdasarkan tanggal jika perlu (opsional).\n4. Simpan item makanan dan lihat pada #1 di atas '
+      },
+      {
+        question:
+          ' Ketika seorang pelanggan melakukan pembelian salah satu item Anda di aplikasi DamoGO:',
+        answer:
+          '1. Anda akan melihat pembelian di bawah bagian "terjual" di layar beranda \n2. Jika perlu, siapkan barang untuk diambil oleh pelanggan ketika pick up ke gerai Anda '
+      },
+      {
+        question:
+          ' Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli:',
+        answer:
+          '1. Ketika seorang pelanggan datang ke toko untuk mengambil barang yang dibeli \n2. Mintalah untuk melihat tanda terima pelanggan di aplikasi DamoGO pada ponsel cerdas pelanggan\n3. Pada tanda terima, geser bilah penggeser yang bertuliskan "Geser-geser untuk mengonfirmasi pengambilan" ke kanan\n4. Jika perlu, masukkan transaksi pada POS toko Anda\n5 Berikan pelanggan makanan lezat Anda!'
+      },
+      {
+        question: 'Order supplies baru (jika dibutuhkan):',
+        answer:
+          '1. Buka kolom menu di kiri atas aplikasi dan klik “Reorder Supplies”\n2. Pilih jumlah dari setiap item yang ingin Anda pesan \n3. Klik “submit order” - Anda akan melihat riwayat pesanan di bawah “Supplies Order History”'
+      }
     ]
   }
 }
@@ -1076,6 +1110,7 @@ export default lang
 
 export type SupportedLanguage = 'en' | 'ko' | 'id'
 export type currencyKey = 'koreanWon' | 'indonesianRupiah'
+export type questionAnswerArrayKey = 'howToUseArray'
 export type SupplyKey =
   | 'forks'
   | 'spoons'
@@ -1316,16 +1351,6 @@ export type StringKey =
   | 'oldPasswordErrorMessage'
   | 'passwordUpdated'
   | 'passwordUpdatedMessage'
-  | 'howToUseQuestion1'
-  | 'howToUseAnswer1'
-  | 'howToUseQuestion2'
-  | 'howToUseAnswer2'
-  | 'howToUseQuestion3'
-  | 'howToUseAnswer3'
-  | 'howToUseQuestion4'
-  | 'howToUseAnswer4'
-  | 'howToUseQuestion5'
-  | 'howToUseAnswer5'
   | 'signupCheckPasswordTitle'
   | 'signupPasswordLength'
   | 'signupPasswordMismatch'
@@ -1344,6 +1369,11 @@ export type StringKey =
   | 'quantity'
 
 export type ArrayKey = 'monthNames' | 'shortMonthNames' | 'dayOfTheWeek'
+
+export type QuestAnswerObj = {
+  answer: string
+  question: string
+}
 
 export type Unit =
   | 'grams'

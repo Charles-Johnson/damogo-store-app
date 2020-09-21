@@ -1,0 +1,10 @@
+query offer($parameters: Parameters!) {
+  receipt(parameters: $parameters) {
+    code
+    totalPrice{
+        sale
+        original
+    }
+    state
+  }
+}

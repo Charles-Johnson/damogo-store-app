@@ -11,31 +11,40 @@ import {
 } from 'react-native'
 import FBCollage from 'react-native-fb-collage'
 
-import Header from '../components/Header'
-import FilterButton from '../components/FilterButton'
-import NumberModal from '../components/NumberModal'
-import DGText from '../components/DGTextStore'
+import Header from '../../components/Header'
+import FilterButton from '../../components/FilterButton'
+import NumberModal from '../../components/NumberModal'
+import DGText from '../../components/DGTextStore'
 
-import Config from '../config/Config'
-import Styles from '../config/Styles'
-import ApiConn from '../services/ApiConn'
-import {Navigation} from './Login'
-import {OfferItem} from '../damogo-models/OfferItem'
-import {StoreProfile} from '../damogo-models/StoreProfile'
-import {OfferState} from '../damogo-models/Offer'
-import {getCurrencySymbol} from '../utils/getCurrencySymbol'
-import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
-import {toStr} from '../damogo-models/utils'
+import Config from '../../config/Config'
+import Styles from '../../config/Styles'
+import ApiConn from '../../services/ApiConn'
+import {OfferItem} from '../../damogo-models/OfferItem'
+import {StoreProfile} from '../../damogo-models/StoreProfile'
+import {OfferState} from '../../damogo-models/Offer'
+import {getCurrencySymbol} from '../../utils/getCurrencySymbol'
+import Covid19SafetyLink from '../../damogo-ui/Covid19SafetyLink'
+import {toStr} from '../../damogo-models/utils'
 import {
   totalOriginalPrice,
   totalSalePrice,
   displayDiscount,
   displayPickupTime
-} from './OfferDetail'
+} from '../OfferDetail'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {
+  HomeTabNavStackParamList,
+  HomeTabNavStackParentParams
+} from 'src/navigation'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
-}
+export type AllOffersNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllTemplates'>,
+  HomeTabNavStackParentParams
+>
+
+type Props = HomeTabNavStackSceenProps<'AllOffers'>
 
 export type OfferFilter = [boolean, boolean, boolean]
 
@@ -66,7 +75,6 @@ class AllOffers extends React.Component<Props, State> {
   profile: StoreProfile
   constructor(props: Props) {
     super(props)
-
     this.state = {
       refreshToggle: true, // For refreshing on landscape/portrait rotations.
       refreshing: false, // For refreshing on pull-down of ScrollView.
@@ -76,7 +84,7 @@ class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
-    this.profile = props.navigation.state.params.profile
+    this.profile = this.props.route.params.profile || {}
     this.offerFilters = ['U', this.profile.intermediateOfferState(), 'P']
     this.isDonor = this.profile.store_type === 'SHAR'
   }
@@ -149,7 +157,8 @@ class AllOffers extends React.Component<Props, State> {
     if (this.props.navigation) {
       this.props.navigation.navigate('OfferDetail', {
         items: inItem,
-        profile: this.profile
+        profile: this.profile,
+        refreshList: this.refreshList
       })
     }
   }
@@ -313,7 +322,7 @@ class AllOffers extends React.Component<Props, State> {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      Config.allOfferItems[inKey].length
+      Config.allOfferItems[inKey] && Config.allOfferItems[inKey].length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {
@@ -393,9 +402,7 @@ class AllOffers extends React.Component<Props, State> {
       (acc, {offer_qty}) => acc + offer_qty,
       0
     )
-    // let itemRightIconStyle = { fontFamily: Styles.fonts.mainFontBold, fontSize: 18, color: Styles.colors.textBlue, };
-    // let itemRightIcon = '\uf571';
-    // let itemRightIconStyle = null;
+
     let itemRightHandler = () => this.openDetail(thisItem.item)
     let itemQtyOverlay = null
 
@@ -487,11 +494,7 @@ class AllOffers extends React.Component<Props, State> {
                 })()}
             </View>
           </TouchableOpacity>
-          {/* <TouchableOpacity style={styles.itemTextRight} onPress={itemRightHandler}>
-                        <DGText style={[Styles.text.itemTextRightIcon, itemRightIconStyle]}>{itemRightIcon}</DGText>
-                    </TouchableOpacity> */}
         </View>
-        {/* <View style={Styles.view.itemSideMargin}></View> */}
       </View>
     )
   }

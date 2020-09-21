@@ -2,16 +2,24 @@ import AsyncStorage from '@react-native-community/async-storage'
 
 import codePush from 'react-native-code-push'
 
-import Lang, {StringKey, SupportedLanguage, ArrayKey, Unit} from './Lang'
+import Lang, {
+  StringKey,
+  SupportedLanguage,
+  ArrayKey,
+  Unit,
+  questionAnswerArrayKey,
+  QuestAnswerObj
+} from './Lang'
 
 import BuildVersion from '../../build.json'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {Navigation} from '../screens/Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {OfferState} from '../damogo-models/Offer'
 import {Template} from '../damogo-models/Template'
-import {envConfig} from '../utils/envConfig'
+import {envConfig} from './envConfig'
 import {checkLangOrDefault} from '../utils/langUtils'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from 'src/navigation'
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -58,7 +66,7 @@ class Config {
   pageSize = 10
 
   // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-  mainNavigation: Navigation<{}> | null = null
+  mainNavigation: StackNavigationProp<MainStackParamList> | null = null
 
   // Default images.
   images = {
@@ -226,6 +234,9 @@ class Config {
   }
 
   i18nArray = (key: ArrayKey): string[] => {
+    return Lang[this.lang][key]
+  }
+  i18nHowToUseArray = (key: questionAnswerArrayKey): QuestAnswerObj[] => {
     return Lang[this.lang][key]
   }
 

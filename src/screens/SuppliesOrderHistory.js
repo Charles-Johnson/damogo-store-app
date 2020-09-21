@@ -239,7 +239,7 @@ export default class SuppliesOrderHistory extends React.Component {
   render() {
     const custStyle = styles.filterToggleButton
 
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     const listHeader = <View style={styles.listHeader} />
 

@@ -17,15 +17,13 @@ import Config from '../config/Config'
 import Styles from '../config/Styles'
 import ApiConn from '../services/ApiConn'
 import DGText from '../damogo-ui/DGText'
-import {Navigation} from './Login'
 import {Template, ProductType} from '../damogo-models/Template'
 import {getCurrencySymbol} from '../utils/getCurrencySymbol'
 import Covid19SafetyLink from '../damogo-ui/Covid19SafetyLink'
-import {StoreProfile} from '../damogo-models/StoreProfile'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
-}
+export type AllTemplatesNavigation = Props['navigation']
+type Props = HomeTabNavStackSceenProps<'AllTemplates'>
 
 type State = {
   refreshToggle: boolean
@@ -36,13 +34,9 @@ type State = {
   viewingPortions: boolean
 }
 
-export default (props: Props) => {
-  return <AllTemplates {...props} />
-}
-
 class AllTemplates extends React.Component<Props, State> {
   numModalItem: null | Template
-  isDonor: boolean
+  isSharer: boolean
   constructor(props: Props) {
     super(props)
     this.state = {
@@ -56,9 +50,7 @@ class AllTemplates extends React.Component<Props, State> {
 
     // this.currentOffset = 0;  // For lazy-loading.  REMOVED. Filtering/pagination is not compatible with lazy loading.
     this.numModalItem = null
-    this.isDonor = !!(
-      props.navigation.state.params.profile.store_type === 'SHAR'
-    )
+    this.isSharer = this.props.route.params.profile.store_type === 'SHAR'
   }
 
   componentDidMount() {
@@ -114,7 +106,7 @@ class AllTemplates extends React.Component<Props, State> {
     inItem: Template & {sell_by_date?: string; offer_qty?: number},
     inNewNum: number
   ) => {
-    if (this.props.navigation.state.params.profile.store_type === 'SHAR') {
+    if (this.isSharer) {
       const date = new Date()
       var dateAfterOneMonth = new Date(date.setMonth(date.getMonth() + 1))
       inItem.sell_by_date = dateAfterOneMonth.toISOString()
@@ -255,12 +247,12 @@ class AllTemplates extends React.Component<Props, State> {
                 {thisItem.item.product_name}
                 {unitText}
               </DGText>
-              {this.isDonor && (
+              {this.isSharer && (
                 <DGText style={styles.itemTextAvailableTimesText}>
                   {Config.i18n('whatsappTheUserText')}
                 </DGText>
               )}
-              {!this.isDonor && (
+              {!this.isSharer && (
                 <>
                   <View style={styles.itemTextPrices}>
                     <DGText style={styles.itemTextOriginalPrice}>
@@ -306,37 +298,17 @@ class AllTemplates extends React.Component<Props, State> {
     )
   }
 
-  // renderLoadingFooter() {
-  //     if (this.state.refreshing) {
-  //         return (
-  //             <View
-  //                 style={{
-  //                     paddingVertical: 20,
-  //                     borderTopWidth: 1,
-  //                     borderColor: "#CED0CE"
-  //                 }}
-  //             >
-  //                 <ActivityIndicator animating size="large" />
-  //             </View>
-  //         )
-  //     }
-  //     else return null;
-  // }
-
   render() {
     Config.log(3, 'AllTemplates: render.')
 
     let numItemsModal = null
     if (this.state.numModalVisible && this.numModalItem) {
-      const trKey =
-        this.props.navigation.state.params.profile.store_type === 'SHAR'
-          ? 'modalEditTotalQtySharer'
-          : 'modalEditTotalQty'
+      const trKey = this.isSharer
+        ? 'modalEditTotalQtySharer'
+        : 'modalEditTotalQty'
       numItemsModal = ( // Don't render if not needed, else we have to rerender when we have an item.
         <NumberModal
-          showSellByDate={
-            this.props.navigation.state.params.profile.store_type !== 'SHAR'
-          }
+          showSellByDate={!this.isSharer}
           // showSellByDate={true}
           visible={this.state.numModalVisible}
           close={() => this.closeNumModal()}
@@ -379,7 +351,7 @@ class AllTemplates extends React.Component<Props, State> {
           title={Config.i18n('allTemplatesTitle')}
           addUnderHeader={this.renderUnderHeader()}
         />
-        {this.isDonor && <Covid19SafetyLink currentLocale={Config.lang} />}
+        {this.isSharer && <Covid19SafetyLink currentLocale={Config.lang} />}
         <View style={[Styles.view.mainBody, styles.mainBody]}>
           <View style={Styles.view.outerListWrapper}>
             <View style={Styles.view.itemsListWrapper}>
@@ -416,6 +388,7 @@ class AllTemplates extends React.Component<Props, State> {
     )
   }
 }
+export default AllTemplates
 
 const styles = StyleSheet.create({
   mainBody: {

@@ -13,8 +13,9 @@ import Config from '../config/Config'
 import Styles from '../config/Styles'
 import DGText from '../components/DGTextStore'
 import {scaledSize} from '../damogo-ui/sizeUtils'
-
-export default class CustomerSupport extends React.Component {
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
+type Props = MainDrawerScreenProps<'CustomerSupport'>
+export default class CustomerSupport extends React.Component<Props> {
   static navigationOptions = {header: null}
 
   mailPressed = () => {
@@ -45,11 +46,11 @@ export default class CustomerSupport extends React.Component {
     // Config.log(5, "CustomerSupport: render: this.props:", this.props);
 
     // const thisName = "Customer Support";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     return (
       <View style={Styles.view.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+        <Header title={thisName} left="back" />
         <ScrollView>
           <View style={styles.body}>
             <DGText style={styles.text}>

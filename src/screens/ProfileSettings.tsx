@@ -13,8 +13,6 @@ import {
   BackHandler
 } from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
-
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import Header from '../components/Header'
@@ -23,10 +21,11 @@ import LoadingPopup from '../components/LoadingPopup'
 import ApiConn from '../services/ApiConn'
 import DGTextInput from '../components/DGTextInput'
 import {StoreProfile} from '../damogo-models/StoreProfile'
-import {Navigation} from './Login'
 import {ZeroToSix} from '../damogo-models/utils'
 import DGButton from '../components/DGButton'
 import {areSetsEqual} from '../utils/setUtils'
+import {CommonActions} from '@react-navigation/native'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
 type StringKeys =
   | 'store_name'
@@ -36,9 +35,7 @@ type StringKeys =
   | 'homepage'
   | 'image_path'
 
-type Props = {
-  navigation: Navigation<{name: string}>
-}
+type Props = MainDrawerScreenProps<'ProfileSettings'>
 
 export type ProfileToUpdate = {[k in StringKeys]: string} & {
   open_days: Set<ZeroToSix>
@@ -57,7 +54,6 @@ export default class ProfileSettings extends React.Component<Props, State> {
   changesMade: boolean
   constructor(props: Props) {
     super(props)
-
     this.state = {
       // Fill with values from Config.
       profile: (() => {
@@ -191,11 +187,10 @@ export default class ProfileSettings extends React.Component<Props, State> {
           Config.i18n('alertProfileSavedTitle'),
           Config.i18n('alertProfileSavedText')
         )
-        Config.mainNavigation &&
-          Config.mainNavigation.reset(
-            [NavigationActions.navigate({routeName: 'SplashScreen'})],
-            0
-          )
+
+        this.props.navigation.dispatch(
+          CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
+        )
       })
       .catch(error => {
         Config.log(
@@ -211,7 +206,11 @@ export default class ProfileSettings extends React.Component<Props, State> {
         )
       })
   }
-
+  goBack = () => {
+    if (this.props.navigation.canGoBack()) {
+      this.props.navigation.goBack()
+    }
+  }
   handleBackPress = () => {
     // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
     Config.log(3, 'ProfileSettings: backPressed.')
@@ -230,7 +229,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
             text: Config.i18n('alertDiscard'),
             onPress: () => {
               Config.log(5, 'ProfileSettings: handleBackPress: Cancelled.')
-              this.props.navigation.goBack()
+              this.goBack()
             },
             style: 'cancel'
           },
@@ -244,7 +243,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
         ]
       )
     } else {
-      this.props.navigation.goBack()
+      this.goBack()
     }
 
     return true // Need this for the BackHandler to not propagate.
@@ -353,7 +352,7 @@ export default class ProfileSettings extends React.Component<Props, State> {
       loadingIcon = <LoadingPopup />
     }
 
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
     Config.log(5, 'ProfileSettings: render: thisName:', thisName)
 
     let thisPic = Config.images.noFoodPic
