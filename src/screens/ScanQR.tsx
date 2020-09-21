@@ -9,19 +9,16 @@ import {
   ViewStyle
 } from 'react-native'
 
+import {RNCamera as Camera} from 'react-native-camera'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
+import ApiConn from '../services/ApiConn'
+import LoadingPopup from '../components/LoadingPopup'
 import Config from '../config/Config'
 import Styles from '../config/Styles'
 import Header from '../components/Header'
 
-import {RNCamera as Camera} from 'react-native-camera'
-import ApiConn from '../services/ApiConn'
-import LoadingPopup from '../components/LoadingPopup'
-import {Navigation, Listener} from './Login'
-import {StoreProfile} from '../damogo-models/StoreProfile'
-
-type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
-}
+export type ScanQRNavigation = Props['navigation']
+type Props = HomeTabNavStackSceenProps<'ScanQR'>
 
 export default (props: Props) => {
   return <ScanQR {...props} />
@@ -29,8 +26,8 @@ export default (props: Props) => {
 
 class ScanQR extends React.Component<Props> {
   readyForNewBarCode = true
-  focusListener?: Listener
-  blurListener?: Listener
+  removeFocusListener?: () => void
+  removeBlurListener?: () => void
 
   state = {
     refreshing: false,
@@ -40,12 +37,12 @@ class ScanQR extends React.Component<Props> {
   componentDidMount() {
     Config.log(3, 'ScanQR: componentDidMount.')
 
-    this.focusListener = this.props.navigation.addListener(
-      'willFocus',
+    this.removeFocusListener = this.props.navigation.addListener(
+      'focus',
       this.componentFocusing
     )
-    this.blurListener = this.props.navigation.addListener(
-      'willBlur',
+    this.removeBlurListener = this.props.navigation.addListener(
+      'blur',
       this.componentBlurring
     )
   }
@@ -53,8 +50,8 @@ class ScanQR extends React.Component<Props> {
   componentWillUnmount() {
     Config.log(3, 'ScanQR: componentWillUnmount.')
 
-    this.focusListener && this.focusListener.remove()
-    this.blurListener && this.blurListener.remove()
+    this.removeFocusListener && this.removeFocusListener()
+    this.removeBlurListener && this.removeBlurListener()
   }
 
   componentFocusing = () => {
@@ -136,7 +133,7 @@ class ScanQR extends React.Component<Props> {
 
         this.props.navigation.navigate('OfferDetail', {
           items: items,
-          profile: this.props.navigation.state.params.profile
+          profile: this.props.route.params.profile
         }) // Go to the details page with the info!
       })
       .catch(error => {
@@ -236,16 +233,7 @@ const styles = StyleSheet.create({
   },
   camera: {
     flex: 1,
-    // justifyContent: 'flex-end',
-    // alignItems: 'center',
-    // justifyContent: 'center',
-    // backgroundColor: 'transparent',
-    // width: '100%',
-    // height: Dimensions.get('window').width,
-    // height: Dimensions.get('window').height,
-    // height: '100%',
     width: Dimensions.get('window').width
-    // borderWidth: 2, borderColor: 'red',
   },
   rectangleContainer: {
     flex: 1,

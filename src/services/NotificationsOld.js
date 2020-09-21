@@ -4,7 +4,7 @@ import firebase from 'react-native-firebase'
 
 import Config from '../config/Config'
 
-import ApiConn from '../services/ApiConn'
+import ApiConn from './ApiConn'
 import {toNumber} from '../utils/numberUtils'
 import {isPilot} from '../utils/isPilot'
 

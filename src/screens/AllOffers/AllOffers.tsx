@@ -19,7 +19,6 @@ import DGText from '../../components/DGTextStore'
 import Config from '../../config/Config'
 import Styles from '../../config/Styles'
 import ApiConn from '../../services/ApiConn'
-import {Navigation} from '../Login'
 import {OfferItem} from '../../damogo-models/OfferItem'
 import {StoreProfile} from '../../damogo-models/StoreProfile'
 import {OfferState} from '../../damogo-models/Offer'
@@ -32,10 +31,20 @@ import {
   displayDiscount,
   displayPickupTime
 } from '../OfferDetail'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {
+  HomeTabNavStackParamList,
+  HomeTabNavStackParentParams
+} from 'src/navigation'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {HomeTabNavStackSceenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: Navigation<{profile: StoreProfile}>
-}
+export type AllOffersNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<HomeTabNavStackParamList, 'AllTemplates'>,
+  HomeTabNavStackParentParams
+>
+
+type Props = HomeTabNavStackSceenProps<'AllOffers'>
 
 export type OfferFilter = [boolean, boolean, boolean]
 
@@ -66,7 +75,6 @@ class AllOffers extends React.Component<Props, State> {
   profile: StoreProfile
   constructor(props: Props) {
     super(props)
-
     this.state = {
       refreshToggle: true, // For refreshing on landscape/portrait rotations.
       refreshing: false, // For refreshing on pull-down of ScrollView.
@@ -76,7 +84,7 @@ class AllOffers extends React.Component<Props, State> {
     }
 
     this.modalItem = null
-    this.profile = props.navigation.state.params.profile
+    this.profile = this.props.route.params.profile || {}
     this.offerFilters = ['U', this.profile.intermediateOfferState(), 'P']
     this.isDonor = this.profile.store_type === 'SHAR'
   }
@@ -314,7 +322,7 @@ class AllOffers extends React.Component<Props, State> {
       'currendDate:',
       currentDateStr,
       'listArr.length: ',
-      Config.allOfferItems[inKey].length
+      Config.allOfferItems[inKey] && Config.allOfferItems[inKey].length
     )
 
     if (inKey === 'U' && currentDateStr === nowDate && listArr.length === 0) {

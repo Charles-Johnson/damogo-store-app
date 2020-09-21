@@ -149,7 +149,7 @@ export default class SuppliesReorder extends React.Component {
 
   render() {
     Config.log(5, 'SuppliesReorder: render: this.props:', this.props)
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     let allInputs = []
     for (var i = 0; i < this.allInputKeys.length; i++) {

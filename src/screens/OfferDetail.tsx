@@ -19,7 +19,6 @@ import Header from '../components/Header'
 import LoadingPopup from '../components/LoadingPopup'
 
 import ApiConn from '../services/ApiConn'
-import {Navigation} from './Login'
 import {OfferItem} from '../damogo-models/OfferItem'
 import {Unit} from '../config/Lang'
 import {scaledSize} from '../damogo-ui/sizeUtils'
@@ -31,14 +30,9 @@ import {trackEvent} from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
 import {displayScheduledTime} from '../damogo-models/Store'
 import {StoreProfile} from '../damogo-models/StoreProfile'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: Navigation<{
-    items: OfferItem[]
-    profile: StoreProfile
-    refreshList?: () => void
-  }>
-}
+type Props = MainStackScreenProps<'OfferDetail'>
 
 type State = {
   refreshing: boolean
@@ -108,9 +102,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     this.state = {
       refreshing: false // For spinner while saving template.
     }
-    this.isDonor = !!(
-      props.navigation.state.params.profile.store_type === 'SHAR'
-    )
+    this.isDonor = props.route.params.profile.store_type === 'SHAR'
     const {
       phone,
       receipt_code,
@@ -129,10 +121,10 @@ export default class OfferDetail extends React.Component<Props, State> {
     this.name = name
   }
 
-  offerItems = () => this.props.navigation.state.params.items
+  offerItems = () => this.props.route.params.items
 
   markPickedUp = () => {
-    const {refreshList} = this.props.navigation.state.params
+    const {refreshList} = this.props.route.params
     Config.log(3, 'OfferDetail: markPickedUp.')
 
     Alert.alert(
@@ -165,7 +157,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 refreshList && refreshList()
                 this.props.navigation.replace('OfferDetail', {
                   items,
-                  profile: this.props.navigation.state.params.profile
+                  profile: this.props.route.params.profile
                 }) // load this screen with new props
               })
               .catch(error => {
@@ -389,10 +381,8 @@ export default class OfferDetail extends React.Component<Props, State> {
         : [
             {
               title: Config.i18n('offerDetailPickUp'),
-              value: displayPickupTime(
-                this.props.navigation.state.params.profile,
-                this.offerItems()
-              )
+              //@ts-ignore
+              value: displayPickupTime(Config.profile, this.offerItems())
             }
           ])
     ]
@@ -408,10 +398,11 @@ export default class OfferDetail extends React.Component<Props, State> {
           <View style={styles.itemImageWrapper}>
             <FBCollage
               height={scaledSize(150, {minSize: 140, maxSize: 160})}
-              images={this.offerItems().map(({image_path}) =>
-                image_path
-                  ? Config.apiUrl + image_path
-                  : Config.images.noFoodPic
+              images={this.offerItems().map(
+                ({image_path}: {image_path: string}) =>
+                  image_path
+                    ? Config.apiUrl + image_path
+                    : Config.images.noFoodPic
               )}
             />
           </View>

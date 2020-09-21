@@ -24,46 +24,19 @@ import DGLanguageToggle from '../components/DGLanguageToggle'
 
 import ApiConn from '../services/ApiConn'
 
-import {StackActions, NavigationActions, Action} from 'react-navigation'
 import DGTextInput from '../components/DGTextInput'
 import {trackEvent} from 'appcenter-analytics'
-import {DrawerIconKeys} from './SideDrawer'
 import Disclaimer from '../damogo-ui/Disclaimer'
 import ActionSheet from '../components/ActionSheet'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import SafariView from 'react-native-safari-view'
-
-export type Listener = {remove: () => void}
-export type Navigation<T> = {
-  state: {
-    params: T
-  }
-  navigate: (route: Route, params?: object) => void
-  addListener: (
-    event: 'willFocus' | 'didFocus' | 'willBlur' | 'didBlur',
-    callBack: () => void
-  ) => Listener
-  goBack: () => void
-  openDrawer: () => void
-  reset<U>(
-    actions: {type: 'Navigation/NAVIGATE'; routeName: string; params?: U}[],
-    key: number
-  ): void
-  dispatch<U>(action: Action<U>): void
-  replace: (route: Route, params?: object) => void
-}
-
-type Route =
-  | DrawerIconKeys
-  | 'ProfileSettings'
-  | 'OfferDetail'
-  | 'AllTemplates'
-  | 'EditTemplate'
-  | 'ScanQR'
+import {useSafeArea} from 'react-native-safe-area-context'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
 type Props = {
-  navigation: Navigation<{}>
-}
+  paddingTop: number
+} & MainStackScreenProps<'Login'>
+
 type DialogeType = 'PP' | 'TC' | ''
 type State = {
   toggleRefresh: boolean
@@ -77,7 +50,7 @@ type State = {
 const openLink = (url: string) =>
   Platform.OS === 'ios' ? SafariView.show({url}) : Linking.openURL(url)
 
-export default class StoreLogin extends React.Component<Props, State> {
+class StoreLogin extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props)
 
@@ -147,12 +120,13 @@ export default class StoreLogin extends React.Component<Props, State> {
           Config.profile = profileData // Set the store data into Config.
 
           this.setState({requestLoading: false}) // Always close this box after doing our work.
-          const resetAction = StackActions.reset({
-            // Redirect to MainDrawer.
-            index: 0,
-            actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-          })
-          this.props.navigation.dispatch(resetAction)
+          // const resetAction = StackActions.reset({
+          //   // Redirect to MainDrawer.
+          //   index: 0,
+          //   actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
+          // })
+          // this.props.navigation.dispatch(resetAction)
+          this.props.navigation.navigate('MainDrawer')
 
           return
         } else {
@@ -227,7 +201,12 @@ export default class StoreLogin extends React.Component<Props, State> {
       const keyboardAvoid = Platform.OS === 'ios' ? true : false
 
       return (
-        <View style={[Styles.view.mainContainer, styles.mainContainer]}>
+        <View
+          style={[
+            Styles.view.mainContainer,
+            styles.mainContainer,
+            {paddingTop: this.props.paddingTop}
+          ]}>
           <ScrollView style={{flex: 1, width: fullWidth}}>
             <DGLanguageToggle
               style={{margin: 20, zIndex: 2}}
@@ -322,6 +301,11 @@ export default class StoreLogin extends React.Component<Props, State> {
     }
   }
 }
+const Login = (props: Props) => {
+  const {top: paddingTop} = useSafeArea()
+  return <StoreLogin {...props} paddingTop={paddingTop} />
+}
+export default Login
 
 const styles = StyleSheet.create({
   mainContainer: {

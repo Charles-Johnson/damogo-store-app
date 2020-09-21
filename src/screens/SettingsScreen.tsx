@@ -24,12 +24,10 @@ import LoadingPopup from '../components/LoadingPopup'
 
 import ApiConn from '../services/ApiConn'
 import DGLanguageToggle from '../components/DGLanguageToggle'
-import {Navigation} from './Login'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
+import {MainDrawerScreenProps} from 'src/navigation/screenProps'
 
-type Props = {
-  navigation: Navigation<{name: string}>
-}
+type Props = MainDrawerScreenProps<'Settings'>
 
 type State = {
   enableNotifications: boolean
@@ -64,7 +62,6 @@ export default class SettingScreen extends React.Component<Props, State> {
     Config.toggleLanguage()
       .then(() => {
         this.setState({refreshing: false})
-        // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
 
         ApiConn.changeLanguage().catch((error: string) => {
           // this.setState({ refreshing: false, });

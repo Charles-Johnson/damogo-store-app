@@ -25,18 +25,16 @@ import ApiConn from '../services/ApiConn'
 import DGText from '../components/DGTextStore'
 import DGTextInput from '../components/DGTextInput'
 import {Template, ProductType} from '../damogo-models/Template'
-import {Navigation} from './Login'
 import {Unit} from '../config/Lang'
 import DateTimePickerIntl from '../components/DateTimePickerIntl'
 import {StoreProfile} from '../damogo-models/StoreProfile'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {toStr} from '../utils/stringUtils'
+import {MainStackScreenProps} from 'src/navigation/screenProps'
 
-type NewOrExistingTemplate = {product_type: ProductType} | Template
+export type NewOrExistingTemplate = {product_type: ProductType} | Template
 
-type Props = {
-  navigation: Navigation<{templateItem: NewOrExistingTemplate}>
-}
+type Props = MainStackScreenProps<'EditTemplate'>
 
 const isExistingTemplate = (obj: NewOrExistingTemplate): obj is Template => {
   return !!(obj as Template).product_id
@@ -75,7 +73,6 @@ export default class EditTemplate extends React.Component<Props, State> {
   isDonor: boolean
   response: ImagePickerResponse | {}
   constructor(props: Props) {
-    // Config.log(3, "EditTemplate: constructor.");
     super(props)
     const isDonor: boolean =
       !!Config.profile && Config.profile.store_type === 'SHAR'
@@ -93,8 +90,6 @@ export default class EditTemplate extends React.Component<Props, State> {
       ? Config.pickupStartTime
       : '18:00'
     this.pickup_end_time = Config.pickupEndTime ? Config.pickupEndTime : '22:00'
-
-    // this.unit_custom_val = "NONE";
 
     this.nameBackground = {backgroundColor: Styles.colors.lightGrey}
     this.descBackground = {backgroundColor: Styles.colors.lightGrey}
@@ -125,7 +120,7 @@ export default class EditTemplate extends React.Component<Props, State> {
     BackHandler.addEventListener('hardwareBackPress', this.handleBackPress)
 
     // Handle for when something is passed in.
-    const thisItem = this.props.navigation.state.params.templateItem
+    const thisItem = this.props.route.params.templateItem
 
     Config.log(5, 'EditTemplate: componentDidMount: thisItem:', thisItem)
     if (isExistingTemplate(thisItem)) {
