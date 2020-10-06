@@ -13,7 +13,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		152BB5B59BB2495D84B01F2F /* NotoSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EE42A3A3CFE44CF830DCC9D /* NotoSans-Regular.ttf */; };
-		191A9C9C24EBB74D00F52E53 /* damogo.wav in Resources */ = {isa = PBXBuildFile; fileRef = 191A9C9B24EBB74D00F52E53 /* damogo.wav */; };
+		1930BA79252C45D10021ADE9 /* damogo.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1930BA78252C45D10021ADE9 /* damogo.wav */; };
 		2D02E4BC1E0B4A80006451C7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2D16E6881FA4F8E400B85C8A /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D16E6891FA4F8E400B85C8A /* libReact.a */; };
@@ -67,7 +67,7 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = damogoStore/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = damogoStore/main.m; sourceTree = "<group>"; };
 		17570F2ED6CB3CB4B072D55B /* Pods-damogoStore.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStore.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStore/Pods-damogoStore.release.xcconfig"; sourceTree = "<group>"; };
-		191A9C9B24EBB74D00F52E53 /* damogo.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = damogo.wav; sourceTree = "<group>"; };
+		1930BA78252C45D10021ADE9 /* damogo.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = damogo.wav; sourceTree = "<group>"; };
 		1934378B2472838400AEAD66 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = main.jsbundle; path = "/Users/akramjonmamasoliev/Documents/work/damogo-store-upgrade/ios/main.jsbundle"; sourceTree = "<absolute>"; };
 		1B8DD1C7233E41A598CA06A4 /* GibsonLight.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonLight.otf; path = ../assets/fonts/GibsonLight.otf; sourceTree = "<group>"; };
 		24B66B262EFCD153CB66D6D9 /* Pods-damogoStoreTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoStoreTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoStoreTests/Pods-damogoStoreTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -155,7 +155,7 @@
 		13B07FAE1A68108700A75B9A /* damogoStore */ = {
 			isa = PBXGroup;
 			children = (
-				191A9C9B24EBB74D00F52E53 /* damogo.wav */,
+				1930BA78252C45D10021ADE9 /* damogo.wav */,
 				F449A0AD220D93C600BC748B /* damogoStore.entitlements */,
 				F417D7D8220C258D0090F6A4 /* GoogleService-Info.plist */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
@@ -380,7 +380,7 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						DevelopmentTeam = N24M95S8P9;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
 								enabled = 1;
@@ -440,10 +440,10 @@
 			files = (
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
-				191A9C9C24EBB74D00F52E53 /* damogo.wav in Resources */,
 				59A8626CC70A4DD19C935788 /* FontAwesome.ttf in Resources */,
 				F417D7D9220C258E0090F6A4 /* GoogleService-Info.plist in Resources */,
 				CB7509439BE447DD8DCB1341 /* AppCenter-Config.plist in Resources */,
+				1930BA79252C45D10021ADE9 /* damogo.wav in Resources */,
 				41729755BF874DBE94ED0E33 /* FontAwesome5BrandsRegular.otf in Resources */,
 				A6549EA421944F1288EE74CF /* FontAwesome5FreeRegular.otf in Resources */,
 				6F0C8E6E00D94314A143EB24 /* FontAwesome5FreeSolid.otf in Resources */,
@@ -738,8 +738,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 64;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
@@ -754,7 +754,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = akrom;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -765,8 +765,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoStore/damogoStore.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 64;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				HEADER_SEARCH_PATHS = "$(inherited)";
@@ -780,7 +780,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogopartner;
 				PRODUCT_NAME = damogoStore;
-				PROVISIONING_PROFILE_SPECIFIER = akrom;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
